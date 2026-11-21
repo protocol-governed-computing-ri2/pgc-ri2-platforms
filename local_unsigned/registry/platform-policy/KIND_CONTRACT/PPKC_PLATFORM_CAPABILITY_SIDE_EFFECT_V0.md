@@ -33,6 +33,7 @@ that answers a field, where one does, is in brackets.
 
 | Field | Required | What it holds |
 |---|---|---|
+| `serves` | Yes | The host function a domain side effect imports to reach it, such as `mutate_external`. Construction links each import to the one capability that serves it |
 | `inputs` | Yes | Each input it takes, defined in the field language. May be empty |
 | `outcomes` | Yes | Its closed set of outcomes, at least one. Each names whether it is a failure and the outputs it carries |
 | `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region` or `tier` (B-10) |
@@ -87,6 +88,9 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
+    serves:
+      required: true
+      holds: word
     inputs:
       required: true
       holds: field_definitions

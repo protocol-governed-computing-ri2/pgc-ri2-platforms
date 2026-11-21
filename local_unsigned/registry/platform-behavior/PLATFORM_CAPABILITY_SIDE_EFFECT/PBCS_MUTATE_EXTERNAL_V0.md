@@ -23,8 +23,9 @@ is its id, and the appended entry carries it, so the runtime reconciles any inte
 receipt. It reads no clock. (C6-1, C6-2; D23)
 
 **It replies `mutated` when the place took the entry, and `not_mutated` otherwise.** A domain side
-effect imports it as `pgc.mutate_external`. The host links the two primitives it needs into this
-module alone.
+effect imports it as `pgc.mutate_external`, and this capability declares that it `serves`
+`mutate_external`, so construction links the import to it by that field. The host links the two
+primitives it needs into this module alone.
 
 ## Machine block
 
@@ -40,6 +41,7 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
+  serves: mutate_external
   inputs:
     entry: {required: true, holds: mapping}
   outcomes:

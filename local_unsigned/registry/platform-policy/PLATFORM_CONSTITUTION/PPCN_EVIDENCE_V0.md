@@ -51,7 +51,7 @@ may never do the reverse.
 | `results` | Determinative | What each row found |
 | `resulting_state` | Determinative | What the consequence allowed |
 | `captured_inputs` | Determinative | Each captured input record the decision read (EV-18) |
-| `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose (EV-1, EV-19) |
+| `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the module it ran, the platform effect module a side effect ran through, and the fuel it used. A step the run stopped at says why (EV-1, EV-19) |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
 
 ## How each requirement is enforced
@@ -107,7 +107,7 @@ declaration:
             results: {required: true, holds: list, of: mapping, fields: {rule: {required: true, holds: word}, result: {required: true, holds: one_of, values: [holds, violated]}, violations: {required: true, holds: list, of: word}}}
             resulting_state: {required: true, holds: word}
             captured_inputs: {required: true, holds: list, of: identity}
-            path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: word}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}}}
+            path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, stopped: {required: false, holds: text}}}
         observational:
           required: true
           holds: mapping
