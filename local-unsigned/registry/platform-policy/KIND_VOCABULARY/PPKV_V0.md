@@ -52,6 +52,7 @@ names the artifacts that govern it.
 | `platform_capability_transform` | `PBCT` | Platform behavior | Operational | A platform computation that changes nothing | Yes |
 | `platform_capability_side_effect` | `PBCS` | Platform behavior | Operational | A platform computation that changes state | Yes |
 | `external_effects` | `PBEF` | Platform behavior | Operational | Effects that leave the platform | Yes |
+| `debug_log` | `PBDL` | Platform behavior | Operational | The log support staff read to troubleshoot a run. Never evidence | Yes |
 | `interaction_binding` | `PBBD` | Platform behavior | Contractual | How the interaction boundary connects to a protocol | Yes |
 | `read_operation` | `PBRO` | Platform behavior | Contractual | One allowed way to read state or evidence | Yes |
 | `platform_evidence` | `PBEV` | Platform behavior | Operational | What evidence the platform writes, and how | Yes |
@@ -134,6 +135,7 @@ declaration:
     - {kind: platform_capability_transform, code: PBCT, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_capability_side_effect, code: PBCS, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: external_effects, code: PBEF, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
+    - {kind: debug_log, code: PBDL, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: interaction_binding, code: PBBD, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
     - {kind: read_operation, code: PBRO, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
     - {kind: platform_evidence, code: PBEV, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
@@ -176,6 +178,7 @@ declaration:
     - {kind: platform_capability_transform, contract: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM_V0}
     - {kind: platform_capability_side_effect, contract: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT_V0}
     - {kind: external_effects, contract: platform::PPKC_EXTERNAL_EFFECTS_V0}
+    - {kind: debug_log, contract: platform::PPKC_DEBUG_LOG_V0}
     - {kind: interaction_binding, contract: platform::PPKC_INTERACTION_BINDING_V0}
     - {kind: read_operation, contract: platform::PPKC_READ_OPERATION_V0}
     - {kind: platform_evidence, contract: platform::PPKC_PLATFORM_EVIDENCE_V0}

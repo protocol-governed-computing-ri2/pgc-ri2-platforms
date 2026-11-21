@@ -17,8 +17,10 @@ platform profile judges it.
 
 ## Effects
 
-**The platform allows no effect beyond its own governed state.** It neither observes nor changes the
-outside world. (C6-1, C6-2)
+**The platform may change the outside world, and governs each change by intent, receipt and
+reconcile.** It writes an intent before the change and a receipt after it, in the durable intent
+and receipt store, so after a crash it reconciles every intent that has no receipt. It does not
+observe the outside world. (C6-1, C6-2)
 
 ## Machine block
 
@@ -34,7 +36,9 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  effects: none
+  effects:
+    observing: false
+    mutating: intent_receipt_and_reconcile
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0
     items: [C6-1, C6-2]

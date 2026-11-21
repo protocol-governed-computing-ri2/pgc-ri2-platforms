@@ -16,14 +16,17 @@ stores, how many writers a store may have, and how one execution commits its wri
 
 ## Store classes
 
-**The platform offers two store classes: mutable records and registries.** A mutable record holds
-one value per key and lets an execution replace it. A registry holds entries an execution adds and
-never changes. The platform offers no append-only log. (C3-1)
+**The platform offers three store classes: mutable records, append-only logs and registries.** A
+mutable record holds one value per key and lets an execution replace it. An append-only log holds
+entries in order and never changes one. A registry holds entries an execution adds and never
+changes. (C3-1)
 
 ## The platform's own stores
 
-**The platform declares no store of its own yet.** Each store comes with the capability that needs
-it (C5), and each domain declares its own stores.
+**The platform keeps one store of its own: `intents_and_receipts`, an append-only log.** It holds
+the intent written before each change to the outside world and the receipt written after it, so
+the platform can reconcile after a crash (C6-2). Every other store comes with the capability that
+needs it (C5), and each domain declares its own stores.
 
 ## Writers
 
@@ -48,8 +51,9 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  store_classes: [mutable_record, registry]
-  stores: []
+  store_classes: [mutable_record, append_only_log, registry]
+  stores:
+    - {store: intents_and_receipts, class: append_only_log}
   writers: one_writer
   commit: one_transaction_per_execution
   provenance:

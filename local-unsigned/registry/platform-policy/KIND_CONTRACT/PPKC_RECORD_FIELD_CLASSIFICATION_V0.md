@@ -98,7 +98,7 @@ declaration:
       holds: list
       min_items: 1
       of: one_of
-      values: [transformation, construction, acceptance, execution, derivation]
+      values: [transformation, construction, acceptance, execution, derivation, conformance]
     fields:
       required: true
       holds: list
@@ -113,7 +113,7 @@ declaration:
           holds: either
           options:
             - {holds: fixed, value: every_record}
-            - {holds: list, min_items: 1, of: one_of, values: [transformation, construction, acceptance, execution, derivation], listed_in: record_types}
+            - {holds: list, min_items: 1, of: one_of, values: [transformation, construction, acceptance, execution, derivation, conformance], listed_in: record_types}
     unlisted_field:
       required: true
       holds: fixed

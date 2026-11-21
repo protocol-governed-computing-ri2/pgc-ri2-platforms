@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED_V0"
   "lane": "platform_behavior"
   "generated_from": "platform::CHECKLIST_SIGNED_FEDERATED_V0"
-  "checklist_sha256": "69aa1cc86595e6ea34267f615101ec96a29d5fa170bf4b5e22879efd66042046"
+  "checklist_sha256": "7cfbb3ec2e8cbdc487bf9651e8d9899498fa8296d312d59252c066c3f48f9573"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
@@ -313,3 +313,48 @@ seed:
       "answers":
         "no schema changes allowed": true
         "the transformation declares a migration": false
+    "C12-1":
+      "question": "Does the platform keep a debug log?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": false
+      "requires": []
+      "answers":
+        "yes, a line when each run starts and one when it ends": null
+        "no": null
+    "C12-2":
+      "question": "How many lines does the debug log keep?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": true
+      "requires":
+        - "C12-1"
+      "answers":
+        "lines": "?"
+    "C12-3":
+      "question": "How does each line show its time?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": false
+      "requires":
+        - "C12-1"
+      "answers":
+        "UTC, ISO 8601, to the millisecond": null
+    "C12-4":
+      "question": "Who may read the debug log?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": false
+      "requires":
+        - "A-9"
+      "answers":
+        "the operator only": null
+        "the callers the platform admits as readers (A-9)": null

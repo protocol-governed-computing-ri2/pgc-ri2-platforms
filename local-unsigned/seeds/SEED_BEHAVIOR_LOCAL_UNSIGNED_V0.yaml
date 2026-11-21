@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0"
   "lane": "platform_behavior"
   "generated_from": "platform::CHECKLIST_LOCAL_UNSIGNED_V0"
-  "checklist_sha256": "c619234279db3001c0fd267ae4f755e049736cd8560fbe56c7e2069068f107ce"
+  "checklist_sha256": "af996b522e77d26411c796348902df79af1bf13f4e728ecd5aa42c2ec9657ac7"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
@@ -115,7 +115,7 @@ seed:
       "requires": []
       "answers":
         "mutable record": true
-        "append only log": false
+        "append only log": true
         "registry": true
     "C3-2":
       "question": "How many writers may a store have?"
@@ -313,3 +313,48 @@ seed:
       "answers":
         "no schema changes allowed": true
         "the transformation declares a migration": false
+    "C12-1":
+      "question": "Does the platform keep a debug log?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": true
+      "requires": []
+      "answers":
+        "yes, a line when each run starts and one when it ends": true
+        "no": false
+    "C12-2":
+      "question": "How many lines does the debug log keep?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": true
+      "requires":
+        - "C12-1"
+      "answers":
+        "lines": 10000
+    "C12-3":
+      "question": "How does each line show its time?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": true
+      "requires":
+        - "C12-1"
+      "answers":
+        "UTC, ISO 8601, to the millisecond": true
+    "C12-4":
+      "question": "Who may read the debug log?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDL"
+      "decided": true
+      "requires":
+        - "A-9"
+      "answers":
+        "the operator only": true
+        "the callers the platform admits as readers (A-9)": false

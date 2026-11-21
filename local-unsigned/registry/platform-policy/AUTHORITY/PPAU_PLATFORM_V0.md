@@ -55,6 +55,7 @@ declaration:
       - platform_capability_transform
       - platform_capability_side_effect
       - external_effects
+      - debug_log
       - interaction_binding
       - read_operation
       - platform_evidence

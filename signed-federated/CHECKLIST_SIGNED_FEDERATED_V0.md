@@ -84,6 +84,7 @@ any rule beyond the standard.
 - [x] `PBCT` platform capability transform
 - [x] `PBCS` platform capability side effect
 - [x] `PBEF` external effects
+- [?] `PBDL` debug log
 - [x] `PBBD` interaction binding
 - [x] `PBRO` read operation
 - [x] `PBEV` evidence
@@ -639,6 +640,44 @@ The map selects the read operations the same way, from the facilities (A-1) and 
 
 - [x] no schema changes allowed
 - [ ] the transformation declares a migration
+
+### C12. Debug log
+
+The debug log helps support staff troubleshoot a run. The platform writes it itself, as it writes
+evidence, so no capability and no domain writes it. It is never evidence: its times differ on every
+run, so it stays outside snapshots, determination records and run cases (D18).
+
+#### C12-1 · Does the platform keep a debug log?
+
+`one` · seeds `PBDL` · traces D18
+
+- [?] yes, a line when each run starts and one when it ends
+- [?] no
+
+> The start line names the public operation. The end line adds the outcome and its result class,
+> and marks an error when the run ends in a failure outcome or the platform cannot finish it. No
+> line holds a run's inputs, its results or the caller's name.
+
+#### C12-2 · How many lines does the debug log keep?
+
+`value` · seeds `PBDL` · requires C12-1 · traces D18
+
+- lines: ?
+
+> The log keeps the newest lines and drops the oldest, like `dmesg`, so it needs no cleanup.
+
+#### C12-3 · How does each line show its time?
+
+`one` · seeds `PBDL` · requires C12-1 · traces D18
+
+- [?] UTC, ISO 8601, to the millisecond
+
+#### C12-4 · Who may read the debug log?
+
+`one` · seeds `PBDL` · requires A-9 · traces D18, `5b` §11
+
+- [?] the operator only
+- [?] the callers the platform admits as readers (A-9)
 
 ## Keeping the list complete
 

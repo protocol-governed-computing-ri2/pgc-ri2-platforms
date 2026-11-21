@@ -55,7 +55,7 @@
    {
     "do": "replace",
     "file": "platform-policy/PPEC_V0.md",
-    "old": "record_types: [transformation, construction, acceptance, execution, derivation]",
+    "old": "record_types: [transformation, construction, acceptance, execution, derivation, conformance]",
     "new": "record_types: [construction]"
    }
   ],
@@ -299,8 +299,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBEF_LOCAL_UNSIGNED_V0.md",
-    "old": "  effects: none",
-    "new": "  effects:\n    observing: false"
+    "old": "    observing: false\n    mutating: intent_receipt_and_reconcile\n",
+    "new": "    observing: false\n"
    }
   ],
   "expect": {
@@ -314,8 +314,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBEF_LOCAL_UNSIGNED_V0.md",
-    "old": "  effects: none",
-    "new": "  effects:\n    observing: true\n    mutating: allowed"
+    "old": "    mutating: intent_receipt_and_reconcile",
+    "new": "    mutating: allowed"
    }
   ],
   "expect": {
@@ -561,6 +561,51 @@
   "expect": {
    "file": "PPCN_KIND_VOCABULARY_V0.md",
    "requirement": "EN-11"
+  }
+ },
+ {
+  "name": "a debug log that counts as evidence",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED_V0.md",
+    "old": "    evidence: never",
+    "new": "    evidence: sometimes"
+   }
+  ],
+  "expect": {
+   "file": "PBDL_LOCAL_UNSIGNED_V0.md",
+   "requirement": "EN-2"
+  }
+ },
+ {
+  "name": "a debug log that keeps the caller's name",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED_V0.md",
+    "old": "    line_holds: [time, public_operation, outcome, result_class, error]",
+    "new": "    line_holds: [time, public_operation, outcome, result_class, error, caller_name]"
+   }
+  ],
+  "expect": {
+   "file": "PBDL_LOCAL_UNSIGNED_V0.md",
+   "requirement": "EN-2"
+  }
+ },
+ {
+  "name": "an intent store of a class the platform does not offer",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBST_LOCAL_UNSIGNED_V0.md",
+    "old": "  store_classes: [mutable_record, append_only_log, registry]",
+    "new": "  store_classes: [mutable_record, registry]"
+   }
+  ],
+  "expect": {
+   "file": "PBST_LOCAL_UNSIGNED_V0.md",
+   "requirement": "EN-2"
   }
  }
 ]

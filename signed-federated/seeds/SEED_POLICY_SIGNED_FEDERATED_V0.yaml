@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED_V0"
   "lane": "platform_policy"
   "generated_from": "platform::CHECKLIST_SIGNED_FEDERATED_V0"
-  "checklist_sha256": "69aa1cc86595e6ea34267f615101ec96a29d5fa170bf4b5e22879efd66042046"
+  "checklist_sha256": "7cfbb3ec2e8cbdc487bf9651e8d9899498fa8296d312d59252c066c3f48f9573"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -43,6 +43,7 @@ seed:
         "PBCT platform capability transform": true
         "PBCS platform capability side effect": true
         "PBEF external effects": true
+        "PBDL debug log": null
         "PBBD interaction binding": true
         "PBRO read operation": true
         "PBEV evidence": true
