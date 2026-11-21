@@ -131,7 +131,8 @@ any rule beyond the standard.
 - [x] kind index
 - [x] identity index
 - [x] store index
-- [ ] execution plan
+- [x] addresses
+- [x] execution plan
 - [ ] boundary table
 - [ ] read surface
 - [ ] closure table

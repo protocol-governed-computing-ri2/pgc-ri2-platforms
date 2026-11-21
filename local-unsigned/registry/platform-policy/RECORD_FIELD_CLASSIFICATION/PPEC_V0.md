@@ -75,7 +75,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   requirement: [EV-5, EV-6, EV-7, EV-18]
-  record_types: [transformation, construction, acceptance, execution, derivation, component_check]
+  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]
   fields:
     - {field: record_type, class: determinative, in: every_record}
     - {field: consequence, class: determinative, in: every_record}

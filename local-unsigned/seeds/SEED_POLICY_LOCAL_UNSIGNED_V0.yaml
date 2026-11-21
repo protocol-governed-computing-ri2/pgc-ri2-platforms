@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED_V0"
   "lane": "platform_policy"
   "generated_from": "platform::CHECKLIST_LOCAL_UNSIGNED_V0"
-  "checklist_sha256": "af996b522e77d26411c796348902df79af1bf13f4e728ecd5aa42c2ec9657ac7"
+  "checklist_sha256": "5ec0e0630231a40fd606086886474a4fb5c3b994e6c64025311e4fb72df16570"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -101,7 +101,8 @@ seed:
         "kind index": true
         "identity index": true
         "store index": true
-        "execution plan": false
+        "addresses": true
+        "execution plan": true
         "boundary table": false
         "read surface": false
         "closure table": false

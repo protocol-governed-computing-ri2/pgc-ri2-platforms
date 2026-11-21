@@ -94,7 +94,7 @@ declaration:
     projection:
       required: true
       holds: one_of
-      values: [canonical_form, kind_index, identity_index, store_index, execution_plan, boundary_table, read_surface, closure_table]
+      values: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan, boundary_table, read_surface, closure_table]
     use:
       required: true
       holds: word

@@ -41,9 +41,10 @@ snapshot. (A-13, A-14)
 
 ## What a snapshot carries
 
-**Each snapshot carries four projections: canonical form, kind index, identity index and store
-index.** Inspection uses them to answer what the snapshot holds, what each identity is, and which
-stores exist. (A-5)
+**Each snapshot carries six projections: canonical form, kind index, identity index, store index,
+addresses and execution plan.** Inspection uses the first four to answer what the snapshot holds,
+what each identity is, and which stores exist. Execution reads the execution plan, written in the
+integer addresses the addresses projection assigns (D21). (A-5)
 
 **Every name takes the form `<namespace>::<IDENTITY>`, and the profile lists every namespace.**
 Construction refuses a reference to an unlisted namespace. It never guesses one. (A-6)
@@ -133,7 +134,7 @@ declaration:
   result_classes: [accepted, refused, unavailable]
   interaction_forms_governed: yes_governed
   protocol_bindings_governed: yes_governed
-  projections: [canonical_form, kind_index, identity_index, store_index]
+  projections: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan]
   namespaces:
     form: "<namespace>::<IDENTITY>"
     closed: true

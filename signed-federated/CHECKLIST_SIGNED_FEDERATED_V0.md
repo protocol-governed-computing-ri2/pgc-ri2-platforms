@@ -130,6 +130,7 @@ any rule beyond the standard.
 - [x] kind index
 - [x] identity index
 - [x] store index
+- [ ] addresses
 - [ ] execution plan
 - [ ] boundary table
 - [ ] read surface

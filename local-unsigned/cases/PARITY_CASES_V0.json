@@ -55,7 +55,7 @@
    {
     "do": "replace",
     "file": "platform-policy/PPEC_V0.md",
-    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check]",
+    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]",
     "new": "record_types: [construction]"
    }
   ],
