@@ -33,7 +33,8 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `capability` | Yes | The transform or side effect it binds (C-2, C-3) |
-| `component` | Yes | The digest of the WebAssembly component that passed conformance |
+| `component` | Yes | The digest of the WebAssembly module the binding runs |
+| `check` | Yes | The component-check record that passed for that digest, by its digest. Provenance only: construction never reads evidence (AI-15, EV-4). The derivation measure proves the record passed and checked this capability's declaration (D20) |
 | `place` | Yes | Where it runs or keeps its state (M-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -79,6 +80,11 @@ declaration:
       holds: mapping
       fields:
         digest: {required: true, holds: digest}
+    check:
+      required: true
+      holds: mapping
+      fields:
+        record: {required: true, holds: digest}
     place: {required: true, holds: text}
     provenance:
       required: true

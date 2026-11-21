@@ -34,12 +34,14 @@ question that answers each field is in brackets.
 |---|---|---|
 | `intent` | Yes | The intent it serves (O-1) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
-| `steps` | Yes | Each capability contract, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1) |
+| `steps` | Yes | Each capability contract, its inputs, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1). Each input names where its value comes from: `request` and a field of the intent, or an earlier step's contract and one of its outputs (EX-7, D24) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
 **A workflow never loops.** Each step's `next` names a later step or ends the workflow, so a checker finds every reachable outcome.
+
+**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's intent. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_V0#EX-7`).
 
 ## References
 
@@ -86,6 +88,19 @@ declaration:
       of: mapping
       fields:
         contract: {required: true, holds: reference, to_kind: capability_contract}
+        inputs:
+          required: true
+          holds: list
+          of: mapping
+          fields:
+            input: {required: true, holds: word}
+            from:
+              required: true
+              holds: either
+              options:
+                - {holds: fixed, value: request}
+                - {holds: reference, to_kind: capability_contract}
+            field: {required: true, holds: word}
         on:
           required: true
           holds: list

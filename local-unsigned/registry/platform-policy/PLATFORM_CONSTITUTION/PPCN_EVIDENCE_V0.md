@@ -97,7 +97,7 @@ declaration:
           required: true
           holds: mapping
           fields:
-            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, conformance]}
+            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check]}
             consequence: {required: true, holds: one_of, values: [admitted, refused_by_rule, refused_closure_failure]}
             governing_ref: {required: true, holds: identity}
             subject_ref: {required: true, holds: word}

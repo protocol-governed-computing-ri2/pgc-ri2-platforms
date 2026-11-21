@@ -67,7 +67,7 @@ declaration:
     - {requirement: EX-4, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-5, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `outcome_undeclared_or_unrouted`, which nothing evaluates"}
     - {requirement: EX-6, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-7, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
+    - {requirement: EX-7, title: "a step's inputs come from declared references", checked: construction.structure, refuses_when: step_input_unresolved, evidence: observational, reason: "Each workflow step names where each input comes from. Construction refuses a reference that resolves to nothing, a missing required input, or a value that holds something else, so execution never searches"}
     - {requirement: EX-8, title: "every change is a governed transition", checked: construction.throughout, evidence: structural, gap: pending, reason: "Transitions happen at execution"}
     - {requirement: EX-9, title: "only a store's owner writes it", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-10, title: "effects leave only through declared surfaces", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
@@ -79,4 +79,17 @@ declaration:
     - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "Outcomes exist at execution"}
     - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `outcome_undeclared_or_unrouted`, which nothing evaluates"}
+  conditions:
+    - condition: step_input_unresolved
+      over: candidates
+      kind: workflow
+      let:
+        - name: steps
+          value: 'as_list(get(x, "declaration.steps"))'
+        - name: asked
+          value: 'get(x, "declaration.intent") in admitted ? get(admitted[x.declaration.intent], "declaration.inputs") : null'
+      each: 'steps.filter(s, get(s, "contract") in admitted && get(admitted[s.contract], "declaration.inputs") != null)'
+      check: 'keys(admitted[it.contract].declaration.inputs).filter(k, admitted[it.contract].declaration.inputs[k].required == true).all(k, k in as_list(get(it, "inputs")).map(i, i.input)) && as_list(get(it, "inputs")).all(i, i.input in keys(admitted[it.contract].declaration.inputs) && (i.from == "request" ? asked != null && i.field in keys(asked) && get(asked[i.field], "holds") == get(admitted[it.contract].declaration.inputs[i.input], "holds") && get(asked[i.field], "of") == get(admitted[it.contract].declaration.inputs[i.input], "of") : i.from in admitted && steps.exists(s, get(s, "contract") == i.from && as_list(get(s, "on")).exists(o, get(o, "next") == it.contract)) && steps.filter(s, get(s, "contract") == i.from).all(s, as_list(get(s, "on")).filter(o, get(o, "next") == it.contract).all(o, lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs") != null && i.field in keys(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")) && get(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")[i.field], "holds") == get(admitted[it.contract].declaration.inputs[i.input], "holds") && get(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")[i.field], "of") == get(admitted[it.contract].declaration.inputs[i.input], "of")))))'
+      at: declaration.steps
+      says: 'it.contract + " takes inputs that resolve to nothing, hold something else, or leave a required input out: " + join(as_list(get(it, "inputs")).map(i, i.input + " from " + string(i.from) + "." + i.field), ", ")'
 ```
