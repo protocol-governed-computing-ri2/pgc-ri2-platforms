@@ -1,0 +1,173 @@
+# Architecture — `pgc-ri2-platforms`
+
+This document describes what this repository is, what it owns, and what it never does. Read it
+before any code. It assumes no prior familiarity with Protocol-Governed Computing.
+
+For how the RI-2 repositories compose, see `.github/ARCHITECTURE.md`.
+
+---
+
+## 1. What this repo is
+
+This is **where each platform is defined.** A platform is the system a profile governs: what it
+keeps, how it records evidence, what anyone may read from it, and which capabilities it offers its
+domains. Each platform has one folder here, and the folder holds everything a person writes about
+it.
+
+> A platform is not code that happens to enforce rules. It is a set of artifacts that state the
+> rules, sealed into a snapshot that construction checked against them.
+
+The platform architect and the owner work here, under the platform authority and the owner.
+
+**What this repo is not.** It holds no machine. Construction, the snapshot format and the runtime
+live in their own repositories. It holds no domain: every domain lives in `pgc-ri2-domains` and
+reaches a platform only through the platform's sealed snapshot.
+
+## 2. Where it sits
+
+```
+   platform ledger                                   pgc-ri2-transformation
+   (dossier/)  ──── seeds ───▶  the architect  ◀──── checks · seeds · draft
+                                    │
+                                    ▼
+                         registry/  platform policy + platform behavior
+                                    │
+                                    ▼
+                         construction_proposals/  GENESIS_*  ──▶  construction  ──▶  genesis snapshot
+                                                                                         │
+                                                       every domain's baseline  ◀────────┘
+```
+
+Notice the direction. **The platform seals first, and holds no business content.** Every domain
+arrives later, as a governed change against the platform's sealed snapshot.
+
+## 3. The central idea: policy judges behavior
+
+A platform folder holds two lanes, and they are not peers.
+
+| Lane | States | Example kinds |
+|---|---|---|
+| **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind contracts, the record shape | `PPNP` profile · `PPCN` constitution · `PPKC` kind contract · `PPEC` record field classification |
+| **Platform behavior** (`PB`) | How this platform runs: placement, storage, evidence, read operations, its own capabilities | `PBEV` evidence · `PBRO` read operation · `PBCS` capability side effect · `PBBD` interaction binding |
+
+**Behavior claims policy, and policy judges behavior.** The platform's behavior claims exactly one
+profile, and the profile's constitutions judge every artifact construction admits.
+
+**The profile stays external to the platform that claims it.** The platform architect proposes every
+profile change, and a second party, a domain architect or the owner, also accepts it. The architect
+never accepts a profile change alone, and a profile change never travels with the content it
+judges.
+
+## 4. Each requirement is decided once
+
+Each constitution restates one part of the standard. Its machine block holds one row for each
+requirement of that part. A row names the condition that refuses a violation, or names its gap:
+
+| Gap | Means |
+|---|---|
+| `pending` | A later activity refuses it |
+| `by_construction` | Construction's own code makes it hold, and a test proves it |
+| `not_platform` | It binds the standard, not a platform |
+
+A refusal names its row as `<constitution>#<requirement>`, such as
+`platform::PPCN_IDENTITY_V0#ID-1`. The profile names each part of the standard that no constitution
+restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
+`tools/checker/census.py` proves it.
+
+## 5. What it owns, and what it never does
+
+**It owns, for each platform:**
+
+- **its dossier:** the platform ledger, its decision log, its change requests, and the seeds a tool
+  writes from it;
+- **its registry:** the platform policy and platform behavior lanes;
+- **its components:** the Rust source of its own capabilities, such as the effect module every
+  domain side effect reaches the world through;
+- **its proposals:** the genesis and each platform change;
+- **its planted defects:** the parity, baseline and acceptance cases that prove each rule refuses.
+
+**It never:**
+
+- **lends a capability to a domain.** The platform owns its capabilities, and each domain owns its
+  own. A fix to a platform capability changes no domain.
+- **edits a seed.** A tool writes the seeds from the ledger. Change the ledger, and write them again.
+- **names a file by its path.** Each artifact declares its identity inside itself.
+- **holds a snapshot.** Construction writes snapshots to the workspace, outside every repository.
+
+## 6. Try it: read the genesis
+
+Seal the platform with the regression first (`.github/process/regression.sh --live`). Then check the
+sealed genesis, and ask it one declared question:
+
+```sh
+W=~/protocol-governed-computing-ri2
+S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED_V0"' $W/snapshots/*/root.json))
+$W/pgc-ri2-construction/target/release/construct --accept $S
+$W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND_V0 kind=authority
+```
+
+```
+accepted snapshot db9588c8…: 93 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
+{"identities":["platform::PPAU_DOMAINS_V0","platform::PPAU_OWNER_V0","platform::PPAU_PLATFORM_V0"]}
+```
+
+### What just happened
+
+Acceptance recomputed every digest from the bytes and ran the composition rules again, then named
+the one requirement still pending. The inspector answered only because the platform itself declares
+that read, `PBRO_ARTIFACTS_BY_KIND_V0`. **A question no read operation declares gets a refusal**, so
+the platform decides what anyone may learn about it.
+
+Add `--serve` in place of the read to browse the same answers as a web page on `127.0.0.1:7878`.
+
+## 7. Layout
+
+```
+local_unsigned/                 one machine, no signing key, evidence kept on the machine
+    dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
+    registry/
+        platform-policy/<KIND>/     profile, constitutions, kind vocabulary and contracts,
+                                    record field classification, admissibility, projections, authorities
+        platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
+                                    read operations, interaction binding, external effects, capabilities
+    implementation/mutate_external/ the effect module, in Rust, built to WebAssembly
+    construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0 · EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0
+    verification/defects/       parity, baseline and acceptance cases, with their fixtures
+signed_federated/               a second platform, still being designed
+    dossier/                    its platform ledger, decision log and seeds
+```
+
+Every platform folder takes the same five folders, and a folder appears when the platform first needs
+it. Each kind folder is named by the kind's full name in capitals, such as
+`registry/platform-policy/PLATFORM_CONSTITUTION/`.
+
+## 8. Rules this repo enforces
+
+1. **A platform's behavior claims exactly one profile**, and that profile's constitutions judge it.
+2. **Two parties accept every profile change**, and the change travels alone.
+3. **Each requirement of the standard sits in exactly one place.**
+4. **A refusal names its constitution row.**
+5. **The platform owns its capabilities.** No domain uses one.
+6. **Every platform ledger asks the same questions with the same options.**
+7. **Seeds are generated.** Nobody edits one.
+8. **The genesis holds no business content.**
+
+## 9. How to know it works
+
+```sh
+cd ~/protocol-governed-computing-ri2
+bash .github/process/regression.sh --clean
+```
+
+For the platform, the regression regenerates the seeds from each ledger and compares them, checks
+every constitution's rows against the standard, checks that every requirement sits in one place,
+compares the genesis with what the capability map implies, seals the genesis and the platform
+change, and runs every planted defect through both readers. The genesis must come back with the
+same identity.
+
+## 10. Where the architecture is explained
+
+- `pgc-ri2-transformation/doc/RI-2_ARCHITECTURE_DISCUSSION.md`: the platform policy lane (Part VI)
+  and the lane families (Part IV).
+- `pgc-ri2-transformation/doc/CONSTITUTION_ROWS.md`: how a constitution row decides a requirement.
+- `pgc-ri2-transformation/doc/DOSSIER_PROCESS_V0.md`: how the designer answers the platform ledger.
