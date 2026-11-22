@@ -32,23 +32,48 @@ platform ledger → seeds → registry → construction_proposals → constructi
 
 ## Use
 
-From a platform folder, check its ledger, write its seeds, and seal its genesis:
+From nothing but the dossier and the authored registry, build construction, write the seeds, draft
+the genesis, check it, seal it, accept it, and seal the evidence change on top of it:
 
 ```sh
-cd ~/protocol-governed-computing-ri2/pgc-ri2-platforms/local_unsigned
-T=../../pgc-ri2-transformation
+. "$HOME/.cargo/env"
+W=~/protocol-governed-computing-ri2
+(cd $W/pgc-ri2-snapshot && cargo build --release)
+(cd $W/pgc-ri2-construction && cargo build --release)
+B=$W/pgc-ri2-construction/target/release/construct
+T=$W/pgc-ri2-transformation
+cd $W/pgc-ri2-platforms/local_unsigned
 P="$T/catalogs/PLATFORM_LEDGER_TEMPLATE_V0.md dossier/CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md dossier/PLATFORM_DECISIONS_LOCAL_UNSIGNED.md"
 python3 -I $T/tools/ledger/ledger.py check ${=P}
 python3 -I $T/tools/ledger/platform_seeds.py ${=P} dossier/seeds
+python3 -I $T/tools/generator/draft_proposal.py registry GENESIS_LOCAL_UNSIGNED_V0 platform::PPNP_LOCAL_UNSIGNED_V0 platform_architect construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml
+sed -i '' '/PBEV_LOCAL_UNSIGNED_V1/d' construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml
 python3 -I $T/tools/checker/check_lanes.py construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml
-../../pgc-ri2-construction/target/release/construct construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml --seal ../../snapshots --evidence ../../evidence
+$B construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml --seal $W/snapshots --evidence $W/evidence
+G=$(basename $(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED_V0"' $W/snapshots/*/root.json)))
+$B --accept $W/snapshots/$G
+python3 -I $T/tools/generator/draft_proposal.py registry EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0 platform::PPNP_LOCAL_UNSIGNED_V0 platform_architect \
+  construction_proposals/EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0.yaml --baseline $G registry/platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED_V1.md
+$B construction_proposals/EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0.yaml --snapshots $W/snapshots --seal $W/snapshots --evidence $W/evidence
 ```
 
-Runbook sections 4 to 8 give every command, including how to redraft and reseal the genesis after a
-policy change.
+The draft lists every artifact in the registry. The `sed` line removes `PBEV_LOCAL_UNSIGNED_V1`
+from the genesis, because that successor seals next, as the evidence change. Then `git status`
+shows any regenerated file that differs from the committed one. The genesis seals as `db9588c8…`.
+
+The other platform has a dossier only. Write its seeds the same way:
+
+```sh
+cd $W/pgc-ri2-platforms/signed_federated
+P="$T/catalogs/PLATFORM_LEDGER_TEMPLATE_V0.md dossier/CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED.md dossier/PLATFORM_DECISIONS_SIGNED_FEDERATED.md"
+python3 -I $T/tools/ledger/platform_seeds.py ${=P} dossier/seeds
+```
+
+Runbook sections 4 to 8 give the checks that run alongside: the rows, the census, parity, and the
+comparison with the capability map.
 
 ## What it produces
 
-Nothing in this repository is produced by a machine except the seeds. Construction writes each sealed
+A tool writes the seeds and the proposals here. Everything else is authored. Construction writes each sealed
 snapshot to the workspace's `snapshots/`, and each record to `evidence/`. Anyone can rebuild both
 from the proposals here and get the same identities.
