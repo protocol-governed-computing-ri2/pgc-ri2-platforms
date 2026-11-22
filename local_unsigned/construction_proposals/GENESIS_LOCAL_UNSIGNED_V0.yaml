@@ -1,4 +1,4 @@
-# Drafted by tools/draft_proposal.py. The proposer reviews it before construction reads it.
+# Drafted by tools/generator/draft_proposal.py. The proposer reviews it before construction reads it.
 proposal: GENESIS_LOCAL_UNSIGNED_V0
 baseline: none
 proposed_by: platform_architect
@@ -56,9 +56,9 @@ closure:
     - {identity: platform::PPKC_PLACEMENT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLACEMENT_V0.md, sha256: e4e0c3a50d44dd154f278f6f522e2bfc7a8bc714150ebb6b81ef6dea1e61f736}
     - {identity: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT_V0.md, sha256: 2c45a08d279e0fc256db0436af917c19d9a09e4debd174686c7096150659a008}
     - {identity: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_TRANSFORM_V0.md, sha256: 365596efd790ccead04f3ba4fb58c2f2479532ba2133be38ede0ea7ea7d7b467}
-    - {identity: platform::PPKC_PLATFORM_CONSTITUTION_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CONSTITUTION_V0.md, sha256: d06041d4a0a990c713aac54662668f987e30603e5df39e628c25165674135bcc}
+    - {identity: platform::PPKC_PLATFORM_CONSTITUTION_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CONSTITUTION_V0.md, sha256: 37f85fab01ab04e0891fccd257322fb61ee6849b33870e89757e3b2667bdaa42}
     - {identity: platform::PPKC_PLATFORM_EVIDENCE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_EVIDENCE_V0.md, sha256: 702edc91464828a8badbb4042566706ebed96179971caa0e6279f9fec7628463}
-    - {identity: platform::PPKC_PLATFORM_PROFILE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_PROFILE_V0.md, sha256: 400f86c2d53af6a03658237892144fab47c5cc8196cbc41e12954a9e08c70c37}
+    - {identity: platform::PPKC_PLATFORM_PROFILE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_PROFILE_V0.md, sha256: 08f7be6283e1f896678058134126aee77edd3e833af92be9685a6b59672ce79b}
     - {identity: platform::PPKC_PROJECTION_CONTRACT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_PROJECTION_CONTRACT_V0.md, sha256: 1c11e549ff764d21c99808a9f7b876d2a49177af64d7d311f76e78901cce8bdc}
     - {identity: platform::PPKC_READ_OPERATION_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_READ_OPERATION_V0.md, sha256: 58d2b55e03c41e0b2c4290f7ffd7a1609b765783c3a303ce527b62359d9fe205}
     - {identity: platform::PPKC_RECORD_FIELD_CLASSIFICATION_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_RECORD_FIELD_CLASSIFICATION_V0.md, sha256: 5d409eaec3e855962d90dbce71ff3c1a480e8b075fa09b82dc2a4b24022927cd}
@@ -70,7 +70,7 @@ closure:
     - {identity: platform::PPKC_TRANSPORT_INGRESS_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_INGRESS_V0.md, sha256: 7dc99863f04e386c960b7ccf160a31df52290d22d1b75b5d817f72603cd8b9eb}
     - {identity: platform::PPKC_WORKFLOW_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_WORKFLOW_V0.md, sha256: 3a9a28f653dc8084e9b3eb0fe0bb73107610f673435749fede005cc2b8e4baaa}
     - {identity: platform::PPKV_V0, file: ../registry/platform-policy/KIND_VOCABULARY/PPKV_V0.md, sha256: 79c7426f4e3eabdade7b7fdd8e856a990644f4862344c9c227db80c6d25d4616}
-    - {identity: platform::PPNP_LOCAL_UNSIGNED_V0, file: ../registry/platform-policy/PLATFORM_PROFILE/PPNP_LOCAL_UNSIGNED_V0.md, sha256: d8f888f2877683e6919e496be65eefc99f9dd9df7ee9cf597d210ba1b21de7cf}
+    - {identity: platform::PPNP_LOCAL_UNSIGNED_V0, file: ../registry/platform-policy/PLATFORM_PROFILE/PPNP_LOCAL_UNSIGNED_V0.md, sha256: 7ee95ce2e661fb6848c294552b8ffe78f2d3034cba1315cb959bc7e131eb53ce}
     - {identity: platform::PPPJ_ADDRESSES_V0, file: ../registry/platform-policy/PROJECTION_CONTRACT/PPPJ_ADDRESSES_V0.md, sha256: 991696112181a00642b26018b62298f7152e02aa86deea07b4c1dcd74318c2a4}
     - {identity: platform::PPPJ_CANONICAL_FORM_V0, file: ../registry/platform-policy/PROJECTION_CONTRACT/PPPJ_CANONICAL_FORM_V0.md, sha256: 83ab7f65c6c715f9b848c9b69eb1f3e8887724a0c19cd71cfc7e570b1905e902}
     - {identity: platform::PPPJ_EXECUTION_PLAN_V0, file: ../registry/platform-policy/PROJECTION_CONTRACT/PPPJ_EXECUTION_PLAN_V0.md, sha256: 05a9030328eca60c8fe2a2e25a85a8d9cd372aa9cf18a3723a8c9c4f3d9d2b89}

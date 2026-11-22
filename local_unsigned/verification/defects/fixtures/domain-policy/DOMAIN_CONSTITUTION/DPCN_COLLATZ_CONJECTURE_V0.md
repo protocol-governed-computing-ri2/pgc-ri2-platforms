@@ -2,7 +2,7 @@
 
 identity: `collatz_conjecture::DPCN_COLLATZ_CONJECTURE_V0`
 
-This constitution holds the rules of the domain `collatz_conjecture`. `tools/generate_policy.py` wrote it from the domain's ledger. Nobody edits this file.
+This constitution holds the rules of the domain `collatz_conjecture`. `tools/generator/generate_policy.py` wrote it from the domain's ledger. Nobody edits this file.
 
 | | |
 |---|---|

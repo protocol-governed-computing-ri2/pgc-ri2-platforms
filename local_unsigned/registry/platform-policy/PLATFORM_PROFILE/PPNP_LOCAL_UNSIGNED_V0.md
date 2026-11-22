@@ -109,7 +109,7 @@ profile leaves out three, each for a recorded reason. The conceptual model (`1a`
 standard's own documents. The semantic model (`1b`) stays, because most of its requirements bind
 determinations. Domain profiles (`6c`) state what every domain accepts, so the platform restates
 them for all its domains. The conformance documents (`7a` and `7b`) bind
-conformance claims. `tools/census.py` checks that every requirement belongs to exactly one place.
+conformance claims. `tools/checker/census.py` checks that every requirement belongs to exactly one place.
 
 ## Machine block
 

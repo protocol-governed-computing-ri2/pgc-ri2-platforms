@@ -67,7 +67,7 @@ reason:
 | `facility_not_selected` | They govern a facility this profile does not select |
 | `domain_side` | They bind domain profiles, which the domain lanes restate |
 
-`tools/census.py` checks the rule against the standard's document map at `revision`. Two
+`tools/checker/census.py` checks the rule against the standard's document map at `revision`. Two
 constitutions never share a document, and a document is never both restated and left out. So the
 set of constitutions follows from the standard and the profile, and nobody chooses its size.
 

@@ -1,4 +1,4 @@
-# Drafted by tools/draft_proposal.py. The proposer reviews it before construction reads it.
+# Drafted by tools/generator/draft_proposal.py. The proposer reviews it before construction reads it.
 proposal: EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0
 baseline: db9588c820750f4e8e1af3ce9e3620906a1d0b44299d8cdec86b15f36d0fe3b0
 proposed_by: platform_architect
