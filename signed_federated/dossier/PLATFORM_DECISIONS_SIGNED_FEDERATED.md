@@ -1,0 +1,466 @@
+# PLATFORM_DECISIONS_SIGNED_FEDERATED
+
+identity: `platform::PLATFORM_DECISIONS_SIGNED_FEDERATED` · ledger `platform::PLATFORM_LEDGER_SIGNED_FEDERATED`
+
+Each entry records one answer the designer confirmed. `carried` entries came from the platform's
+checklist, which the entry names with its commit, and hold the designer's notes beside each choice.
+The machine refuses a ledger answer whose digest has no entry here.
+
+```yaml
+- question: P-1
+  cr: 0
+  answer_digest: 589e1baeb37ae0dfb709a24e6dab8da212b077b7d0caa93117db79d0276a57c8
+  designer_said: This checklist defines a signed federated platform.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-1
+  cr: 0
+  answer_digest: 5d315f496c570e7fa6f8e258091f75b2458f15a21315353f23f0b473141b0b87
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 4cea15806dcb7794eda6eec394230e8d9fdbb865fcd004257c294fc266cc18a4
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-3
+  cr: 0
+  answer_digest: fcf8f093e792d2e7a71947e02cddb124a26bf78de1c190c14d865e8cf5702cc4
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-4
+  cr: 0
+  answer_digest: 662d6e350cab3f1b6112ecef5e98ab60e3333c40e50b3612b03cec31a3b6e2f5
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-5
+  cr: 0
+  answer_digest: 9c0bb0003489b9bf94fd21a8e9695a0f132aed7458a5f3f2d9716e905da3bc24
+  designer_said: The execution plan joins in slice 2.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-6
+  cr: 0
+  answer_digest: a5cca7a46e7b0bd554b0ead84ec66adc3a0a75ef46ef2172caaa21b8b2a50bf0
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-7
+  cr: 0
+  answer_digest: 53a9ef10f47c9cd33fa4c7cd6b867faab347b6a814d0dcbe2e430b80dfde695a
+  designer_said: No node that runs workflows holds the private key (B-4).
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-8
+  cr: 0
+  answer_digest: 5a93cbe39cc4a1d409cbf983f91318b0b0905a821329cd6908213454847dd55a
+  designer_said: The value is a number of days, or `indefinite`.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-9
+  cr: 0
+  answer_digest: c86a903e5d83cd088203f6355e3310b3a1fe652080fa507be3c7a180c156b2ef
+  designer_said: The caller classes are operator, client and checker.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-10
+  cr: 0
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-11
+  cr: 0
+  answer_digest: fde4fd7ed41ceaca0bb4dd992689be31fbb02f2252738d0212604a2a0400fec4
+  designer_said: A-1 selects an interaction boundary.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-12
+  cr: 0
+  answer_digest: 8ea4ef4442c03d832e5afc33e2b5211046f867d754763db44d3e683352e210bc
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-13
+  cr: 0
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-14
+  cr: 0
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-15
+  cr: 0
+  answer_digest: 76ab04b7fce215342a0c2e003bc94a20d2e2052d3b7a0e73d26f2413404c135b
+  designer_said: Only the integrity part is proven. The other two stay open until a checker exists.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-17
+  cr: 0
+  answer_digest: 959d02a983907050ad7d3452a9543743947fdea0caac658c9ee3202a34a78da5
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-18
+  cr: 0
+  answer_digest: 78c46a84f73e3ca6a49c2bdeef95e5697b8c3bd392bd04435456b50ae5ad18b2
+  designer_said: The conformance domain arrives in slice 2 as a governed change.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-19
+  cr: 0
+  answer_digest: d2c53d81ba1991d4c138e8c2b38189f3f8fd4b82dcf60a889939ab816cb41fea
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-20
+  cr: 0
+  answer_digest: c766c0a4e6b29cb9b02cb13177292c3d3520833362cf6ee0f36c0a5ca6457e3e
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-21
+  cr: 0
+  answer_digest: 78255af6312f76b752c0504b0b7e7b205c913302390bc987110616dce0e0ded6
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: A-23
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-1
+  cr: 0
+  answer_digest: 6293570da6e404aa97ffde84081eb6cdf2f88d9751578ca82eb6782456021102
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-2
+  cr: 0
+  answer_digest: 5ba0ffedadfb30d10f4219de254189f6a8c584827fd0914a0a1e37de4c787c33
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-3
+  cr: 0
+  answer_digest: afe59e154110ae37cfa87f4a15cfef07d6e82b2073a7a03bd01f8fe2b8f9751c
+  designer_said: If a lost worker had already started a run, the platform refuses that run.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-4
+  cr: 0
+  answer_digest: f6e472d40213fea0997961cb59c999cbbc1da908164c18925804d71681809a4d
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-5
+  cr: 0
+  answer_digest: 178f16ca62971fcdb80abc3f88e283261b33b29525e92e632820a4311aee1100
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-6
+  cr: 0
+  answer_digest: 465cda2ea924ab8bf0604ea2370c0d2b75608b0f1539e7d1d395a1713c71fde5
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-7
+  cr: 0
+  answer_digest: df097f3ab8e9a1c0788990d6dd1e3a0698f148f0bb02341080fb2c8372d6d0f5
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-8
+  cr: 0
+  answer_digest: 298531387d82f88a620a260c0fe7473e37ff150a116651684486a1f9eb4a4db3
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-9
+  cr: 0
+  answer_digest: 4de5080e98a286b2975ae8f6a54e71661c44824f369c99741d9d9633bad17687
+  designer_said: Nobody has decided yet whether nodes must agree on the current snapshot.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-10
+  cr: 0
+  answer_digest: 5acef923ee71bc5e25db9887343298cd16c035a802923db872c03dbf8a417caf
+  designer_said: Only the platform declares such a fact. Each capability that reads one declares it as a capture. A clock or a random value comes from the answers that need one.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-11
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: B-13
+  cr: 0
+  answer_digest: 7a76cee8ad7ed8482751bc6a5b18a628eac53d2fad84679f0f4e1d13e566836c
+  designer_said: The node group hosts every role. The signer runs on the operator's build machine.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-1
+  cr: 0
+  answer_digest: 7a76cee8ad7ed8482751bc6a5b18a628eac53d2fad84679f0f4e1d13e566836c
+  designer_said: The signer is the operator's build machine, outside the node group.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-2
+  cr: 0
+  answer_digest: 7b6dfcece4330e8ab78e1dbec6374eae5cebd7a16190248f52877cfca1fca357
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-3
+  cr: 0
+  answer_digest: e55ce78094931646313850d13da35bdc1df9569070d5bf781438e5e3375adf79
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-4
+  cr: 0
+  answer_digest: 8135558935c9e58da015a843ac63a74761c6d6643b7427b8cfcf09d9509ca376
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-5
+  cr: 0
+  answer_digest: 2b62d297e256264e0774f58fe7ef8e81cbffa9fbedb019f289f8ab895e108151
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C1-6
+  cr: 0
+  answer_digest: 264b03dc610a5ff325700230c2fdc60bc938bbef7c4e4b7d33986e15ed3f0a4e
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C2-1
+  cr: 0
+  answer_digest: 8d83e11a9ae8dc0932d7bc1a632f5b1eba1aebb823b109bed4f34857fb877d96
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C2-2
+  cr: 0
+  answer_digest: 69f343ff557a4fafca105fc5047e1d3f702e8a4be69d8320c9d08e97b48c63db
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C2-3
+  cr: 0
+  answer_digest: 48c4ee8f1739566a5ab22826f6409654a11b3e7b014f0ec17fc8bef69ac2fba4
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C3-1
+  cr: 0
+  answer_digest: 25e5670bff1f2000980ab5e7bda2766b440617cbd2611d8e24f8ec6c3bf382ff
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C3-3
+  cr: 0
+  answer_digest: e9ffbcd5179a4ecb1c4a278b1ccba517b56340c59b885601d4de1d3db1a1de6a
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C4-1
+  cr: 0
+  answer_digest: 04a06452677210a3cdaec376fd5ebbca1714cb7af9e62bf5cce1644310a9086a
+  designer_said: Durable attempts require crash-recovery (B-8).
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C5-3
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C6-1
+  cr: 0
+  answer_digest: 5acef923ee71bc5e25db9887343298cd16c035a802923db872c03dbf8a417caf
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C6-2
+  cr: 0
+  answer_digest: 1fbcc81236fcba51101b65d0ee895baba300c4cfbe95ef45879cbfd6931f6c42
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C7-1
+  cr: 0
+  answer_digest: 4d42ec262417ac368af05e1194681b023573309623a143416790e138438961c3
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C7-2
+  cr: 0
+  answer_digest: b8cfa6e7dab53fe51f0e23921337ec92cd5a7aef5cd9b082a1f0539f0fbc6417
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C8-2
+  cr: 0
+  answer_digest: e2a64036d27c3fc9b54d216f660dea22ea53eb66475c37316abe12553c4c3d49
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C9-1
+  cr: 0
+  answer_digest: 96bbc7f790bbbf32b98220cf3d2eba923c15252d56e1c78f35a8fc1203d01dd2
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C9-2
+  cr: 0
+  answer_digest: 30a0924a3360be687d1df9fcbbfdff62c01bc0fd14036ab9076cf7f451568666
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C10-1
+  cr: 0
+  answer_digest: 04a06452677210a3cdaec376fd5ebbca1714cb7af9e62bf5cce1644310a9086a
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C11-2
+  cr: 0
+  answer_digest: 425e95ca46c3952f4e58f6e7951d42a78f57de51cf7b43e96c752b103d7ef604
+  designer_said: Ticked in the checklist, with no words beside the choice.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+- question: C12-2
+  cr: 0
+  answer_digest: e45364d87cb878ed1663c7ac7bbf589744dc0b41d347f6db20561096d5a11c2d
+  designer_said: The log keeps the newest lines and drops the oldest, like `dmesg`, so it needs no cleanup.
+  confirmed_by: the platform designer
+  confirmation: carried
+  carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
+  worker: Claude, model claude-opus-5-5
+```
