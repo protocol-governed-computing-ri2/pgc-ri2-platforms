@@ -1,13 +1,13 @@
-# Generated from the checklist. Do not edit.
+# Generated from the platform ledger. Do not edit.
 seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0"
   "lane": "platform_behavior"
-  "generated_from": "platform::CHECKLIST_LOCAL_UNSIGNED_V0"
-  "checklist_sha256": "5ec0e0630231a40fd606086886474a4fb5c3b994e6c64025311e4fb72df16570"
+  "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
+  "ledger_sha256": "1bf9b57dc29ab337259a65e49a954a7451c0dedeab6ecaf7ac482100962c2582"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
-      "type": "any"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PBCT"
@@ -20,7 +20,7 @@ seed:
         "tier": false
     "C1-1":
       "question": "Which node roles exist?"
-      "type": "any"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PBPL"
@@ -107,7 +107,7 @@ seed:
         "where the workflow declares independence": false
     "C3-1":
       "question": "Which store classes does the platform offer?"
-      "type": "any"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PBST"
@@ -178,7 +178,7 @@ seed:
       "answers": []
     "C6-1":
       "question": "Which external effects does the platform allow?"
-      "type": "any"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PBEF"
@@ -203,7 +203,7 @@ seed:
         "intent, receipt and reconcile": true
     "C7-1":
       "question": "Which protocols connect to the boundary?"
-      "type": "any"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PBBD"

@@ -7,7 +7,7 @@ Each platform's folder, such as `local_unsigned/`, groups its files by who write
 
 | Folder | Holds |
 |---|---|
-| `dossier/` | The checklist the platform architect owns, and the seeds a tool writes from it |
+| `dossier/` | The platform ledger the platform designer answers (`CR_0_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
 | `registry/` | The platform policy and platform behavior lanes |
 | `implementation/` | One folder per platform component (`PBCT`, `PBCS`), holding its Rust source |
 | `proposals/` | The genesis and change proposals construction seals |
