@@ -38,6 +38,7 @@ question that answers each field is in brackets.
 | `authority_claim` | Yes | An authority with its basis, or a concern of a named authority (B-2) |
 | `depends_on` | Yes | The domains it reads, each through a declared surface. May be empty (B-3) |
 | `kinds_proposed` | Yes | Domain kinds it proposes for the vocabulary. May be empty |
+| `request_log` | No | The request log the domain asks the platform to keep: who reviews it, and who removes it (C-5, platform C13) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -102,6 +103,12 @@ declaration:
         domain: {required: true, holds: word}
         surface: {required: true, holds: identity}
     kinds_proposed: {required: true, holds: list, of: word}
+    request_log:
+      required: false
+      holds: mapping
+      fields:
+        reviewed_by: {required: true, holds: word}
+        removed_by: {required: true, holds: text}
     provenance:
       required: true
       holds: mapping

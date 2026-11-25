@@ -463,4 +463,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmation: carried
   carried_from: "pgc-ri2-platforms 4625580, signed_federated/dossier/CHECKLIST_SIGNED_FEDERATED_V0.md"
   worker: Claude, model claude-opus-5-5
+- question: C13-1
+  cr: 2
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: >-
+    Same as local: C13-1 yes; C13-2 with the run's changes, in one transaction. Both platforms then keep domain request logs the same way.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C13-2
+  cr: 2
+  answer_digest: 05592f1cccacaaa5515c40046a947036743d1be8844e728f8277db32209249a8
+  designer_said: >-
+    Same as local: C13-1 yes; C13-2 with the run's changes, in one transaction. Both platforms then keep domain request logs the same way.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

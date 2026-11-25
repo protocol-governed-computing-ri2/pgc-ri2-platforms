@@ -35,7 +35,7 @@ that answers a field, where one does, is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `store_classes` | Yes | The store classes the platform offers, at least one (C3-1) |
-| `stores` | Yes | The platform's own stores. Each has a name and a class from `store_classes`. May be empty |
+| `stores` | Yes | The platform's own stores. Each has a name and a class from `store_classes`. A store may name, in `commits_with`, the store whose transaction its writes join (C13-2). May be empty |
 | `writers` | Yes | How many writers a store may have (C3-2) |
 | `commit` | Yes | How one execution commits its writes (C3-3) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
@@ -96,6 +96,7 @@ declaration:
       fields:
         store: {required: true, holds: word}
         class: {required: true, holds: one_of, values: [mutable_record, append_only_log, registry], listed_in: store_classes}
+        commits_with: {required: false, holds: word}
     writers:
       required: true
       holds: one_of

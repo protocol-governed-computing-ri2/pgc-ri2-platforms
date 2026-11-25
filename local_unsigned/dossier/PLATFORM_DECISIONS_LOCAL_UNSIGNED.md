@@ -546,4 +546,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C13-1
+  cr: 2
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: >-
+    Approved the request log plan: the runtime appends one content-free entry per request that reaches the domain, committed in the same transaction as the run's changes. Requests refused before the domain runs stay in platform evidence only.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C13-2
+  cr: 2
+  answer_digest: 05592f1cccacaaa5515c40046a947036743d1be8844e728f8277db32209249a8
+  designer_said: >-
+    Approved the request log plan: the runtime appends one content-free entry per request that reaches the domain, committed in the same transaction as the run's changes. Requests refused before the domain runs stay in platform evidence only.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

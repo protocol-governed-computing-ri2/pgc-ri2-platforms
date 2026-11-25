@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED_V0"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "11f04888402079e3196f39ff4818ba98372c379390e6e8acde67ee8c4524aebe"
+  "ledger_sha256": "b5b9f999f3bdabad1e6d8eb7fbd5b65d0741e762cc0f1366323d8d670a68c495"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
@@ -358,3 +358,28 @@ seed:
       "answers":
         "the operator only": null
         "the callers the platform admits as readers (A-9)": null
+    "C13-1":
+      "question": "Does the platform keep a request log for a domain that asks for one?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBST"
+      "decided": true
+      "requires":
+        - "C3-1"
+      "answers":
+        "yes": true
+        "no": false
+    "C13-2":
+      "question": "How does a log entry commit?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBST"
+      "decided": true
+      "requires":
+        - "C13-1"
+        - "C3-3"
+      "answers":
+        "with the run's changes, in one transaction": true
+        "on its own": false
