@@ -14,10 +14,10 @@ closure:
     - {identity: platform::PPCN_CLOSURE_AUTHORITY_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_CLOSURE_AUTHORITY_V0.md, sha256: 2d5ae642c3064d6840aa669ebbf69d787644215fa64b7d61ffbda8ec05e5c8a0}
     - {identity: platform::PPCN_CONSTRUCTION_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_CONSTRUCTION_V0.md, sha256: f49a4833dca17f1cccff1d9b7c681fba95f7f28f7b8580b60d286f20cc1a8e4a}
     - {identity: platform::PPCN_DOMAIN_PROFILE_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_DOMAIN_PROFILE_V0.md, sha256: d53b6f5b83eb2141b2daa6c1b1b8a85bbd278d382aa1c8e5e0fb9c0cc2398ca0}
-    - {identity: platform::PPCN_ENFORCEMENT_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENFORCEMENT_V0.md, sha256: ba9d341bf2ffc1db17c513b21cf180a3c2afb88ea3ab03cd55b5188268b05bdd}
+    - {identity: platform::PPCN_ENFORCEMENT_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENFORCEMENT_V0.md, sha256: 34ca2175a06a16eeb6005ed30cd9e7bfd2e8edb8e883e75345333c6e7d73a9d3}
     - {identity: platform::PPCN_ENVIRONMENT_PROFILE_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENVIRONMENT_PROFILE_V0.md, sha256: ca0c2157c458c7235dbbcc218f1ff8ffd964b22cada38115b085184a53004f9c}
     - {identity: platform::PPCN_EVIDENCE_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EVIDENCE_V0.md, sha256: dd4bbb98c77e257a2f0dac6d8a393b1aedaf903a1d76fa4571d138fafac98034}
-    - {identity: platform::PPCN_EXECUTION_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_V0.md, sha256: cf542d8a4afa96ce95f380f96cf43d040646e474823cb0d597b7da7686a14f76}
+    - {identity: platform::PPCN_EXECUTION_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_V0.md, sha256: 63b7b8c61e1f6bbf17a061b6b0f5a99873798a8d135994c428407759cc349df1}
     - {identity: platform::PPCN_GOVERNANCE_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNANCE_V0.md, sha256: b2b76a54437e057836477b385e3d649e6166a7fb534b6cf0e1a3f97bc61af69f}
     - {identity: platform::PPCN_GOVERNED_TRANSFORMATION_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNED_TRANSFORMATION_V0.md, sha256: f22f2291b72ea1d19249be54023036e4f9fd6e4eb56424c15569a02ffe7fb011}
     - {identity: platform::PPCN_IDENTITY_V0, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_IDENTITY_V0.md, sha256: 02818aa6b9626b4e3bdebf052ec561d17de6e468ce5f1da361123aa2ce153072}

@@ -65,7 +65,7 @@ declaration:
     - {requirement: EX-2, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-3, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-4, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-5, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `outcome_undeclared_or_unrouted`, which nothing evaluates"}
+    - {requirement: EX-5, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: the plan check tests; regression: an outcome its step does not route stops the run", reason: "The runtime routes only an outcome its step declares. Any other outcome stops the run as a closure failure, and nothing is committed"}
     - {requirement: EX-6, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-7, title: "a step's inputs come from declared references", checked: construction.structure, refuses_when: step_input_unresolved, evidence: observational, reason: "Each workflow step names where each input comes from. Construction refuses a reference that resolves to nothing, a missing required input, or a value that holds something else, so execution never searches"}
     - {requirement: EX-8, title: "every change is a governed transition", checked: construction.throughout, evidence: structural, gap: pending, reason: "Transitions happen at execution"}
@@ -74,11 +74,11 @@ declaration:
     - {requirement: EX-11, title: "an event never starts a run", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-12, title: "a step's result fits its contract", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `step_result_misfits_contract`, which nothing evaluates"}
     - {requirement: EX-13, title: "how a request arrived changes nothing", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-14, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
+    - {requirement: EX-14, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a module the store lacks stops the run; an entry the operation does not declare is refused", reason: "The runtime reads every step, module and entry from the sealed snapshot. Where the snapshot gives no answer, it refuses or stops, and never defaults"}
     - {requirement: EX-15, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "Outcomes exist at execution"}
     - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `outcome_undeclared_or_unrouted`, which nothing evaluates"}
+    - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "regression: an outcome its step does not route stops the run", reason: "Same as EX-5. Every step of the plan routes by its own declared outcomes, so an outcome with no continuation stops the run at any level"}
   conditions:
     - condition: step_input_unresolved
       over: candidates
