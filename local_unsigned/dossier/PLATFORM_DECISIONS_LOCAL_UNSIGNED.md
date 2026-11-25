@@ -535,4 +535,15 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmation: carried
   carried_from: "pgc-ri2-platforms 4625580, local_unsigned/dossier/CHECKLIST_LOCAL_UNSIGNED_V0.md"
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 1
+  answer_digest: bbdfe8a36265ad04a94db63fd7f0cece041e076630c5c848d74f70ae8d4b4447
+  designer_said: >-
+    Build the change request tools first, then make this change as platform CR_1; only
+    local_unsigned admits object types and link types. Confirmed the worker's proposal to add DPOT
+    object type and DPLT link type to the kinds the platform admits, for the webmail semantic model.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

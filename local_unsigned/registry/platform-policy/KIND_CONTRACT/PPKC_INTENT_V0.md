@@ -34,6 +34,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `operation` | Yes | The operation's name, as a word (O-1) |
 | `inputs` | Yes | Each input, defined in the field language (O-1) |
+| `affects` | No | Each object type or link type the operation changes, with each state change. The whole set commits as one atomic change (O-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## References
@@ -74,6 +75,16 @@ declaration:
   fields:
     operation: {required: true, holds: word}
     inputs: {required: true, holds: field_definitions}
+    affects:
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        target: {required: true, holds: reference, to_kind: [object_type, link_type]}
+        change: {required: true, holds: text}
+        from: {required: false, holds: word}
+        to: {required: false, holds: word}
     provenance:
       required: true
       holds: mapping
@@ -93,4 +104,23 @@ declaration:
     new_version_when: [any_declaration_field]
     same_version_when: [prose]
   projection: none
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "link_type")'
+      check: '!has(it.from) && !has(it.to)'
+      at: declaration.affects
+      says: '"K2: " + it.target + " is a link, so it has no state"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "object_type" && (has(a.from) || has(a.to)))'
+      check: 'admitted[it.target].declaration.lifecycle.transitions.exists(t, get(t, "from") == get(it, "from") && t.to == get(it, "to") && t.by == x.declaration.operation)'
+      at: declaration.affects
+      says: '"K2: " + it.target + " declares no transition from " + string(get(it, "from")) + " to " + string(get(it, "to")) + " by " + x.declaration.operation'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'flatten(artifacts("object_type").filter(o, o.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by)).map(o, o.declaration.lifecycle.transitions.filter(t, t.by == x.declaration.operation).map(t, {"target": o.envelope.identity, "from": get(t, "from"), "to": t.to})))'
+      check: 'as_list(get(x, "declaration.affects")).exists(a, a.target == it.target && get(a, "from") == it.from && get(a, "to") == it.to)'
+      at: declaration.affects
+      says: '"K2: the transition by " + x.declaration.operation + " to " + it.to + " on " + it.target + " is missing from affects"'
 ```

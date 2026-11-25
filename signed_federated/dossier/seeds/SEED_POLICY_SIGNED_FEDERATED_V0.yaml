@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED_V0"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "d3ae67000e1127af42a471d106a31eabf09fa89c62c869faa4b9a0e689a6171c"
+  "ledger_sha256": "11f04888402079e3196f39ff4818ba98372c379390e6e8acde67ee8c4524aebe"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -62,6 +62,8 @@ seed:
         "DPNP domain profile": null
         "DPCN domain constitution": null
         "DPAU domain authority": null
+        "DPOT object type": false
+        "DPLT link type": false
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"

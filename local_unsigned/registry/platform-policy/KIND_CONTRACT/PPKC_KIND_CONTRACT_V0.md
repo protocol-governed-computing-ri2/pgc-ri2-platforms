@@ -174,6 +174,28 @@ declaration:
     projection:
       required: true
       holds: word
+    conditions:
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        condition: {required: true, holds: word}
+        over: {required: true, holds: one_of, values: [block]}
+        let:
+          required: false
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            name: {required: true, holds: word}
+            value: {required: true, holds: text}
+        when: {required: false, holds: text}
+        each: {required: false, holds: text}
+        check: {required: true, holds: text}
+        blame: {required: false, holds: text}
+        at: {required: true, holds: word}
+        says: {required: true, holds: text}
   closed: true
   trace_fields: []
   versions:

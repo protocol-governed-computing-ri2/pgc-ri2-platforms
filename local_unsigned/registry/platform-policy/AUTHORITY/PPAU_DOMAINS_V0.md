@@ -58,6 +58,8 @@ declaration:
       - runtime_binding
       - transport_ingress
       - transport_egress
+      - object_type
+      - link_type
     decisions: [accept_domain_policy_change, accept_domain_behavior_change]
   relations:
     above: [platform::PPAU_OWNER_V0]

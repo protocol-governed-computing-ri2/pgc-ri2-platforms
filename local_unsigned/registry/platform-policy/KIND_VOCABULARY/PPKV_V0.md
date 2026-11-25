@@ -71,6 +71,8 @@ names the artifacts that govern it.
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and whether it claims authority | Yes |
 | `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule of its ledger | Yes |
 | `domain_authority` | `DPAU` | Domain policy | Normative | A domain's own authority, when it claims one | Yes |
+| `object_type` | `DPOT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle | Yes |
+| `link_type` | `DPLT` | Domain policy | Definitional | How records of two object types link, and what happens when one goes | Yes |
 
 ## The categories
 
@@ -154,6 +156,8 @@ declaration:
     - {kind: domain_profile, code: DPNP, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: domain_constitution, code: DPCN, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: domain_authority, code: DPAU, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
+    - {kind: object_type, code: DPOT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
+    - {kind: link_type, code: DPLT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
   categories:
     - {category: definitional, may_reference: [definitional], grants_authority: no_authority, runs: not_executable}
     - {category: normative, may_reference: [definitional, normative], grants_authority: grants_authority, runs: not_executable}
@@ -197,6 +201,8 @@ declaration:
     - {kind: domain_profile, contract: platform::PPKC_DOMAIN_PROFILE_V0}
     - {kind: domain_constitution, contract: platform::PPKC_DOMAIN_CONSTITUTION_V0}
     - {kind: domain_authority, contract: platform::PPKC_DOMAIN_AUTHORITY_V0}
+    - {kind: object_type, contract: platform::PPKC_OBJECT_TYPE_V0}
+    - {kind: link_type, contract: platform::PPKC_LINK_TYPE_V0}
   pending_contract_admits: nothing
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED_V0

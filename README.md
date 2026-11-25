@@ -24,7 +24,7 @@ platform ledger → seeds → registry → construction_proposals → constructi
 
 | Folder | Holds |
 |---|---|
-| `dossier/` | The platform ledger (`CR_0_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
+| `dossier/` | The platform ledger (`CR_<n>_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
 | `registry/` | The platform policy and platform behavior lanes, one folder per kind |
 | `implementation/` | One folder per platform component (`PBCT`, `PBCS`), holding its Rust source |
 | `construction_proposals/` | The genesis and each change proposal construction seals |

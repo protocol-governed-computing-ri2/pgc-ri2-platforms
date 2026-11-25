@@ -107,7 +107,7 @@ $W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND_V
 ```
 
 ```
-accepted snapshot db9588c8…: 93 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
+accepted snapshot 8e2c7730…: 95 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
 {"identities":["platform::PPAU_DOMAINS_V0","platform::PPAU_OWNER_V0","platform::PPAU_PLATFORM_V0"]}
 ```
 
@@ -124,7 +124,7 @@ Add `--serve` in place of the read to browse the same answers as a web page on `
 
 ```
 local_unsigned/                 one machine, no signing key, evidence kept on the machine
-    dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
+    dossier/                    CR_<n>_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · CR_<n>_DIFF_… · PLATFORM_DECISIONS_… · seeds/
     registry/
         platform-policy/<KIND>/     profile, constitutions, kind vocabulary and contracts,
                                     record field classification, admissibility, projections, authorities

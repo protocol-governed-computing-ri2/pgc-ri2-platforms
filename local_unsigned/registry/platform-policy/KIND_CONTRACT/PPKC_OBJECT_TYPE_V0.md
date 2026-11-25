@@ -25,7 +25,7 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     object: {required: true, holds: word}
-    identity:
+    identified_by:
       required: true
       holds: either
       options:
@@ -44,7 +44,6 @@ declaration:
         unique_within: {required: false, holds: one_of, values: [service, owner]}
         refuses_with: {required: false, holds: text}
     object_owner: {required: false, holds: word}
-    store_owner: {required: true, holds: identity}
     lifecycle:
       required: true
       holds: mapping
@@ -83,11 +82,11 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      when: 'x.declaration.identity != "assigned"'
-      each: 'as_list(x.declaration.identity)'
+      when: 'x.declaration.identified_by != "assigned"'
+      each: 'as_list(x.declaration.identified_by)'
       check: 'x.declaration.fields.exists(f, f.name == it && f.role == "identity")'
-      at: declaration.identity
-      says: '"S1: identity names " + it + ", which is not a field with the role identity"'
+      at: declaration.identified_by
+      says: '"S1: identified_by names " + it + ", which is not a field with the role identity"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.lifecycle.initial + x.declaration.lifecycle.final'
@@ -127,11 +126,4 @@ declaration:
       check: 'x.declaration.fields.exists(f, f.name == x.declaration.object_owner)'
       at: declaration.object_owner
       says: '"G1: object_owner " + x.declaration.object_owner + " is not one of its fields"'
-    - condition: declaration_value_misfits_contract
-      over: block
-      when: 'size(artifacts("intent")) > 0'
-      each: 'x.declaration.lifecycle.transitions'
-      check: 'artifacts("intent").exists(i, i.declaration.operation == it.by && as_list(get(i, "declaration.affects")).exists(a, a.target == x.envelope.identity && get(a, "from") == get(it, "from") && get(a, "to") == it.to))'
-      at: declaration.lifecycle.transitions
-      says: '"K2: transition by " + it.by + " to " + it.to + " belongs to the affects of no intent"'
 ```

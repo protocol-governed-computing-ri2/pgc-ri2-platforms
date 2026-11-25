@@ -3,7 +3,7 @@ deployment:
   "identity": "platform::DEPLOYMENT_SIGNED_FEDERATED_V0"
   "lane": "deployment"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "d3ae67000e1127af42a471d106a31eabf09fa89c62c869faa4b9a0e689a6171c"
+  "ledger_sha256": "11f04888402079e3196f39ff4818ba98372c379390e6e8acde67ee8c4524aebe"
   "items":
     "C1-5":
       "question": "Which substrate runs the nodes?"
