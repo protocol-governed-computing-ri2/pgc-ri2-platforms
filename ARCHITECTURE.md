@@ -107,7 +107,7 @@ $W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND_V
 ```
 
 ```
-accepted snapshot 8e2c7730…: 95 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
+accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
 {"identities":["platform::PPAU_DOMAINS_V0","platform::PPAU_OWNER_V0","platform::PPAU_PLATFORM_V0"]}
 ```
 

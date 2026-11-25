@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `operation_identity` | Yes | The public name the boundary resolves (B-6) |
 | `intent` | Yes | The intent it admits a request into (O-1) |
-| `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5) |
+| `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). When it names `on_record`, it also names the `account`: the object type and field that find the caller's account by the caller's identity. Each record the request names must belong to that account (B-5) |
 | `normalization` | Yes | How each entry the caller sent becomes an input of the intent (P-3, O-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -83,6 +83,20 @@ declaration:
         when: {required: true, holds: text}
         refuses_with: {required: true, holds: text}
         checked: {required: true, holds: fixed, value: before_the_entries}
+        account:
+          required: false
+          holds: mapping
+          fields:
+            object_type: {required: true, holds: reference, to_kind: object_type}
+            field: {required: true, holds: word}
+        on_record:
+          required: false
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            input: {required: true, holds: word}
+            object_type: {required: true, holds: reference, to_kind: object_type}
     normalization:
       required: true
       holds: list

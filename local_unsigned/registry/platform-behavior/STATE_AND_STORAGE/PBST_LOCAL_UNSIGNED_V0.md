@@ -54,6 +54,7 @@ declaration:
   store_classes: [mutable_record, append_only_log, registry]
   stores:
     - {store: intents_and_receipts, class: append_only_log}
+    - {store: domain_records, class: mutable_record}
   writers: one_writer
   commit: one_transaction_per_execution
   provenance:
