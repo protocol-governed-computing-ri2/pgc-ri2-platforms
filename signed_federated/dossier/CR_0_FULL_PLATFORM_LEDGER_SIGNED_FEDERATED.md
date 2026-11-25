@@ -1,6 +1,6 @@
 # CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED
 
-identity: `platform::PLATFORM_LEDGER_SIGNED_FEDERATED` · template `platform::PLATFORM_LEDGER_TEMPLATE_V0` · cr 0
+identity: `platform::PLATFORM_LEDGER_SIGNED_FEDERATED` · template `platform::PLATFORM_LEDGER_TEMPLATE_V2` · cr 0
 
 ## P. Purpose
 
@@ -25,7 +25,7 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBEV evidence · PBBG budget · PBUP change and versioning · DBAC actor · DBIN intent · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBRB runtime binding · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBEV evidence · PBBG budget · PBUP change and versioning · DBAC actor · DBIN intent · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBRB runtime binding · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPOT object type · DPLT link type
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
@@ -559,6 +559,22 @@ options: UTC, ISO 8601, to the millisecond
 options: the operator only · the callers the platform admits as readers (A-9)
 ```yaml
 ~
+```
+
+### C13. Request log
+
+#### C13-1 · Does the platform keep a request log for a domain that asks for one?
+`one` · seeds `PBST` · requires C3-1 · traces SM-7a, `6c` §5
+options: yes · no
+```yaml
+yes
+```
+
+#### C13-2 · How does a log entry commit?
+`one` · seeds `PBST` · requires C13-1, C3-3 · traces SM-7a, D8
+options: with the run's changes, in one transaction · on its own
+```yaml
+"with the run's changes, in one transaction"
 ```
 
 ## X. Open, parked and unplaced
