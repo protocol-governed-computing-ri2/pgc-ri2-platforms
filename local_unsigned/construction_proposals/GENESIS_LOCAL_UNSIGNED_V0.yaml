@@ -49,7 +49,7 @@ closure:
     - {identity: platform::PPKC_DOMAIN_PROFILE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_PROFILE_V0.md, sha256: ecab6bf7ac55e6a4201c98a517a6832e267d3d3d6fa3095fc91289e3b6290356}
     - {identity: platform::PPKC_ENVIRONMENT_PROFILE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_ENVIRONMENT_PROFILE_V0.md, sha256: 4ac41157db4aad259531c843593e3594c2b20ac0ee576e9b7ff5d79b619f1e10}
     - {identity: platform::PPKC_EXTERNAL_EFFECTS_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_EXTERNAL_EFFECTS_V0.md, sha256: d34be317694ec2a75c9095155a520bd764735c549b3e84027db26c898b41b673}
-    - {identity: platform::PPKC_INTENT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_INTENT_V0.md, sha256: 8d4ac49f2718f92571523f9149355e38640d22f0f5eecb2ae4c4a6947490700a}
+    - {identity: platform::PPKC_INTENT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_INTENT_V0.md, sha256: 039a80384a5a1c4b5cc231792065755fabe0dff6e4a4593ff107247c2e6a3f5f}
     - {identity: platform::PPKC_INTERACTION_BINDING_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_INTERACTION_BINDING_V0.md, sha256: 5ce5e6cd1c4ca3985540abb389586da023d17c6511a571eb94dbef922002d6a9}
     - {identity: platform::PPKC_KIND_CONTRACT_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_CONTRACT_V0.md, sha256: 109a9e15f44f040991c489fde96d36e830d66ec5d7152a9a6cb6e179ce13789c}
     - {identity: platform::PPKC_KIND_VOCABULARY_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_VOCABULARY_V0.md, sha256: cc740f258d5bb0cfb11a594775c374d46b7eefac98b06711b7c6514cb791f9ad}
