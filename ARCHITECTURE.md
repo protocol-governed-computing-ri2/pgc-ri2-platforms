@@ -80,7 +80,12 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 - **its dossier:** the platform ledger, its decision log, its change requests, and the seeds a tool
   writes from it;
-- **its registry:** the platform policy and platform behavior lanes;
+- **its registry:** the platform's own lane artifacts. A tool generates 12 of them from the seeds,
+  by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`. Only its capability side effects are authored;
+- **the shared registry,** `registry/`: the 77 artifacts every platform shares. They are the kind
+  contracts, projection contracts, constitutions, read operations, authorities, kind vocabulary,
+  record field classification and admissibility table. A platform's answers select them, and
+  nothing generates them;
 - **its components:** the Rust source of its own capabilities, such as the effect module every
   domain side effect reaches the world through;
 - **its proposals:** the genesis and each platform change;
@@ -107,7 +112,7 @@ $W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND_V
 ```
 
 ```
-accepted snapshot db9588c8…: 93 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
+accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
 {"identities":["platform::PPAU_DOMAINS_V0","platform::PPAU_OWNER_V0","platform::PPAU_PLATFORM_V0"]}
 ```
 
@@ -123,22 +128,29 @@ Add `--serve` in place of the read to browse the same answers as a web page on `
 ## 7. Layout
 
 ```
-local_unsigned/                 one machine, no signing key, evidence kept on the machine
-    dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
-    registry/
-        platform-policy/<KIND>/     profile, constitutions, kind vocabulary and contracts,
-                                    record field classification, admissibility, projections, authorities
-        platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
-                                    read operations, interaction binding, external effects, capabilities
-    implementation/mutate_external/ the effect module, in Rust, built to WebAssembly
-    construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0 · EVIDENCE_HASH_CHAIN_LOCAL_UNSIGNED_V0
-    verification/defects/       parity, baseline and acceptance cases, with their fixtures
-signed_federated/               a second platform, still being designed
-    dossier/                    its platform ledger, decision log and seeds
+registry/                       shared by every platform
+    platform-policy/<KIND>/     constitutions, kind vocabulary and contracts, record field
+                                classification, admissibility, projections, authorities
+    platform-behavior/<KIND>/   read operations
+platforms/
+    local_unsigned/                 one machine, no signing key, evidence kept on the machine
+        dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
+        registry/
+            platform-policy/<KIND>/     platform profile and environment profile: generated .yaml
+            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
+                                        interaction binding, external effects, change, debug log:
+                                        generated .yaml; the two capability side effects: authored .md
+        implementation/             the effect module and the store module, in Rust, built to WebAssembly
+        construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0
+        verification/defects/       parity, baseline and acceptance cases, with their fixtures
+    signed_federated/               a second platform, still being designed
+        dossier/                    its platform ledger, decision log and seeds
 ```
 
 Every platform folder takes the same five folders, and a folder appears when the platform first needs
-it. Each kind folder is named by the kind's full name in capitals, such as
+it. A platform's proposals cite the shared registry through `../../../registry/`, and the draft
+tool reads it with `--shared ../../registry`. A person writes `.md`, with prose and one machine
+block. A tool writes `.yaml`, the machine block alone, and nobody edits it. Each kind folder is named by the kind's full name in capitals, such as
 `registry/platform-policy/PLATFORM_CONSTITUTION/`.
 
 ## 8. Rules this repo enforces

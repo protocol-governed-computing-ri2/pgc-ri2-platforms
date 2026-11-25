@@ -10,45 +10,41 @@ snapshot. [ARCHITECTURE.md](ARCHITECTURE.md) describes what this repository owns
 > tools live in `pgc-ri2-transformation` and hold no content.
 
 ```
-platform ledger → seeds → registry → construction_proposals → construction → genesis snapshot
+platform ledger → seeds → registry (generated, with the shared registry) → construction_proposals → construction → genesis snapshot
 ```
 
 ## The platforms
 
 | Platform | Is |
 |---|---|
-| `local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
-| `signed_federated/` | A second platform, still being designed. It holds a dossier only |
+| `platforms/local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
+| `platforms/signed_federated/` | A second platform, still being designed. It holds a dossier only. The lane generator refuses it until it decides seven more answers |
+| `registry/` | The artifacts every platform shares: kind contracts, projection contracts, constitutions, read operations, authorities and defaults |
 
 ## Each platform's folder
 
 | Folder | Holds |
 |---|---|
-| `dossier/` | The platform ledger (`CR_0_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
-| `registry/` | The platform policy and platform behavior lanes, one folder per kind |
+| `dossier/` | The platform ledger (`CR_<n>_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
+| `registry/` | The platform's own lane artifacts, one folder per kind. `platform_lanes.py` generates all but the capability side effects from the seeds, as `.yaml` that nobody edits |
 | `implementation/` | One folder per platform component (`PBCT`, `PBCS`), holding its Rust source |
 | `construction_proposals/` | The genesis and each change proposal construction seals |
 | `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses |
 
 ## Use
 
-From a platform folder, check its ledger, write its seeds, and seal its genesis:
+The runbook, `.github/process/RUNBOOK.md`, holds every command:
 
-```sh
-cd ~/protocol-governed-computing-ri2/pgc-ri2-platforms/local_unsigned
-T=../../pgc-ri2-transformation
-P="$T/catalogs/PLATFORM_LEDGER_TEMPLATE_V0.md dossier/CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md dossier/PLATFORM_DECISIONS_LOCAL_UNSIGNED.md"
-python3 -I $T/tools/ledger/ledger.py check ${=P}
-python3 -I $T/tools/ledger/platform_seeds.py ${=P} dossier/seeds
-python3 -I $T/tools/checker/check_lanes.py construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml
-../../pgc-ri2-construction/target/release/construct construction_proposals/GENESIS_LOCAL_UNSIGNED_V0.yaml --seal ../../snapshots --evidence ../../evidence
-```
-
-Runbook sections 4 to 8 give every command, including how to redraft and reseal the genesis after a
-policy change.
+| Task | Runbook section |
+|---|---|
+| Clean the workspace to ground zero | 0a |
+| Build a platform from its dossier: seeds, genesis, evidence change | 0b |
+| Check a platform ledger, regenerate its seeds, compare it with the capability map | 8 |
+| Redraft and reseal the genesis after a policy change | 6 |
+| Seal a change against the genesis | 7 |
 
 ## What it produces
 
-Nothing in this repository is produced by a machine except the seeds. Construction writes each sealed
+A tool writes the seeds and the proposals here. Everything else is authored. Construction writes each sealed
 snapshot to the workspace's `snapshots/`, and each record to `evidence/`. Anyone can rebuild both
 from the proposals here and get the same identities.
