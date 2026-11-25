@@ -33,9 +33,18 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `operation` | Yes | The operation's name, as a word (O-1) |
-| `inputs` | Yes | Each input, defined in the field language (O-1) |
+| `inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty (O-1) |
 | `affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+
+## Rules within the declaration
+
+- **K1: an intent that changes something takes only what it changes.** Each input is a field of an
+  object type it affects, or names one of those records. For a link, the records are its two ends.
+- **K2: every state change is a declared transition.** Each object type it affects changes along a
+  transition its lifecycle declares for this operation, and the intent lists every such transition.
+  A link says whether the operation adds or ends it.
+- **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
 
 ## References
 
@@ -130,4 +139,23 @@ declaration:
       check: 'as_list(get(x, "declaration.affects")).exists(a, a.target == it.target && get(a, "from") == it.from && get(a, "to") == it.to)'
       at: declaration.affects
       says: '"K2: the transition by " + x.declaration.operation + " to " + it.to + " on " + it.target + " is missing from affects"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      let:
+        - name: targets
+          value: 'as_list(get(x, "declaration.affects")).map(a, a.target).filter(t, t in admitted)'
+        - name: objects
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+        - name: allowed
+          value: 'flatten(objects.map(o, [admitted[o].declaration.object] + admitted[o].declaration.fields.map(f, f.name)))'
+      each: 'size(targets) == 0 ? [] : keys(x.declaration.inputs)'
+      check: 'it in allowed'
+      at: declaration.inputs
+      says: '"K1: input " + it + " is neither a field of what " + x.declaration.operation + " affects nor one of those records"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.inputs).filter(k, get(x.declaration.inputs[k], "required") == false)'
+      check: 'get(x.declaration.inputs[it], "when_empty") != null'
+      at: declaration.inputs
+      says: '"K4: optional input " + it + " states no when_empty value"'
 ```

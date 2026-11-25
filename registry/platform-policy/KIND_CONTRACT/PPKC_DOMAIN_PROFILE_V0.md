@@ -45,6 +45,9 @@ question that answers each field is in brackets.
 
 **Every domain profile states whether the domain is an authority or a concern** (DP-4).
 
+**G2: the domain owner holds a domain role, never a platform role.** No role that accepts the
+profile proposes a platform artifact.
+
 ## References
 
 **`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
@@ -128,4 +131,14 @@ declaration:
     new_version_when: [any_declaration_field]
     same_version_when: [prose]
   projection: none
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      let:
+        - name: platform_roles
+          value: 'distinct(values(admitted).filter(a, starts_with(a.envelope.identity, "platform::")).map(a, a.envelope.governance.proposed_by))'
+      each: x.envelope.governance.accepted_by
+      check: '!(it in platform_roles)'
+      at: envelope.governance.accepted_by
+      says: '"G2: the domain owner " + it + " holds a platform role"'
 ```
