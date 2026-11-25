@@ -16,7 +16,7 @@ closure:
     - {identity: platform::PPCN_DOMAIN_PROFILE_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_DOMAIN_PROFILE_V0.md, sha256: d53b6f5b83eb2141b2daa6c1b1b8a85bbd278d382aa1c8e5e0fb9c0cc2398ca0}
     - {identity: platform::PPCN_ENFORCEMENT_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENFORCEMENT_V0.md, sha256: ba9d341bf2ffc1db17c513b21cf180a3c2afb88ea3ab03cd55b5188268b05bdd}
     - {identity: platform::PPCN_ENVIRONMENT_PROFILE_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENVIRONMENT_PROFILE_V0.md, sha256: 7888d4b1b15a99cfcf243fb6e19824533c2871f50cc0801d284ad90d14771d53}
-    - {identity: platform::PPCN_EVIDENCE_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EVIDENCE_V0.md, sha256: 6999cb1aa5eba6cce93dcf5416c85880abae852a9280576621db7a5a3c6a4d74}
+    - {identity: platform::PPCN_EVIDENCE_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EVIDENCE_V0.md, sha256: e58ac591e0a80e026d21f91e734487c40da6014fe3b2f62d969ddf3d86355cfc}
     - {identity: platform::PPCN_EXECUTION_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_V0.md, sha256: cf542d8a4afa96ce95f380f96cf43d040646e474823cb0d597b7da7686a14f76}
     - {identity: platform::PPCN_GOVERNANCE_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNANCE_V0.md, sha256: a72851fc0351aaa7fe55ac45d2f4f9dc37374eb79de66e57485dfab4d9f8b919}
     - {identity: platform::PPCN_GOVERNED_TRANSFORMATION_V0, file: ../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNED_TRANSFORMATION_V0.md, sha256: f22f2291b72ea1d19249be54023036e4f9fd6e4eb56424c15569a02ffe7fb011}
