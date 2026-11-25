@@ -69,7 +69,7 @@ closure:
     - {identity: platform::PPKC_SCHEDULING_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_SCHEDULING_V0.md, sha256: d0d1e4e354bff41cd57aa34be322609f443b9fd27c29231211b5610e089aab95}
     - {identity: platform::PPKC_STATE_AND_STORAGE_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_STATE_AND_STORAGE_V0.md, sha256: 1e4ce95ee262a1aed00f69c8086028559598511596c7c8ac320835a4564c0c17}
     - {identity: platform::PPKC_TRANSPORT_EGRESS_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_EGRESS_V0.md, sha256: fa578b8080e5ade414a226ea30932d079403ad8a976391c27d1187ee107725c2}
-    - {identity: platform::PPKC_TRANSPORT_INGRESS_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_INGRESS_V0.md, sha256: c1ef9642e4627136b46709b131d6b349e113a17cc60a9fc899508c95a724bce9}
+    - {identity: platform::PPKC_TRANSPORT_INGRESS_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_INGRESS_V0.md, sha256: 9500d8a32ef017c9738f532d459b446638a61186656b2de78929c948f82ccbf7}
     - {identity: platform::PPKC_WORKFLOW_V0, file: ../registry/platform-policy/KIND_CONTRACT/PPKC_WORKFLOW_V0.md, sha256: 3a9a28f653dc8084e9b3eb0fe0bb73107610f673435749fede005cc2b8e4baaa}
     - {identity: platform::PPKV_V0, file: ../registry/platform-policy/KIND_VOCABULARY/PPKV_V0.md, sha256: 7da9089779ee55c9e735e34c5a34dcc4ff3c08437942e63c40e8ce842292b863}
     - {identity: platform::PPNP_LOCAL_UNSIGNED_V0, file: ../registry/platform-policy/PLATFORM_PROFILE/PPNP_LOCAL_UNSIGNED_V0.md, sha256: 7ee95ce2e661fb6848c294552b8ffe78f2d3034cba1315cb959bc7e131eb53ce}
