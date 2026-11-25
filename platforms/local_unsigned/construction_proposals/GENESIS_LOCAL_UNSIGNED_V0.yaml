@@ -94,6 +94,8 @@ candidates:
   - {identity: platform::PBRO_DETERMINATIONS_ABOUT_V0, file: ../../../registry/platform-behavior/READ_OPERATION/PBRO_DETERMINATIONS_ABOUT_V0.md, sha256: 426a07bea15a34b581fb6d19743497554c528f78d2c66a26ddbdb2d9661d83fd}
   - {identity: platform::PBRO_GOVERNANCE_OF_V0, file: ../../../registry/platform-behavior/READ_OPERATION/PBRO_GOVERNANCE_OF_V0.md, sha256: 40be012e109a775ca9fe9d32507b12e7e699b18c8cabd96454e8d2954f0f3b35}
   - {identity: platform::PBRO_SNAPSHOT_SELF_V0, file: ../../../registry/platform-behavior/READ_OPERATION/PBRO_SNAPSHOT_SELF_V0.md, sha256: b20b7ff160270b4ee57f61cdc208d99fdc7eca5af0ab5f16dfaabb9cbe5f3282}
+  - {identity: platform::PBRO_TRANSITIONS_OF_V0, file: ../../../registry/platform-behavior/READ_OPERATION/PBRO_TRANSITIONS_OF_V0.md, sha256: 394614f1d512e18369f9429f44e3497720254a6d56067608d2d15031527a00f6}
+  - {identity: platform::PBRO_WRITERS_OF_V0, file: ../../../registry/platform-behavior/READ_OPERATION/PBRO_WRITERS_OF_V0.md, sha256: 5fd72328b66b684faf3634fc27624e60c9e485162902bb65d5b8079c9609b86d}
   - {identity: platform::PBSC_LOCAL_UNSIGNED_V0, file: ../registry/platform-behavior/SCHEDULING/PBSC_LOCAL_UNSIGNED_V0.yaml, sha256: 410d346df2b91e06606d838e9e87be66e088ff9d16db107f1463bebaf4e29c65}
   - {identity: platform::PBST_LOCAL_UNSIGNED_V0, file: ../registry/platform-behavior/STATE_AND_STORAGE/PBST_LOCAL_UNSIGNED_V0.yaml, sha256: 045a7df274d6bf70feeb7b76b8dfbb9b1018c00fa6cfe6fbdbba2b65ae03491e}
   - {identity: platform::PBUP_LOCAL_UNSIGNED_V0, file: ../registry/platform-behavior/CHANGE_AND_VERSIONING/PBUP_LOCAL_UNSIGNED_V0.yaml, sha256: 64d8ccec7feca41256cbe1331791971ba471a95519597d3be3b5631e95c0d6e1}

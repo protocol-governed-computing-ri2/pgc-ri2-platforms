@@ -251,11 +251,19 @@
   }
  },
  {
-  "name": "governance read removed",
+  "name": "every read about what governs what removed",
   "steps": [
    {
     "do": "delete",
     "file": "platform-behavior/PBRO_GOVERNANCE_OF_V0.md"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_WRITERS_OF_V0.md"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_TRANSITIONS_OF_V0.md"
    }
   ],
   "expect": {
