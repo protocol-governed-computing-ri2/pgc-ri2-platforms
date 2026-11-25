@@ -16,9 +16,6 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   contract_for: link_type
-  code: DPLT
-  lane: domain_policy
-  category: definitional
   identity_rules:
     namespace: domain
     pattern: DPLT_<NAME>_V<version>
@@ -48,7 +45,6 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
-  laws: [S3]
   versions:
     new_version_when: [any_declaration_field]
     same_version_when: [prose]
