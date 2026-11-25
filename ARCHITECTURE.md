@@ -132,23 +132,25 @@ registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and contracts, record field
                                 classification, admissibility, projections, authorities
     platform-behavior/<KIND>/   read operations
-local_unsigned/                 one machine, no signing key, evidence kept on the machine
-    dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
-    registry/
-        platform-policy/<KIND>/     platform profile and environment profile, generated
-        platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
-                                    interaction binding, external effects, change, debug log,
-                                    generated; the two capability side effects, authored
-    implementation/             the effect module and the store module, in Rust, built to WebAssembly
-    construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0
-    verification/defects/       parity, baseline and acceptance cases, with their fixtures
-signed_federated/               a second platform, still being designed
-    dossier/                    its platform ledger, decision log and seeds
+platforms/
+    local_unsigned/                 one machine, no signing key, evidence kept on the machine
+        dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
+        registry/
+            platform-policy/<KIND>/     platform profile and environment profile: generated .yaml
+            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
+                                        interaction binding, external effects, change, debug log:
+                                        generated .yaml; the two capability side effects: authored .md
+        implementation/             the effect module and the store module, in Rust, built to WebAssembly
+        construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0
+        verification/defects/       parity, baseline and acceptance cases, with their fixtures
+    signed_federated/               a second platform, still being designed
+        dossier/                    its platform ledger, decision log and seeds
 ```
 
 Every platform folder takes the same five folders, and a folder appears when the platform first needs
-it. A platform's proposals cite the shared registry through `../../registry/`, and the draft tool
-reads it with `--shared ../registry`. Each kind folder is named by the kind's full name in capitals, such as
+it. A platform's proposals cite the shared registry through `../../../registry/`, and the draft
+tool reads it with `--shared ../../registry`. A person writes `.md`, with prose and one machine
+block. A tool writes `.yaml`, the machine block alone, and nobody edits it. Each kind folder is named by the kind's full name in capitals, such as
 `registry/platform-policy/PLATFORM_CONSTITUTION/`.
 
 ## 8. Rules this repo enforces
