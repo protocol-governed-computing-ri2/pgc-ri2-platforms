@@ -1,4 +1,4 @@
-//! `platform::PBCS_MUTATE_EXTERNAL_V0`: the one way a domain side effect changes the outside world on
+//! `platform::PBCS_MUTATE_EXTERNAL`: the one way a domain side effect changes the outside world on
 //! this platform (C6-2: intent, receipt and reconcile; D23).
 //!
 //! The module receives one entry, as canonical JSON, from a domain side effect through the host. It

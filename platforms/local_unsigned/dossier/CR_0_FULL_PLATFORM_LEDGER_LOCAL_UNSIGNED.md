@@ -1,6 +1,6 @@
 # CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED
 
-identity: `platform::PLATFORM_LEDGER_LOCAL_UNSIGNED` · template `platform::PLATFORM_LEDGER_TEMPLATE_V2` · cr 0
+identity: `platform::PLATFORM_LEDGER_LOCAL_UNSIGNED` · template `platform::PLATFORM_LEDGER_TEMPLATE` · cr 0
 
 ## P. Purpose
 
@@ -595,7 +595,7 @@ fields: `said`, the designer's own words; `for`, the question it waits for. The 
 
 ### X-3 · unplaced · What did the designer say that no question can hold?
 `many` · seeds nothing, and keeps the ledger incomplete · traces `industry`
-fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, a new template version asks it, or the designer closes it with a reason.
+fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, the template changes to ask it, or the designer closes it with a reason.
 ```yaml
 []
 ```
