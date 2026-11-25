@@ -329,8 +329,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBST_LOCAL_UNSIGNED_V0.md",
-    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED_V0]",
-    "new": "    governed_by: genesis"
+    "old": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED_V0\n",
+    "new": "    governed_by: genesis\n"
    }
   ],
   "expect": {

@@ -70,8 +70,8 @@ declaration:
     - {requirement: SU-6, title: "nothing refers to a superseded artifact", checked: construction.composition, refuses_when: reference_to_superseded_identity, evidence: observational}
     - {requirement: SU-7, title: "a superseded artifact leaves execution and stays in the record", checked: construction.projection, evidence: structural, gap: pending, reason: "Projections that execution consumes arrive with execution"}
     - {requirement: SU-8, title: "only a recorded human decision deletes", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
-    - {requirement: SU-9, title: "a supersession lists everything it invalidates", checked: construction.composition, evidence: derivational, gap: pending, reason: "Slice 1 has no composition across parties"}
-    - {requirement: SU-10, title: "a superseded profile leaves past claims as they were", checked: acceptance, evidence: structural, gap: pending, reason: "Slice 1 has no superseded profile"}
+    - {requirement: SU-9, title: "a supersession lists everything it invalidates", checked: construction.composition, evidence: derivational, gap: pending, reason: "No kind declares a composition across parties yet, so construction has none to check"}
+    - {requirement: SU-10, title: "a superseded profile leaves past claims as they were", checked: acceptance, evidence: structural, gap: pending, reason: "Construction admits no supersession of a platform profile yet, so it has none to check"}
     - {requirement: SU-11, title: "an amendment never changes what an artifact means", checked: construction.admission, refuses_when: identity_kept_while_canonical_form_changed, evidence: observational}
     - {requirement: SU-12, title: "only a recorded human decision deletes", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
 ```

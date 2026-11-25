@@ -2,27 +2,11 @@
 
 identity: `platform::PBUP_LOCAL_UNSIGNED_V0`
 
-This artifact describes how the platform moves to a new snapshot, and what happens to stored state
-when a store's schema changes, for the local platform. It describes behavior. The platform profile
-judges it.
+`tools/generator/platform_lanes.py` wrote this artifact from `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`.
+Nobody edits this file. A change of mind is a change to the platform ledger, and the seeds and this
+artifact are generated again.
 
-| | |
-|---|---|
-| **Kind** | `change_and_versioning`, code `PBUP` |
-| **Lane** | Platform behavior |
-| **Authority** | The platform authority |
-| **Proposed and accepted by** | The platform architect |
-| **Governed by** | `platform::PPNP_LOCAL_UNSIGNED_V0` |
-| **Seeded from** | `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, items C11-1, C11-2 |
-
-## Moving to a new snapshot
-
-**The platform stops, then switches.** It finishes or refuses the run in progress, accepts the new
-snapshot, and starts again on it. (C11-1)
-
-## Schema changes
-
-**No store's schema may change.** A transformation that would change a schema is refused. (C11-2)
+It declares how the platform moves to a new snapshot, and what a schema change may do, for the local unsigned platform.
 
 ## Machine block
 

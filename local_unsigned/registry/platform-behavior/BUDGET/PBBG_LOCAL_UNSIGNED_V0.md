@@ -2,22 +2,11 @@
 
 identity: `platform::PBBG_LOCAL_UNSIGNED_V0`
 
-This artifact describes whether each capability carries a deterministic budget, for the local
-platform. It describes behavior. The platform profile judges it.
+`tools/generator/platform_lanes.py` wrote this artifact from `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`.
+Nobody edits this file. A change of mind is a change to the platform ledger, and the seeds and this
+artifact are generated again.
 
-| | |
-|---|---|
-| **Kind** | `budget`, code `PBBG` |
-| **Lane** | Platform behavior |
-| **Authority** | The platform authority |
-| **Proposed and accepted by** | The platform architect |
-| **Governed by** | `platform::PPNP_LOCAL_UNSIGNED_V0` |
-| **Seeded from** | `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, items C10-1 |
-
-## Budgets
-
-**No capability carries a budget.** A run takes as long as it takes, and the environment sets no
-deadline (B-6). (C10-1)
+It declares whether each capability carries a deterministic budget, for the local unsigned platform.
 
 ## Machine block
 

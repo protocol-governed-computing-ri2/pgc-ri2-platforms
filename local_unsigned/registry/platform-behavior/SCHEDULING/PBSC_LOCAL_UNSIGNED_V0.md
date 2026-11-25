@@ -2,33 +2,11 @@
 
 identity: `platform::PBSC_LOCAL_UNSIGNED_V0`
 
-This artifact describes how the platform schedules executions, the unit in which it orders writes,
-and whether one execution runs independent steps at the same time, for the local platform. It
-describes behavior. The two profiles judge it.
+`tools/generator/platform_lanes.py` wrote this artifact from `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`.
+Nobody edits this file. A change of mind is a change to the platform ledger, and the seeds and this
+artifact are generated again.
 
-| | |
-|---|---|
-| **Kind** | `scheduling`, code `PBSC` |
-| **Lane** | Platform behavior |
-| **Authority** | The platform authority |
-| **Proposed and accepted by** | The platform architect |
-| **Governed by** | `platform::PPNP_LOCAL_UNSIGNED_V0` and `platform::PPEP_LOCAL_UNSIGNED_V0` |
-| **Seeded from** | `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, items C2-1, C2-2, C2-3 |
-
-## Schedule
-
-**The platform runs one execution at a time, on its one worker.** A second execution waits until the
-first ends. (C2-1)
-
-## Write order
-
-**The platform orders writes by whole store.** Each store takes the writes of one execution at a
-time. (C2-2)
-
-## Steps within an execution
-
-**An execution runs its steps one after another.** The platform never runs two steps of one
-execution at the same time. (C2-3)
+It declares how the platform orders executions and their writes, for the local unsigned platform.
 
 ## Machine block
 

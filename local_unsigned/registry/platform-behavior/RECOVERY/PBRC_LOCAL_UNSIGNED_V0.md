@@ -2,28 +2,11 @@
 
 identity: `platform::PBRC_LOCAL_UNSIGNED_V0`
 
-This artifact describes whether the platform records each execution as a durable attempt, and what
-it does with an open attempt when it restarts, for the local platform. It describes behavior. The
-two profiles judge it.
+`tools/generator/platform_lanes.py` wrote this artifact from `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`.
+Nobody edits this file. A change of mind is a change to the platform ledger, and the seeds and this
+artifact are generated again.
 
-| | |
-|---|---|
-| **Kind** | `recovery`, code `PBRC` |
-| **Lane** | Platform behavior |
-| **Authority** | The platform authority |
-| **Proposed and accepted by** | The platform architect |
-| **Governed by** | `platform::PPNP_LOCAL_UNSIGNED_V0` and `platform::PPEP_LOCAL_UNSIGNED_V0` |
-| **Seeded from** | `platform::SEED_BEHAVIOR_LOCAL_UNSIGNED_V0`, items C4-1, C4-2 |
-
-## Attempts
-
-**The platform records no durable attempt.** The machine fails by crash-stop, so an interrupted run
-is
-refused whole and never resumed. The state stays as it was before the run. (C4-1)
-
-## Restart
-
-**A restart finds no open attempt,** because the platform records none. (C4-2)
+It declares whether the platform records each execution as an attempt, and what a restart does with it, for the local unsigned platform.
 
 ## Machine block
 

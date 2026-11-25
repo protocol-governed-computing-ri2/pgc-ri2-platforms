@@ -73,7 +73,7 @@ declaration:
     - {requirement: EE-5, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EE-6, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
     - {requirement: EE-7, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as CA-12"}
-    - {requirement: EE-8, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: pending, reason: "Slice 1 runs on one node"}
+    - {requirement: EE-8, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: pending, reason: "Construction does not yet check that an environment profile governs nothing"}
   conditions:
     - condition: placement_role_outside_environment
       over: candidates

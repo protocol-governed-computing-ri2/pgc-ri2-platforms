@@ -8,8 +8,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }
@@ -34,8 +34,8 @@
    {
     "do": "edit",
     "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED_V0.md",
-    "old": "  protection: none",
-    "new": "  protection: hash_chain"
+    "old": "  protection: hash_chain",
+    "new": "  protection: none"
    }
   ],
   "spoil": null,
@@ -63,8 +63,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    },
@@ -74,8 +74,8 @@
     "name": "PBBG_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "**No capability carries a budget.**",
-      "new": "**No capability carries a budget**, as `platform::PBEV_LOCAL_UNSIGNED_V0` also records."
+      "old": "carries a deterministic budget, for the local unsigned platform.",
+      "new": "carries a deterministic budget, for the local unsigned platform, as `platform::PBEV_LOCAL_UNSIGNED_V0` also records."
      },
      {
       "old": "  budgets: none",
@@ -96,8 +96,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      },
      {
       "old": "supersedes: platform::PBEV_LOCAL_UNSIGNED_V0",
@@ -162,8 +162,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }
@@ -180,8 +180,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }
@@ -198,8 +198,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }
@@ -216,8 +216,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }
@@ -234,8 +234,8 @@
     "name": "PBEV_LOCAL_UNSIGNED_V1",
     "edits": [
      {
-      "old": "  protection: none",
-      "new": "  protection: hash_chain"
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
      }
     ]
    }

@@ -73,5 +73,5 @@ declaration:
     - {requirement: CP-10, title: "any realization of a contract gives the same consequences", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
     - {requirement: CP-11, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: CP-12, title: "a capability contract closes its inputs, outputs and outcomes", checked: construction.declaration, evidence: structural, gap: pending, reason: "Captured inputs are recorded at execution. Declaring non-determinism becomes a contract field then"}
-    - {requirement: CP-13, title: "every reachable outcome has an answer", checked: construction.structure, evidence: structural, gap: pending, reason: "Slice 1 has no composed steps. Construction refuses this once the kind exists. It claimed `reachable_outcome_has_no_answer`, which nothing evaluates"}
+    - {requirement: CP-13, title: "every reachable outcome has an answer", checked: construction.structure, evidence: structural, gap: pending, reason: "No kind declares composed steps yet. Construction refuses this once the kind exists. It claimed `reachable_outcome_has_no_answer`, which nothing evaluates"}
 ```

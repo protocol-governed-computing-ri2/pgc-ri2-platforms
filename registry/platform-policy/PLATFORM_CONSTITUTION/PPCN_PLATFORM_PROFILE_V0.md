@@ -64,7 +64,7 @@ declaration:
     - {requirement: NP-7, title: "a proposal never carries the policy that judges it", checked: construction.admission, refuses_when: proposal_carries_policy_artifact, evidence: observational}
     - {requirement: NP-8, title: "a profile decides every item its claims need", checked: construction.declaration, evidence: structural, gap: pending, reason: "The master checklist (slice 2) lists every deferred item"}
     - {requirement: NP-9, title: "an amendment never changes what an artifact means", checked: construction.admission, refuses_when: identity_kept_while_canonical_form_changed, evidence: observational}
-    - {requirement: NP-10, title: "a derived profile names its base and narrows it", checked: construction.declaration, evidence: structural, gap: pending, reason: "Slice 1 has no derived profile"}
+    - {requirement: NP-10, title: "a derived profile names its base and narrows it", checked: construction.declaration, evidence: structural, gap: pending, reason: "Construction admits no derived platform profile yet, so it has none to check"}
     - {requirement: NP-11, title: "a profile narrows the family and never widens it", checked: construction.declaration, evidence: structural, gap: pending, reason: "Same as NP-1"}
     - {requirement: NP-12, title: "a profile decides every item its claims need", checked: construction.declaration, evidence: structural, gap: pending, reason: "Same as NP-8"}
 ```
