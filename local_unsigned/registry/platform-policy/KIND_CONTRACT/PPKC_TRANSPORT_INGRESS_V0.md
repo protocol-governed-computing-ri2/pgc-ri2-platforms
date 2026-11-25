@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `operation_identity` | Yes | The public name the boundary resolves (B-6) |
 | `intent` | Yes | The intent it admits a request into (O-1) |
-| `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). When it names `on_record`, it also names the `account`: the object type and field that find the caller's account by the caller's identity. Each record the request names must belong to that account (B-5) |
+| `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). Its `account` names the object type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. Only an operation that creates the account admits one. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
 | `normalization` | Yes | How each entry the caller sent becomes an input of the intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -89,6 +89,7 @@ declaration:
           fields:
             object_type: {required: true, holds: reference, to_kind: object_type}
             field: {required: true, holds: word}
+            if_none: {required: true, holds: one_of, values: [refuse, admit]}
         on_record:
           required: false
           holds: list
