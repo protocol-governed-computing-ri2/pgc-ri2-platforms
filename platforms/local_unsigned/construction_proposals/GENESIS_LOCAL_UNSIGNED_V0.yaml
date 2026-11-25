@@ -68,7 +68,7 @@ closure:
     - {identity: platform::PPKC_RUNTIME_BINDING_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_RUNTIME_BINDING_V0.md, sha256: 442c1fbb108ab864ec93cc5bad32e65d8c77f017cd02a42af4f1acfa0e2bca41}
     - {identity: platform::PPKC_SCHEDULING_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_SCHEDULING_V0.md, sha256: d0d1e4e354bff41cd57aa34be322609f443b9fd27c29231211b5610e089aab95}
     - {identity: platform::PPKC_STATE_AND_STORAGE_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_STATE_AND_STORAGE_V0.md, sha256: 0cdef047b03cda51253398696c3b8cddea6fd3bbd9e23f9def4860be3c296b13}
-    - {identity: platform::PPKC_TRANSPORT_EGRESS_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_EGRESS_V0.md, sha256: fa578b8080e5ade414a226ea30932d079403ad8a976391c27d1187ee107725c2}
+    - {identity: platform::PPKC_TRANSPORT_EGRESS_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_EGRESS_V0.md, sha256: 764e2aa7febf3bd9ba0755f3688307ac0bc099c6fee0e88086123819271a910f}
     - {identity: platform::PPKC_TRANSPORT_INGRESS_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_INGRESS_V0.md, sha256: ea0dee582630f450c3692401f8097cb747717028a6e13804101ab3f18e308e5b}
     - {identity: platform::PPKC_WORKFLOW_V0, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_WORKFLOW_V0.md, sha256: 3a9a28f653dc8084e9b3eb0fe0bb73107610f673435749fede005cc2b8e4baaa}
     - {identity: platform::PPKV_V0, file: ../../../registry/platform-policy/KIND_VOCABULARY/PPKV_V0.md, sha256: 7da9089779ee55c9e735e34c5a34dcc4ff3c08437942e63c40e8ce842292b863}

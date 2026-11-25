@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `operation_identity` | Yes | The public name it answers for (B-6) |
 | `intent` | Yes | The intent whose outcomes it carries (O-1) |
-| `result_classes` | Yes | Each outcome and its result class (B-6) |
+| `result_classes` | Yes | Each outcome, its result class, and for an outcome that carries one, the sentence a person sees (`says`) (B-6) |
 | `normalization` | Yes | How each output becomes what the caller receives (P-3) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -84,6 +84,7 @@ declaration:
       fields:
         outcome: {required: true, holds: word}
         result_class: {required: true, holds: one_of, values: [accepted, refused, invalid, unavailable]}
+        says: {required: false, holds: text}
     normalization:
       required: true
       holds: list
