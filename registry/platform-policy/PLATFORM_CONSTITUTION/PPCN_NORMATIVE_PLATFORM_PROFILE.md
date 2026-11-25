@@ -1,6 +1,6 @@
-# PPCN_PLATFORM_PROFILE — Constitution: the normative platform profile
+# PPCN_NORMATIVE_PLATFORM_PROFILE — Constitution: the normative platform profile
 
-identity: `platform::PPCN_PLATFORM_PROFILE`
+identity: `platform::PPCN_NORMATIVE_PLATFORM_PROFILE`
 
 This constitution sets what a platform profile may do. A profile selects facilities, narrows them,
 fills in the values the family leaves open, and names the claims it supports. It is written outside
@@ -35,14 +35,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_PLATFORM_PROFILE#NP-1`. Read each requirement
+`platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-1`. Read each requirement
 in part `6a` of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_PLATFORM_PROFILE
+  identity: platform::PPCN_NORMATIVE_PLATFORM_PROFILE
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

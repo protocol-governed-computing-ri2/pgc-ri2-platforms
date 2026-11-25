@@ -1,6 +1,6 @@
-# PPCN_ONTOLOGY — Constitution: the governance ontology
+# PPCN_GOVERNANCE_ONTOLOGY — Constitution: the governance ontology
 
-identity: `platform::PPCN_ONTOLOGY`
+identity: `platform::PPCN_GOVERNANCE_ONTOLOGY`
 
 This constitution sets how the platform classifies what it governs. Every kind belongs to one of
 six semantic categories, and every element has one provenance. Each category carries a contract:
@@ -39,7 +39,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_ONTOLOGY#GO-1`. Read each requirement
+`platform::PPCN_GOVERNANCE_ONTOLOGY#GO-1`. Read each requirement
 in part `2b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -56,7 +56,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_ONTOLOGY
+  identity: platform::PPCN_GOVERNANCE_ONTOLOGY
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

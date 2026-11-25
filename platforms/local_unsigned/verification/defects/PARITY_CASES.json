@@ -114,13 +114,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-policy/PPCN_EXECUTION.md",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
     "old": "checked: execution, evidence: structural, gap: pending, reason: \"waits for execution\"}",
     "new": "checked: execution, evidence: observational, gap: pending, reason: \"waits for execution\"}"
    }
   ],
   "expect": {
-   "file": "PPCN_EXECUTION.md",
+   "file": "PPCN_EXECUTION_MODEL.md",
    "requirement": "EN-5"
   }
  },
@@ -129,13 +129,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-policy/PPCN_EXECUTION.md",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
     "old": "checked: execution, evidence: structural, gap: pending, reason: \"waits for execution\"}",
     "new": "checked: execution, refuses_when: run_started_by_event, evidence: structural, gap: pending, reason: \"waits for execution\"}"
    }
   ],
   "expect": {
-   "file": "PPCN_EXECUTION.md",
+   "file": "PPCN_EXECUTION_MODEL.md",
    "requirement": "EN-5"
   }
  },
@@ -144,13 +144,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-policy/PPCN_EXECUTION.md",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
     "old": "checked: execution, evidence: structural, gap: pending, reason: \"waits for execution\"}",
     "new": "checked: execution, evidence: structural, reason: \"waits for execution\"}"
    }
   ],
   "expect": {
-   "file": "PPCN_EXECUTION.md",
+   "file": "PPCN_EXECUTION_MODEL.md",
    "requirement": "EN-1"
   }
  },
@@ -225,9 +225,9 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-policy/PPCN_EXECUTION.md",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
     "old": "    accepted_by: [platform_architect]",
-    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PPCN_CLOSURE_AUTHORITY"
+    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY"
    }
   ],
   "expect": {

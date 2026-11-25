@@ -43,7 +43,7 @@ that answers each field is in brackets.
 ## Rules that span artifacts
 
 **The environment profile allows every role.** The row
-`platform::PPCN_PLATFORM_PROFILE#NP-6` refuses a placement that uses a role its governing
+`platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-6` refuses a placement that uses a role its governing
 environment profile leaves out of `allows_roles`.
 
 ## References

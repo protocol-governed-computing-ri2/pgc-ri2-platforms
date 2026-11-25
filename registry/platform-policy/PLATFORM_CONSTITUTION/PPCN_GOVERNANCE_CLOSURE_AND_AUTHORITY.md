@@ -1,6 +1,6 @@
-# PPCN_CLOSURE_AUTHORITY — Constitution: governance closure and authority
+# PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY — Constitution: governance closure and authority
 
-identity: `platform::PPCN_CLOSURE_AUTHORITY`
+identity: `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY`
 
 This constitution sets who may decide, and what governs each artifact. An authority exists only by
 a declared act. Each artifact names the authority that governs it, and that authority must govern
@@ -40,7 +40,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_CLOSURE_AUTHORITY#CA-1`. Read each requirement
+`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-1`. Read each requirement
 in part `2e` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -60,7 +60,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_CLOSURE_AUTHORITY
+  identity: platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -83,7 +83,7 @@ declaration:
     - {requirement: CA-9, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: pending, reason: "No kind declares an import yet, so construction has none to check"}
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
-    - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Check: the record must mark a closure failure apart from a rule violation"}
+    - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Check: the record must mark a closure failure apart from a rule violation"}
   conditions:
     - condition: authority_lacks_jurisdiction_over_subject
       over: block

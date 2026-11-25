@@ -1,6 +1,6 @@
-# PPCN_INTERACTION_BOUNDARY — Constitution: governed interaction boundary
+# PPCN_GOVERNED_INTERACTION_BOUNDARY — Constitution: governed interaction boundary
 
-identity: `platform::PPCN_INTERACTION_BOUNDARY`
+identity: `platform::PPCN_GOVERNED_INTERACTION_BOUNDARY`
 
 This constitution sets how requests enter and results leave the platform. The interaction boundary
 is a set of contracts at the edge, not a stage of execution. Construction settles which operation a
@@ -44,14 +44,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_INTERACTION_BOUNDARY#IB-1`. Read each requirement in part `5a`
+`platform::PPCN_GOVERNED_INTERACTION_BOUNDARY#IB-1`. Read each requirement in part `5a`
 of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_INTERACTION_BOUNDARY
+  identity: platform::PPCN_GOVERNED_INTERACTION_BOUNDARY
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

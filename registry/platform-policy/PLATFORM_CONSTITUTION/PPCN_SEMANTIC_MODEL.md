@@ -66,7 +66,7 @@ declaration:
     - {requirement: SM-1, title: "every change is a governed transition", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Same as GS-7"}
     - {requirement: SM-2, title: "the decision comes before the change", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-4"}
     - {requirement: SM-3, title: "every supplied rule runs, before its effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as EN-6"}
-    - {requirement: SM-4, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as CA-12"}
+    - {requirement: SM-4, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Same as CA-12"}
     - {requirement: SM-5, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Any finding refuses. No rule admits anything"}
     - {requirement: SM-5a, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as SM-5"}
     - {requirement: SM-6, title: "evaluating a rule changes nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "The condition language has no way to change anything"}
@@ -75,7 +75,7 @@ declaration:
     - {requirement: SM-7b, title: "the decision comes before the change", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction builds the closure against the baseline it changes"}
     - {requirement: SM-8, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: SM-9, title: "every change is a governed transition", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Same as GS-7"}
-    - {requirement: SM-10, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as GC-9"}
+    - {requirement: SM-10, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: the same proposal twice", reason: "Same as GC-9"}
     - {requirement: SM-11, title: "genesis meets its own rules and its profile", checked: construction.composition, evidence: structural, gap: by_construction, proof: "parity: clean genesis", reason: "Construction judges genesis against its own closure and its claimed profile"}
     - {requirement: SM-12, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: pending, reason: "Conformance checking arrives in slice 2"}
 ```

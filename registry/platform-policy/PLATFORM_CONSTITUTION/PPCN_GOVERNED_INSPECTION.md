@@ -1,6 +1,6 @@
-# PPCN_INSPECTION — Constitution: governed inspection
+# PPCN_GOVERNED_INSPECTION — Constitution: governed inspection
 
-identity: `platform::PPCN_INSPECTION`
+identity: `platform::PPCN_GOVERNED_INSPECTION`
 
 This constitution sets how anyone reads the platform. Inspection is a governed boundary with the
 same standing as the interaction boundary. A caller asks only declared questions. Inspection
@@ -41,7 +41,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_INSPECTION#IN-1`. Read each requirement
+`platform::PPCN_GOVERNED_INSPECTION#IN-1`. Read each requirement
 in part `5b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -58,7 +58,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_INSPECTION
+  identity: platform::PPCN_GOVERNED_INSPECTION
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

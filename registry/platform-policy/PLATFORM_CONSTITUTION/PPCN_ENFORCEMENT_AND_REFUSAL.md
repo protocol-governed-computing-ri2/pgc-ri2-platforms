@@ -1,6 +1,6 @@
-# PPCN_ENFORCEMENT — Constitution: enforcement and refusal
+# PPCN_ENFORCEMENT_AND_REFUSAL — Constitution: enforcement and refusal
 
-identity: `platform::PPCN_ENFORCEMENT`
+identity: `platform::PPCN_ENFORCEMENT_AND_REFUSAL`
 
 This constitution sets how the platform turns obligations into refusals. An obligation is a
 requirement of the standard. A row of a constitution is the form the platform checks. A refusal is what happens
@@ -47,7 +47,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_ENFORCEMENT#EN-1`. Read each requirement
+`platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-1`. Read each requirement
 in part `2f` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -66,7 +66,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_ENFORCEMENT
+  identity: platform::PPCN_ENFORCEMENT_AND_REFUSAL
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -90,7 +90,7 @@ declaration:
     - {requirement: EN-10, title: "a refusal is total, final and never a warning", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-7 and GC-6"}
     - {requirement: EN-11, title: "a refusal is total, final and never a warning", checked: construction.composition, refuses_when: condition_has_no_home, evidence: observational, reason: "Construction refuses a row whose condition nothing evaluates. Its violation would produce not even a report"}
     - {requirement: EN-12, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-14"}
-    - {requirement: EN-13, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as AI-15"}
+    - {requirement: EN-13, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Same as AI-15"}
     - {requirement: EN-14, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "A refusal exits with failure and writes no snapshot"}
   conditions:
     - condition: condition_has_no_home

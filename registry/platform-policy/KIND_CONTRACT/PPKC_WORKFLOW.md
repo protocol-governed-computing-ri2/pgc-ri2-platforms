@@ -40,7 +40,7 @@ question that answers each field is in brackets.
 
 **A workflow never loops.** Each step's `next` names a later step or ends the workflow, so a checker finds every reachable outcome.
 
-**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's intent. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION#EX-7`).
+**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's intent. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
 
 ## References
 

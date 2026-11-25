@@ -46,7 +46,7 @@ Construction checks three rules across entries. The field definitions keep the f
 1. **Each field appears once.**
 2. **Each record type a field names is listed in `record_types`.**
 3. **The classification meets the evidence floor.** It lists exactly the fields of the
-   determination record that `platform::PPCN_EVIDENCE` defines, and keeps every determinative
+   determination record that `platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE` defines, and keeps every determinative
    field determinative. Construction refuses, under `classification_misses_the_evidence_floor`, a
    classification that falls below the floor.
 

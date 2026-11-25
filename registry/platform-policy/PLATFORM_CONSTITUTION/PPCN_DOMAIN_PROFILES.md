@@ -1,6 +1,6 @@
-# PPCN_DOMAIN_PROFILE — Constitution: domain profiles
+# PPCN_DOMAIN_PROFILES — Constitution: domain profiles
 
-identity: `platform::PPCN_DOMAIN_PROFILE`
+identity: `platform::PPCN_DOMAIN_PROFILES`
 
 This constitution sets what every domain on the platform accepts. A domain is bounded, owns its
 subjects, and states whether it is an authority or a concern of one. It never weakens the
@@ -41,14 +41,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_DOMAIN_PROFILE#DP-1`. Read each requirement in part `6c`
+`platform::PPCN_DOMAIN_PROFILES#DP-1`. Read each requirement in part `6c`
 of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_DOMAIN_PROFILE
+  identity: platform::PPCN_DOMAIN_PROFILES
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

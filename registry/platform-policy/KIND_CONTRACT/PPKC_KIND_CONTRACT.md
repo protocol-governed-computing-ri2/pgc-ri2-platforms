@@ -80,7 +80,7 @@ Two optional entries add a check to a definition:
 ## Rules that span artifacts
 
 Construction checks four rules that reach beyond one field. The field definition of `contract_for`
-checks rule 1. `platform::PPCN_GOVERNANCE#GS-2` checks rules 2 and 3. The `listed_in` entry on
+checks rule 1. `platform::PPCN_GOVERNANCE_STANDARD#GS-2` checks rules 2 and 3. The `listed_in` entry on
 `trace_fields` checks rule 4:
 
 1. **The vocabulary lists the kind.** `contract_for` names a kind in `platform::PPKV`.

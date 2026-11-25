@@ -1,6 +1,6 @@
-# PPCN_CONSTRUCTION — Constitution: construction
+# PPCN_GOVERNED_CONSTRUCTION — Constitution: construction
 
-identity: `platform::PPCN_CONSTRUCTION`
+identity: `platform::PPCN_GOVERNED_CONSTRUCTION`
 
 This constitution sets how construction decides what may run. Construction takes a proposal, decides
 whether its candidates may exist together, and builds what will be sealed. It decides; it never
@@ -48,14 +48,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_CONSTRUCTION#GC-1`. Read each requirement
+`platform::PPCN_GOVERNED_CONSTRUCTION#GC-1`. Read each requirement
 in part `4a` of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_CONSTRUCTION
+  identity: platform::PPCN_GOVERNED_CONSTRUCTION
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -75,11 +75,11 @@ declaration:
     - {requirement: GC-6, title: "a refused construction leaves nothing behind", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "A refused construction writes no snapshot"}
     - {requirement: GC-7, title: "construction refuses and never repairs", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction refuses and never repairs. No case produces a fixed-up snapshot"}
     - {requirement: GC-8, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A condition is still to write. Refuse an authority or governed_by that names an artifact carrying provenance. Same rule as EV-13, EV-14 and GO-9"}
-    - {requirement: GC-9, title: "the same proposal always builds the same snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same inputs, same identity. Test: construct twice and compare the bytes"}
+    - {requirement: GC-9, title: "the same proposal always builds the same snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: the same proposal twice", reason: "Same inputs, same identity. Test: construct twice and compare the bytes"}
     - {requirement: GC-10, title: "the same proposal always builds the same snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: bytes differ from the proposal", reason: "Construction reads only the candidates the proposal lists, and its profile"}
     - {requirement: GC-11, title: "rules about the whole are checked over the whole", checked: construction.composition, evidence: structural, gap: by_construction, proof: "parity: every closure case", reason: "Closure conditions run once over the whole admitted closure"}
     - {requirement: GC-12, title: "every copy of one artifact matches", checked: construction.composition, refuses_when: two_candidates_declare_one_identity, evidence: observational, reason: "Construction refuses every second copy, which is stricter than requiring copies to agree. It claimed `copies_of_one_identity_differ`, which nothing evaluates"}
-    - {requirement: GC-13, title: "what construction wrote matches what it decided", checked: construction.verification, evidence: derivational, gap: by_construction, proof: "test to write", reason: "Check: run acceptance on the snapshot right after sealing it. It claimed `materialized_differs_from_determined`, which nothing evaluates"}
+    - {requirement: GC-13, title: "what construction wrote matches what it decided", checked: construction.verification, evidence: derivational, gap: by_construction, proof: "construction: acceptance right after sealing", reason: "Check: run acceptance on the snapshot right after sealing it. It claimed `materialized_differs_from_determined`, which nothing evaluates"}
     - {requirement: GC-14, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: pending, reason: "No kind declares an attestation yet. It arrives with a signed profile"}
     - {requirement: GC-15, title: "every reachable outcome has an answer", checked: construction.structure, evidence: structural, gap: pending, reason: "No kind declares composed steps yet. Same as CP-13. It claimed `reachable_outcome_has_no_answer`, which nothing evaluates"}
 ```

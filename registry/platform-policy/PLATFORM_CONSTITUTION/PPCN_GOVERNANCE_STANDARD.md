@@ -1,6 +1,6 @@
-# PPCN_GOVERNANCE — Constitution: governance
+# PPCN_GOVERNANCE_STANDARD — Constitution: governance
 
-identity: `platform::PPCN_GOVERNANCE`
+identity: `platform::PPCN_GOVERNANCE_STANDARD`
 
 This constitution sets what governance is on this platform. Governance is a declared relation
 between a governing element and a subject. Both ends must agree. Only what is authorized exists, and
@@ -36,7 +36,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNANCE#GS-1`. Read each requirement
+`platform::PPCN_GOVERNANCE_STANDARD#GS-1`. Read each requirement
 in part `2a` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -55,7 +55,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_GOVERNANCE
+  identity: platform::PPCN_GOVERNANCE_STANDARD
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -74,7 +74,7 @@ declaration:
     - {requirement: GS-5, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: reference_has_no_exact_match_in_index, evidence: observational, reason: "A governance reference must resolve to an admitted artifact"}
     - {requirement: GS-6, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "Every governing artifact carries its own governance envelope"}
     - {requirement: GS-7, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Baseline case: a policy artifact after genesis"}
-    - {requirement: GS-8, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Findings are sorted, and any finding refuses. Test: shuffle the candidates and get the same report"}
+    - {requirement: GS-8, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: shuffled candidates", reason: "Findings are sorted, and any finding refuses. Test: shuffle the candidates and get the same report"}
     - {requirement: GS-9, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as GO-10"}
   conditions:
     - condition: governing_relation_ends_disagree

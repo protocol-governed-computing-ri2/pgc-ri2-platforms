@@ -1,6 +1,6 @@
-# PPCN_IDENTITY — Constitution: identity
+# PPCN_IDENTITY_AND_ADDRESSING — Constitution: identity
 
-identity: `platform::PPCN_IDENTITY`
+identity: `platform::PPCN_IDENTITY_AND_ADDRESSING`
 
 This constitution sets how the platform knows what each thing is. Identity answers *what is this?*
 Addressing answers *where is it?* The platform keeps the two apart. If a thing's location named it,
@@ -44,14 +44,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_IDENTITY#ID-1`. Read each requirement
+`platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. Read each requirement
 in part `4c` of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_IDENTITY
+  identity: platform::PPCN_IDENTITY_AND_ADDRESSING
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -69,9 +69,9 @@ declaration:
     - {requirement: ID-4, title: "each identity belongs to one artifact", checked: construction.composition, refuses_when: two_candidates_declare_one_identity, evidence: observational}
     - {requirement: ID-5, title: "a change of meaning arrives in a new snapshot", checked: construction.admission, evidence: structural, gap: revised_in_v2, reason: "Proposed v2, Change 1. An artifact keeps its identity when its meaning changes. Construction seals the change in a new snapshot, whose root names the baseline it replaces"}
     - {requirement: ID-6, title: "identities carry no order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "An identity carries no version and no order. A successor declares supersession, and construction never reads order from a name"}
-    - {requirement: ID-7, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Construction ignores paths. Test: move a file and get the same identity"}
-    - {requirement: ID-8, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as ID-7"}
-    - {requirement: ID-9, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as ID-7"}
+    - {requirement: ID-7, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Construction ignores paths. Test: move a file and get the same identity"}
+    - {requirement: ID-8, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Same as ID-7"}
+    - {requirement: ID-9, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Same as ID-7"}
     - {requirement: ID-10, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-11, title: "construction considers only what the proposal lists", checked: construction.admission, refuses_when: candidate_differs_from_proposal, evidence: observational}
     - {requirement: ID-12, title: "a namespace names, and grants nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads authority only from the governance field, never from the platform:: prefix"}

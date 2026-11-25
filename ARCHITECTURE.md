@@ -70,7 +70,7 @@ requirement of that part. A row names the condition that refuses a violation, or
 | `not_platform` | It binds the standard, not a platform |
 
 A refusal names its row as `<constitution>#<requirement>`, such as
-`platform::PPCN_IDENTITY#ID-1`. The profile names each part of the standard that no constitution
+`platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. The profile names each part of the standard that no constitution
 restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
 `tools/checker/census.py` proves it.
 

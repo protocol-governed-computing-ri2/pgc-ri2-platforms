@@ -1,6 +1,6 @@
-# PPCN_ENVIRONMENT_PROFILE — Constitution: execution environment profiles
+# PPCN_EXECUTION_ENVIRONMENT_PROFILES — Constitution: execution environment profiles
 
-identity: `platform::PPCN_ENVIRONMENT_PROFILE`
+identity: `platform::PPCN_EXECUTION_ENVIRONMENT_PROFILES`
 
 This constitution sets what an environment profile may do. An environment decides whether, when,
 where and how fast execution happens. It never decides what execution means. The same snapshot,
@@ -37,7 +37,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_ENVIRONMENT_PROFILE#EE-1`. Read each requirement
+`platform::PPCN_EXECUTION_ENVIRONMENT_PROFILES#EE-1`. Read each requirement
 in part `6b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -53,7 +53,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_ENVIRONMENT_PROFILE
+  identity: platform::PPCN_EXECUTION_ENVIRONMENT_PROFILES
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -71,7 +71,7 @@ declaration:
     - {requirement: EE-4, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EE-5, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EE-6, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
-    - {requirement: EE-7, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as CA-12"}
+    - {requirement: EE-7, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Same as CA-12"}
     - {requirement: EE-8, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: pending, reason: "Construction does not yet check that an environment profile governs nothing"}
   conditions:
     - condition: placement_role_outside_environment

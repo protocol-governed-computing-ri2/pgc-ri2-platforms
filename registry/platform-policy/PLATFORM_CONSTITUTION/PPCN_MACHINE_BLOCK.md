@@ -75,7 +75,7 @@ second block, someone could change a result by editing prose or moving a file, a
 accepted that change. With one closed block and an owner for every field, every result traces back
 to a field someone accepted.
 
-The identity constitution, `platform::PPCN_IDENTITY`, holds the identity rules. This constitution
+The identity constitution, `platform::PPCN_IDENTITY_AND_ADDRESSING`, holds the identity rules. This constitution
 only places identity in the envelope.
 
 ## How each requirement is enforced
@@ -147,7 +147,7 @@ declaration:
     - {requirement: MB-3, title: "identity and digests follow meaning, not form", checked: construction.normalization, evidence: structural, gap: by_construction, proof: "format tests", reason: "Same as ID-3"}
     - {requirement: MB-4, title: "the kind defines every declaration field", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational}
     - {requirement: MB-5, title: "the envelope holds exactly its listed fields", checked: construction.reading, refuses_when: envelope_field_missing_or_unlisted, evidence: observational}
-    - {requirement: MB-6, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as ID-7"}
+    - {requirement: MB-6, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Same as ID-7"}
     - {requirement: MB-7, title: "a namespace names, and grants nothing", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "The envelope requires each one in its own field"}
     - {requirement: MB-8, title: "the envelope names one listed kind", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: MB-9, title: "the envelope names one listed kind", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}

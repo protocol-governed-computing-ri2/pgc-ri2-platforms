@@ -1,6 +1,6 @@
-# PPCN_EVIDENCE — Constitution: evidence, attestation and provenance
+# PPCN_EVIDENCE_ATTESTATION_PROVENANCE — Constitution: evidence, attestation and provenance
 
-identity: `platform::PPCN_EVIDENCE`
+identity: `platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE`
 
 This constitution sets what the platform records about every decision, and what those records can
 and cannot do. **Evidence** records a determination. An **attestation** is a party's claim about a
@@ -61,7 +61,7 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_EVIDENCE#EV-1`. Read each requirement
+`platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE#EV-1`. Read each requirement
 in part `3e` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
@@ -77,7 +77,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_EVIDENCE
+  identity: platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -121,7 +121,7 @@ declaration:
     - {requirement: EV-1, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-2, title: "evidence is written as the decision is made", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Construction writes the record in the same run that decides"}
     - {requirement: EV-3, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-14"}
-    - {requirement: EV-4, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as AI-15"}
+    - {requirement: EV-4, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Same as AI-15"}
     - {requirement: EV-5, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-6, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: determinative field made observational", reason: "The record's time is observational. Its other fields are the same on every run"}
     - {requirement: EV-7, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as EV-6, from the reading side"}

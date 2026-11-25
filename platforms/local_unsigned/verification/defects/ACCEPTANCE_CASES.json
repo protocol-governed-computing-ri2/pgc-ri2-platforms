@@ -24,13 +24,13 @@
    "index": 0,
    "value": "coordinator"
   },
-  "expect": "platform::PPCN_PLATFORM_PROFILE#NP-6"
+  "expect": "platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-6"
  },
  {
   "name": "a constitution leaf leaves an obligation without an assertion",
   "forge": {
    "do": "remove",
-   "leaf": "artifacts/platform/PLATFORM_CONSTITUTION/PPCN_EXECUTION.json",
+   "leaf": "artifacts/platform/PLATFORM_CONSTITUTION/PPCN_EXECUTION_MODEL.json",
    "at": [
     "declaration",
     "enforcement",
@@ -40,7 +40,7 @@
    ],
    "key": "gap"
   },
-  "expect": "platform::PPCN_ENFORCEMENT#EN-1"
+  "expect": "platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-1"
  },
  {
   "name": "the profile names a discharge acceptance cannot perform",
@@ -55,5 +55,20 @@
    "value": "checker_rederives_closure"
   },
   "expect": "checker_rederives_closure, which this acceptance cannot perform"
+ },
+ {
+  "name": "a projection edited after sealing, with every digest recomputed",
+  "forge": {
+   "do": "append",
+   "leaf": "projections/kind_index.json",
+   "at": [
+    {
+     "kind": "placement"
+    },
+    "identities"
+   ],
+   "value": "platform::PBPL_FORGED"
+  },
+  "expect": "projections: the kind_index leaf differs from the projection its artifact leaves give"
  }
 ]

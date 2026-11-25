@@ -1,6 +1,6 @@
-# PPCN_EXECUTION — Constitution: execution
+# PPCN_EXECUTION_MODEL — Constitution: execution
 
-identity: `platform::PPCN_EXECUTION`
+identity: `platform::PPCN_EXECUTION_MODEL`
 
 This constitution sets how a run behaves. Execution carries out what the sealed snapshot already
 decided. It moves only on declared outcomes, by routing the snapshot holds, and refuses wherever the
@@ -41,14 +41,14 @@ names where the rule runs, and the condition the checker reports when it refuses
 condition names its gap instead: `pending` when a later activity or slice refuses it,
 `by_construction` when construction's own code makes it hold, and `not_platform` when it binds
 the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_EXECUTION#EX-1`. Read each requirement
+`platform::PPCN_EXECUTION_MODEL#EX-1`. Read each requirement
 in part `3a` of the standard, at the revision this constitution names.
 
 ## Machine block
 
 ```yaml
 envelope:
-  identity: platform::PPCN_EXECUTION
+  identity: platform::PPCN_EXECUTION_MODEL
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM

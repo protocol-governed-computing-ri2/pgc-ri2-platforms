@@ -26,7 +26,7 @@
    }
   ],
   "spoil": null,
-  "expect": "platform::PPCN_IDENTITY#ID-4"
+  "expect": "platform::PPCN_IDENTITY_AND_ADDRESSING#ID-4"
  },
  {
   "name": "an amendment that changes meaning keeps its identity",
@@ -120,7 +120,7 @@
    }
   ],
   "spoil": null,
-  "expect": "platform::PPCN_IDENTITY#ID-14"
+  "expect": "platform::PPCN_IDENTITY_AND_ADDRESSING#ID-14"
  },
  {
   "name": "a domain's policy alone, after genesis",
@@ -153,7 +153,7 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION.md",
+    "file": "platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_MODEL.md",
     "name": "PPCN_EXECUTION_SUCCESSOR",
     "edits": [
      {
