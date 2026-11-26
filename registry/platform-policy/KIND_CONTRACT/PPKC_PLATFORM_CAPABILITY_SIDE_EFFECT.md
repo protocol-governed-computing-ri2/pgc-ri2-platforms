@@ -39,6 +39,7 @@ that answers a field, where one does, is in brackets.
 | `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region`, `tier` (B-10), or `outside` for what an outside system answers |
 | `touches` | Yes | The state it reaches: the state-and-storage artifact, the store, and whether it reads, writes or both. A capability that only reads the outside world touches none |
 | `calls` | Yes | The transforms and side effects it calls. May be empty |
+| `asks` | No | Each request a door to an outside system answers: the request's name, the `blocks` it falls under, whether it `repeats_safely`, and its `request` and `outputs` in the field language |
 | `binding` | Yes | The digest of the WebAssembly component that realizes it |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
@@ -124,6 +125,18 @@ declaration:
       holds: list
       of: reference
       to_kind: [platform_capability_transform, platform_capability_side_effect]
+    asks:
+      required: false
+      holds: list
+      min_items: 1
+      unique: ask
+      of: mapping
+      fields:
+        ask: {required: true, holds: word}
+        blocks: {required: true, holds: one_of, values: [read, change, write]}
+        repeats_safely: {required: true, holds: yes_no}
+        request: {required: true, holds: field_definitions}
+        outputs: {required: true, holds: field_definitions}
     binding:
       required: true
       holds: mapping

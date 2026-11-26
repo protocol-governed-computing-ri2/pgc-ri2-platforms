@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "9f74ab0b9e8dcc17569609cd699b7de980789bd7d66248417d4a1f02d99ac9d7"
+  "ledger_sha256": "cb6d2db44438e2997225e85882ee2753df69dc28c84e72cd8f0172ff5aa1253f"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -173,7 +173,8 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "not applicable": false
         "declared local port": false

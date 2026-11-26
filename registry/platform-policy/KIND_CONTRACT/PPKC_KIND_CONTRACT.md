@@ -42,6 +42,7 @@ A contract's declaration holds exactly these fields. Construction refuses any ot
 | `semantic_constraints` | No | Named rules that need more than the field definitions, such as "both ends name each other" |
 | `changes` | Yes | Which changes change the meaning, and which keep it |
 | `projection` | Yes | The kind's own projection, or `none` |
+| `field_language` | No | Each value type a field definition may name in `holds`, and the keys it also needs. Only this contract declares it |
 
 ## How a field is defined
 
@@ -170,6 +171,15 @@ declaration:
     projection:
       required: true
       holds: word
+    field_language:
+      required: false
+      holds: list
+      min_items: 1
+      unique: holds
+      of: mapping
+      fields:
+        holds: {required: true, holds: word}
+        needs: {required: true, holds: list, of: word}
     conditions:
       required: false
       holds: list
@@ -192,6 +202,23 @@ declaration:
         blame: {required: false, holds: text}
         at: {required: true, holds: word}
         says: {required: true, holds: text}
+  field_language:
+    - {holds: word, needs: []}
+    - {holds: text, needs: []}
+    - {holds: number, needs: []}
+    - {holds: yes_no, needs: []}
+    - {holds: identity, needs: []}
+    - {holds: kind, needs: []}
+    - {holds: standard_requirement_id, needs: []}
+    - {holds: reference, needs: [to_kind]}
+    - {holds: digest, needs: []}
+    - {holds: either, needs: [options]}
+    - {holds: kind_declaration, needs: []}
+    - {holds: one_of, needs: [values]}
+    - {holds: fixed, needs: [value]}
+    - {holds: list, needs: [of]}
+    - {holds: mapping, needs: [fields]}
+    - {holds: field_definitions, needs: []}
   closed: true
   trace_fields: []
   changes:

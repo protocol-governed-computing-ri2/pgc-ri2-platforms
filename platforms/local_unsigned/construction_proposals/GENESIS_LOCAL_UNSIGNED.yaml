@@ -12,7 +12,7 @@ closure:
     - {identity: platform::PPCN_ARCHITECTURAL_INVARIANTS, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ARCHITECTURAL_INVARIANTS.md, sha256: e3a91abf0a31a42e7bd488a8a643786d818840b98489086bee9d8a5dc4d991d4}
     - {identity: platform::PPCN_CAPABILITY, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_CAPABILITY.md, sha256: 9d82b2829534664db1d609052187b65836c051adeb7689c4c40967772d7c5e54}
     - {identity: platform::PPCN_DOMAIN_PROFILES, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_DOMAIN_PROFILES.md, sha256: a1788122057fe30ad9af874994a6ba0e4d6529709fa5d1cccfc10ee0efce6018}
-    - {identity: platform::PPCN_ENFORCEMENT_AND_REFUSAL, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENFORCEMENT_AND_REFUSAL.md, sha256: 629998d9329155a31316cd776147eeeac3d14f4768e11c8fc9812e059ec8c847}
+    - {identity: platform::PPCN_ENFORCEMENT_AND_REFUSAL, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_ENFORCEMENT_AND_REFUSAL.md, sha256: 21ce020a68e3680ad000b3b25de4ce76e9f54f695419c1d7db84db9746124521}
     - {identity: platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EVIDENCE_ATTESTATION_PROVENANCE.md, sha256: 29004cb2bb2eaf14891fe71b986aff7a4c72ef713ae957e05bec5e605319ccff}
     - {identity: platform::PPCN_EXECUTION_ENVIRONMENT_PROFILES, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_ENVIRONMENT_PROFILES.md, sha256: 840d6bb63477d2d5d91ad92d295d41f7b358db0c91ca4c9d7370f96245122ae5}
     - {identity: platform::PPCN_EXECUTION_MODEL, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_MODEL.md, sha256: 9755f1aabfd6b658caabb861fdf81a98a1f1cd420df44b950d928a6b3fb17432}
@@ -42,7 +42,7 @@ closure:
     - {identity: platform::PPKC_CHANGE_AND_VERSIONING, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_CHANGE_AND_VERSIONING.md, sha256: 9a8a89e6a2d7b77d0b160b71f32ce28f518b6248cd11e3cfba7790a0cd5dbfe2}
     - {identity: platform::PPKC_DEBUG_LOG, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DEBUG_LOG.md, sha256: 00ced805872cd812137d31674f08766e96c71679e06fe5657a455c2fcbf341ae}
     - {identity: platform::PPKC_DOMAIN_AUTHORITY, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_AUTHORITY.md, sha256: a1a4aa671a0473d4df24231fa64bbc5d3d49b23a2fa8595789aa522b541aa3e0}
-    - {identity: platform::PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT.md, sha256: 246132bbb98a7f61d95e62d3b838f06db31019e79fa4b39abd3144ffc2ae26bf}
+    - {identity: platform::PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT.md, sha256: e6c700d448494435bda8e51faabf806e184935132483c8a0ec958fc1940f8a6d}
     - {identity: platform::PPKC_DOMAIN_CAPABILITY_TRANSFORM, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_TRANSFORM.md, sha256: 093c0a3a998594a79c841917adc27c2b2abd306f60cb86ac2e30548789fe4b0b}
     - {identity: platform::PPKC_DOMAIN_CONSTITUTION, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CONSTITUTION.md, sha256: 021dfecb782a14cfebf9185733c33ab9f693294fc443bb314b2f52a308fc8301}
     - {identity: platform::PPKC_DOMAIN_EVENT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_EVENT.md, sha256: 0bdee90dbe29382c4f8a9e17c2d222858373032892547b0691d720d7bd2fbbe5}
@@ -51,12 +51,12 @@ closure:
     - {identity: platform::PPKC_EXTERNAL_EFFECTS, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_EXTERNAL_EFFECTS.md, sha256: 0cf865e7e469568ee44d46324b6d3ee32f6c1f50542dc10dc54073563c0acbaf}
     - {identity: platform::PPKC_INTENT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_INTENT.md, sha256: 0f2d7c9130c2844dc10894a9eb216db6c2307ae6594c0e36115c5bcca2c8ab6f}
     - {identity: platform::PPKC_INTERACTION_BINDING, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_INTERACTION_BINDING.md, sha256: 4bf0cdf6b0454e3b69e90ed47a891f29499216b334fe61ee5d799498514f0352}
-    - {identity: platform::PPKC_KIND_CONTRACT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_CONTRACT.md, sha256: e0e2aa84a2b4a9d81b1e20533821a553e9e7da124d8a992e0fc349af04909872}
+    - {identity: platform::PPKC_KIND_CONTRACT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_CONTRACT.md, sha256: f00a77b97384a6189a455dd81800a0bad3336f0cd140b864f51abda50ae0d924}
     - {identity: platform::PPKC_KIND_VOCABULARY, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_VOCABULARY.md, sha256: 5395ed463700ec936581249c9652cea0aaedc46d8b374efb12ba7f0cc2201e09}
     - {identity: platform::PPKC_LINK_TYPE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_LINK_TYPE.md, sha256: 4870408f1f9d8192283517b9ac977234e556b06cef08d1efa7e14ca049020fd9}
     - {identity: platform::PPKC_OBJECT_TYPE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_OBJECT_TYPE.md, sha256: 4cb0908f826b0e51c0b764c3aca567b62eab1d9fcd49ba7c8960f71767cca68d}
     - {identity: platform::PPKC_PLACEMENT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLACEMENT.md, sha256: fc2e086a2b255fdb06658d2a5678ce1e29f87fc748ac083621b129e94dcc260a}
-    - {identity: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT.md, sha256: 44b751a5d0c7c55f35af4debf1e00490884acdf70a19d6d047ce5d579730b619}
+    - {identity: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT.md, sha256: d55dba557ee3bebecf673bb0bce625008b83ea1063145fbb983f432b9d4f9bda}
     - {identity: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_TRANSFORM.md, sha256: 8e72a26f3826dc23648b4d987ed240f452e26baf34048560cd162c4b8c4eaa06}
     - {identity: platform::PPKC_PLATFORM_CONSTITUTION, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CONSTITUTION.md, sha256: 7e6062cfaa75b8e4b7e9e58c10f5beab1148e608371aaca7049ae943368a3f0e}
     - {identity: platform::PPKC_PLATFORM_EVIDENCE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_EVIDENCE.md, sha256: fba00c1eb65be1418ab4f49f7c7953daed0d8312dba7fd00649d05e5483e7857}
@@ -82,8 +82,8 @@ closure:
 candidates:
   - {identity: platform::PBBD_LOCAL_UNSIGNED, file: ../registry/platform-behavior/INTERACTION_BINDING/PBBD_LOCAL_UNSIGNED.yaml, sha256: c3b87c4c450f77e3a98f24427c8fa3601ab74261bb1a9b8e9b684dd573fc126c}
   - {identity: platform::PBBG_LOCAL_UNSIGNED, file: ../registry/platform-behavior/BUDGET/PBBG_LOCAL_UNSIGNED.yaml, sha256: 86c3da89b25b577edd82c142fa075708d5496e2876560b6a4e0809afd19507a0}
-  - {identity: platform::PBCS_MUTATE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_MUTATE_EXTERNAL.md, sha256: 87f790c8a51177fff072e97abe519dab5aebac6682b713e54116a9dab011a022}
-  - {identity: platform::PBCS_OBSERVE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_OBSERVE_EXTERNAL.md, sha256: c3f208d385e1798273ac7ace94acc4f04ea2806e3efe4303238d714008f3d4ef}
+  - {identity: platform::PBCS_MUTATE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_MUTATE_EXTERNAL.md, sha256: 9da6c30be626c300f1801f89a061b2fe1f15187d628e136eecba2dbf58527d35}
+  - {identity: platform::PBCS_OBSERVE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_OBSERVE_EXTERNAL.md, sha256: fea54b69f6b63c7541e15b81a1c8bcb9e89d1120c8f4cef32a3775f82d24a2a6}
   - {identity: platform::PBCS_STORE_RECORDS, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_STORE_RECORDS.md, sha256: d2ddede0e9843b063755c190747a389a6e079cab5daa317fa2b500f14e0da76f}
   - {identity: platform::PBDL_LOCAL_UNSIGNED, file: ../registry/platform-behavior/DEBUG_LOG/PBDL_LOCAL_UNSIGNED.yaml, sha256: 417557a523069fd105ece188888bcf9ea203ca846156c5182a91fad7f4166b15}
   - {identity: platform::PBEF_LOCAL_UNSIGNED, file: ../registry/platform-behavior/EXTERNAL_EFFECTS/PBEF_LOCAL_UNSIGNED.yaml, sha256: 1ded4132b95f31df8f38252fdbd844682fd23e38ecfb94faf00abd22714bd744}

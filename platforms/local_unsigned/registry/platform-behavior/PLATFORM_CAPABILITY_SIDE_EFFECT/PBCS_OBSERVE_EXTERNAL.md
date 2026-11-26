@@ -20,14 +20,8 @@ platform. It describes behavior. The platform profile judges it.
 world.** The capability asks the place the side effect is bound to, and gives the place's answer back
 unchanged. Reading changes nothing outside, so it writes no intent and no receipt. (C6-1, C6-3)
 
-**A mail server answers four queries.** The query names what it `asks` and carries the domain's
-`request`:
-
-| Asks | The request holds | The answer's outputs |
-|---|---|---|
-| `list` | `page`, a whole number as text, 1 when empty | `messages`, a list of mappings, each with `message`, `from`, `subject`, `date`, `seen`, `flagged` and `attachment`; `more`, yes or no |
-| `open` | `message`, the message's id | `message`, `from`, `to`, `subject`, `date`, `text`, `has_text`, `seen`, `flagged` and `attachment` |
-
+**A mail server answers the two requests `asks` declares.** The query names what it `asks` and
+carries the domain's `request`. `list` takes a page, 1 when empty, and `open` takes a message's id.
 A page holds 50 messages, newest first. Opening a message changes none of its flags. `text` is empty
 when `has_text` is false: the message has no plain-text part.
 
@@ -78,6 +72,42 @@ declaration:
     captures: [outside]
   touches: []
   calls: []
+  asks:
+    - ask: list
+      blocks: read
+      repeats_safely: true
+      request:
+        page: {required: false, holds: text}
+      outputs:
+        messages:
+          required: true
+          holds: list
+          of: mapping
+          fields:
+            message: {required: true, holds: text}
+            from: {required: true, holds: text}
+            subject: {required: true, holds: text}
+            date: {required: true, holds: text}
+            seen: {required: true, holds: yes_no}
+            flagged: {required: true, holds: yes_no}
+            attachment: {required: true, holds: yes_no}
+        more: {required: true, holds: yes_no}
+    - ask: open
+      blocks: read
+      repeats_safely: true
+      request:
+        message: {required: true, holds: text}
+      outputs:
+        message: {required: true, holds: text}
+        from: {required: true, holds: text}
+        to: {required: true, holds: text}
+        subject: {required: true, holds: text}
+        date: {required: true, holds: text}
+        text: {required: true, holds: text}
+        has_text: {required: true, holds: yes_no}
+        seen: {required: true, holds: yes_no}
+        flagged: {required: true, holds: yes_no}
+        attachment: {required: true, holds: yes_no}
   binding:
     component: 2617278e34ab5ed13edee072fcb665d2db04a05beaa6786808e0e74415a7bb3b
   provenance:

@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 | `realizes` | Yes | The capability contract it realizes (C-3). An operational artifact names the contract, never the reverse |
 | `inputs` | Yes | Each input (C-1, C-3) |
 | `outcomes` | Yes | Its closed set of outcomes (C-3) |
-| `effect` | Yes | The store it reads or writes (C-1), or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks` (C-3, C-6) |
+| `effect` | Yes | The store it reads or writes (C-1), or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it imports declares (C-3, C-6) |
 | `determinism` | Yes | `deterministic`, or what it captures: `clock`, `random`, or `outside` for what an outside system answers |
 | `idempotent` | Yes | Whether a repeated call changes nothing more (C-3) |
 | `imports` | Yes | The host imports its contract names. May be empty |
@@ -103,7 +103,7 @@ declaration:
             external: {required: true, holds: one_of, values: [observing, mutating]}
             reaches: {required: true, holds: one_of, values: [local_place, mail_server]}
             mode: {required: false, holds: one_of, values: [append_only, replace]}
-            asks: {required: false, holds: one_of, values: [list, open, mark, send]}
+            asks: {required: false, holds: word}
             removed_by: {required: false, holds: text}
     determinism:
       required: true
@@ -130,6 +130,13 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.effect.asks") == null ? [] : [get(x, "declaration.effect.asks")]'
+      check: 'artifacts("platform_capability_side_effect").exists(d, d.declaration.serves in as_list(get(x, "declaration.imports")) && as_list(get(d, "declaration.asks")).exists(a, a.ask == it))'
+      at: declaration.effect.asks
+      says: '"asks " + it + ", which no door the side effect imports answers"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

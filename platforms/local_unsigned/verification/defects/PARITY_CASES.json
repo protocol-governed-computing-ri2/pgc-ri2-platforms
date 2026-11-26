@@ -737,5 +737,123 @@
    "file": "PBSC_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-4"
   }
+ },
+ {
+  "name": "lookalike: a read of a second policy projection",
+  "near": "reference_outside_category_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "old": "reads: [platform::PPPJ_KIND_INDEX]",
+    "new": "reads: [platform::PPPJ_KIND_INDEX, platform::PPPJ_STORE_INDEX]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a reference to another artifact that exists",
+  "near": "reference_has_no_exact_match_in_index",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "old": "reads: [platform::PPPJ_KIND_INDEX]",
+    "new": "reads: [platform::PPPJ_STORE_INDEX]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an observational field made determinative",
+  "near": "classification_misses_the_evidence_floor",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "{field: duration, class: observational",
+    "new": "{field: duration, class: determinative"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a placement with fewer roles",
+  "near": "placement_role_outside_environment",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "old": "  roles: [worker, evidence_store]",
+    "new": "  roles: [worker]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: no stated reach beside an interaction boundary",
+  "near": "read_surface_reach_unstated",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "reach: local_read_tool_on_same_host",
+    "new": "reach: not_applicable"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a second update policy under its own identity",
+  "near": "two_candidates_declare_one_identity",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBUP_SECOND.yaml",
+    "old": "identity: platform::PBUP_LOCAL_UNSIGNED",
+    "new": "identity: platform::PBUP_SECOND"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: changed bytes the proposal lists",
+  "near": "candidate_differs_from_proposal",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "old": "  switch: stop_and_switch",
+    "new": "  switch: each_node_accepts_and_switches"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: record types in another order",
+  "near": "declaration_value_misfits_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "record_types: [transformation, construction,",
+    "new": "record_types: [construction, transformation,"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the vocabulary lists its kinds in another order",
+  "near": "vocabulary_and_registry_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "    - {kind: platform_profile, code: PPNP, lane: platform_policy, governance_assertion: genesis_may_omit, category: normative, provenance_values: [authored]}\n    - {kind: environment_profile, code: PPEP, lane: platform_policy, governance_assertion: genesis_may_omit, category: normative, provenance_values: [authored]}",
+    "new": "    - {kind: environment_profile, code: PPEP, lane: platform_policy, governance_assertion: genesis_may_omit, category: normative, provenance_values: [authored]}\n    - {kind: platform_profile, code: PPNP, lane: platform_policy, governance_assertion: genesis_may_omit, category: normative, provenance_values: [authored]}"
+   }
+  ],
+  "expect": null
  }
 ]

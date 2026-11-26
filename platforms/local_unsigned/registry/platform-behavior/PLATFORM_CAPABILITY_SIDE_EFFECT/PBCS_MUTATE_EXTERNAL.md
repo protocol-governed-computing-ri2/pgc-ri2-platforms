@@ -19,7 +19,8 @@ platform. It describes behavior. The platform profile judges it.
 **A domain side effect hands one entry to this capability, and nothing else changes the outside
 world.** The capability writes the intent to the `intents_and_receipts` log, hands the entry to
 the place the side effect is bound to, and writes the receipt. A local place appends the entry as one
-line. A mail server sends the message or changes the flag the entry asks for (C6-3). The intent's line number in the log
+line. A mail server answers the two requests `asks` declares: `mark` changes one flag, and `send` sends a
+plain-text message (C6-3). The intent's line number in the log
 is its id, and the appended entry carries it, so the runtime reconciles any intent that has no
 receipt. It reads no clock. (C6-1, C6-2; D23)
 
@@ -65,6 +66,22 @@ declaration:
   touches:
     - {state: platform::PBST_LOCAL_UNSIGNED, store: intents_and_receipts, access: write}
   calls: []
+  asks:
+    - ask: mark
+      blocks: change
+      repeats_safely: true
+      request:
+        message: {required: true, holds: text}
+        mark: {required: true, holds: one_of, values: [read, unread, flagged, unflagged]}
+      outputs: {}
+    - ask: send
+      blocks: write
+      repeats_safely: false
+      request:
+        to: {required: true, holds: text}
+        subject: {required: true, holds: text}
+        text: {required: false, holds: text}
+      outputs: {}
   binding:
     component: 4d8c622ec2c4ade0c7c12f5dfa656d43ef9dc870d51f67f4a3e32cd0c1c923e8
   provenance:
