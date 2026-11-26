@@ -34,6 +34,7 @@ question that answers each field is in brackets.
 | `intent` | Yes | The intent it serves (O-1) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
 | `steps` | Yes | Each capability contract, its inputs, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1). Each input names where its value comes from: `request` and a field of the intent, or an earlier step's contract and one of its outputs (EX-7, D24) |
+| `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -113,6 +114,7 @@ declaration:
                 - holds: mapping
                   fields:
                     end: {required: true, holds: word}
+    announces: {required: false, holds: list, of: reference, to_kind: domain_event}
     provenance:
       required: true
       holds: mapping

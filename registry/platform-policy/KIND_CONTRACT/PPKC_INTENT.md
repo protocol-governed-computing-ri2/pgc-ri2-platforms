@@ -34,12 +34,15 @@ question that answers each field is in brackets.
 | `operation` | Yes | The operation's name, as a word (O-1) |
 | `inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty (O-1) |
 | `affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
 - **K1: an intent that changes something takes only what it changes.** Each input is a field of an
   object type it affects, or names one of those records. For a link, the records are its two ends.
+  An input the operation's computation reads counts too, when everything the computation gives is
+  a field of an object type the intent affects.
 - **K2: every state change is a declared transition.** Each object type it affects changes along a
   transition its lifecycle declares for this operation, and the intent lists every such transition.
   A link says whether the operation adds or ends it.
@@ -92,6 +95,12 @@ declaration:
         from: {required: false, holds: word}
         to: {required: false, holds: word}
         link: {required: false, holds: one_of, values: [adds, ends]}
+    works_out:
+      required: false
+      holds: mapping
+      fields:
+        from: {required: true, holds: list, min_items: 1, of: word}
+        gives: {required: true, holds: list, min_items: 1, of: word}
     provenance:
       required: true
       holds: mapping
@@ -146,9 +155,22 @@ declaration:
         - name: allowed
           value: 'flatten(objects.map(o, [admitted[o].declaration.object] + admitted[o].declaration.fields.map(f, f.name)))'
       each: 'size(targets) == 0 ? [] : keys(x.declaration.inputs)'
-      check: 'it in allowed'
+      check: 'it in allowed || it in as_list(get(x, "declaration.works_out.from"))'
       at: declaration.inputs
       says: '"K1: input " + it + " is neither a field of what " + x.declaration.operation + " affects nor one of those records"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      let:
+        - name: targets
+          value: 'as_list(get(x, "declaration.affects")).map(a, a.target).filter(t, t in admitted)'
+        - name: objects
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+        - name: allowed
+          value: 'flatten(objects.map(o, admitted[o].declaration.fields.map(f, f.name)))'
+      each: 'as_list(get(x, "declaration.works_out.gives"))'
+      check: 'it in allowed'
+      at: declaration.works_out
+      says: '"K1: the computation of " + x.declaration.operation + " gives " + it + ", which is no field of what it affects"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'keys(x.declaration.inputs).filter(k, get(x.declaration.inputs[k], "required") == false)'

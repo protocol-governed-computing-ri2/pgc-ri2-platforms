@@ -124,6 +124,7 @@
  },
  {
   "name": "a domain's policy alone, after genesis",
+  "near": "proposal_carries_policy_artifact",
   "candidates": [
    {
     "do": "fixture",

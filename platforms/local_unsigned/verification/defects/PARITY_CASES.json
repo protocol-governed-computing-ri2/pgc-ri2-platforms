@@ -985,5 +985,148 @@
    }
   ],
   "expect": null
+ },
+ {
+  "name": "lookalike: an authority's subjects in another order",
+  "near": "authority_lacks_jurisdiction_over_subject",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_PLATFORM.md",
+    "old": "      - placement\n      - scheduling\n",
+    "new": "      - scheduling\n      - placement\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an authority constituted by another authority than before",
+  "near": "authority_not_constituted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_DOMAINS.md",
+    "old": "  constituted_by: platform::PPAU_OWNER",
+    "new": "  constituted_by: platform::PPAU_PLATFORM"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an artifact of a required kind names its governing profiles in another order",
+  "near": "governance_assertion_missing_where_kind_requires",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "      - platform::PPNP_LOCAL_UNSIGNED\n      - platform::PPEP_LOCAL_UNSIGNED\n",
+    "new": "      - platform::PPEP_LOCAL_UNSIGNED\n      - platform::PPNP_LOCAL_UNSIGNED\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a kind's assertion changed in the vocabulary and its contract alike",
+  "near": "governing_relation_ends_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "{kind: budget, code: PBBG, lane: platform_behavior, governance_assertion: required,",
+    "new": "{kind: budget, code: PBBG, lane: platform_behavior, governance_assertion: genesis_may_omit,"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKC_BUDGET.md",
+    "old": "  governance_assertion: required",
+    "new": "  governance_assertion: genesis_may_omit"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an authority's decisions in another order",
+  "near": "two_authorities_claim_one_decision",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_OWNER.md",
+    "old": "decisions: [accept_profile_change, constitute_authority]",
+    "new": "decisions: [constitute_authority, accept_profile_change]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a second read that answers a question already answered",
+  "near": "read_surface_leaves_a_question_unanswered",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBRO_SNAPSHOT_SELF.md",
+    "to": "platform-behavior/PBRO_SNAPSHOT_SELF_AGAIN.md",
+    "old": "PBRO_SNAPSHOT_SELF",
+    "new": "PBRO_SNAPSHOT_SELF_AGAIN"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an artifact supersedes one that nothing else names",
+  "near": "reference_to_superseded_identity",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBUP_EARLIER.yaml",
+    "old": "PBUP_LOCAL_UNSIGNED",
+    "new": "PBUP_EARLIER"
+   },
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "old": "    accepted_by: [platform_architect]\ndeclaration:",
+    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PBUP_EARLIER\ndeclaration:"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an optional field the kind defines, added",
+  "near": "declaration_field_not_defined_by_kind",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_STORE_RECORDS.md",
+    "old": "  calls: []\n  binding:",
+    "new": "  calls: []\n  asks:\n    - ask: lookup\n      blocks: read\n      repeats_safely: true\n      request: {}\n      outputs: {}\n  binding:"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: two actors accept an artifact",
+  "near": "envelope_value_misfits_definition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "    accepted_by: [platform_architect]\n",
+    "new": "    accepted_by: [platform_architect, domain_side_party]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the first artifact of a registered kind",
+  "near": "kind_absent_or_unregistered",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBCT_FIRST_OF_ITS_KIND.yaml",
+    "text": "# platform::PBCT_FIRST_OF_ITS_KIND: planted by a parity case.\nenvelope:\n  identity: platform::PBCT_FIRST_OF_ITS_KIND\n  kind: platform_capability_transform\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  calls: []\n  binding:\n    component: 8210c24f928d869abfde0fd8fd67b54cebc9099b5975c7fc5034f2074595b285\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
  }
 ]

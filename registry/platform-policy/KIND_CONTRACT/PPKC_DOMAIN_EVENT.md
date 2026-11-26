@@ -2,7 +2,8 @@
 
 identity: `platform::PPKC_DOMAIN_EVENT`
 
-This contract sets the full rules for every `domain_event` artifact: a governed fact a workflow announces. An event never triggers anything. The machine
+This contract sets the full rules for every `domain_event` artifact: a governed fact a workflow announces. An event never triggers anything. The workflow names the
+events it announces, because an event is definitional and may refer only to definitional artifacts. The machine
 generates each one from a domain's ledger, and nobody edits it. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
@@ -33,7 +34,6 @@ question that answers each field is in brackets.
 |---|---|---|
 | `event` | Yes | The event's name (O-4) |
 | `carries` | Yes | What it carries (O-4) |
-| `announced_by` | Yes | The workflow that announces it (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## References
@@ -72,7 +72,6 @@ declaration:
   fields:
     event: {required: true, holds: word}
     carries: {required: true, holds: field_definitions}
-    announced_by: {required: true, holds: reference, to_kind: workflow}
     provenance:
       required: true
       holds: mapping

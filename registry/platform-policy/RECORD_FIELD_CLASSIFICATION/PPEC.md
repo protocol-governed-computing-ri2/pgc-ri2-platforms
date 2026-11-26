@@ -43,6 +43,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `resulting_state` | What the consequence allowed, and that nothing else went ahead | Every record |
 | `captured_inputs` | Each captured input the decision used. Each one lives in its own record (EV-18) | Every record |
 | `path` | The steps execution took | Execution records only |
+| `announced` | The events a run announced, and the records each carries | Execution records only |
 
 ## Observational fields
 
@@ -87,6 +88,7 @@ declaration:
     - {field: resulting_state, class: determinative, in: every_record}
     - {field: captured_inputs, class: determinative, in: every_record}
     - {field: path, class: determinative, in: [execution]}
+    - {field: announced, class: determinative, in: [execution]}
     - {field: occurred_at, class: observational, in: every_record}
     - {field: duration, class: observational, in: every_record}
     - {field: node, class: observational, in: every_record}
