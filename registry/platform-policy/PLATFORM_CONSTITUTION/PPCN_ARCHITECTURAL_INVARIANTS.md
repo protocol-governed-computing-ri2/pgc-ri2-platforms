@@ -45,7 +45,7 @@ declaration:
   enforcement:
     - {requirement: AI-1, title: "Behavior originates in declaration", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: AI-2, title: "No ambient authority", checked: construction.throughout, evidence: structural, gap: pending, reason: "Capabilities run at execution. Construction's part is CA-2 and CA-3"}
-    - {requirement: AI-3, title: "The activities do not trade places", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Construction, sealing and acceptance are separate commands, and none executes"}
+    - {requirement: AI-3, title: "The activities do not trade places", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: judging seals nothing, and acceptance writes nothing", reason: "Construction, sealing and acceptance are separate commands, and none executes"}
     - {requirement: AI-4, title: "Determination precedes effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction seals only after it admits. A refused proposal leaves the state nothing_proceeded"}
     - {requirement: AI-5, title: "Resolution completes before what depends on it", checked: construction.declaration, refuses_when: declaration_value_misfits_contract, evidence: observational}
     - {requirement: AI-6, title: "Absence is not permission", checked: construction.throughout, refuses_when: kind_absent_or_unregistered, evidence: observational, reason: "Construction admits only listed kinds and fields. Anything unlisted is refused, never allowed by default"}

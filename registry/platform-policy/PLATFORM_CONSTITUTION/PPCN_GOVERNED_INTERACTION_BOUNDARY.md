@@ -77,5 +77,5 @@ declaration:
     - {requirement: IB-12, title: "an operation identity resolves to exactly one contract", checked: construction.composition, evidence: structural, gap: pending, reason: "Waits for the ingress contracts (DBTI), which arrive with the domain kinds"}
     - {requirement: IB-13, title: "a request with no ingress contract is refused", checked: execution, evidence: structural, gap: pending, reason: "Waits for execution and the HTTP adapter"}
     - {requirement: IB-14, title: "evidence leaving the boundary is declared", checked: execution, evidence: structural, gap: pending, reason: "Waits for the egress contracts and execution"}
-    - {requirement: IB-15, title: "no system builds itself through its own boundary", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Construction admits a proposal from a file it is given, and opens no port"}
+    - {requirement: IB-15, title: "no system builds itself through its own boundary", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: no network code", reason: "Construction admits a proposal from a file it is given, and opens no port"}
 ```

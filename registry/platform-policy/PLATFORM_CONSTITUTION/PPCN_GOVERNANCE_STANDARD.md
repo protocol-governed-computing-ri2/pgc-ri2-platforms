@@ -75,7 +75,7 @@ declaration:
     - {requirement: GS-6, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "Every governing artifact carries its own governance envelope"}
     - {requirement: GS-7, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Baseline case: a policy artifact after genesis"}
     - {requirement: GS-8, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: shuffled candidates", reason: "Findings are sorted, and any finding refuses. Test: shuffle the candidates and get the same report"}
-    - {requirement: GS-9, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "Same as GO-10"}
+    - {requirement: GS-9, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "Same as GO-10"}
   conditions:
     - condition: governing_relation_ends_disagree
       over: closure

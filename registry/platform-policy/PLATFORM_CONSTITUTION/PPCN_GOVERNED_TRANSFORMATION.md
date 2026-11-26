@@ -64,7 +64,7 @@ declaration:
     - {requirement: TR-1, title: "a dossier records a change and never joins the system", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
     - {requirement: TR-2, title: "governed content lives in declared registers", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
     - {requirement: TR-3, title: "phase rules are declared data, and every one runs", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
-    - {requirement: TR-3a, title: "every refusal row can actually refuse", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "The planted-defect suite. Test: every condition has at least one planted defect"}
+    - {requirement: TR-3a, title: "every refusal row can actually refuse", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "refusal coverage: every condition has a planted defect", reason: "The planted-defect suite. Test: every condition has at least one planted defect"}
     - {requirement: TR-4, title: "phase rules are declared data, and every one runs", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
     - {requirement: TR-5, title: "governed content lives in declared registers", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
     - {requirement: TR-5a, title: "governed content lives in declared registers", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}

@@ -72,7 +72,7 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: CA-1, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "test to write", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field"}
+    - {requirement: CA-1, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field"}
     - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "chose `authority_not_constituted` of `authority_lacks_jurisdiction_over_subject`, `authority_not_constituted"}
     - {requirement: CA-3, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: two_authorities_claim_one_decision, evidence: observational, reason: "chose `two_authorities_claim_one_decision` of `authority_not_constituted`, `two_authorities_claim_one_decision"}
     - {requirement: CA-4, title: "the profile's authority is not the platform's", checked: construction.composition, refuses_when: profile_authority_governs_its_own_subjects, evidence: observational}

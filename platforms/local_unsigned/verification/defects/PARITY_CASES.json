@@ -615,5 +615,127 @@
    "file": "PBST_LOCAL_UNSIGNED.yaml",
    "requirement": "EN-2"
   }
+ },
+ {
+  "name": "a candidate declares no identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "old": "  identity: platform::PBUP_LOCAL_UNSIGNED\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PBUP_LOCAL_UNSIGNED.yaml",
+   "requirement": "ID-1"
+  }
+ },
+ {
+  "name": "a candidate holds two machine blocks",
+  "steps": [
+   {
+    "do": "after_draft",
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.md",
+    "old": "    items: [C8-2]\n```\n",
+    "new": "    items: [C8-2]\n```\n\n```yaml\nextra: true\n```\n",
+    "rehash": true
+   }
+  ],
+  "expect": {
+   "file": "PBRO_GOVERNANCE_OF.md",
+   "requirement": "MB-1"
+  }
+ },
+ {
+  "name": "an envelope field the machine block does not list",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "  kind: scheduling\n",
+    "new": "  kind: scheduling\n  colour: blue\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSC_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-5"
+  }
+ },
+ {
+  "name": "an environment profile serves a profile that refers to another",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-policy/PPEP_LOCAL_UNSIGNED.yaml",
+    "to": "platform-policy/PPEP_SECOND.yaml",
+    "old": "platform::PPEP_LOCAL_UNSIGNED",
+    "new": "platform::PPEP_SECOND"
+   }
+  ],
+  "expect": {
+   "file": "PPEP_SECOND.yaml",
+   "requirement": "GS-2"
+  }
+ },
+ {
+  "name": "a transform calls a side effect",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBCT_REACHES_AN_EFFECT.yaml",
+    "text": "# platform::PBCT_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PBCT_REACHES_AN_EFFECT\n  kind: platform_capability_transform\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  calls: [platform::PBCS_STORE_RECORDS]\n  binding:\n    component: 0000000000000000000000000000000000000000000000000000000000000000\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBCT_REACHES_AN_EFFECT.yaml",
+   "requirement": "CP-7"
+  }
+ },
+ {
+  "name": "a second kind vocabulary the profile does not name",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-policy/PPKV.md",
+    "to": "platform-policy/PPKV_SECOND.md",
+    "old": "platform::PPKV\n",
+    "new": "platform::PPKV_SECOND\n"
+   }
+  ],
+  "expect": {
+   "file": "PPKV_SECOND.md",
+   "requirement": "KV-1"
+  }
+ },
+ {
+  "name": "an authority field names a profile",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "    authority: platform::PPAU_PLATFORM\n",
+    "new": "    authority: platform::PPNP_LOCAL_UNSIGNED\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSC_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-7"
+  }
+ },
+ {
+  "name": "a block part outside the envelope and the declaration",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "\ndeclaration:\n",
+    "new": "\ncolour: blue\ndeclaration:\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSC_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-4"
+  }
  }
 ]
