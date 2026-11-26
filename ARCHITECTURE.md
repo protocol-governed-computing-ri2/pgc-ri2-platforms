@@ -70,7 +70,7 @@ requirement of that part. A row names the condition that refuses a violation, or
 | `not_platform` | It binds the standard, not a platform |
 
 A refusal names its row as `<constitution>#<requirement>`, such as
-`platform::PPCN_IDENTITY_V0#ID-1`. The profile names each part of the standard that no constitution
+`platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. The profile names each part of the standard that no constitution
 restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
 `tools/checker/census.py` proves it.
 
@@ -80,11 +80,13 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 - **its dossier:** the platform ledger, its decision log, its change requests, and the seeds a tool
   writes from it;
-- **its registry:** the platform's own lane artifacts. A tool generates 12 of them from the seeds,
-  by the rules of `catalogs/PLATFORM_LANE_MAP_V0.md`. Only its capability side effects are authored;
-- **the shared registry,** `registry/`: the 77 artifacts every platform shares. They are the kind
-  contracts, projection contracts, constitutions, read operations, authorities, kind vocabulary,
-  record field classification and admissibility table. A platform's answers select them, and
+- **its registry:** the platform's own lane artifacts. A tool generates 19 of them from the seeds,
+  by the rules of `catalogs/PLATFORM_LANE_MAP.md`: 12 named after the platform, and the seven read
+  operations, each governed by the platform's own profile. Only its capability side effects are
+  authored;
+- **the shared registry,** `registry/`: the policy artifacts every platform shares. They are the
+  kind contracts, projection contracts, constitutions, authorities, kind vocabulary, record field
+  classification and admissibility table. A platform's answers select them, and
   nothing generates them;
 - **its components:** the Rust source of its own capabilities, such as the effect module every
   domain side effect reaches the world through;
@@ -106,21 +108,21 @@ sealed genesis, and ask it one declared question:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED_V0"' $W/snapshots/*/root.json))
+S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED"' $W/snapshots/*/root.json))
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND_V0 kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND kind=authority
 ```
 
 ```
-accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED_V0; pending: externality
-{"identities":["platform::PPAU_DOMAINS_V0","platform::PPAU_OWNER_V0","platform::PPAU_PLATFORM_V0"]}
+accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
+{"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 
 ### What just happened
 
 Acceptance recomputed every digest from the bytes and ran the composition rules again, then named
 the one requirement still pending. The inspector answered only because the platform itself declares
-that read, `PBRO_ARTIFACTS_BY_KIND_V0`. **A question no read operation declares gets a refusal**, so
+that read, `PBRO_ARTIFACTS_BY_KIND`. **A question no read operation declares gets a refusal**, so
 the platform decides what anyone may learn about it.
 
 Add `--serve` in place of the read to browse the same answers as a web page on `127.0.0.1:7878`.
@@ -131,19 +133,19 @@ Add `--serve` in place of the read to browse the same answers as a web page on `
 registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and contracts, record field
                                 classification, admissibility, projections, authorities
-    platform-behavior/<KIND>/   read operations
 platforms/
     local_unsigned/                 one machine, no signing key, evidence kept on the machine
         dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
             platform-policy/<KIND>/     platform profile and environment profile: generated .yaml
             platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
-                                        interaction binding, external effects, change, debug log:
+                                        interaction binding, external effects, change, debug log,
+                                        read operations:
                                         generated .yaml; the two capability side effects: authored .md
         implementation/             the effect module and the store module, in Rust, built to WebAssembly
-        construction_proposals/     GENESIS_LOCAL_UNSIGNED_V0
+        construction_proposals/     GENESIS_LOCAL_UNSIGNED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
-    signed_federated/               a second platform, still being designed
+    signed_federated/               several node roles, no external effects, every snapshot signed
         dossier/                    its platform ledger, decision log and seeds
 ```
 
@@ -179,7 +181,7 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/doc/RI-2_ARCHITECTURE_DISCUSSION.md`: the platform policy lane (Part VI)
+- `pgc-ri2-transformation/doc/DESIGN.md`: the platform policy lane (Part VI)
   and the lane families (Part IV).
 - `pgc-ri2-transformation/doc/CONSTITUTION_ROWS.md`: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/doc/DOSSIER_PROCESS_V0.md`: how the designer answers the platform ledger.
+- `pgc-ri2-transformation/doc/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.

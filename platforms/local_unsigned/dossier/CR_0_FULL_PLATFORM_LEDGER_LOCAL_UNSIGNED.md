@@ -1,6 +1,6 @@
 # CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED
 
-identity: `platform::PLATFORM_LEDGER_LOCAL_UNSIGNED` · template `platform::PLATFORM_LEDGER_TEMPLATE_V2` · cr 0
+identity: `platform::PLATFORM_LEDGER_LOCAL_UNSIGNED` · template `platform::PLATFORM_LEDGER_TEMPLATE` · cr 0
 
 ## P. Purpose
 
@@ -132,7 +132,7 @@ no
 ```
 
 ### A-11 · Without an interaction boundary, how does a reader reach the platform?
-`one` · seeds `PPNP` · traces `6a` §7, `5b` §2.1
+`one` · seeds `PPNP` · requires A-1 · when `"interaction boundary" in as_list(answer["A-1"]) || answer["A-11"] != "not applicable"` · traces `6a` §7, `5b` §2.1
 options: not applicable · declared local port · declared inspection binding · a local read tool on the same host
 ```yaml
 a local read tool on the same host
@@ -267,7 +267,7 @@ bounds: none
 `value` · seeds `PPEP` · traces `6b` §3 timing
 fields: `deadlines`
 ```yaml
-deadlines: none
+deadlines: outside_calls_end_after_30_seconds
 ```
 
 ### B-7 · Which kinds of isolation does the environment require?
@@ -325,7 +325,7 @@ options: boundary · coordinator · worker · evidence store · signer
 ### C1. Placement and roles
 
 #### C1-1 · Which node roles exist?
-`many` · seeds `PBPL` · requires B-13 · traces `6b` §3 placement
+`many` · seeds `PBPL` · requires B-13 · when `answer["C1-1"].all(r, r in as_list(answer["B-13"]))` · traces `6b` §3 placement
 options: boundary · coordinator · worker · evidence store · signer
 ```yaml
 - worker
@@ -445,17 +445,47 @@ fields: each need the template does not offer, in plain words
 ### C6. External effects
 
 #### C6-1 · Which external effects does the platform allow?
-`many` · seeds `PBEF` · requires A-1 · traces D8
+`many` · seeds `PBEF` · requires A-1 · when `size(answer["C6-1"]) == 1 && answer["C6-1"][0] == "none" || size(answer["C6-1"]) > 0 && !("none" in answer["C6-1"])` · traces D8
 options: none · observing · mutating
 ```yaml
+- observing
 - mutating
 ```
 
 #### C6-2 · How does the platform govern an effect that changes the outside world?
-`one` · seeds `PBEF` · requires C6-1 · traces P11
+`one` · seeds `PBEF` · requires C6-1, C3-1 · when `("mutating" in as_list(answer["C6-1"])) == (answer["C6-2"] == "intent, receipt and reconcile") && (answer["C6-2"] != "intent, receipt and reconcile" || "append only log" in as_list(answer["C3-1"]))` · traces P11
 options: not allowed · intent, receipt and reconcile
 ```yaml
 intent, receipt and reconcile
+```
+
+#### C6-3 · Which outside systems may an effect reach?
+`many` · seeds `PBEF` · requires C6-1 · traces D8, `industry`
+options: local places · mail servers
+```yaml
+- local places
+- mail servers
+```
+
+#### C6-4 · Where does the platform keep the credentials an effect needs?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: no credentials · a local secrets file
+```yaml
+a local secrets file
+```
+
+#### C6-5 · What may evidence hold about an outside system's answer?
+`one` · seeds `PBEF` · requires C6-1 · traces EV-5
+options: the whole answer · identifiers and outcomes only
+```yaml
+identifiers and outcomes only
+```
+
+#### C6-6 · What do run cases reach in place of an outside system?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: the live system · a local stand-in · not applicable
+```yaml
+a local stand-in
 ```
 
 ### C7. Interaction boundary
@@ -595,7 +625,7 @@ fields: `said`, the designer's own words; `for`, the question it waits for. The 
 
 ### X-3 · unplaced · What did the designer say that no question can hold?
 `many` · seeds nothing, and keeps the ledger incomplete · traces `industry`
-fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, a new template version asks it, or the designer closes it with a reason.
+fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, the template changes to ask it, or the designer closes it with a reason.
 ```yaml
 []
 ```

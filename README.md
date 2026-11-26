@@ -18,8 +18,8 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | Platform | Is |
 |---|---|
 | `platforms/local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
-| `platforms/signed_federated/` | A second platform, still being designed. It holds a dossier only. The lane generator refuses it until it decides seven more answers |
-| `registry/` | The artifacts every platform shares: kind contracts, projection contracts, constitutions, read operations, authorities and defaults |
+| `platforms/signed_federated/` | A second platform: several node roles, no external effects, and every snapshot signed by the operator's key. Its genesis seals from its ledger, and crypto_wallet builds on it unchanged |
+| `registry/` | The policy artifacts every platform shares: kind contracts, projection contracts, constitutions, authorities and defaults |
 
 ## Each platform's folder
 
@@ -37,11 +37,12 @@ The runbook, `.github/process/RUNBOOK.md`, holds every command:
 
 | Task | Runbook section |
 |---|---|
-| Clean the workspace to ground zero | 0a |
-| Build a platform from its dossier: seeds, genesis, evidence change | 0b |
-| Check a platform ledger, regenerate its seeds, compare it with the capability map | 8 |
-| Redraft and reseal the genesis after a policy change | 6 |
-| Seal a change against the genesis | 7 |
+| Build a platform from its dossier: seeds, lanes, modules and genesis | 3 |
+| Check the platform: parity, baseline, acceptance, census and rows | 5 |
+| Check a platform ledger, regenerate its seeds, compare it with the capability map | 9a |
+| Redraft and reseal the genesis after a policy change | 9b |
+| Seal a change against the genesis | 9c |
+| Clean the workspace to ground zero | 10 |
 
 ## What it produces
 

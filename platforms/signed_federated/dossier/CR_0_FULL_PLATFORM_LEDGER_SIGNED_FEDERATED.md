@@ -1,6 +1,6 @@
 # CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED
 
-identity: `platform::PLATFORM_LEDGER_SIGNED_FEDERATED` · template `platform::PLATFORM_LEDGER_TEMPLATE_V2` · cr 0
+identity: `platform::PLATFORM_LEDGER_SIGNED_FEDERATED` · template `platform::PLATFORM_LEDGER_TEMPLATE` · cr 0
 
 ## P. Purpose
 
@@ -43,6 +43,7 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - PBCT platform capability transform
 - PBCS platform capability side effect
 - PBEF external effects
+- PBDL debug log
 - PBBD interaction binding
 - PBRO read operation
 - PBEV evidence
@@ -53,10 +54,16 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - DBWF workflow
 - DBCC capability contract
 - DBCT capability transform
+- DBCS capability side effect
 - DBEV event
 - DBRB runtime binding
 - DBTI transport ingress
 - DBTE transport egress
+- DPNP domain profile
+- DPCN domain constitution
+- DPAU domain authority
+- DPOT object type
+- DPLT link type
 ```
 
 ### A-3 · Which outcomes may a contract declare?
@@ -87,6 +94,8 @@ options: canonical form · kind index · identity index · store index · addres
 - kind index
 - identity index
 - store index
+- addresses
+- execution plan
 ```
 
 ### A-6 · What form do names take, and does the profile list every namespace?
@@ -107,7 +116,7 @@ one operator key
 `value` · seeds `PPNP` · traces `6a` §7
 fields: `days`
 ```yaml
-days: 5
+days: indefinite
 ```
 
 ### A-9 · Who may read the platform?
@@ -125,7 +134,7 @@ yes
 ```
 
 ### A-11 · Without an interaction boundary, how does a reader reach the platform?
-`one` · seeds `PPNP` · traces `6a` §7, `5b` §2.1
+`one` · seeds `PPNP` · requires A-1 · when `"interaction boundary" in as_list(answer["A-1"]) || answer["A-11"] != "not applicable"` · traces `6a` §7, `5b` §2.1
 options: not applicable · declared local port · declared inspection binding · a local read tool on the same host
 ```yaml
 not applicable
@@ -167,7 +176,9 @@ options: every node verifies a signed manifest · independent rebuild reproduces
 `many` · seeds `PPNP` · traces NP-8
 options: SNAPSHOT_IMMUTABILITY · DETERMINISTIC_EXECUTION · COMPILED_INVOCATION_RESOLUTION
 ```yaml
-~
+- SNAPSHOT_IMMUTABILITY
+- DETERMINISTIC_EXECUTION
+- COMPILED_INVOCATION_RESOLUTION
 ```
 
 ### A-17 · Which profile does this profile derive from?
@@ -283,6 +294,7 @@ crash-stop
 options: replication · reachability · bounded staleness · agreement on current snapshot
 ```yaml
 - reachability
+- agreement on current snapshot
 ```
 
 ### B-10 · Which facts about the environment may affect a result?
@@ -303,7 +315,8 @@ fields: each need the template does not offer, in plain words
 `many` · seeds `PPEP` · traces `6b` §9, NP-8, AI-12, SN-11
 options: relocation changes no determination · equivalence across environments
 ```yaml
-~
+- relocation changes no determination
+- equivalence across environments
 ```
 
 ### B-13 · Which node roles may the environment host?
@@ -322,7 +335,7 @@ options: boundary · coordinator · worker · evidence store · signer
 ### C1. Placement and roles
 
 #### C1-1 · Which node roles exist?
-`many` · seeds `PBPL` · requires B-13 · traces `6b` §3 placement
+`many` · seeds `PBPL` · requires B-13 · when `answer["C1-1"].all(r, r in as_list(answer["B-13"]))` · traces `6b` §3 placement
 options: boundary · coordinator · worker · evidence store · signer
 ```yaml
 - boundary
@@ -407,7 +420,7 @@ options: mutable record · append only log · registry
 `one` · seeds `PBST` · requires C2-2 · traces industry
 options: one writer · one writer per partition · one writer per conflict unit
 ```yaml
-~
+"one writer"
 ```
 
 #### C3-3 · How does one execution commit its writes?
@@ -430,7 +443,7 @@ no
 `one` · seeds `PBRC` · requires C4-1 · traces D8
 options: resume · discard · not applicable
 ```yaml
-~
+"not applicable"
 ```
 
 ### C5. Capability hosting
@@ -445,17 +458,45 @@ fields: each need the template does not offer, in plain words
 ### C6. External effects
 
 #### C6-1 · Which external effects does the platform allow?
-`many` · seeds `PBEF` · requires A-1 · traces D8
+`many` · seeds `PBEF` · requires A-1 · when `size(answer["C6-1"]) == 1 && answer["C6-1"][0] == "none" || size(answer["C6-1"]) > 0 && !("none" in answer["C6-1"])` · traces D8
 options: none · observing · mutating
 ```yaml
 - none
 ```
 
 #### C6-2 · How does the platform govern an effect that changes the outside world?
-`one` · seeds `PBEF` · requires C6-1 · traces P11
+`one` · seeds `PBEF` · requires C6-1, C3-1 · when `("mutating" in as_list(answer["C6-1"])) == (answer["C6-2"] == "intent, receipt and reconcile") && (answer["C6-2"] != "intent, receipt and reconcile" || "append only log" in as_list(answer["C3-1"]))` · traces P11
 options: not allowed · intent, receipt and reconcile
 ```yaml
 not allowed
+```
+
+#### C6-3 · Which outside systems may an effect reach?
+`many` · seeds `PBEF` · requires C6-1 · traces D8, `industry`
+options: local places · mail servers
+```yaml
+[]
+```
+
+#### C6-4 · Where does the platform keep the credentials an effect needs?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: no credentials · a local secrets file
+```yaml
+no credentials
+```
+
+#### C6-5 · What may evidence hold about an outside system's answer?
+`one` · seeds `PBEF` · requires C6-1 · traces EV-5
+options: the whole answer · identifiers and outcomes only
+```yaml
+identifiers and outcomes only
+```
+
+#### C6-6 · What do run cases reach in place of an outside system?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: the live system · a local stand-in · not applicable
+```yaml
+not applicable
 ```
 
 ### C7. Interaction boundary
@@ -478,7 +519,7 @@ declared by caller
 `one` · seeds `PBBD` · requires A-1 · traces `5a`, `industry`
 options: this host only · the local network · anyone · not applicable
 ```yaml
-~
+"the local network"
 ```
 
 ### C8. Inspection
@@ -521,7 +562,7 @@ no
 `one` · seeds `PBUP` · requires C1-2 · traces industry
 options: stop and switch · each node accepts and switches on its own
 ```yaml
-~
+"stop and switch"
 ```
 
 #### C11-2 · What happens to stored state when a store's schema changes?
@@ -537,28 +578,28 @@ no schema changes allowed
 `one` · seeds `PBDL` · traces D18
 options: yes, a line when each run starts and one when it ends · no
 ```yaml
-~
+"yes, a line when each run starts and one when it ends"
 ```
 
 #### C12-2 · How many lines does the debug log keep?
 `value` · seeds `PBDL` · requires C12-1 · traces D18
 fields: `lines`
 ```yaml
-lines: ~
+lines: 10000
 ```
 
 #### C12-3 · How does each line show its time?
 `one` · seeds `PBDL` · requires C12-1 · traces D18
 options: UTC, ISO 8601, to the millisecond
 ```yaml
-~
+"UTC, ISO 8601, to the millisecond"
 ```
 
 #### C12-4 · Who may read the debug log?
 `one` · seeds `PBDL` · requires A-9 · traces D18, `5b` §11
 options: the operator only · the callers the platform admits as readers (A-9)
 ```yaml
-~
+"the operator only"
 ```
 
 ### C13. Request log
@@ -583,20 +624,7 @@ options: with the run's changes, in one transaction · on its own
 `many` · seeds nothing, and refuses what it blocks · traces `industry`
 fields: `asks`, `waits_on`, `blocks`, `undecided`. `undecided` lists the options still undecided when a `many` answer chooses only some of them
 ```yaml
-- asks: Which artifact kinds does the platform admit?
-  waits_on: the platform designer
-  blocks: [A-2]
-  undecided:
-    - PBDL debug log
-    - DBCS capability side effect
-    - DPNP domain profile
-    - DPCN domain constitution
-    - DPAU domain authority
-- asks: Which distribution rules apply?
-  waits_on: the platform designer
-  blocks: [B-9]
-  undecided:
-    - agreement on current snapshot
+[]
 ```
 
 ### X-2 · parked · What did the designer say that belongs to a later question?
@@ -608,7 +636,7 @@ fields: `said`, the designer's own words; `for`, the question it waits for. The 
 
 ### X-3 · unplaced · What did the designer say that no question can hold?
 `many` · seeds nothing, and keeps the ledger incomplete · traces `industry`
-fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, a new template version asks it, or the designer closes it with a reason.
+fields: `said`, the designer's own words; `nearest`, the closest question; `why`, why it fits none. The template steward resolves each item: it moves to an existing question, the template changes to ask it, or the designer closes it with a reason.
 ```yaml
 []
 ```

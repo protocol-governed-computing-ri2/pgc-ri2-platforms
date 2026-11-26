@@ -1,0 +1,57 @@
+# PBCS_STORE_RECORDS
+
+identity: `platform::PBCS_STORE_RECORDS`
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PBCS_STORE_RECORDS
+  kind: platform_capability_side_effect
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by:
+      - platform::PPNP_LOCAL_UNSIGNED
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  serves: store_records
+  inputs:
+    command: {required: true, holds: mapping}
+  outcomes:
+    - outcome: created
+      failure: false
+      outputs:
+        id: {required: true, holds: text}
+    - outcome: exists
+      failure: false
+      outputs:
+        id: {required: true, holds: text}
+    - outcome: found
+      failure: false
+      outputs:
+        record: {required: true, holds: mapping}
+    - outcome: not_found
+      failure: false
+      outputs: {}
+    - outcome: updated
+      failure: false
+      outputs:
+        record: {required: true, holds: mapping}
+    - outcome: removed
+      failure: false
+      outputs: {}
+    - outcome: listed
+      failure: false
+      outputs:
+        records: {required: true, holds: list, of: mapping}
+  determinism: deterministic
+  touches:
+    - {state: platform::PBST_LOCAL_UNSIGNED, store: domain_records, access: read_and_write}
+  calls: []
+  binding:
+    component: 8210c24f928d869abfde0fd8fd67b54cebc9099b5975c7fc5034f2074595b285
+  provenance:
+    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
+    items: [C3-1, C3-3]
+```

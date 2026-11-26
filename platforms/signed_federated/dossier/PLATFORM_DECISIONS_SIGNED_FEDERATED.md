@@ -481,4 +481,177 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C6-3
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: >-
+    The federated platform reaches no outside system.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-4
+  cr: 0
+  answer_digest: b39216c86f55f8dc2a2637a8fb74e7c88d7c48c3766c67d3d0e1149375569c5d
+  designer_said: >-
+    The federated platform keeps no credentials for effects.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-5
+  cr: 0
+  answer_digest: a6a90c65ee12d888406f1648d4562dd45eaf089cf01321cc09793f0ac6648902
+  designer_said: >-
+    Evidence holds identifiers and outcomes only, as on every platform.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-6
+  cr: 0
+  answer_digest: fde4fd7ed41ceaca0bb4dd992689be31fbb02f2252738d0212604a2a0400fec4
+  designer_said: >-
+    The federated platform reaches no outside system, so run cases need no stand-in.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-8
+  cr: 0
+  answer_digest: b095630059fb923ad22dc4cff6cc853e08be86f181d2c04db5deeeed81537248
+  designer_said: >-
+    Answer A-8 indefinite. Keeping evidence without expiry, as local_unsigned does, leaves out the
+    evidence expiry capabilities.
+  origin: designer_supplied
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: bbdfe8a36265ad04a94db63fd7f0cece041e076630c5c848d74f70ae8d4b4447
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: admit every kind, so a domain can move here unchanged.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: B-9
+  cr: 0
+  answer_digest: 60d3988ef6b6d63f6697590ca4d83bb92cc513070a35f290108788ebbd14ac96
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: reachability and agreement on the current snapshot, since several nodes must agree which snapshot runs.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-16
+  cr: 0
+  answer_digest: 47934de79024353c10188910f122297cb9fffed84247bd6b773430349ea9b1d1
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: the three claims local_unsigned makes, which the same runtime meets.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: B-12
+  cr: 0
+  answer_digest: 50e413e5bfe7dedf01f7cbe1fcef609b361517e9192015001dfbbec550579c46
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: both claims, so a domain gives the same results here as on one node.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C3-2
+  cr: 0
+  answer_digest: aebddffc7835416ae4bedd6d0cda9df7d240274971425f9d15657d3592b87364
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: one writer, since C2-2 orders writes over the whole store.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C4-2
+  cr: 0
+  answer_digest: fde4fd7ed41ceaca0bb4dd992689be31fbb02f2252738d0212604a2a0400fec4
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: not applicable, since C4-1 records no durable attempt.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C7-3
+  cr: 0
+  answer_digest: 41d3c8206f436269979984a0e0ca427341e4883f7ee2302fb59504cc77338325
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: the local network, since only the boundary node is reachable from outside (B-4).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C11-1
+  cr: 0
+  answer_digest: 68adff97c286dc5be3c2aa45488794aab60f022e4d268b6a79dd160d0d12e63e
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: stop and switch, matching agreement on the current snapshot (B-9).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C12-1
+  cr: 0
+  answer_digest: 4df6b6a3ebae7739fc3c6b7dd2157d6569dd132f02ab069ea41eedd23b3b13ee
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: a debug log line when each run starts and ends, as on local_unsigned.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C12-2
+  cr: 0
+  answer_digest: cb53f8be69b74cb4d014516cf63dab62c6573ad588f640e0eabb02c9439a5be2
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: 10000 lines, as on local_unsigned.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C12-3
+  cr: 0
+  answer_digest: d2e29702a84905377238523e9db95612905b145211033737266bfcc5e0559b8a
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: UTC, ISO 8601, to the millisecond.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C12-4
+  cr: 0
+  answer_digest: 404cd5b671519bef63fa48677fdc54d78667103432005d22600828dbd11bc9b0
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: the operator only, as on local_unsigned.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: X-1
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: >-
+    Copy your profile 2 answers, as mine are the same. Confirmed the worker's proposal: nothing open, once A-2 and B-9 are decided.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-5
+  cr: 0
+  answer_digest: a3d4a642d3259b4998fc16bd7e3ef833560609c98aebcdf9538e8b7beb0d3e1a
+  designer_said: >-
+    Go ahead, make this final. The runtime runs a snapshot only through its addresses and its
+    execution plan (D21), so a platform whose domains run selects both projections.
+  origin: pgc_constraint
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```
