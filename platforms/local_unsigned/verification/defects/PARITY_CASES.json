@@ -855,5 +855,135 @@
    }
   ],
   "expect": null
+ },
+ {
+  "name": "lookalike: a comment line between the envelope and the declaration",
+  "near": "block_part_missing_or_unlisted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "\ndeclaration:\n",
+    "new": "\n# the declaration follows\ndeclaration:\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a header comment that says more, beside the declared identity",
+  "near": "candidate_declares_no_identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBUP_LOCAL_UNSIGNED.yaml",
+    "old": "# platform::PBUP_LOCAL_UNSIGNED: generated",
+    "new": "# platform::PBUP_LOCAL_UNSIGNED, the update policy: generated"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an example block in prose beside the one machine block",
+  "near": "candidate_has_no_block_or_more_than_one",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.md",
+    "old": "## Machine block",
+    "new": "```text\nan example, not a machine block\n```\n\n## Machine block"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: envelope fields in another order",
+  "near": "envelope_field_missing_or_unlisted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "    proposed_by: platform_architect\n    accepted_by: [platform_architect]\n",
+    "new": "    accepted_by: [platform_architect]\n    proposed_by: platform_architect\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a transform that calls nothing",
+  "near": "transform_reaches_an_effecting_capability",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBCT_CALLS_NOTHING.yaml",
+    "text": "# platform::PBCT_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PBCT_CALLS_NOTHING\n  kind: platform_capability_transform\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  calls: []\n  binding:\n    component: 8210c24f928d869abfde0fd8fd67b54cebc9099b5975c7fc5034f2074595b285\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a row's reason in other words",
+  "near": "row_form_and_evidence_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "checked: execution, evidence: structural, gap: pending, reason: \"waits for execution\"}",
+    "new": "checked: execution, evidence: structural, gap: pending, reason: \"waits for the runtime\"}"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a row's title in other words",
+  "near": "obligation_without_assertion",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "title: \"only the vocabulary admits a kind\"",
+    "new": "title: \"the vocabulary alone admits a kind\""
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a condition renamed in its row and its constitution alike",
+  "near": "condition_has_no_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "vocabulary_and_registry_disagree",
+    "new": "vocabulary_and_registry_differ",
+    "all": true
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the profile selects its projections in another order",
+  "near": "selected_projection_has_no_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "projections: [canonical_form, kind_index, identity_index,",
+    "new": "projections: [canonical_form, identity_index, kind_index,"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a behavior artifact governed by the profile alone",
+  "near": "governed_by_names_an_element_without_authority",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
+    "old": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n      - platform::PPEP_LOCAL_UNSIGNED\n",
+    "new": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n"
+   }
+  ],
+  "expect": null
  }
 ]

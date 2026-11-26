@@ -53,4 +53,9 @@ declaration:
       operation: compute_sequence
       check: "step_budget.matches('^ *$') || step_budget.matches('^ *[1-9][0-9]* *$')"
       says: "'Enter a positive integer.'"
+  provenance:
+    ledger: collatz_conjecture::DOMAIN_LEDGER_COLLATZ_CONJECTURE
+    answers:
+      - {question: O-2, digest: a22f85b462c5fa57a806aef51e600457bcc9d02d3f7c94ca0fdc5878edf23b4d}
+      - {question: O-2, digest: ce363a278e30c51b96cb282db90a37cbcde25207e4b52211683e86866d2bbedf}
 ```

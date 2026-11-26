@@ -32,13 +32,13 @@
   "says": "C1-1  the answers break the rule"
  },
  {
-  "name": "EN-2: an effect that does nothing",
+  "name": "EN-2: an effect that is none and observing at once",
   "steps": [
    {
     "do": "replace",
     "file": "ledger",
     "old": "```yaml\n- observing\n- mutating\n```",
-    "new": "```yaml\n- none\n```"
+    "new": "```yaml\n- none\n- observing\n```"
    }
   ],
   "finding": "requires",

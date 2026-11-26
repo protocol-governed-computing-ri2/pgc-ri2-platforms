@@ -1,0 +1,10 @@
+[
+ {
+  "name": "a platform with no external effects builds, and its genesis leaves out both doors",
+  "answers": [
+   {"question": "C6-1", "old": "```yaml\n- observing\n- mutating\n```", "new": "```yaml\n- none\n```"},
+   {"question": "C6-2", "old": "```yaml\nintent, receipt and reconcile\n```", "new": "```yaml\nnot allowed\n```"}
+  ],
+  "left_out": ["platform::PBCS_MUTATE_EXTERNAL", "platform::PBCS_OBSERVE_EXTERNAL"]
+ }
+]

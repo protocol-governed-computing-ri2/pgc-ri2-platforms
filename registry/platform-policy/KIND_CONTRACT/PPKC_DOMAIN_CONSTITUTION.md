@@ -35,6 +35,7 @@ question that answers each field is in brackets.
 | `applies_to` | Yes | `domain_policy` and `domain_behavior` |
 | `enforcement` | Yes | One row per rule, as in a platform constitution (O-2) |
 | `conditions` | No | Its rules in the condition language (O-2) |
+| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -127,8 +128,21 @@ declaration:
         operation: {required: true, holds: word}
         check: {required: true, holds: text}
         says: {required: true, holds: text}
+    provenance:
+      required: true
+      holds: mapping
+      fields:
+        ledger: {required: true, holds: identity}
+        answers:
+          required: true
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            question: {required: true, holds: word}
+            digest: {required: true, holds: digest}
   closed: true
-  trace_fields: []
+  trace_fields: [provenance]
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]
