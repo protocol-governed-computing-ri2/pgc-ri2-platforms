@@ -19,7 +19,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 |---|---|
 | `platforms/local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
 | `platforms/signed_federated/` | A second platform, still being designed. It holds a dossier only. The lane generator refuses it until it decides seven more answers |
-| `registry/` | The artifacts every platform shares: kind contracts, projection contracts, constitutions, read operations, authorities and defaults |
+| `registry/` | The policy artifacts every platform shares: kind contracts, projection contracts, constitutions, authorities and defaults |
 
 ## Each platform's folder
 

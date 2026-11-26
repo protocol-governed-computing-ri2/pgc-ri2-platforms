@@ -107,7 +107,7 @@ one operator key
 `value` · seeds `PPNP` · traces `6a` §7
 fields: `days`
 ```yaml
-days: 5
+days: indefinite
 ```
 
 ### A-9 · Who may read the platform?

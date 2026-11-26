@@ -517,4 +517,14 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-8
+  cr: 0
+  answer_digest: b095630059fb923ad22dc4cff6cc853e08be86f181d2c04db5deeeed81537248
+  designer_said: >-
+    Answer A-8 indefinite. Keeping evidence without expiry, as local_unsigned does, leaves out the
+    evidence expiry capabilities.
+  origin: designer_supplied
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

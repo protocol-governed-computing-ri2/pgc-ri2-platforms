@@ -80,11 +80,13 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 - **its dossier:** the platform ledger, its decision log, its change requests, and the seeds a tool
   writes from it;
-- **its registry:** the platform's own lane artifacts. A tool generates 12 of them from the seeds,
-  by the rules of `catalogs/PLATFORM_LANE_MAP.md`. Only its capability side effects are authored;
-- **the shared registry,** `registry/`: the 77 artifacts every platform shares. They are the kind
-  contracts, projection contracts, constitutions, read operations, authorities, kind vocabulary,
-  record field classification and admissibility table. A platform's answers select them, and
+- **its registry:** the platform's own lane artifacts. A tool generates 19 of them from the seeds,
+  by the rules of `catalogs/PLATFORM_LANE_MAP.md`: 12 named after the platform, and the seven read
+  operations, each governed by the platform's own profile. Only its capability side effects are
+  authored;
+- **the shared registry,** `registry/`: the policy artifacts every platform shares. They are the
+  kind contracts, projection contracts, constitutions, authorities, kind vocabulary, record field
+  classification and admissibility table. A platform's answers select them, and
   nothing generates them;
 - **its components:** the Rust source of its own capabilities, such as the effect module every
   domain side effect reaches the world through;
@@ -131,14 +133,14 @@ Add `--serve` in place of the read to browse the same answers as a web page on `
 registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and contracts, record field
                                 classification, admissibility, projections, authorities
-    platform-behavior/<KIND>/   read operations
 platforms/
     local_unsigned/                 one machine, no signing key, evidence kept on the machine
         dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
             platform-policy/<KIND>/     platform profile and environment profile: generated .yaml
             platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
-                                        interaction binding, external effects, change, debug log:
+                                        interaction binding, external effects, change, debug log,
+                                        read operations:
                                         generated .yaml; the two capability side effects: authored .md
         implementation/             the effect module and the store module, in Rust, built to WebAssembly
         construction_proposals/     GENESIS_LOCAL_UNSIGNED

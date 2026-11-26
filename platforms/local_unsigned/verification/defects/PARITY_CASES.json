@@ -255,19 +255,19 @@
   "steps": [
    {
     "do": "delete",
-    "file": "platform-behavior/PBRO_GOVERNANCE_OF.md"
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml"
    },
    {
     "do": "delete",
-    "file": "platform-behavior/PBRO_WRITERS_OF.md"
+    "file": "platform-behavior/PBRO_WRITERS_OF.yaml"
    },
    {
     "do": "delete",
-    "file": "platform-behavior/PBRO_TRANSITIONS_OF.md"
+    "file": "platform-behavior/PBRO_TRANSITIONS_OF.yaml"
    }
   ],
   "expect": {
-   "file": "PBRO_ARTIFACTS_BY_KIND.md",
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
    "requirement": "IN-6"
   }
  },
@@ -276,13 +276,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_ARTIFACT_BY_IDENTITY.md",
+    "file": "platform-behavior/PBRO_ARTIFACT_BY_IDENTITY.yaml",
     "old": "    identity: {required: true, holds: identity}",
     "new": "    kind: {required: true, holds: kind}"
    }
   ],
   "expect": {
-   "file": "PBRO_ARTIFACT_BY_IDENTITY.md",
+   "file": "PBRO_ARTIFACT_BY_IDENTITY.yaml",
    "requirement": "IN-6"
   }
  },
@@ -366,13 +366,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
     "old": "reads: [platform::PPPJ_KIND_INDEX]",
     "new": "reads: [platform::PPPJ_MISSING]"
    }
   ],
   "expect": {
-   "file": "PBRO_ARTIFACTS_BY_KIND.md",
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
    "requirement": "ID-14"
   }
  },
@@ -381,13 +381,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
     "old": "reads: [platform::PPPJ_KIND_INDEX]",
     "new": "reads: [platform::PBST_LOCAL_UNSIGNED]"
    }
   ],
   "expect": {
-   "file": "PBRO_ARTIFACTS_BY_KIND.md",
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
    "requirement": "GO-5"
   }
  },
@@ -636,14 +636,14 @@
   "steps": [
    {
     "do": "after_draft",
-    "file": "platform-behavior/PBRO_GOVERNANCE_OF.md",
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml",
     "old": "    items: [C8-2]\n```\n",
     "new": "    items: [C8-2]\n```\n\n```yaml\nextra: true\n```\n",
     "rehash": true
    }
   ],
   "expect": {
-   "file": "PBRO_GOVERNANCE_OF.md",
+   "file": "PBRO_GOVERNANCE_OF.yaml",
    "requirement": "MB-1"
   }
  },
@@ -744,7 +744,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
     "old": "reads: [platform::PPPJ_KIND_INDEX]",
     "new": "reads: [platform::PPPJ_KIND_INDEX, platform::PPPJ_STORE_INDEX]"
    }
@@ -757,7 +757,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.md",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
     "old": "reads: [platform::PPPJ_KIND_INDEX]",
     "new": "reads: [platform::PPPJ_STORE_INDEX]"
    }
@@ -888,7 +888,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_GOVERNANCE_OF.md",
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml",
     "old": "## Machine block",
     "new": "```text\nan example, not a machine block\n```\n\n## Machine block"
    }
@@ -1063,8 +1063,8 @@
   "steps": [
    {
     "do": "copy",
-    "file": "platform-behavior/PBRO_SNAPSHOT_SELF.md",
-    "to": "platform-behavior/PBRO_SNAPSHOT_SELF_AGAIN.md",
+    "file": "platform-behavior/PBRO_SNAPSHOT_SELF.yaml",
+    "to": "platform-behavior/PBRO_SNAPSHOT_SELF_AGAIN.yaml",
     "old": "PBRO_SNAPSHOT_SELF",
     "new": "PBRO_SNAPSHOT_SELF_AGAIN"
    }
