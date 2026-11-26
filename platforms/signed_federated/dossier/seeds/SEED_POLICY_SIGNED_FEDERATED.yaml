@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "7387e5b0354d8a6cf275d2ee785b9289f7590932fd75807100e60c6d74ebb857"
+  "ledger_sha256": "b0f840298543c46b2ebd50b3e40cc84b748db8dde5c009bb7fc2d59a3eb74ef3"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -103,8 +103,8 @@ seed:
         "kind index": true
         "identity index": true
         "store index": true
-        "addresses": false
-        "execution plan": false
+        "addresses": true
+        "execution plan": true
         "boundary table": false
         "read surface": false
         "closure table": false

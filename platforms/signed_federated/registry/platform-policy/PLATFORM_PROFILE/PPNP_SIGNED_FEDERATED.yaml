@@ -18,7 +18,7 @@ declaration:
   result_classes: [accepted, refused, invalid, unavailable]
   interaction_forms_governed: yes_governed
   protocol_bindings_governed: yes_governed
-  projections: [canonical_form, kind_index, identity_index, store_index]
+  projections: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan]
   namespaces:
     form: "<namespace>::<IDENTITY>"
     closed: true

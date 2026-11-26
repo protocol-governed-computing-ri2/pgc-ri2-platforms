@@ -94,6 +94,8 @@ options: canonical form · kind index · identity index · store index · addres
 - kind index
 - identity index
 - store index
+- addresses
+- execution plan
 ```
 
 ### A-6 · What form do names take, and does the profile list every namespace?

@@ -644,4 +644,14 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-5
+  cr: 0
+  answer_digest: a3d4a642d3259b4998fc16bd7e3ef833560609c98aebcdf9538e8b7beb0d3e1a
+  designer_said: >-
+    Go ahead, make this final. The runtime runs a snapshot only through its addresses and its
+    execution plan (D21), so a platform whose domains run selects both projections.
+  origin: pgc_constraint
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

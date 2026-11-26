@@ -145,7 +145,7 @@ platforms/
         implementation/             the effect module and the store module, in Rust, built to WebAssembly
         construction_proposals/     GENESIS_LOCAL_UNSIGNED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
-    signed_federated/               a second platform, still being designed
+    signed_federated/               several node roles, no external effects, every snapshot signed
         dossier/                    its platform ledger, decision log and seeds
 ```
 
