@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "b5afe4fd3ee6468f02d2f36c35acdc2528f869e51edf8a3c07fe969ff9ed6663"
+  "ledger_sha256": "7387e5b0354d8a6cf275d2ee785b9289f7590932fd75807100e60c6d74ebb857"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -24,7 +24,7 @@ seed:
       "class": "semantic"
       "seeds":
         - "PPKV"
-      "decided": false
+      "decided": true
       "requires": []
       "answers":
         "PPNP platform profile": true
@@ -43,7 +43,7 @@ seed:
         "PBCT platform capability transform": true
         "PBCS platform capability side effect": true
         "PBEF external effects": true
-        "PBDL debug log": null
+        "PBDL debug log": true
         "PBBD interaction binding": true
         "PBRO read operation": true
         "PBEV evidence": true
@@ -54,16 +54,16 @@ seed:
         "DBWF workflow": true
         "DBCC capability contract": true
         "DBCT capability transform": true
-        "DBCS capability side effect": null
+        "DBCS capability side effect": true
         "DBEV event": true
         "DBRB runtime binding": true
         "DBTI transport ingress": true
         "DBTE transport egress": true
-        "DPNP domain profile": null
-        "DPCN domain constitution": null
-        "DPAU domain authority": null
-        "DPOT object type": false
-        "DPLT link type": false
+        "DPNP domain profile": true
+        "DPCN domain constitution": true
+        "DPAU domain authority": true
+        "DPOT object type": true
+        "DPLT link type": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"
@@ -238,12 +238,12 @@ seed:
       "class": "semantic"
       "seeds":
         - "PPNP"
-      "decided": false
+      "decided": true
       "requires": []
       "answers":
-        "SNAPSHOT_IMMUTABILITY": null
-        "DETERMINISTIC_EXECUTION": null
-        "COMPILED_INVOCATION_RESOLUTION": null
+        "SNAPSHOT_IMMUTABILITY": true
+        "DETERMINISTIC_EXECUTION": true
+        "COMPILED_INVOCATION_RESOLUTION": true
     "A-17":
       "question": "Which profile does this profile derive from?"
       "type": "value"
@@ -413,13 +413,13 @@ seed:
       "class": "semantic"
       "seeds":
         - "PPEP"
-      "decided": false
+      "decided": true
       "requires": []
       "answers":
         "replication": false
         "reachability": true
         "bounded staleness": false
-        "agreement on current snapshot": null
+        "agreement on current snapshot": true
     "B-11":
       "question": "Which systems does the environment rule out?"
       "type": "open"
@@ -435,11 +435,11 @@ seed:
       "class": "semantic"
       "seeds":
         - "PPEP"
-      "decided": false
+      "decided": true
       "requires": []
       "answers":
-        "relocation changes no determination": null
-        "equivalence across environments": null
+        "relocation changes no determination": true
+        "equivalence across environments": true
     "B-13":
       "question": "Which node roles may the environment host?"
       "type": "many"

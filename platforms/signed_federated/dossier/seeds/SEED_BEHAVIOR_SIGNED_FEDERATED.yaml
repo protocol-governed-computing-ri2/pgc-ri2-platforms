@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "b5afe4fd3ee6468f02d2f36c35acdc2528f869e51edf8a3c07fe969ff9ed6663"
+  "ledger_sha256": "7387e5b0354d8a6cf275d2ee785b9289f7590932fd75807100e60c6d74ebb857"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
@@ -123,13 +123,13 @@ seed:
       "class": "semantic"
       "seeds":
         - "PBST"
-      "decided": false
+      "decided": true
       "requires":
         - "C2-2"
       "answers":
-        "one writer": null
-        "one writer per partition": null
-        "one writer per conflict unit": null
+        "one writer": true
+        "one writer per partition": false
+        "one writer per conflict unit": false
     "C3-3":
       "question": "How does one execution commit its writes?"
       "type": "one"
@@ -159,13 +159,13 @@ seed:
       "class": "semantic"
       "seeds":
         - "PBRC"
-      "decided": false
+      "decided": true
       "requires":
         - "C4-1"
       "answers":
-        "resume": null
-        "discard": null
-        "not applicable": null
+        "resume": false
+        "discard": false
+        "not applicable": true
     "C5-3":
       "question": "Does the platform need a capability that no answer implies?"
       "type": "open"
@@ -283,14 +283,14 @@ seed:
       "class": "semantic"
       "seeds":
         - "PBBD"
-      "decided": false
+      "decided": true
       "requires":
         - "A-1"
       "answers":
-        "this host only": null
-        "the local network": null
-        "anyone": null
-        "not applicable": null
+        "this host only": false
+        "the local network": true
+        "anyone": false
+        "not applicable": false
     "C8-2":
       "question": "Does each read declare its class?"
       "type": "one"
@@ -345,12 +345,12 @@ seed:
       "class": "semantic"
       "seeds":
         - "PBUP"
-      "decided": false
+      "decided": true
       "requires":
         - "C1-2"
       "answers":
-        "stop and switch": null
-        "each node accepts and switches on its own": null
+        "stop and switch": true
+        "each node accepts and switches on its own": false
     "C11-2":
       "question": "What happens to stored state when a store's schema changes?"
       "type": "one"
@@ -369,45 +369,45 @@ seed:
       "class": "semantic"
       "seeds":
         - "PBDL"
-      "decided": false
+      "decided": true
       "requires": []
       "answers":
-        "yes, a line when each run starts and one when it ends": null
-        "no": null
+        "yes, a line when each run starts and one when it ends": true
+        "no": false
     "C12-2":
       "question": "How many lines does the debug log keep?"
       "type": "value"
       "class": "semantic"
       "seeds":
         - "PBDL"
-      "decided": false
+      "decided": true
       "requires":
         - "C12-1"
       "answers":
-        "lines": null
+        "lines": 10000
     "C12-3":
       "question": "How does each line show its time?"
       "type": "one"
       "class": "semantic"
       "seeds":
         - "PBDL"
-      "decided": false
+      "decided": true
       "requires":
         - "C12-1"
       "answers":
-        "UTC, ISO 8601, to the millisecond": null
+        "UTC, ISO 8601, to the millisecond": true
     "C12-4":
       "question": "Who may read the debug log?"
       "type": "one"
       "class": "semantic"
       "seeds":
         - "PBDL"
-      "decided": false
+      "decided": true
       "requires":
         - "A-9"
       "answers":
-        "the operator only": null
-        "the callers the platform admits as readers (A-9)": null
+        "the operator only": true
+        "the callers the platform admits as readers (A-9)": false
     "C13-1":
       "question": "Does the platform keep a request log for a domain that asks for one?"
       "type": "one"

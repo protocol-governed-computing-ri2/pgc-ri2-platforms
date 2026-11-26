@@ -636,14 +636,14 @@
   "steps": [
    {
     "do": "after_draft",
-    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml",
-    "old": "    items: [C8-2]\n```\n",
-    "new": "    items: [C8-2]\n```\n\n```yaml\nextra: true\n```\n",
+    "file": "platform-behavior/PBCS_STORE_RECORDS.md",
+    "old": "    items: [C3-1, C3-3]\n```\n",
+    "new": "    items: [C3-1, C3-3]\n```\n\n```yaml\nextra: true\n```\n",
     "rehash": true
    }
   ],
   "expect": {
-   "file": "PBRO_GOVERNANCE_OF.yaml",
+   "file": "PBCS_STORE_RECORDS.md",
    "requirement": "MB-1"
   }
  },
@@ -888,7 +888,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml",
+    "file": "platform-behavior/PBCS_STORE_RECORDS.md",
     "old": "## Machine block",
     "new": "```text\nan example, not a machine block\n```\n\n## Machine block"
    }
