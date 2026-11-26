@@ -34,8 +34,8 @@ question that answers each field is in brackets.
 | `realizes` | Yes | The capability contract it realizes (C-3). An operational artifact names the contract, never the reverse |
 | `inputs` | Yes | Each input (C-1, C-3) |
 | `outcomes` | Yes | Its closed set of outcomes (C-3) |
-| `effect` | Yes | The store it reads or writes, or the external effect and its mode (C-1, C-3) |
-| `determinism` | Yes | `deterministic`, or what it captures: `clock`, `random` |
+| `effect` | Yes | The store it reads or writes (C-1), or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks` (C-3, C-6) |
+| `determinism` | Yes | `deterministic`, or what it captures: `clock`, `random`, or `outside` for what an outside system answers |
 | `idempotent` | Yes | Whether a repeated call changes nothing more (C-3) |
 | `imports` | Yes | The host imports its contract names. May be empty |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -101,7 +101,9 @@ declaration:
         - holds: mapping
           fields:
             external: {required: true, holds: one_of, values: [observing, mutating]}
-            mode: {required: true, holds: one_of, values: [append_only, replace]}
+            reaches: {required: true, holds: one_of, values: [local_place, mail_server]}
+            mode: {required: false, holds: one_of, values: [append_only, replace]}
+            asks: {required: false, holds: one_of, values: [list, open, mark, send]}
             removed_by: {required: false, holds: text}
     determinism:
       required: true
@@ -110,7 +112,7 @@ declaration:
         - {holds: fixed, value: deterministic}
         - holds: mapping
           fields:
-            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random]}
+            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, outside]}
     idempotent: {required: true, holds: yes_no}
     imports: {required: true, holds: list, of: word}
     provenance:

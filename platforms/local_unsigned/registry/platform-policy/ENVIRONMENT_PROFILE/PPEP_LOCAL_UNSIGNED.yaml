@@ -17,7 +17,7 @@ declaration:
   placement: []
   allows_roles: [worker, evidence_store]
   resource: none
-  timing: none
+  timing: outside_calls_end_after_30_seconds
   isolation: []
   failure_model: crash_stop
   distribution: []

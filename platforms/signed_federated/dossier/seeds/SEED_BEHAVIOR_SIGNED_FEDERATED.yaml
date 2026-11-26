@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "48d8f62f3b894ce31a28aeacb7837b7bc3fbbfce54c43e70b0081f9905fca4aa"
+  "ledger_sha256": "e23eacb08171aa4b29c2f8cb422a1b50382b3396a55eae598f8c54f0194d8c4a"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"
@@ -201,6 +201,55 @@ seed:
       "answers":
         "not allowed": true
         "intent, receipt and reconcile": false
+    "C6-3":
+      "question": "Which outside systems may an effect reach?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PBEF"
+      "decided": true
+      "requires":
+        - "C6-1"
+      "answers":
+        "local places": false
+        "mail servers": false
+    "C6-4":
+      "question": "Where does the platform keep the credentials an effect needs?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBEF"
+      "decided": true
+      "requires":
+        - "C6-3"
+      "answers":
+        "no credentials": true
+        "a local secrets file": false
+    "C6-5":
+      "question": "What may evidence hold about an outside system's answer?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBEF"
+      "decided": true
+      "requires":
+        - "C6-1"
+      "answers":
+        "the whole answer": false
+        "identifiers and outcomes only": true
+    "C6-6":
+      "question": "What do run cases reach in place of an outside system?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBEF"
+      "decided": true
+      "requires":
+        - "C6-3"
+      "answers":
+        "the live system": false
+        "a local stand-in": false
+        "not applicable": true
     "C7-1":
       "question": "Which protocols connect to the boundary?"
       "type": "many"

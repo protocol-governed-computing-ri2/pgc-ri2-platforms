@@ -307,7 +307,7 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
-    "old": "    observing: false\n    mutating: intent_receipt_and_reconcile\n",
+    "old": "    observing: true\n    mutating: intent_receipt_and_reconcile\n",
     "new": "    observing: false\n"
    }
   ],

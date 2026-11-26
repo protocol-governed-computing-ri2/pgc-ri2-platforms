@@ -8,13 +8,20 @@
 //! reads no clock, so the same entry on the same log gives the same lines.
 //!
 //! It follows RI-2's core-module interface: `memory`, `alloc(len)` and `run(ptr, len)`. It replies
-//! `mutated` when the place took the entry, and `not_mutated` otherwise.
+//! with the place's answer:
+//!
+//! - `mutated` when the place took the entry;
+//! - `unchanged` when the place already held what the entry asks;
+//! - `not_mutated` when the place refused it;
+//! - `unknown` when the place's answer does not say. The module writes no receipt for it, so the
+//!   runtime reconciles the intent when it next starts, and nobody repeats the entry blindly.
 
 #[link(wasm_import_module = "pgc")]
 unsafe extern "C" {
     /// Append one line to the `intents_and_receipts` log. Gives its line number, or -1.
     fn log_append(at: u32, len: u32) -> i64;
-    /// Append one line to the bound place. Gives 0, or 1 when the place refuses.
+    /// Hand one entry to the bound place. Gives 0 when it changed, 1 when it refused, 2 when its
+    /// answer does not say, and 3 when it already held what the entry asks.
     fn target_append(at: u32, len: u32) -> u32;
 }
 
@@ -42,8 +49,12 @@ fn mutate(entry: &str) -> String {
         return reply("not_mutated");
     }
     let line = format!(r#"{{"entry":{entry},"intent":{intent}}}"#);
-    let took = unsafe { target_append(line.as_ptr() as u32, line.len() as u32) } == 0;
-    let outcome = if took { "mutated" } else { "not_mutated" };
+    let outcome = match unsafe { target_append(line.as_ptr() as u32, line.len() as u32) } {
+        0 => "mutated",
+        2 => return reply("unknown"),
+        3 => "unchanged",
+        _ => "not_mutated",
+    };
     append_log(&format!(r#"{{"intent":{intent},"outcome":"{outcome}","record":"receipt"}}"#));
     reply(outcome)
 }

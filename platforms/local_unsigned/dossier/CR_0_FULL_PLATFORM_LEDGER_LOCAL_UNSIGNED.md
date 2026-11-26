@@ -267,7 +267,7 @@ bounds: none
 `value` · seeds `PPEP` · traces `6b` §3 timing
 fields: `deadlines`
 ```yaml
-deadlines: none
+deadlines: outside_calls_end_after_30_seconds
 ```
 
 ### B-7 · Which kinds of isolation does the environment require?
@@ -448,6 +448,7 @@ fields: each need the template does not offer, in plain words
 `many` · seeds `PBEF` · requires A-1 · traces D8
 options: none · observing · mutating
 ```yaml
+- observing
 - mutating
 ```
 
@@ -456,6 +457,35 @@ options: none · observing · mutating
 options: not allowed · intent, receipt and reconcile
 ```yaml
 intent, receipt and reconcile
+```
+
+#### C6-3 · Which outside systems may an effect reach?
+`many` · seeds `PBEF` · requires C6-1 · traces D8, `industry`
+options: local places · mail servers
+```yaml
+- local places
+- mail servers
+```
+
+#### C6-4 · Where does the platform keep the credentials an effect needs?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: no credentials · a local secrets file
+```yaml
+a local secrets file
+```
+
+#### C6-5 · What may evidence hold about an outside system's answer?
+`one` · seeds `PBEF` · requires C6-1 · traces EV-5
+options: the whole answer · identifiers and outcomes only
+```yaml
+identifiers and outcomes only
+```
+
+#### C6-6 · What do run cases reach in place of an outside system?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: the live system · a local stand-in · not applicable
+```yaml
+a local stand-in
 ```
 
 ### C7. Interaction boundary

@@ -36,8 +36,8 @@ that answers a field, where one does, is in brackets.
 | `serves` | Yes | The host function a domain side effect imports to reach it, such as `mutate_external`. Construction links each import to the one capability that serves it |
 | `inputs` | Yes | Each input it takes, defined in the field language. May be empty |
 | `outcomes` | Yes | Its closed set of outcomes, at least one. Each names whether it is a failure and the outputs it carries |
-| `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region` or `tier` (B-10) |
-| `touches` | Yes | The state it reaches, at least one: the state-and-storage artifact, the store, and whether it reads, writes or both |
+| `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region`, `tier` (B-10), or `outside` for what an outside system answers |
+| `touches` | Yes | The state it reaches: the state-and-storage artifact, the store, and whether it reads, writes or both. A capability that only reads the outside world touches none |
 | `calls` | Yes | The transforms and side effects it calls. May be empty |
 | `binding` | Yes | The digest of the WebAssembly component that realizes it |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
@@ -110,11 +110,10 @@ declaration:
         - {holds: fixed, value: deterministic}
         - holds: mapping
           fields:
-            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier]}
+            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier, outside]}
     touches:
       required: true
       holds: list
-      min_items: 1
       of: mapping
       fields:
         state: {required: true, holds: reference, to_kind: state_and_storage}

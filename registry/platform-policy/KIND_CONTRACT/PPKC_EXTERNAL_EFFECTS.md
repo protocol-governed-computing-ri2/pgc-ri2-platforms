@@ -38,6 +38,18 @@ that answers each field is in brackets.
 
 ## Rules within the declaration
 
+**Each outside system an effect may reach is listed in `systems`.** A domain side effect names the
+system it reaches, and construction refuses one the platform does not list (C6-3).
+
+**Credentials stay out of every governed artifact.** `credentials` says where the platform keeps
+them: nowhere, or in a local secrets file beside the domain's state (C6-4).
+
+**Evidence holds identifiers and outcomes of an outside answer, never its content**, when
+`answers_in_evidence` is `identifiers_and_outcomes` (C6-5).
+
+**Run cases reach a stand-in in place of a live system** when `run_cases_reach` is `local_stand_in`
+(C6-6).
+
 **An effect that changes the outside world always runs under intent, receipt and reconcile.**
 `effects` is `none`, a mapping with `observing` alone, or a mapping that also holds `mutating`. The
 only allowed value of `mutating` is `intent_receipt_and_reconcile`.
@@ -89,6 +101,10 @@ declaration:
           fields:
             observing: {required: true, holds: yes_no}
             mutating: {required: true, holds: fixed, value: intent_receipt_and_reconcile}
+    systems: {required: true, holds: list, of: one_of, values: [local_place, mail_server]}
+    credentials: {required: true, holds: one_of, values: [none, local_secrets_file]}
+    answers_in_evidence: {required: true, holds: one_of, values: [whole_answer, identifiers_and_outcomes]}
+    run_cases_reach: {required: true, holds: one_of, values: [live_system, local_stand_in, not_applicable]}
     provenance:
       required: true
       holds: mapping

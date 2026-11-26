@@ -458,6 +458,34 @@ options: not allowed · intent, receipt and reconcile
 not allowed
 ```
 
+#### C6-3 · Which outside systems may an effect reach?
+`many` · seeds `PBEF` · requires C6-1 · traces D8, `industry`
+options: local places · mail servers
+```yaml
+[]
+```
+
+#### C6-4 · Where does the platform keep the credentials an effect needs?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: no credentials · a local secrets file
+```yaml
+no credentials
+```
+
+#### C6-5 · What may evidence hold about an outside system's answer?
+`one` · seeds `PBEF` · requires C6-1 · traces EV-5
+options: the whole answer · identifiers and outcomes only
+```yaml
+identifiers and outcomes only
+```
+
+#### C6-6 · What do run cases reach in place of an outside system?
+`one` · seeds `PBEF` · requires C6-3 · traces `industry`
+options: the live system · a local stand-in · not applicable
+```yaml
+not applicable
+```
+
 ### C7. Interaction boundary
 
 #### C7-1 · Which protocols connect to the boundary?

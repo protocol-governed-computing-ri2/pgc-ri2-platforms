@@ -481,4 +481,40 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C6-3
+  cr: 0
+  answer_digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  designer_said: >-
+    The federated platform reaches no outside system.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-4
+  cr: 0
+  answer_digest: b39216c86f55f8dc2a2637a8fb74e7c88d7c48c3766c67d3d0e1149375569c5d
+  designer_said: >-
+    The federated platform keeps no credentials for effects.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-5
+  cr: 0
+  answer_digest: a6a90c65ee12d888406f1648d4562dd45eaf089cf01321cc09793f0ac6648902
+  designer_said: >-
+    Evidence holds identifiers and outcomes only, as on every platform.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-6
+  cr: 0
+  answer_digest: fde4fd7ed41ceaca0bb4dd992689be31fbb02f2252738d0212604a2a0400fec4
+  designer_said: >-
+    The federated platform reaches no outside system, so run cases need no stand-in.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

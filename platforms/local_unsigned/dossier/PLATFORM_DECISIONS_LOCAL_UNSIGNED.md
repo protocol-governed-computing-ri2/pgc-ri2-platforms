@@ -564,4 +564,58 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C6-1
+  cr: 0
+  answer_digest: c86f44ef1c4da704391e9facfb69e05f4719bbf1e44edb73a5fe7045af11d445
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": the platform may read the outside world as well as change it, so webmail can read a Gmail inbox.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: B-6
+  cr: 0
+  answer_digest: 6a91a0641b5538c49ce44669a3b13dad0f91191a278711fdec1cc1f9961eb273
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": a call to an outside system ends after 30 seconds, and the run records its outcome as unknown.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-3
+  cr: 0
+  answer_digest: fce5e238002fdc3b237a96d6cc95f7d5b24dafb927cfed3c522964675e6b8a18
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": an effect may reach local places and mail servers. A mail server is one mailbox, read over IMAP and sent from over SMTP, both under TLS.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-4
+  cr: 0
+  answer_digest: 8b55a1b185bdb32c0cfdce3de216f9f029b40772a70994aa2abe04e5a3431331
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": the app password lives in a local secrets file the first-start page writes. It never enters the snapshot, the ledger, the evidence or any request.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-5
+  cr: 0
+  answer_digest: a6a90c65ee12d888406f1648d4562dd45eaf089cf01321cc09793f0ac6648902
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": records hold message ids, counts and outcome codes, never message content.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C6-6
+  cr: 0
+  answer_digest: d7d1e9ef2165eb80d68775050a161705c99b10ae395f4f49d7182e76b324fbdb
+  designer_said: >-
+    Step 2, approved with "go, proceed with steps 2 to 4": run cases use a local stand-in mail server, so they stay deterministic. Live Gmail is a manual smoke test.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

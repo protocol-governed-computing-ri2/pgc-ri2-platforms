@@ -10,8 +10,12 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   effects:
-    observing: false
+    observing: true
     mutating: intent_receipt_and_reconcile
+  systems: [local_place, mail_server]
+  credentials: local_secrets_file
+  answers_in_evidence: identifiers_and_outcomes
+  run_cases_reach: local_stand_in
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
-    items: [C6-1, C6-2]
+    items: [C6-1, C6-2, C6-3, C6-4, C6-5, C6-6]
