@@ -29,6 +29,7 @@ declaration:
       options:
         - {holds: fixed, value: assigned}
         - {holds: list, of: word, min_items: 1}
+    same_when: {required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
     fields:
       required: true
       holds: list

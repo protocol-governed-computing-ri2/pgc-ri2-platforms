@@ -54,7 +54,7 @@ closure:
     - {identity: platform::PPKC_KIND_CONTRACT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_CONTRACT.md, sha256: f00a77b97384a6189a455dd81800a0bad3336f0cd140b864f51abda50ae0d924}
     - {identity: platform::PPKC_KIND_VOCABULARY, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_VOCABULARY.md, sha256: 5395ed463700ec936581249c9652cea0aaedc46d8b374efb12ba7f0cc2201e09}
     - {identity: platform::PPKC_LINK_TYPE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_LINK_TYPE.md, sha256: 4870408f1f9d8192283517b9ac977234e556b06cef08d1efa7e14ca049020fd9}
-    - {identity: platform::PPKC_OBJECT_TYPE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_OBJECT_TYPE.md, sha256: 4cb0908f826b0e51c0b764c3aca567b62eab1d9fcd49ba7c8960f71767cca68d}
+    - {identity: platform::PPKC_OBJECT_TYPE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_OBJECT_TYPE.md, sha256: 3571dec68d05e935a5829289d066d87dec21f3640adb3fd41b870925ece7a5c2}
     - {identity: platform::PPKC_PLACEMENT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLACEMENT.md, sha256: fc2e086a2b255fdb06658d2a5678ce1e29f87fc748ac083621b129e94dcc260a}
     - {identity: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT.md, sha256: d55dba557ee3bebecf673bb0bce625008b83ea1063145fbb983f432b9d4f9bda}
     - {identity: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_PLATFORM_CAPABILITY_TRANSFORM.md, sha256: 8e72a26f3826dc23648b4d987ed240f452e26baf34048560cd162c4b8c4eaa06}
