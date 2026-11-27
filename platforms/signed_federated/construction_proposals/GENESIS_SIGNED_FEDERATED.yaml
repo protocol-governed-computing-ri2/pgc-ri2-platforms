@@ -1,5 +1,6 @@
 # Drafted by tools/generator/draft_proposal.py. The proposer reviews it before construction reads it.
 proposal: GENESIS_SIGNED_FEDERATED
+name: signed_federated.0
 baseline: none
 proposed_by: platform_architect
 closure:
