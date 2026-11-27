@@ -49,8 +49,6 @@ declaration:
   touches:
     - {state: platform::PBST_LOCAL_UNSIGNED, store: domain_records, access: read_and_write}
   calls: []
-  binding:
-    component: 8210c24f928d869abfde0fd8fd67b54cebc9099b5975c7fc5034f2074595b285
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C3-1, C3-3]

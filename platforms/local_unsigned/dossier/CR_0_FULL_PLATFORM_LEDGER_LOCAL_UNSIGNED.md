@@ -24,7 +24,7 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBEV evidence · PBBG budget · PBUP change and versioning · DBAC actor · DBIN intent · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBRB runtime binding · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPOT object type · DPLT link type
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBEV evidence · PBBG budget · PBUP change and versioning · PERB platform execution runtime binding · DBAC actor · DBIN intent · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPOT object type · DPLT link type · DERB domain execution runtime binding
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
@@ -48,6 +48,7 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - PBEV evidence
 - PBBG budget
 - PBUP change and versioning
+- PERB platform execution runtime binding
 - DBAC actor
 - DBIN intent
 - DBWF workflow
@@ -55,7 +56,6 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - DBCT capability transform
 - DBCS capability side effect
 - DBEV event
-- DBRB runtime binding
 - DBTI transport ingress
 - DBTE transport egress
 - DPNP domain profile
@@ -63,6 +63,7 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - DPAU domain authority
 - DPOT object type
 - DPLT link type
+- DERB domain execution runtime binding
 ```
 
 ### A-3 · Which outcomes may a contract declare?

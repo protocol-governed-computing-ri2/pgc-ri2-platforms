@@ -42,7 +42,7 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**A copied side effect inherits no authority.** It names no component: the runtime binding (`DBRB`) does.
+**A copied side effect inherits no authority.** It names no component: the domain execution runtime binding (`DERB`) does.
 
 ## References
 

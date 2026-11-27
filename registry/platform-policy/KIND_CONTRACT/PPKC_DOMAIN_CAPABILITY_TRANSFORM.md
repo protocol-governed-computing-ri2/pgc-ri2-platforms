@@ -42,7 +42,7 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**A transform reads only its inputs and returns only its outputs.** It names no component: the runtime binding (`DBRB`) does.
+**A transform reads only its inputs and returns only its outputs.** It names no component: the domain execution runtime binding (`DERB`) does.
 
 ## References
 

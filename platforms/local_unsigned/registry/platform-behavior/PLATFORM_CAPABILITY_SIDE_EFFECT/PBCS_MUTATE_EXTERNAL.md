@@ -82,8 +82,6 @@ declaration:
         subject: {required: true, holds: text}
         text: {required: false, holds: text}
       outputs: {}
-  binding:
-    component: 4d8c622ec2c4ade0c7c12f5dfa656d43ef9dc870d51f67f4a3e32cd0c1c923e8
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C6-1, C6-2, C6-3]

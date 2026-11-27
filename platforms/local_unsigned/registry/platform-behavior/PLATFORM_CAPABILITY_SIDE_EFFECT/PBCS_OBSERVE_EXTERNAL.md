@@ -108,8 +108,6 @@ declaration:
         seen: {required: true, holds: yes_no}
         flagged: {required: true, holds: yes_no}
         attachment: {required: true, holds: yes_no}
-  binding:
-    component: 2617278e34ab5ed13edee072fcb665d2db04a05beaa6786808e0e74415a7bb3b
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C6-1, C6-3, C6-5]

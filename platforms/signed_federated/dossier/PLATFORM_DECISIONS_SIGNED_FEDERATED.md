@@ -654,4 +654,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: e85b8f97152b6c90a8289e4d821a21263d50e97ba4bcd10b2d3b7357662f9225
+  designer_said: >-
+    D41, approved with "I agree introducing DExx (there is one artifact RB) and PERB" and "go ahead with step 1, three proposals": the runtime binding leaves domain behavior. DBRB becomes DERB, the domain execution runtime binding, and the platform gains PERB, the platform execution runtime binding.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

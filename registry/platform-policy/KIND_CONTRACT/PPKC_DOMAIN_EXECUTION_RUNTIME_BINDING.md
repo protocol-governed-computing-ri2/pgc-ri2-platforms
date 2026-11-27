@@ -1,9 +1,12 @@
-# PPKC_RUNTIME_BINDING — Kind contract: runtime binding
+# PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING — Kind contract: domain execution runtime binding
 
-identity: `platform::PPKC_RUNTIME_BINDING`
+identity: `platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING`
 
-This contract sets the full rules for every `runtime_binding` artifact: which code realizes a capability, and where it runs or keeps its state. It names a location, never an authority. The machine
-generates each one from a domain's ledger, and nobody edits it. Construction checks every such
+This contract sets the full rules for every `domain_execution_runtime_binding` artifact: which
+module realizes a domain capability, and which place on this platform serves it. It names a module
+and a place, never an authority, and holds no business decision. It belongs to the domain's binding
+part, which is not a lane. The machine generates each one from a domain's ledger and a passing
+component check, and nobody edits it. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
 | | |
@@ -12,12 +15,12 @@ artifact against this contract, and refuses anything the contract does not allow
 | **Lane** | Platform policy |
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
-| **Contract for** | `runtime_binding`, code `DBRB`, lane domain behavior |
+| **Contract for** | `domain_execution_runtime_binding`, code `DERB`, the domain binding part |
 | **Restates** | Capability Standard (`3d`) |
 
 ## Identity
 
-**Each artifact's identity takes the form `<domain>::DBRB_<NAME>`.** `<domain>` is the domain's own
+**Each artifact's identity takes the form `<domain>::DERB_<NAME>`.** `<domain>` is the domain's own
 namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
 
 ## Governance
@@ -34,7 +37,7 @@ question that answers each field is in brackets.
 | `capability` | Yes | The transform or side effect it binds (C-2, C-3) |
 | `component` | Yes | The digest of the WebAssembly module the binding runs |
 | `check` | Yes | The component-check record that passed for that digest, by its digest. Provenance only: construction never reads evidence (AI-15, EV-4). The derivation measure proves the record passed and checked this capability's declaration (D20) |
-| `place` | Yes | Where it runs or keeps its state (M-1) |
+| `place` | Yes | The place on this platform that serves the capability's declared effect (M-1). When the capability declares a store, the place names that store |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## References
@@ -55,7 +58,7 @@ identity index.
 
 ```yaml
 envelope:
-  identity: platform::PPKC_RUNTIME_BINDING
+  identity: platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING
   kind: kind_contract
   governance:
     authority: platform::PPAU_PLATFORM
@@ -63,10 +66,10 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  contract_for: runtime_binding
+  contract_for: domain_execution_runtime_binding
   identity_rules:
     namespace: domain
-    pattern: DBRB_<NAME>
+    pattern: DERB_<NAME>
     name_characters: capitals_digits_underscores
   governance_assertion: required
   after_genesis_governed_by: domain_profile

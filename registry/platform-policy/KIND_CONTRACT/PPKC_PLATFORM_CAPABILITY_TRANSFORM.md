@@ -4,8 +4,9 @@ identity: `platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM`
 
 This contract sets the full rules for every `platform_capability_transform` artifact: one platform
 capability that computes and changes nothing. The contract closes the transform's inputs, outcomes
-and outputs, says whether it is deterministic, and binds it to the component that realizes it. A
-transform is non-effecting by its kind, so it declares no effect.
+and outputs, and says whether it is deterministic. A platform execution runtime binding (`PERB`)
+names the module that realizes it. A transform is non-effecting by its kind, so it declares no
+effect.
 
 | | |
 |---|---|
@@ -37,7 +38,6 @@ that answers a field, where one does, is in brackets.
 | `outcomes` | Yes | Its closed set of outcomes, at least one. Each names whether it is a failure and the outputs it carries |
 | `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region` or `tier` (B-10) |
 | `calls` | Yes | The transforms it calls. Only transforms. May be empty |
-| `binding` | Yes | The digest of the WebAssembly component that realizes it |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules within the declaration
@@ -109,11 +109,6 @@ declaration:
       holds: list
       of: reference
       to_kind: platform_capability_transform
-    binding:
-      required: true
-      holds: mapping
-      fields:
-        component: {required: true, holds: digest}
     provenance:
       required: true
       holds: mapping

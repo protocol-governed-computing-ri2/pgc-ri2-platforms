@@ -54,7 +54,7 @@ declaration:
       - domain_capability_transform
       - domain_capability_side_effect
       - domain_event
-      - runtime_binding
+      - domain_execution_runtime_binding
       - transport_ingress
       - transport_egress
       - object_type

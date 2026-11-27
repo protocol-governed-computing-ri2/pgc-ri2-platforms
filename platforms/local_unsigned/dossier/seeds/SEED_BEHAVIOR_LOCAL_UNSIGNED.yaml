@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "87596fb8bbce2d5e01b5d0059601023120cfdd50fdbe55f1762a9553444803e5"
+  "ledger_sha256": "fd00981a0cc243b41b196ff61dd03c47c751e916178935e91c594e0dc63679b3"
   "items":
     "B-10":
       "question": "Which facts about the environment may affect a result?"

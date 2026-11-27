@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "b0f840298543c46b2ebd50b3e40cc84b748db8dde5c009bb7fc2d59a3eb74ef3"
+  "ledger_sha256": "800b600152e2ad9ec7429df57f264a0f7f3930d034b2c7b86efd9069c3543182"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -49,6 +49,7 @@ seed:
         "PBEV evidence": true
         "PBBG budget": true
         "PBUP change and versioning": true
+        "PERB platform execution runtime binding": true
         "DBAC actor": true
         "DBIN intent": true
         "DBWF workflow": true
@@ -56,7 +57,6 @@ seed:
         "DBCT capability transform": true
         "DBCS capability side effect": true
         "DBEV event": true
-        "DBRB runtime binding": true
         "DBTI transport ingress": true
         "DBTE transport egress": true
         "DPNP domain profile": true
@@ -64,6 +64,7 @@ seed:
         "DPAU domain authority": true
         "DPOT object type": true
         "DPLT link type": true
+        "DERB domain execution runtime binding": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"
