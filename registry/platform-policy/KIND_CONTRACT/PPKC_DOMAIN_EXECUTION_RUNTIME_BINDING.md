@@ -40,6 +40,10 @@ question that answers each field is in brackets.
 | `place` | Yes | The place on this platform that serves the capability's declared effect (M-1). When the capability declares a store, the place names that store |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
+## Rules within the declaration
+
+**N1: a binding carries its capability's name.** `DERB_<NAME>` binds `DBCS_<NAME>` or `DBCT_<NAME>`. Construction refuses a name that does not mirror its reference.
+
 ## References
 
 **`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
@@ -101,6 +105,13 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.capability)'
+      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.capability)'
+      at: envelope.identity
+      says: '"N1: " + x.envelope.identity + " binds capability " + x.declaration.capability + ", so its name ends in " + identity_name(x.declaration.capability)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

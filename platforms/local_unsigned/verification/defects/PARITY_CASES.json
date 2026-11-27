@@ -264,6 +264,10 @@
    {
     "do": "delete",
     "file": "platform-behavior/PBRO_TRANSITIONS_OF.yaml"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_OPERATIONS.yaml"
    }
   ],
   "expect": {

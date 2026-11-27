@@ -44,6 +44,8 @@ question that answers each field is in brackets.
 
 **A transform reads only its inputs and returns only its outputs.** It names no component: the domain execution runtime binding (`DERB`) does.
 
+**N1: a transform carries the name of the contract it realizes.** `DBCT_<NAME>` realizes `DBCC_<NAME>`. Construction refuses a name that does not mirror its reference.
+
 ## References
 
 **`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
@@ -120,6 +122,13 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.realizes)'
+      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.realizes)'
+      at: envelope.identity
+      says: '"N1: " + x.envelope.identity + " realizes contract " + x.declaration.realizes + ", so its name ends in " + identity_name(x.declaration.realizes)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

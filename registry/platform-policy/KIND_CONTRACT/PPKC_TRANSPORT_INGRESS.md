@@ -37,6 +37,10 @@ question that answers each field is in brackets.
 | `normalization` | Yes | How each entry the caller sent becomes an input of the intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
+## Rules within the declaration
+
+**N1: an ingress carries its intent's name.** `DBTI_<NAME>` admits requests for `DBIN_<NAME>`. Construction refuses a name that does not mirror its reference.
+
 ## References
 
 **`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
@@ -117,6 +121,13 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.intent)'
+      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.intent)'
+      at: envelope.identity
+      says: '"N1: " + x.envelope.identity + " names intent " + x.declaration.intent + ", so its name ends in " + identity_name(x.declaration.intent)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

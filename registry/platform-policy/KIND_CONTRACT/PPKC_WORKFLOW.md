@@ -43,6 +43,8 @@ question that answers each field is in brackets.
 
 **Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's intent. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
 
+**N1: a workflow carries its intent's name.** `DBWF_<NAME>` runs `DBIN_<NAME>`, and the check contract it steps through first is `DBCC_CHECK_<NAME>`. A reader finds every artifact of an operation from the workflow's name, and construction refuses a name that does not mirror its reference.
+
 ## References
 
 **`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
@@ -130,6 +132,19 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.intent)'
+      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.intent)'
+      at: envelope.identity
+      says: '"N1: " + x.envelope.identity + " names intent " + x.declaration.intent + ", so its name ends in " + identity_name(x.declaration.intent)'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.map(s, s.contract).filter(c, identity_name(c).matches("^CHECK_"))'
+      check: 'identity_name(it) == "CHECK_" + identity_name(x.envelope.identity)'
+      at: declaration.steps
+      says: '"N1: " + x.envelope.identity + " checks its request with " + it + ", and a check contract carries its workflow name, CHECK_" + identity_name(x.envelope.identity)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

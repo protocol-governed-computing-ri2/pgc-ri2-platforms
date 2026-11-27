@@ -37,6 +37,10 @@ The declaration holds exactly these fields. Construction refuses any other field
 | `component` | Yes | The digest of the WebAssembly module that realizes the capability |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
+## Rules within the declaration
+
+**N1: a binding carries its capability's name.** `PERB_<NAME>` binds `PBCS_<NAME>` or `PBCT_<NAME>`. Construction refuses a name that does not mirror its reference.
+
 ## References
 
 **`capability` is the reference field.** It must resolve exactly, to an admitted platform
@@ -87,6 +91,13 @@ declaration:
         items: {required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.capability)'
+      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.capability)'
+      at: envelope.identity
+      says: '"N1: " + x.envelope.identity + " binds capability " + x.declaration.capability + ", so its name ends in " + identity_name(x.declaration.capability)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]
