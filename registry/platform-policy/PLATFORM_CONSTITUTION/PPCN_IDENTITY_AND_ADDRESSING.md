@@ -13,7 +13,7 @@ moving the thing would turn it into something else.
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
 | **Restates** | Identity and Addressing (`4c`) |
-| **Obligations** | ID-1 to ID-15, every requirement of `4c` |
+| **Obligations** | ID-1 to ID-16, every requirement of `4c` with ID-16 from the `v2` draft |
 | **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes |
 
@@ -78,4 +78,5 @@ declaration:
     - {requirement: ID-13, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-14, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-15, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The snapshot's identity covers every leaf's identity"}
+    - {requirement: ID-16, title: "a reference from outside a snapshot names the snapshot", checked: construction.throughout, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 4. Each evidence record names the snapshot it judged or ran, and a release names its head, beside each artifact's identity"}
 ```
