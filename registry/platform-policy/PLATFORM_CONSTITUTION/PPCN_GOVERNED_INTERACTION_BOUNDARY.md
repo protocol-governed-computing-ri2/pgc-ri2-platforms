@@ -14,7 +14,7 @@ mechanics only, and decides nothing about what a request means.
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
 | **Restates** | Governed Interaction Boundary (`5a`) |
-| **Obligations** | IB-1 to IB-15, every requirement of `5a` |
+| **Obligations** | IB-1 to IB-16, every requirement of `5a` with IB-16 from the `v2` draft |
 | **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes |
 
@@ -78,4 +78,5 @@ declaration:
     - {requirement: IB-13, title: "a request with no ingress contract is refused", checked: execution, evidence: structural, gap: pending, reason: "Waits for execution and the HTTP adapter"}
     - {requirement: IB-14, title: "evidence leaving the boundary is declared", checked: execution, evidence: structural, gap: pending, reason: "Waits for the egress contracts and execution"}
     - {requirement: IB-15, title: "no system builds itself through its own boundary", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: no network code", reason: "Construction admits a proposal from a file it is given, and opens no port"}
+    - {requirement: IB-16, title: "authority reaches the record an interaction names", checked: execution, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 9. The runtime checks that the caller owns the record an operation names before the operation proceeds (law G3)"}
 ```

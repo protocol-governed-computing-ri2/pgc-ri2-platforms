@@ -13,7 +13,7 @@ declarations give no answer. It decides nothing of its own.
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
 | **Restates** | Execution Model (`3a`) |
-| **Obligations** | EX-1 to EX-18, every requirement of `3a` |
+| **Obligations** | EX-1 to EX-21, every requirement of `3a` with EX-19 to EX-21 from the `v2` draft |
 | **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes |
 
@@ -78,6 +78,9 @@ declaration:
     - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "Outcomes exist at execution"}
     - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "regression: an outcome its step does not route stops the run", reason: "Same as EX-5. Every step of the plan routes by its own declared outcomes, so an outcome with no continuation stops the run at any level"}
+    - {requirement: EX-19, title: "a store declares its entities, and an entity keeps its identity", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each object type declares typed fields and the fields that identify it, and no mutable field can alter that identity (law S1)"}
+    - {requirement: EX-20, title: "a relation names its two ends and its cardinality", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each link type joins two declared object types and states its cardinality (law S3)"}
+    - {requirement: EX-21, title: "every state is reachable, and every non-final state has a way out", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 8. The ledger checker and the object type contract refuse an unreachable state and a trapping one (law S4)"}
   conditions:
     - condition: step_input_unresolved
       over: candidates
