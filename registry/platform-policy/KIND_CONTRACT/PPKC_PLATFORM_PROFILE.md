@@ -46,7 +46,8 @@ that answers each field is in brackets.
 | `sufficiency` | Yes | The conditions construction requires before it builds (A-12) |
 | `partial_application` | Yes | What the platform does when a change fails partway (A-21) |
 | `trust_root` | Yes | What a checker trusts when it verifies the evidence (A-7) |
-| `read_surface` | Yes | Who may read, whether reads are recorded, and how a reader reaches the platform (A-9 to A-11) |
+| `read_surface` | Yes | Who may read, whether reads are recorded, how a reader reaches the platform, how the platform identifies a reader, and the reader classes that hold standing (A-9 to A-11, A-24, A-26) |
+| `proposers` | Yes | Who may propose a platform change, and who may propose a domain change (A-25) |
 | `claims` | Yes | The conformance claims the profile makes (A-16) |
 | `genesis_discharge` | Yes | What proves the genesis claim, and what is still pending (A-15) |
 | `refers_to` | Yes | The other platform policy artifacts that complete the profile |
@@ -75,6 +76,17 @@ set of constitutions follows from the standard and the profile, and nobody choos
 **A profile without an interaction boundary states how its read surface is reached.** The row
 `platform::PPCN_GOVERNED_INSPECTION#IN-15` refuses a profile whose `facilities` leave out
 `interaction_boundary` and whose `read_surface.reach` is `not_applicable` (IN-15).
+
+## Standing
+
+**The profile gives every principal its standing (SM-13, CA-13).** Two fields name stated sets:
+
+- `read_surface.readers` lists the reader classes that may read. The inspector identifies a reader
+  by `read_surface.identified_by`, and answers only a reader whose class the list names.
+- `proposers` lists who may propose a platform change and who may propose a domain change. The row
+  `platform::PPCN_SEMANTIC_MODEL#SM-13` refuses a proposal whose `proposed_by` the list leaves out.
+
+A domain declares no standing on the platform's surfaces. No domain kind has a field that could.
 
 ## References
 
@@ -186,6 +198,14 @@ declaration:
         openness: {required: true, holds: one_of, values: [operator_only, named_caller_classes, all_callers]}
         reads_attributed: {required: true, holds: yes_no}
         reach: {required: true, holds: one_of, values: [not_applicable, declared_local_port, declared_inspection_binding, local_read_tool_on_same_host]}
+        identified_by: {required: true, holds: one_of, values: [operator_token, declared_by_caller]}
+        readers: {required: true, holds: list, min_items: 1, of: one_of, values: [operator, client, checker, every_caller]}
+    proposers:
+      required: true
+      holds: mapping
+      fields:
+        platform: {required: true, holds: list, min_items: 1, of: word}
+        domain: {required: true, holds: list, min_items: 1, of: word}
     claims:
       required: true
       holds: list

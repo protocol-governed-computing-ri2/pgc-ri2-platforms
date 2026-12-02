@@ -97,7 +97,7 @@ declaration:
           required: true
           holds: mapping
           fields:
-            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]}
+            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]}
             consequence: {required: true, holds: one_of, values: [admitted, refused_by_rule, refused_closure_failure]}
             governing_ref: {required: true, holds: identity}
             subject_ref: {required: true, holds: word}
@@ -107,6 +107,8 @@ declaration:
             results: {required: true, holds: list, of: mapping, fields: {rule: {required: true, holds: word}, result: {required: true, holds: one_of, values: [holds, violated]}, violations: {required: true, holds: list, of: word}}}
             resulting_state: {required: true, holds: word}
             captured_inputs: {required: true, holds: list, of: digest}
+            principal: {required: false, holds: word}
+            standing_ref: {required: false, holds: word}
             path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, stopped: {required: false, holds: text}}}
             announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: identity}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
         observational:
@@ -134,7 +136,7 @@ declaration:
     - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A condition is still to write. Refuse a generated artifact without provenance. The contract states this only in prose today"}
     - {requirement: EV-13, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
     - {requirement: EV-14, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
-    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: four identities take different forms", reason: "Snapshot, record and actor identities take different forms"}
+    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: four identities take different forms", reason: "Snapshot, record and principal identities take different forms"}
     - {requirement: EV-16, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-16"}
     - {requirement: EV-17, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-18, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}

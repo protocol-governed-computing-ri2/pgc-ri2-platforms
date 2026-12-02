@@ -663,4 +663,31 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-24
+  cr: 0
+  answer_digest: 26ace4e48321c9f084a82a621ec3e698a93e2de0a988f752f7072773b44565fc
+  designer_said: >-
+    Chosen in session for the authorization leak: "Operator token". The operator reads with a token that only the operator's account can read, and the inspector refuses any reader without it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: 8b7fb7df5c030b937df3bf19cf5e033d9d4dc2e4821852d743e738978391b436
+  designer_said: >-
+    Chosen in session: "Architect platform, designer domain". The platform architect proposes platform changes, and a domain designer proposes domain changes. Construction refuses any other proposer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-26
+  cr: 0
+  answer_digest: e0a50abdba129e38aaf7919e7a0ecd9ef305da594386ba9a8d9f9ce95361ec76
+  designer_said: >-
+    Chosen in session: "Declare all three; only operator identifiable now". The classes are the ones the designer named for A-9: operator, client and checker. The operator token identifies only the operator, so the inspector refuses clients and checkers until the platform has a way to identify them.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

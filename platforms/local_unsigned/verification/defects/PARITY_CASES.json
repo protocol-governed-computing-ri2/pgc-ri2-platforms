@@ -55,7 +55,7 @@
    {
     "do": "replace",
     "file": "platform-policy/PPEC.md",
-    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]",
+    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]",
     "new": "record_types: [construction]"
    }
   ],
@@ -1129,6 +1129,34 @@
     "do": "write",
     "file": "platform-behavior/PBCT_FIRST_OF_ITS_KIND.yaml",
     "text": "# platform::PBCT_FIRST_OF_ITS_KIND: planted by a parity case.\nenvelope:\n  identity: platform::PBCT_FIRST_OF_ITS_KIND\n  kind: platform_capability_transform\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  calls: []\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "a profile gives the proposer no standing to propose",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    platform: [platform_architect]",
+    "new": "    platform: [owner]"
+   }
+  ],
+  "expect": {
+   "file": "PBBD_LOCAL_UNSIGNED.yaml",
+   "requirement": "SM-13"
+  }
+ },
+ {
+  "name": "lookalike: the owner may propose platform changes too",
+  "near": "proposer_without_standing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    platform: [platform_architect]",
+    "new": "    platform: [platform_architect, owner]"
    }
   ],
   "expect": null

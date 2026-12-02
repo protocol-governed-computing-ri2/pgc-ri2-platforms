@@ -13,7 +13,7 @@ leaves evidence. Every activity on the platform has this shape: `determine(S, π
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
 | **Restates** | Semantic Model (`1b`) |
-| **Obligations** | SM-1 to SM-12, with SM-5a, SM-7a and SM-7b, every requirement of `1b` |
+| **Obligations** | SM-1 to SM-13, with SM-5a, SM-7a and SM-7b, every requirement of `1b` with SM-13 from the `v2` draft |
 | **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes |
 
@@ -34,6 +34,10 @@ determination leaves evidence a stranger can check.
 
 **Genesis meets its own rules and the profile it claims.** It is exempt from nothing.
 
+**Every proposal names its principal, and construction admits it only with standing.** The
+proposal's `proposed_by` names its principal. The claimed profile's `proposers` gives standing,
+one list for platform proposals and one for domain proposals.
+
 Most of these rules already have a row in another constitution. The table names where each
 one lives.
 
@@ -46,6 +50,15 @@ condition names its gap instead: `pending` when a later activity or slice refuse
 the standard. A refusal names the row by its constitution and requirement:
 `platform::PPCN_SEMANTIC_MODEL#SM-1`. Read each requirement
 in part `1b` of the standard, at the revision this constitution names.
+
+## Conditions it defines
+
+**This constitution states each rule below as a condition, in the condition language.**
+The checker evaluates the condition, and refuses where it finds a violation.
+
+| Condition | Refuses |
+|---|---|
+| `proposer_without_standing` | Every candidate of a proposal whose `proposed_by` the claimed profile's `proposers` leaves out |
 
 ## Machine block
 
@@ -78,4 +91,17 @@ declaration:
     - {requirement: SM-10, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: the same proposal twice", reason: "Same as GC-9"}
     - {requirement: SM-11, title: "genesis meets its own rules and its profile", checked: construction.composition, evidence: structural, gap: by_construction, proof: "parity: clean genesis", reason: "Construction judges genesis against its own closure and its claimed profile"}
     - {requirement: SM-12, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: pending, reason: "Conformance checking arrives in slice 2"}
+    - {requirement: SM-13, title: "a proposal names its principal, and admission needs standing", checked: construction.admission, refuses_when: proposer_without_standing, evidence: observational}
+  conditions:
+    - condition: proposer_without_standing
+      over: candidates
+      let:
+        - name: side
+          value: 'proposed.all(b, starts_with(get(b, "envelope.identity"), "platform::")) ? "platform" : "domain"'
+        - name: may
+          value: 'as_list(get(admitted, profile_id + ".declaration.proposers." + side))'
+      when: 'proposer != null'
+      check: 'proposer in may'
+      at: envelope.identity
+      says: '"the proposal names proposed_by " + proposer + ", and " + profile_id + " gives it no standing to propose a " + side + " change"'
 ```

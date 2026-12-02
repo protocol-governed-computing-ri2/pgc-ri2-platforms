@@ -627,4 +627,31 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-24
+  cr: 0
+  answer_digest: 26ace4e48321c9f084a82a621ec3e698a93e2de0a988f752f7072773b44565fc
+  designer_said: >-
+    Chosen in session for the authorization leak: "Operator token". The operator reads with a token that only the operator's account can read, and the inspector refuses any reader without it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: 8b7fb7df5c030b937df3bf19cf5e033d9d4dc2e4821852d743e738978391b436
+  designer_said: >-
+    Chosen in session: "Architect platform, designer domain". The platform architect proposes platform changes, and a domain designer proposes domain changes. Construction refuses any other proposer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-26
+  cr: 0
+  answer_digest: b9ae2502eb39bceb2002f6bc3eb67556ad45bc0da7841055ddad15bd3eee3877
+  designer_said: >-
+    The operator alone reads, as A-9 says. Declared in session so that standing names a stated set (CA-13).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

@@ -85,7 +85,7 @@ declaration:
     - {requirement: IN-13, title: "every question is a declared read operation", checked: inspection, evidence: structural, gap: pending, reason: "waits for inspection"}
     - {requirement: IN-14, title: "inspection reads the sealed system, never its machinery", checked: inspection, evidence: structural, gap: pending, reason: "waits for inspection"}
     - {requirement: IN-15, title: "inspection is its own boundary", checked: construction.declaration, refuses_when: read_surface_reach_unstated, evidence: observational}
-    - {requirement: IN-16, title: "every read proceeds by a determination", checked: inspection, evidence: structural, gap: pending, reason: "waits for inspection"}
+    - {requirement: IN-16, title: "every read proceeds by a determination", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: every read and every refusal writes a record", reason: "The inspector determines each read against the profile's readers, under every openness, and writes a record of the read or the refusal"}
   conditions:
     - condition: read_surface_reach_unstated
       over: closure

@@ -110,7 +110,7 @@ sealed genesis, and ask it one declared question:
 W=~/protocol-governed-computing-ri2
 S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED","proposed_by":"platform_architect","seals":\["platform.binding"\]' $W/snapshots/*/root.json))
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/state/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
 ```
 
 ```
@@ -122,10 +122,14 @@ accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED; 
 
 Acceptance recomputed every digest from the bytes and ran the composition rules again, then named
 the one requirement still pending. The inspector answered only because the platform itself declares
-that read, `PBRO_ARTIFACTS_BY_KIND`. **A question no read operation declares gets a refusal**, so
-the platform decides what anyone may learn about it.
+that read, `PBRO_ARTIFACTS_BY_KIND`, and because the operator's token identified the reader. **A
+question no read operation declares gets a refusal**, and so does a reader the profile gives no
+standing. The profile names the readers in `read_surface.readers`, and the operator alone may read
+`local_unsigned`. Reaching the inspector on the same machine gives no standing (AI-18). The read left
+a record in `evidence/`.
 
-Add `--serve` in place of the read to browse the same answers as a web page on `127.0.0.1:7878`.
+Add `--serve` in place of the read to browse the same answers as a web page. Open the address it
+prints, which carries the token once.
 
 ## 7. Layout
 

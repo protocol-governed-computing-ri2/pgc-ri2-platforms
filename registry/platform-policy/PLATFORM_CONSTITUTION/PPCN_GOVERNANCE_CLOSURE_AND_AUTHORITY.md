@@ -13,7 +13,7 @@ its kind. Construction settles the whole closure before it judges anything.
 | **Authority** | The platform authority |
 | **Accepted by** | The platform architect |
 | **Restates** | Governance Closure & Authority (`2e`) |
-| **Obligations** | CA-1 to CA-12, every requirement of `2e` |
+| **Obligations** | CA-1 to CA-13, every requirement of `2e` with CA-13 from the `v2` draft |
 | **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes |
 
@@ -72,7 +72,7 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: CA-1, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field"}
+    - {requirement: CA-1, title: "authority, ownership, scope, concern and standing stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field. Standing has its own fields in the profile, `proposers` and `read_surface.readers`"}
     - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "chose `authority_not_constituted` of `authority_lacks_jurisdiction_over_subject`, `authority_not_constituted"}
     - {requirement: CA-3, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: two_authorities_claim_one_decision, evidence: observational, reason: "chose `two_authorities_claim_one_decision` of `authority_not_constituted`, `two_authorities_claim_one_decision"}
     - {requirement: CA-4, title: "the profile's authority is not the platform's", checked: construction.composition, refuses_when: profile_authority_governs_its_own_subjects, evidence: observational}
@@ -84,6 +84,7 @@ declaration:
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
     - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Check: the record must mark a closure failure apart from a rule violation"}
+    - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "kind contract: the profile's proposers and readers are lists of at least one", reason: "Only the platform profile gives standing, under the owner's authority, and its kind contract makes each list name at least one principal. No domain kind has a field that gives standing, so a domain can neither give standing on a platform surface nor widen it"}
   conditions:
     - condition: authority_lacks_jurisdiction_over_subject
       over: block

@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "fd00981a0cc243b41b196ff61dd03c47c751e916178935e91c594e0dc63679b3"
+  "ledger_sha256": "06931362aa45bbe1fe06cbebfe8c89076488d4059f01a9e019272e180aefd2c4"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -316,6 +316,42 @@ seed:
       "decided": true
       "requires": []
       "answers": []
+    "A-24":
+      "question": "How does the platform identify who reads it?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "a token only the operator can read": true
+        "the name the caller gives": false
+    "A-25":
+      "question": "Who may propose a change to construction?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the platform architect for the platform, a domain designer for domains": true
+        "the platform architect or the owner for the platform, a domain designer for domains": false
+    "A-26":
+      "question": "Which caller classes may read the platform?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires":
+        - "A-9"
+      "answers":
+        "operator": true
+        "client": false
+        "checker": false
+        "every caller": false
     "B-1":
       "question": "Which environment does the profile describe?"
       "type": "one"
