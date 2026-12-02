@@ -55,6 +55,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | `authority_not_constituted` | There is not exactly one genesis authority |
 | `two_authorities_claim_one_decision` | Two authorities claim one decision |
 | `profile_authority_governs_its_own_subjects` | The claimed profile's authority also governs a candidate |
+| `reader_not_a_declared_actor` | The claimed profile gives standing to read to a word that no platform actor declares |
 
 ## Machine block
 
@@ -84,7 +85,7 @@ declaration:
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
     - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Check: the record must mark a closure failure apart from a rule violation"}
-    - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "kind contract: the profile's proposers and readers are lists of at least one", reason: "Only the platform profile gives standing, under the owner's authority, and its kind contract makes each list name at least one principal. No domain kind has a field that gives standing, so a domain can neither give standing on a platform surface nor widen it"}
+    - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, refuses_when: reader_not_a_declared_actor, evidence: observational}
   conditions:
     - condition: authority_lacks_jurisdiction_over_subject
       over: block
@@ -118,6 +119,21 @@ declaration:
       check: '!x.declaration.jurisdiction.decisions.exists(d, d in it.declaration.jurisdiction.decisions)'
       at: declaration.jurisdiction.decisions
       says: 'join(sorted(distinct(x.declaration.jurisdiction.decisions.filter(d, d in it.declaration.jurisdiction.decisions))), ", ") + " also claimed by " + it.envelope.identity'
+    - condition: reader_not_a_declared_actor
+      over: candidates
+      kind: platform_profile
+      let:
+        - name: actors
+          value: 'artifacts("platform_actor").map(a, a.declaration.actor)'
+        - name: missing
+          value: 'x.declaration.read_surface.readers.filter(r, !(r in actors))'
+        - name: pa
+          value: 'proposed.filter(c, get(c, "envelope.kind") == "platform_actor").map(c, get(c, "envelope.identity"))'
+      when: 'x.envelope.identity == profile_id'
+      check: 'size(missing) == 0'
+      blame: 'size(pa) > 0 ? pa : proposed.map(c, get(c, "envelope.identity"))'
+      at: declaration.actor
+      says: 'x.envelope.identity + " gives standing to read to " + join(missing, ", ") + ", and no platform actor declares it"'
     - condition: profile_authority_governs_its_own_subjects
       over: closure
       kind: platform_profile

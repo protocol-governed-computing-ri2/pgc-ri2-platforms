@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "06931362aa45bbe1fe06cbebfe8c89076488d4059f01a9e019272e180aefd2c4"
+  "ledger_sha256": "d037a285299ba26447fd707afef70d7a807476bbdef0c3b82a36379794000061"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -46,6 +46,7 @@ seed:
         "PBDL debug log": true
         "PBBD interaction binding": true
         "PBRO read operation": true
+        "PBAC platform actor": true
         "PBEV evidence": true
         "PBBG budget": true
         "PBUP change and versioning": true
@@ -316,17 +317,6 @@ seed:
       "decided": true
       "requires": []
       "answers": []
-    "A-24":
-      "question": "How does the platform identify who reads it?"
-      "type": "one"
-      "class": "semantic"
-      "seeds":
-        - "PPNP"
-      "decided": true
-      "requires": []
-      "answers":
-        "a token only the operator can read": true
-        "the name the caller gives": false
     "A-25":
       "question": "Who may propose a change to construction?"
       "type": "one"
@@ -344,6 +334,7 @@ seed:
       "class": "semantic"
       "seeds":
         - "PPNP"
+        - "PBAC"
       "decided": true
       "requires":
         - "A-9"

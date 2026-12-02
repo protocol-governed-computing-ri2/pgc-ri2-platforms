@@ -1160,5 +1160,38 @@
    }
   ],
   "expect": null
+ },
+ {
+  "name": "a profile gives standing to read to an actor nobody declares",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    readers: [operator]",
+    "new": "    readers: [operator, auditor]"
+   }
+  ],
+  "expect": {
+   "file": "PBAC_OPERATOR.yaml",
+   "requirement": "CA-13"
+  }
+ },
+ {
+  "name": "lookalike: a profile gives standing to a second declared actor",
+  "near": "reader_not_a_declared_actor",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    readers: [operator]",
+    "new": "    readers: [operator, auditor]"
+   },
+   {
+    "do": "write",
+    "file": "platform-behavior/PBAC_AUDITOR.yaml",
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: platform_actor\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  identified_by: declared_name\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   }
+  ],
+  "expect": null
  }
 ]

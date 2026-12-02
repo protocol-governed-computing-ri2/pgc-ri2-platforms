@@ -3,8 +3,19 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "06931362aa45bbe1fe06cbebfe8c89076488d4059f01a9e019272e180aefd2c4"
+  "ledger_sha256": "d037a285299ba26447fd707afef70d7a807476bbdef0c3b82a36379794000061"
   "items":
+    "A-24":
+      "question": "How does the platform identify who reads it?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBAC"
+      "decided": true
+      "requires": []
+      "answers":
+        "a token only the operator can read": true
+        "the name the caller gives": false
     "B-10":
       "question": "Which facts about the environment may affect a result?"
       "type": "many"

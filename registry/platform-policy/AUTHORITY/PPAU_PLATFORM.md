@@ -58,6 +58,7 @@ declaration:
       - debug_log
       - interaction_binding
       - read_operation
+      - platform_actor
       - platform_evidence
       - budget
       - change_and_versioning

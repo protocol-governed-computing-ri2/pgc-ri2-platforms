@@ -654,4 +654,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 232c8b07faae70ac19996ee36d83ec07d48b71859f85f5474121e364297182aa
+  designer_said: >-
+    D46, chosen in session for idea P25: "B: actors only". The platform admits PBAC, the platform actor. Each reader class A-26 names becomes a declared platform actor, and the profile's readers name those actors.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

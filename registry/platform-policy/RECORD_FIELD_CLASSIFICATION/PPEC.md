@@ -42,7 +42,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `results` | What each rule found, and any violations | Every record |
 | `resulting_state` | What the consequence allowed, and that nothing else went ahead | Every record |
 | `captured_inputs` | Each captured input the decision used. Each one lives in its own record (EV-18) | Every record |
-| `principal` | The class of the reader the inspector identified (SM-13) | Read records only |
+| `principal` | The platform actor the inspector identified the reader as, by identity, or `unidentified` (SM-13) | Read records only |
 | `standing_ref` | The profile field that gave the reader standing, as `<identity>#<field>`, or `none` when nothing did | Read records only |
 | `path` | The steps execution took | Execution records only |
 | `announced` | The events a run announced, and the records each carries | Execution records only |
