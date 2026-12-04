@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "d037a285299ba26447fd707afef70d7a807476bbdef0c3b82a36379794000061"
+  "ledger_sha256": "39be88b649c71422ea9f592997c3053fc61e7d6b12b075840a9bd3e61e5e3c20"
   "items":
     "A-24":
       "question": "How does the platform identify who reads it?"
@@ -444,3 +444,26 @@ seed:
       "answers":
         "with the run's changes, in one transaction": true
         "on its own": false
+    "C14-1":
+      "question": "Does the platform hash a value with a secret that only the domain's service holds?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBCS"
+      "decided": true
+      "requires": []
+      "answers":
+        "yes": true
+        "no": false
+    "C14-2":
+      "question": "Where does the platform keep each domain's secret?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBCS"
+      "decided": true
+      "requires":
+        - "C14-1"
+      "answers":
+        "a local secrets file for each domain": true
+        "not applicable": false

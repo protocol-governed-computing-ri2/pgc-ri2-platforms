@@ -699,4 +699,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C14-1
+  cr: 0
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: >-
+    PGSpec-RI1 take-2 D-45, R-1, approved with "accept Q-20 and implement R-1": the platform offers a third door, PBCS_KEYED_HASH, which hashes a value with HMAC-SHA-256 under a secret only the domain's service holds, kept in a local secrets file for each domain, state/platform/secrets/<domain>.secret, outside every snapshot, ledger, request, record and evidence. Only a domain side effect that names the door reaches it; a transform never sees the secret.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C14-2
+  cr: 0
+  answer_digest: ca1cd7af2a2b0ebd6e19a3a30951500617e7610773da1036405934f6875a42cb
+  designer_said: >-
+    PGSpec-RI1 take-2 D-45, R-1, approved with "accept Q-20 and implement R-1": the platform offers a third door, PBCS_KEYED_HASH, which hashes a value with HMAC-SHA-256 under a secret only the domain's service holds, kept in a local secrets file for each domain, state/platform/secrets/<domain>.secret, outside every snapshot, ledger, request, record and evidence. Only a domain side effect that names the door reaches it; a transform never sees the secret.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

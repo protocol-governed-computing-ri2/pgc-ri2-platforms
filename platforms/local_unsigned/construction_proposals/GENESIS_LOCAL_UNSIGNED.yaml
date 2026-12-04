@@ -86,6 +86,7 @@ candidates:
   - {identity: platform::PBAC_OPERATOR, file: ../registry/platform-behavior/PLATFORM_ACTOR/PBAC_OPERATOR.yaml, sha256: a1e27d526baba7e14662d73077c4389e791a8d71e2a384950e1ea48fc6fd228a}
   - {identity: platform::PBBD_LOCAL_UNSIGNED, file: ../registry/platform-behavior/INTERACTION_BINDING/PBBD_LOCAL_UNSIGNED.yaml, sha256: c3b87c4c450f77e3a98f24427c8fa3601ab74261bb1a9b8e9b684dd573fc126c}
   - {identity: platform::PBBG_LOCAL_UNSIGNED, file: ../registry/platform-behavior/BUDGET/PBBG_LOCAL_UNSIGNED.yaml, sha256: 86c3da89b25b577edd82c142fa075708d5496e2876560b6a4e0809afd19507a0}
+  - {identity: platform::PBCS_KEYED_HASH, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_KEYED_HASH.md, sha256: 5f892a2c21633975610c4c72f5918721e905d5c766169a12ee3e04677c509ad9}
   - {identity: platform::PBCS_MUTATE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_MUTATE_EXTERNAL.md, sha256: 9e52ebaa5ebafeda846d3eeb358571d1fc972a1b59d1f41901501333e0cd1850}
   - {identity: platform::PBCS_OBSERVE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_OBSERVE_EXTERNAL.md, sha256: a959547b8b2b7be0ecdf70fccbd6b29c66bb2621382df5fd2c6ec1885c000f99}
   - {identity: platform::PBCS_STORE_RECORDS, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_STORE_RECORDS.md, sha256: ed5755806aeb1a0b2e24b8ace8ec8d826a0a13f6709732af364897fc1282e2c3}
@@ -105,6 +106,7 @@ candidates:
   - {identity: platform::PBSC_LOCAL_UNSIGNED, file: ../registry/platform-behavior/SCHEDULING/PBSC_LOCAL_UNSIGNED.yaml, sha256: 0825f1adea10b86d744420aaf06bb21bfc3a4bd516effc5afdc370ca57c3c9e1}
   - {identity: platform::PBST_LOCAL_UNSIGNED, file: ../registry/platform-behavior/STATE_AND_STORAGE/PBST_LOCAL_UNSIGNED.yaml, sha256: 8404d1ecb6983a88adb291b64d6940e08975c7a1ed44996c906828a0391b9616}
   - {identity: platform::PBUP_LOCAL_UNSIGNED, file: ../registry/platform-behavior/CHANGE_AND_VERSIONING/PBUP_LOCAL_UNSIGNED.yaml, sha256: c2db8e3bb8c361c5ef751e0269d550ca65146ca619598f5d2dd07b4291448e5c}
+  - {identity: platform::PERB_KEYED_HASH, file: ../registry/platform-binding/PLATFORM_EXECUTION_RUNTIME_BINDING/PERB_KEYED_HASH.md, sha256: 01750702c94c8762c2f66dd80e5b8a2fc9c18ae445cd11f06388c5172b64400b}
   - {identity: platform::PERB_MUTATE_EXTERNAL, file: ../registry/platform-binding/PLATFORM_EXECUTION_RUNTIME_BINDING/PERB_MUTATE_EXTERNAL.md, sha256: 10ffc43d527830df16cc9020453bf3e3f4203a91d3ea347be9f680a999219db8}
   - {identity: platform::PERB_OBSERVE_EXTERNAL, file: ../registry/platform-binding/PLATFORM_EXECUTION_RUNTIME_BINDING/PERB_OBSERVE_EXTERNAL.md, sha256: 23901d2c8d627e44e718283da71f5540be8b1305ffec49b77851d94e06fa491c}
   - {identity: platform::PERB_STORE_RECORDS, file: ../registry/platform-binding/PLATFORM_EXECUTION_RUNTIME_BINDING/PERB_STORE_RECORDS.md, sha256: 1b46b921df3e9362aeb703ef3f4e83eb1deb50ba0514255f1b84540d9dfa92d4}

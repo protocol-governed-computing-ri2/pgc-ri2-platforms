@@ -6,5 +6,13 @@
    {"question": "C6-2", "old": "```yaml\nintent, receipt and reconcile\n```", "new": "```yaml\nnot allowed\n```"}
   ],
   "left_out": ["platform::PBCS_MUTATE_EXTERNAL", "platform::PBCS_OBSERVE_EXTERNAL"]
+ },
+ {
+  "name": "a platform with no keyed hashing builds, and its genesis leaves out the keyed-hash door",
+  "answers": [
+   {"question": "C14-1", "old": "options: yes · no\n```yaml\nyes\n```\n\n#### C14-2", "new": "options: yes · no\n```yaml\nno\n```\n\n#### C14-2"},
+   {"question": "C14-2", "old": "```yaml\na local secrets file for each domain\n```", "new": "```yaml\nnot applicable\n```"}
+  ],
+  "left_out": ["platform::PBCS_KEYED_HASH"]
  }
 ]
