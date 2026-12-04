@@ -43,7 +43,7 @@ closure:
     - {identity: platform::PPKC_CHANGE_AND_VERSIONING, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_CHANGE_AND_VERSIONING.md, sha256: 9a8a89e6a2d7b77d0b160b71f32ce28f518b6248cd11e3cfba7790a0cd5dbfe2}
     - {identity: platform::PPKC_DEBUG_LOG, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DEBUG_LOG.md, sha256: 00ced805872cd812137d31674f08766e96c71679e06fe5657a455c2fcbf341ae}
     - {identity: platform::PPKC_DOMAIN_AUTHORITY, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_AUTHORITY.md, sha256: a1a4aa671a0473d4df24231fa64bbc5d3d49b23a2fa8595789aa522b541aa3e0}
-    - {identity: platform::PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT.md, sha256: e4f7f65d5a24207dcf119c7caef0e2cfcc360508e0205e5001cef1ba452997d3}
+    - {identity: platform::PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT.md, sha256: e5633e7bb13133306380fd489f77afb8c5906428eb83c5763a7ee217dcb6c6b9}
     - {identity: platform::PPKC_DOMAIN_CAPABILITY_TRANSFORM, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CAPABILITY_TRANSFORM.md, sha256: 54622a03f28c189b8a2f7fd19a6f156ba2f991e65178ee08a72fc8aca3a0a41f}
     - {identity: platform::PPKC_DOMAIN_CONSTITUTION, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_CONSTITUTION.md, sha256: 9939aea2ad28532607fbaa64bd9741f5359f4d164c2db9700f1f75f8da9a7450}
     - {identity: platform::PPKC_DOMAIN_EVENT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_EVENT.md, sha256: d9d0a45286ef65707d50e37abe43b0555a825f5620f8f512cfb8c337d8b7f0a6}

@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 | `realizes` | Yes | The capability contract it realizes (C-3). An operational artifact names the contract, never the reverse |
 | `inputs` | Yes | Each input (C-1, C-3) |
 | `outcomes` | Yes | Its closed set of outcomes (C-3) |
-| `effect` | Yes | The store it reads or writes (C-1), or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it imports declares (C-3, C-6) |
+| `effect` | Yes | The store it reads or writes (C-1); or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it imports declares (C-3, C-6); or `reads: domain_secret`, for a computation that hashes values with the domain's secret through the platform's keyed-hash door (C-2) |
 | `determinism` | Yes | `deterministic`, or what it captures: `clock`, `random`, or `outside` for what an outside system answers |
 | `idempotent` | Yes | Whether a repeated call changes nothing more (C-3) |
 | `imports` | Yes | The host imports its contract names. May be empty |
@@ -43,6 +43,11 @@ question that answers each field is in brackets.
 ## Rules within the declaration
 
 **A copied side effect inherits no authority.** It names no component: the domain execution runtime binding (`DERB`) does.
+
+**A side effect that reads the domain's secret imports exactly `keyed_hash`, and is deterministic.**
+It works out values with the domain's secret, which only the platform's keyed-hash door holds, so a
+replay with the same secret gives the same values. A side effect that imports `keyed_hash` declares
+that it reads the domain's secret.
 
 **N1: a side effect carries the name of the contract it realizes.** `DBCS_<NAME>` realizes `DBCC_<NAME>`. Construction refuses a name that does not mirror its reference.
 
@@ -107,6 +112,9 @@ declaration:
             mode: {required: false, holds: one_of, values: [append_only, replace]}
             asks: {required: false, holds: word}
             removed_by: {required: false, holds: text}
+        - holds: mapping
+          fields:
+            reads: {required: true, holds: one_of, values: [domain_secret]}
     determinism:
       required: true
       holds: either
@@ -139,6 +147,18 @@ declaration:
       check: 'artifacts("platform_capability_side_effect").exists(d, d.declaration.serves in as_list(get(x, "declaration.imports")) && as_list(get(d, "declaration.asks")).exists(a, a.ask == it))'
       at: declaration.effect.asks
       says: '"asks " + it + ", which no door the side effect imports answers"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'get(x, "declaration.effect.reads") != null'
+      check: 'size(as_list(get(x, "declaration.imports"))) == 1 && "keyed_hash" in as_list(get(x, "declaration.imports")) && get(x, "declaration.determinism") == "deterministic"'
+      at: declaration.effect.reads
+      says: '"reads the domain secret, so it imports exactly keyed_hash and is deterministic"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: '"keyed_hash" in as_list(get(x, "declaration.imports"))'
+      check: 'get(x, "declaration.effect.reads") == "domain_secret"'
+      at: declaration.imports
+      says: '"imports keyed_hash, so its effect reads domain_secret"'
     - condition: declaration_value_misfits_contract
       over: block
       when: 'has(x.declaration.realizes)'
