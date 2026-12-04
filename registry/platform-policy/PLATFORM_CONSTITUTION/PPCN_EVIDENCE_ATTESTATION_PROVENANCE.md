@@ -54,6 +54,7 @@ may never do the reverse.
 | `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the module it ran, the platform effect module a side effect ran through, and the fuel it used. A step the run stopped at says why (EV-1, EV-19) |
 | `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
+| `previous` | Observational | Execution only: the digest of the domain's execution record before it, left out of the domain's first. The records form a chain, so a removed one shows (D52) |
 
 ## How each requirement is enforced
 
@@ -120,6 +121,7 @@ declaration:
             node: {required: true, holds: word}
             environment_readings: {required: false, holds: list, of: word}
             recorder: {required: true, holds: word}
+            previous: {required: false, holds: word}
   standard_revision: "06749db"
   enforcement:
     - {requirement: EV-1, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}

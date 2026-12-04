@@ -28,6 +28,7 @@ declaration:
       holds: either
       options:
         - {holds: fixed, value: assigned}
+        - {holds: fixed, value: keyed_address}
         - {holds: list, of: word, min_items: 1}
     same_when: {required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
     fields:
@@ -42,6 +43,7 @@ declaration:
         required: {required: true, holds: yes_no}
         unique_within: {required: false, holds: one_of, values: [service, owner]}
         refuses_with: {required: false, holds: text}
+        numbered_within: {required: false, holds: list, of: word, min_items: 1}
     object_owner: {required: false, holds: word}
     lifecycle:
       required: true
@@ -81,11 +83,17 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      when: 'x.declaration.identified_by != "assigned"'
+      when: 'x.declaration.identified_by != "assigned" && x.declaration.identified_by != "keyed_address"'
       each: 'as_list(x.declaration.identified_by)'
       check: 'x.declaration.fields.exists(f, f.name == it && f.role == "identity")'
       at: declaration.identified_by
       says: '"S1: identified_by names " + it + ", which is not a field with the role identity"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.numbered_within))'
+      check: 'it.type == "whole_number" && it.numbered_within.all(n, n != it.name && x.declaration.fields.exists(f, f.name == n))'
+      at: declaration.fields
+      says: '"S7: " + it.name + " is numbered within " + join(it.numbered_within, ", ") + "; a numbered field is a whole number, within other fields of its type"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.lifecycle.initial + x.declaration.lifecycle.final'
