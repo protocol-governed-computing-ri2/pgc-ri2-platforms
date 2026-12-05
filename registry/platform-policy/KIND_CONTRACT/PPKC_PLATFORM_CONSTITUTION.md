@@ -51,7 +51,7 @@ neither a condition nor a gap (EN-1). A gap is a finding, never a weaker form of
 ## The decision table
 
 **`enforcement` holds one row for each requirement of the restated part.** A person writes each
-row. `tools/checker/check_rows.py` checks the rows against the standard at `standard_revision`, and
+row. `tools/lanes/check_rows.py` checks the rows against the standard at `standard_revision`, and
 writes a reading view that joins each row with the standard's text. A refusal names a row by its
 constitution and requirement: `platform::PPCN_KIND_VOCABULARY#KV-8`.
 

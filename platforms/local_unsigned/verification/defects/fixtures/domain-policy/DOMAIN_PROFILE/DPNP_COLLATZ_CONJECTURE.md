@@ -2,7 +2,7 @@
 
 identity: `collatz_conjecture::DPNP_COLLATZ_CONJECTURE`
 
-This profile says what the domain `collatz_conjecture` is, what it owns, and whose concern it is. `tools/generator/generate_policy.py` wrote it from the domain's ledger. Nobody edits this file.
+This profile says what the domain `collatz_conjecture` is, what it owns, and whose concern it is. `tools/lanes/ledger_to_policy.py` wrote it from the domain's ledger. Nobody edits this file.
 
 | | |
 |---|---|
