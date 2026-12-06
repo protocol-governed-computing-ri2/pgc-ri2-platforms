@@ -8,14 +8,8 @@ leaves evidence. Every activity on the platform has this shape: `determine(S, π
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Semantic Model (`1b`) |
 | **Obligations** | SM-1 to SM-13, with SM-5a, SM-7a and SM-7b, every requirement of `1b` with SM-13 from the `v2` draft |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -40,16 +34,6 @@ one list for platform proposals and one for domain proposals.
 
 Most of these rules already have a row in another constitution. The table names where each
 one lives.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `1b`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_SEMANTIC_MODEL#SM-1`. Read each requirement
-in part `1b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

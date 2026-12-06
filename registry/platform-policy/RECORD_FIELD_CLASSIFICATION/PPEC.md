@@ -13,10 +13,6 @@ floor calls determinative as determinative.
 
 | | |
 |---|---|
-| **Kind** | `record_field_classification`, code `PPEC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Requirement** | EV-5, EV-6, EV-7, EV-18 |
 | **Checklist answer** | A-19: the determination contract's default classification |
 

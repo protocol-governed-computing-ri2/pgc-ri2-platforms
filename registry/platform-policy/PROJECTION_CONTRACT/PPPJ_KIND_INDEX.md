@@ -5,23 +5,12 @@ identity: `platform::PPPJ_KIND_INDEX`
 The kind index lists, for each kind, its lane or its binding part, its contract and the identities
 of its admitted artifacts. Each row leaves the other of `lane` and `part` empty. Classification and inspection read it.
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `kind_index` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | Finding every artifact of a kind, and the contract that judges it |
 | **Source** | The envelope of each admitted artifact, and the kind vocabulary |
-| **Carries** | `kind`, `code`, `lane`, `part`, `contract`, `identities` |
-| **Leaves out** | `declaration`, `prose` |
 
 ## How it is derived
 

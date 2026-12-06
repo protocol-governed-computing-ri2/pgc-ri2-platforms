@@ -8,14 +8,8 @@ what its members may refer to, and whether they can govern. Only normative eleme
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governance Semantic Ontology (`2b`) |
 | **Obligations** | GO-1 to GO-12, every requirement of `2b` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -31,16 +25,6 @@ provenance values it permits, and each category's contract.
 category.
 
 **Adding a kind names a category.** It never changes the categories themselves.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `2b`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNANCE_ONTOLOGY#GO-1`. Read each requirement
-in part `2b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

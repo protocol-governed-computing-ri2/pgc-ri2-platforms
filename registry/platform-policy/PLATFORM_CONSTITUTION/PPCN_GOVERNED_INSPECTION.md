@@ -8,14 +8,8 @@ answers from the sealed system, changes nothing, runs nothing, and refuses what 
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governed Inspection (`5b`) |
 | **Obligations** | IN-1 to IN-16, every requirement of `5b` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ contains, what governs what, what it determined and what it is.
 **Every read proceeds by a determination.** Reaching a read operation is not permission.
 
 **Inspection is its own boundary**, apart from the interaction boundary.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `5b`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNED_INSPECTION#IN-1`. Read each requirement
-in part `5b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

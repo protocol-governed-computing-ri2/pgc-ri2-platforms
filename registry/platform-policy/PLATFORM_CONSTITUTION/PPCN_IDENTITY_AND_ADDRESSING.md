@@ -8,14 +8,8 @@ moving the thing would turn it into something else.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Identity and Addressing (`4c`) |
 | **Obligations** | ID-1 to ID-16, every requirement of `4c` with ID-16 from the `v2` draft |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -36,16 +30,6 @@ identity up. It never searches, never takes the closest match, and never falls b
 Every other rule depends on identity. A rule about `DBWF_CREATE_WALLET` means nothing if the
 platform can mistake which artifact that is. Evidence that names an identity proves nothing if two
 things can carry it. So construction checks identity first, before any other rule.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4c`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. Read each requirement
-in part `4c` of the standard, at the revision this constitution names.
 
 ## Machine block
 

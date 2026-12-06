@@ -87,8 +87,8 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 - **the shared registry,** `registry/`: the policy artifacts every platform shares. They are the
   kind contracts, projection contracts, constitutions, authorities, kind vocabulary, record field
   classification and admissibility table. A platform's answers select them, and
-  nothing generates them. A kind contract's author writes only what its block cannot say, and its
-  reading view adds the parts every contract shares (D59). `check_lane_map.py` proves the lane map
+  nothing generates them. Their authors write only what each block cannot say, and each reading
+  view adds the parts its kind shares (D59). `check_lane_map.py` proves the lane map
   writes only what these contracts admit (D58);
 - **its components:** the Rust source of its own capabilities, such as the effect module every
   domain side effect reaches the world through;
@@ -187,7 +187,7 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/doc/DESIGN.md`: the platform policy lane (Part VI)
+- `pgc-ri2-transformation/reference/DESIGN.md`: the platform policy lane (Part VI)
   and the lane families (Part IV).
-- `pgc-ri2-transformation/doc/CONSTITUTION_ROWS.md`: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/doc/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.
+- `pgc-ri2-transformation/reference/DESIGN.md` §19a: how a constitution row decides a requirement.
+- `pgc-ri2-transformation/reference/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.

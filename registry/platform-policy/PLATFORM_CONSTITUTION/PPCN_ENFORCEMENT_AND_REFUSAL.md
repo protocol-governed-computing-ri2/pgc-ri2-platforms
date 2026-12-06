@@ -9,14 +9,8 @@ step has its own rule.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Enforcement & Refusal (`2f`) |
 | **Obligations** | EN-1 to EN-14, every requirement of `2f` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -39,16 +33,6 @@ reproducible". No proposal can violate those, so no determination can refuse one
 row covers them, and conformance proves it by structure, comparison or re-derivation
 (`7a` §7). Such a property names its gap `by_construction`, and the test that proves it. A property
 with the gap `pending` covers nothing yet: it marks a check a later activity or slice must build.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `2f`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-1`. Read each requirement
-in part `2f` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

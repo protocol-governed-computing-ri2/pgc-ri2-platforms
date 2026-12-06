@@ -9,14 +9,8 @@ On the platform side, `PBCT` declares a transform and `PBCS` a side effect.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Capability (`3d`) |
 | **Obligations** | CP-1 to CP-13, every requirement of `3d` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ says.** Any realization of a contract gives the same consequences.
 contract's whole outcome set.
 
 **A capability grants no authority**, and being reachable is not permission.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `3d`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_CAPABILITY#CP-1`. Read each requirement
-in part `3d` of the standard, at the revision this constitution names.
 
 ## Machine block
 

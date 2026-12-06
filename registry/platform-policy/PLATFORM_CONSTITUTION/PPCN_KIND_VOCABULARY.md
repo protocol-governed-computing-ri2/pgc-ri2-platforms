@@ -8,13 +8,8 @@ else admits a kind.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Kind Vocabulary (`2d`) |
 | **Obligations** | KV-1 to KV-10, every requirement of `2d` |
-| **Standard revision** | `06749db` |
 | **Applies to** | Artifacts in all four lanes and both binding parts |
 
 ## What it holds

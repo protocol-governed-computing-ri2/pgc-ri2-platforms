@@ -9,14 +9,8 @@ mechanics only, and decides nothing about what a request means.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governed Interaction Boundary (`5a`) |
 | **Obligations** | IB-1 to IB-16, every requirement of `5a` with IB-16 from the `v2` draft |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -36,16 +30,6 @@ response belongs to the adapter alone.
 **Domain meaning enters only through governed execution artifacts.** A request with no ingress
 contract is refused. Evidence leaving the boundary is declared. No system builds itself through
 its own boundary.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `5a`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNED_INTERACTION_BOUNDARY#IB-1`. Read each requirement in part `5a`
-of the standard, at the revision this constitution names.
 
 ## Machine block
 

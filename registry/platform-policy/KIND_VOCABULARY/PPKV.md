@@ -8,12 +8,7 @@ contract for each kind.
 
 | | |
 |---|---|
-| **Kind** | `kind_vocabulary`, code `PPKV` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Kind Vocabulary (`2d`) |
-| **Seeded from** | Checklist item A-2 |
 
 ## What it holds
 

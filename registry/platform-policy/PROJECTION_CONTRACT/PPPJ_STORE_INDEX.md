@@ -5,23 +5,12 @@ identity: `platform::PPPJ_STORE_INDEX`
 The store index lists every leaf of the snapshot by digest, with its size. Acceptance reads it to
 fetch each leaf's bytes and recompute the digest, so it trusts no recorded value.
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `store_index` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | Recomputing every digest from the bytes at acceptance |
 | **Source** | Every leaf of the snapshot: each artifact's canonical form, each component and each other projection |
-| **Carries** | `digest`, `size`, `leaf_type` |
-| **Leaves out** | `identity`, `prose` |
 
 ## How it is derived
 

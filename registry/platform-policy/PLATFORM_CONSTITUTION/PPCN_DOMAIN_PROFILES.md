@@ -9,14 +9,8 @@ transformation.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Domain Profiles (`6c`) |
 | **Obligations** | DP-1 to DP-11, every requirement of `6c` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in the domain policy and domain behavior lanes |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ the domain changes only through governed transformation against a baseline.
 needs the governance of the store it writes, never mere reach.
 
 **A domain has no private vocabulary, and never claims genesis.**
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `6c`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_DOMAIN_PROFILES#DP-1`. Read each requirement in part `6c`
-of the standard, at the revision this constitution names.
 
 ## Machine block
 

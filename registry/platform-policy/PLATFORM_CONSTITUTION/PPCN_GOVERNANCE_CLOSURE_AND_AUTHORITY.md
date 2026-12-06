@@ -8,14 +8,8 @@ its kind. Construction settles the whole closure before it judges anything.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governance Closure & Authority (`2e`) |
 | **Obligations** | CA-1 to CA-13, every requirement of `2e` with CA-13 from the `v2` draft |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -32,16 +26,6 @@ or lane.
 
 **A closure is complete before anything is judged.** When it cannot be established, construction
 refuses, and says so differently from a rule refusal.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `2e`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-1`. Read each requirement
-in part `2e` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

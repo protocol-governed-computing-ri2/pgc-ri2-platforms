@@ -8,14 +8,8 @@ declarations give no answer. It decides nothing of its own.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Execution Model (`3a`) |
 | **Obligations** | EX-1 to EX-21, every requirement of `3a` with EX-19 to EX-21 from the `v2` draft |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ default on its own.
 starts a run, and how a request arrived changes nothing.
 
 **Every run leaves evidence of its path**, so a stranger can check it against the snapshot.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `3a`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_EXECUTION_MODEL#EX-1`. Read each requirement
-in part `3a` of the standard, at the revision this constitution names.
 
 ## Machine block
 

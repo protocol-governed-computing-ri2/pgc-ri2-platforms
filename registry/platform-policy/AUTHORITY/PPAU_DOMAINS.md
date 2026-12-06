@@ -9,8 +9,6 @@ domain rules each have one authority.
 
 | | |
 |---|---|
-| **Kind** | `authority`, code `PPAU` |
-| **Lane** | Platform policy |
 | **Authority** | The owner, `platform::PPAU_OWNER`, which constitutes it |
 | **Proposed by** | The platform architect |
 | **Accepted by** | The domain-side party: the owner, until a domain exists |

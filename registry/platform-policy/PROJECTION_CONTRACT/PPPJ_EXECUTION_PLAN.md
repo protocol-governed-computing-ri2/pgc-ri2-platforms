@@ -6,23 +6,12 @@ The execution plan is everything execution needs to run a request, written in th
 addresses of the addresses projection. Execution plans, generates and extends no structure
 (`3a` §3.1). It reads this plan and dispatches by address (EX-2, D6, D21).
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `execution_plan` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | Running a request: which workflow serves an operation, and each step's inputs, handler and routing |
 | **Source** | The admitted ingresses, egresses, intents, workflows, contracts, components, runtime bindings, domain constitutions and platform side effects |
-| **Carries** | `debug_log`, `operations`, `workflows` |
-| **Leaves out** | `prose`, `provenance` |
 
 ## How it is derived
 

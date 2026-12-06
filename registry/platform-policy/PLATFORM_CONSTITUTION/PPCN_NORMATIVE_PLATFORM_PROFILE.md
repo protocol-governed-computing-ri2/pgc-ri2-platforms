@@ -8,14 +8,8 @@ the system that claims it. It narrows the family and never widens it.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Normative Platform Profile (`6a`) |
 | **Obligations** | NP-1 to NP-12, every requirement of `6a` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -27,16 +21,6 @@ the system that claims it. It narrows the family and never widens it.
 
 **A profile is written outside the system that claims it.** A change to its obligations arrives in
 a new snapshot, and a derived profile names its base.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `6a`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-1`. Read each requirement
-in part `6a` of the standard, at the revision this constitution names.
 
 ## Machine block
 
