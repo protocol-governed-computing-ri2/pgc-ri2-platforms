@@ -8,21 +8,7 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `domain_capability_transform`, code `DBCT`, lane domain behavior |
 | **Restates** | Capability Standard (`3d`) |
-
-## Identity
-
-**Each artifact's identity takes the form `<domain>::DBCT_<NAME>`.** `<domain>` is the domain's own
-namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
-
-## Governance
-
-**Each artifact names what governs it:** the domain profile that judges it. It may never write `governed_by: genesis`.
 
 ## The declaration
 
@@ -45,20 +31,6 @@ question that answers each field is in brackets.
 **A transform reads only its inputs and returns only its outputs.** It names no component: the domain execution runtime binding (`DERB`) does.
 
 **N1: a transform carries the name of the contract it realizes.** `DBCT_<NAME>` realizes `DBCC_<NAME>`. Construction refuses a name that does not mirror its reference.
-
-## References
-
-**`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

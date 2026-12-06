@@ -8,21 +8,7 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `domain_authority`, code `DPAU`, lane domain policy |
 | **Restates** | Domain Profiles (`6c`) §4 and Governance Closure and Authority (`2e`) |
-
-## Identity
-
-**Each artifact's identity takes the form `<domain>::DPAU_<NAME>`.** `<domain>` is the domain's own
-namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
-
-## Governance
-
-**Each artifact names what governs it:** the authority that constituted it. It may never write `governed_by: genesis`.
 
 ## The declaration
 
@@ -34,20 +20,6 @@ question that answers each field is in brackets.
 | `who` | Yes | Who holds the authority |
 | `constituted_by` | Yes | The authority that constituted it |
 | `jurisdiction` | Yes | The subjects and decisions it holds |
-
-## References
-
-**Every reference resolves to an admitted artifact of the kind its field names.**
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

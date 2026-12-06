@@ -9,10 +9,6 @@ against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Contract for** | `platform_actor`, code `PBAC`, lane platform behavior |
 | **Restates** | Governed Inspection (`5b`) §11 and Platform Profiles (`6a`) §7, who may read |
 
@@ -20,11 +16,6 @@ against this contract, and refuses anything the contract does not allow.
 
 **Each artifact's identity takes the form `platform::PBAC_<NAME>`.** `<NAME>` is the actor's name in
 capitals, such as `OPERATOR`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -58,16 +49,6 @@ that no platform actor declares.
 **`provenance` is a trace field.** Construction records it without resolving it. The actor refers
 to nothing else. A participatory artifact never refers to a contract, and the profile names an actor
 by its word, never by reference.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

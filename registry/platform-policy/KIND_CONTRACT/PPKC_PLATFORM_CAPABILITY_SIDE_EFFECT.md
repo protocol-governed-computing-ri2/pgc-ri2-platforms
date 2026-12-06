@@ -9,22 +9,12 @@ runtime binding (`PERB`) names the module that realizes it. A side effect is eff
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_capability_side_effect`, code `PBCS` |
 | **Restates** | Capability (`3d`) |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBCS_<NAME>`.** `<NAME>` names the capability,
 such as `WRITE_EVIDENCE`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -56,16 +46,6 @@ changes.
 **`touches` and `calls` are the reference fields.** Each must resolve exactly, to an admitted
 artifact of a kind its definition names. `provenance` is a trace field. Construction records it
 without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

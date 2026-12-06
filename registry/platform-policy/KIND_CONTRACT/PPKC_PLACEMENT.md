@@ -10,22 +10,12 @@ contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `placement`, code `PBPL` |
 | **Restates** | Execution Environment Profiles §3, placement (`6b`) |
 
 ## Identity
 
 **Each placement's identity takes the form `platform::PBPL_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**A placement always names what governs it:** the platform profile and the environment profile that
-judge it. It may never write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -45,21 +35,6 @@ that answers each field is in brackets.
 **The environment profile allows every role.** The row
 `platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-6` refuses a placement that uses a role its governing
 environment profile leaves out of `allows_roles`.
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profiles that
-judge it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A placement has no projection of its own. It appears in the snapshot's kind index and identity
-index.
 
 ## Machine block
 

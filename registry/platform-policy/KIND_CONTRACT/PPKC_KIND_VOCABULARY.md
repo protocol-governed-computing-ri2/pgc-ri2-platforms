@@ -8,11 +8,6 @@ refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `kind_vocabulary`, code `PPKV` |
 | **Restates** | Kind Vocabulary (`2d`) |
 
 ## Identity

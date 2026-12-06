@@ -8,21 +8,7 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `domain_constitution`, code `DPCN`, lane domain policy |
 | **Restates** | Domain Profiles (`6c`) §5, its governance |
-
-## Identity
-
-**Each artifact's identity takes the form `<domain>::DPCN_<NAME>`.** `<domain>` is the domain's own
-namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
-
-## Governance
-
-**Each artifact names what governs it:** the domain profile that judges it. It may never write `governed_by: genesis`.
 
 ## The declaration
 
@@ -40,20 +26,6 @@ question that answers each field is in brackets.
 ## Rules within the declaration
 
 **The machine generates the whole constitution from the ledger.** Nobody writes one by hand.
-
-## References
-
-**Every reference resolves to an admitted artifact of the kind its field names.**
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

@@ -8,22 +8,12 @@ checks every such artifact against this contract, and refuses anything the contr
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `debug_log`, code `PBDL` |
 | **Restates** | Evidence, Attestation and Provenance §2, which keeps what merely occurred apart from evidence |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBDL_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -45,21 +35,6 @@ When the platform keeps a log, `kept` holds:
 | `time` | How each line shows its time: `utc_iso8601_milliseconds` (C12-3) |
 | `readers` | Who may read it: `operator_only`, or `platform_readers`, the callers the profile admits (C12-4) |
 | `evidence` | Always `never`. The log's times differ on every run, so it stays outside snapshots, determination records and run cases |
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profile that
-judges it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

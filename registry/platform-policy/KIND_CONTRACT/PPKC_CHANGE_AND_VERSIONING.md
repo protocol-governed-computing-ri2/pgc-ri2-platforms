@@ -8,22 +8,12 @@ checks every such artifact against this contract, and refuses anything the contr
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `change_and_versioning`, code `PBUP` |
 | **Restates** | Snapshot §7, acceptance (`3b`) |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBUP_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -35,21 +25,6 @@ that answers each field is in brackets.
 | `switch` | Yes | How the platform moves to a new snapshot (C11-1) |
 | `schema_change` | Yes | What happens to stored state when a store's schema changes (C11-2) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profiles that
-judge it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

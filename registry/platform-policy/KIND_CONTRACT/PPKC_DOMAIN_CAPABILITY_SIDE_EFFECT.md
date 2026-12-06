@@ -8,21 +8,7 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `domain_capability_side_effect`, code `DBCS`, lane domain behavior |
 | **Restates** | Capability Standard (`3d`) and Domain Profiles (`6c`) §6 |
-
-## Identity
-
-**Each artifact's identity takes the form `<domain>::DBCS_<NAME>`.** `<domain>` is the domain's own
-namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
-
-## Governance
-
-**Each artifact names what governs it:** the domain profile that judges it. It may never write `governed_by: genesis`.
 
 ## The declaration
 
@@ -50,20 +36,6 @@ replay with the same secret gives the same values. A side effect that imports `k
 that it reads the domain's secret.
 
 **N1: a side effect carries the name of the contract it realizes.** `DBCS_<NAME>` realizes `DBCC_<NAME>`. Construction refuses a name that does not mirror its reference.
-
-## References
-
-**`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

@@ -9,11 +9,6 @@ the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_constitution`, code `PPCN` |
 | **Restates** | Machine Block §9 (`2c`) |
 
 ## Identity
@@ -91,11 +86,6 @@ no other artifact cites it, and no second perspective can disagree with it.
 **A change to any declaration field changes the constitution's meaning.** The constitution keeps its
 identity, and the change arrives in a new snapshot. Construction checks again every artifact the
 constitution's rules apply to. Rewording the prose changes no meaning.
-
-## Projection
-
-A constitution has no projection of its own. It appears in the snapshot's kind index and identity
-index like every artifact.
 
 ## Machine block
 

@@ -9,11 +9,6 @@ contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_profile`, code `PPNP` |
 | **Restates** | Normative Platform Profile (`6a`) |
 
 ## Identity
@@ -103,10 +98,6 @@ records it without resolving it.
 **A change to any declaration field changes the profile's meaning**, and it needs the joint
 acceptance of rule 6 of the spine. The profile keeps its identity, and the change arrives in a new
 snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A profile has no projection of its own. It appears in the snapshot's kind index and identity index.
 
 ## Machine block
 

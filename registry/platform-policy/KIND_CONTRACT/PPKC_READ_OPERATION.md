@@ -8,22 +8,12 @@ names. The platform profile's read surface decides who may ask.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `read_operation`, code `PBRO` |
 | **Restates** | Governed Inspection §4 and §5 (`5b`) |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBRO_<NAME>`.** `<NAME>` names the question,
 such as `ARTIFACT_BY_IDENTITY`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -44,16 +34,6 @@ that answers a field, where one does, is in brackets.
 
 **`reads` is the reference field.** Each entry must resolve exactly, to an admitted projection
 contract. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

@@ -10,10 +10,6 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Contract for** | `platform_execution_runtime_binding`, code `PERB`, the platform binding part |
 | **Restates** | Capability (`3d`) |
 
@@ -21,11 +17,6 @@ artifact against this contract, and refuses anything the contract does not allow
 
 **Each artifact's identity takes the form `platform::PERB_<NAME>`.** `<NAME>` is the name of the
 capability it binds, such as `STORE_RECORDS`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -46,16 +37,6 @@ The declaration holds exactly these fields. Construction refuses any other field
 **`capability` is the reference field.** It must resolve exactly, to an admitted platform
 transform or side effect. `provenance` is a trace field. Construction records it without resolving
 it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

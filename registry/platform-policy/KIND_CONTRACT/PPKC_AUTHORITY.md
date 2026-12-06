@@ -10,11 +10,6 @@ against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `authority`, code `PPAU` |
 | **Restates** | Governance Closure & Authority §3 (`2e`) |
 
 ## Identity
@@ -58,16 +53,6 @@ cannot show:
 
 **`constituted_by`, when it names an authority, and both lists in `relations`, are the reference
 fields.** Each must resolve exactly, to an admitted `authority`.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-An authority has no projection of its own. It appears in the snapshot's kind index and identity
-index.
 
 ## Machine block
 
