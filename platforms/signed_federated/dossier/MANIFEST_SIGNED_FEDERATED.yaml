@@ -1,0 +1,6 @@
+system: signed_federated
+decisions: PLATFORM_DECISIONS_SIGNED_FEDERATED.md
+also: []
+changes:
+  - cr: 0
+    ledger: CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED.md
