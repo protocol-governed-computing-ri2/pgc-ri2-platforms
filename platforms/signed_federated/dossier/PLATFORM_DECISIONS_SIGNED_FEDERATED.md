@@ -726,4 +726,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 6e7bdf8373cabf6da2a80943c29fa0fe5b751105f4c2a5935e7d428efc7cde29
+  designer_said: >-
+    Slice 1, agreed D1 to D5 and "go ahead with steps 1 to 3 as one batch": the platform admits DPSD, the subdomain. A subdomain owns a domain's record types; each object type, link type and workflow names its one subdomain (paper 03_spec_subdomain_and_state_atom.md, laws M1 to M6). The designer renamed module to subdomain: "rename to subdomain with DPSD, keep M1 to M6".
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

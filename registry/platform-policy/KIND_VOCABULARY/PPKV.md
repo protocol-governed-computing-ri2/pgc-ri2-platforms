@@ -71,6 +71,7 @@ names the artifacts that govern it.
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and whether it claims authority | Yes |
 | `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule of its ledger | Yes |
 | `domain_authority` | `DPAU` | Domain policy | Normative | A domain's own authority, when it claims one | Yes |
+| `subdomain` | `DPSD` | Domain policy | Definitional | A bounded part of a domain that owns record types | Yes |
 | `object_type` | `DPOT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle | Yes |
 | `link_type` | `DPLT` | Domain policy | Definitional | How records of two object types link, and what happens when one goes | Yes |
 | `domain_execution_runtime_binding` | `DERB` | Domain binding | Operational | Which module realizes a domain capability, and the place on this platform that serves it | Yes |
@@ -156,6 +157,7 @@ declaration:
     - {kind: domain_profile, code: DPNP, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: domain_constitution, code: DPCN, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: domain_authority, code: DPAU, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
+    - {kind: subdomain, code: DPSD, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: object_type, code: DPOT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: link_type, code: DPLT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: domain_execution_runtime_binding, code: DERB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
@@ -202,6 +204,7 @@ declaration:
     - {kind: domain_profile, contract: platform::PPKC_DOMAIN_PROFILE}
     - {kind: domain_constitution, contract: platform::PPKC_DOMAIN_CONSTITUTION}
     - {kind: domain_authority, contract: platform::PPKC_DOMAIN_AUTHORITY}
+    - {kind: subdomain, contract: platform::PPKC_SUBDOMAIN}
     - {kind: object_type, contract: platform::PPKC_OBJECT_TYPE}
     - {kind: link_type, contract: platform::PPKC_LINK_TYPE}
     - {kind: domain_execution_runtime_binding, contract: platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING}

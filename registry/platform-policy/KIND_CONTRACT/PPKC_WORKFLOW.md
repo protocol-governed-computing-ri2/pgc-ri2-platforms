@@ -17,10 +17,12 @@ question that answers each field is in brackets.
 
 | Field | Required | What it holds |
 |---|---|---|
+| `subdomain` | Yes | The subdomain the workflow belongs to (O-1) |
 | `intent` | Yes | What the operation is and what it takes and changes, in the fields below (O-1) |
 | `intent.operation` | Yes | The operation's name, as a word (O-1) |
 | `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty (O-1) |
 | `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `intent.reads` | No | Each object type or link type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
 | `egress` | Yes | The transport egress that carries the workflow's outcomes to the caller (O-1, B-6) |
@@ -46,6 +48,20 @@ question that answers each field is in brackets.
   A link says whether the operation adds or ends it.
 - **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
 
+**The subdomain bounds what a workflow takes and changes.**
+
+- **M1: a workflow names one subdomain of its own domain.**
+- **M2: a workflow changes only its own subdomain's record types.** Each record type its intent
+  affects belongs to its subdomain, so each run commits inside one subdomain.
+- **M4: a workflow owns only its own subdomain's transitions.** Each transition its operation takes
+  sits on a record type of its subdomain.
+- **M5: a workflow declares every record type it reads.** Each read names a record type of its own
+  domain. A read into another subdomain is a dependency, and the inspector lists it. The runtime
+  refuses a read the workflow does not declare.
+
+**A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
+through, so each contract serves one atom.
+
 **N1: a workflow's name runs through its operation.** A workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>` and its egress `DBTE_<NAME>`, and the check contract it steps through first is `DBCC_CHECK_<NAME>`. A reader finds every artifact of an operation from the workflow's name, and construction refuses a name that does not mirror its reference.
 
 ## Machine block
@@ -68,12 +84,14 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
+    subdomain: {required: true, holds: reference, to_kind: subdomain}
     intent:
       required: true
       holds: mapping
       fields:
         operation: {required: true, holds: word}
         inputs: {required: true, holds: field_definitions}
+        reads: {required: false, holds: list, min_items: 1, of: reference, to_kind: [object_type, link_type]}
         affects:
           required: false
           holds: list
@@ -146,6 +164,36 @@ declaration:
   closed: true
   trace_fields: [provenance]
   conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'get(x, "declaration.subdomain") in admitted'
+      check: 'admitted[x.declaration.subdomain].envelope.governance.governed_by == x.envelope.governance.governed_by'
+      at: declaration.subdomain
+      says: '"M1: " + x.envelope.identity + " names the subdomain " + x.declaration.subdomain + ", which is not of its own domain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).map(a, a.target).filter(t, t in admitted)'
+      check: 'get(admitted[it], "declaration.subdomain") == get(x, "declaration.subdomain")'
+      at: declaration.intent.affects
+      says: '"M2: " + x.envelope.identity + " changes " + it + ", which belongs to another subdomain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'artifacts("object_type").filter(o, o.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && o.declaration.lifecycle.transitions.exists(t, t.by == get(x, "declaration.intent.operation")))'
+      check: 'get(it, "declaration.subdomain") == get(x, "declaration.subdomain")'
+      at: declaration.subdomain
+      says: '"M4: " + it.envelope.identity + " gives a transition to " + x.declaration.intent.operation + ", and " + x.envelope.identity + " sits in another subdomain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.reads")).filter(r, r in admitted)'
+      check: 'admitted[it].envelope.governance.governed_by == x.envelope.governance.governed_by'
+      at: declaration.intent.reads
+      says: '"M5: " + x.envelope.identity + " reads " + it + ", which is not of its own domain; across domains a subdomain reads only its own projections"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.steps") == null ? [] : distinct(x.declaration.steps.map(s, s.contract))'
+      check: '!(artifacts("workflow") + proposed.filter(c, get(c, "envelope.kind") == "workflow")).exists(w, get(w, "envelope.identity") != x.envelope.identity && as_list(get(w, "declaration.steps")).exists(s, get(s, "contract") == it))'
+      at: declaration.steps
+      says: '"A1: a workflow owns its members: " + it + " serves " + x.envelope.identity + " and another workflow"'
     - condition: declaration_value_misfits_contract
       over: block
       each: '[get(x, "declaration.ingress"), get(x, "declaration.egress")].filter(r, r != null)'

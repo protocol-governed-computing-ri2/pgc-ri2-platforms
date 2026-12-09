@@ -23,6 +23,7 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     link: {required: true, holds: word}
+    subdomain: {required: true, holds: reference, to_kind: subdomain}
     from: {required: true, holds: reference, to_kind: object_type}
     to: {required: true, holds: reference, to_kind: object_type}
     cardinality: {required: true, holds: one_of, values: [one_to_one, one_to_many, many_to_many]}
@@ -47,4 +48,17 @@ declaration:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]
   projection: none
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'get(x, "declaration.subdomain") in admitted'
+      check: 'admitted[x.declaration.subdomain].envelope.governance.governed_by == x.envelope.governance.governed_by'
+      at: declaration.subdomain
+      says: '"M1: " + x.envelope.identity + " names the subdomain " + x.declaration.subdomain + ", which is not of its own domain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: '[x.declaration.from, x.declaration.to].filter(e, e in admitted)'
+      check: 'get(admitted[it], "declaration.subdomain") == x.declaration.subdomain'
+      at: declaration.subdomain
+      says: '"M3: " + x.envelope.identity + " joins " + it + ", which sits in another subdomain; a relation across subdomains is a reference field"'
 ```

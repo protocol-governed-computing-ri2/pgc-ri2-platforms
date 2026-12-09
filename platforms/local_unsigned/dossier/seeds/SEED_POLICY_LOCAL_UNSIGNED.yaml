@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "90100002173171520aaac521b9e303e0d51d78c66160595d778295751969e082"
+  "ledger_sha256": "bbe076fa8cf255753ba057e977d3c785218dcff64db67447067063591fe7cb3f"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -62,6 +62,7 @@ seed:
         "DPNP domain profile": true
         "DPCN domain constitution": true
         "DPAU domain authority": true
+        "DPSD subdomain": true
         "DPOT object type": true
         "DPLT link type": true
         "DERB domain execution runtime binding": true

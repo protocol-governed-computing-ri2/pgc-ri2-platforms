@@ -23,6 +23,7 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     object: {required: true, holds: word}
+    subdomain: {required: true, holds: reference, to_kind: subdomain}
     identified_by:
       required: true
       holds: either
@@ -38,7 +39,8 @@ declaration:
       of: mapping
       fields:
         name: {required: true, holds: word}
-        type: {required: true, holds: one_of, values: [text, identifier, whole_number, yes_no]}
+        type: {required: true, holds: one_of, values: [text, identifier, whole_number, yes_no, reference]}
+        of: {required: false, holds: reference, to_kind: object_type}
         role: {required: true, holds: one_of, values: [identity, attribute, lifecycle]}
         required: {required: true, holds: yes_no}
         unique_within: {required: false, holds: one_of, values: [service, owner]}
@@ -81,6 +83,18 @@ declaration:
     meaning_kept_when: [prose]
   projection: none
   conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'get(x, "declaration.subdomain") in admitted'
+      check: 'admitted[x.declaration.subdomain].envelope.governance.governed_by == x.envelope.governance.governed_by'
+      at: declaration.subdomain
+      says: '"M1: " + x.envelope.identity + " names the subdomain " + x.declaration.subdomain + ", which is not of its own domain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields'
+      check: '(it.type == "reference") == has(it.of)'
+      at: declaration.fields
+      says: '"S8: field " + it.name + (it.type == "reference" ? " is a reference, and names no object type in of" : " names an object type in of, and only a reference does")'
     - condition: declaration_value_misfits_contract
       over: block
       when: 'x.declaration.identified_by != "assigned" && x.declaration.identified_by != "keyed_address"'
