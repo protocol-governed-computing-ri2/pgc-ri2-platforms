@@ -11,14 +11,14 @@ addresses of the addresses projection. Execution plans, generates and extends no
 | | |
 |---|---|
 | **Use** | Running a request: which workflow serves an operation, and each step's inputs, handler and routing |
-| **Source** | The admitted ingresses, egresses, intents, workflows, contracts, components, runtime bindings, domain constitutions and platform side effects |
+| **Source** | The admitted ingresses, egresses, workflows, contracts, components, runtime bindings, domain constitutions and platform side effects |
 
 ## How it is derived
 
 1. For each ingress, an operation: its public name, its ingress, its egress, the workflow that
-   serves its intent, the ingress again when it declares an authorization, and the actors its
+   names the ingress, the ingress again when it declares an authorization, and the actors its
    namespace declares.
-2. For each workflow, its intent, the intent's inputs, its first step, each egress result class,
+2. For each workflow, the inputs its intent declares, its first step, each egress result class,
    and each step:
    - the contract, and each input with where it comes from (`0` for the request);
    - each outcome with its next step or its end;
@@ -33,7 +33,7 @@ The derivation reads only its source. It reads no clock, no environment and no e
 
 ## When the derivation refuses
 
-Two components that realize one contract, two workflows that serve one intent, a side effect
+Two components that realize one contract, two workflows that name one ingress, a side effect
 import that no platform side effect serves or that several serve, or two debug logs in force. The
 plan would have to choose, or would have nothing to name. A component with no runtime binding gets no module, and execution refuses to dispatch
 it (`3d` §6).
@@ -52,7 +52,7 @@ envelope:
 declaration:
   projection: execution_plan
   use: dispatch_by_integer_address
-  source: admitted_ingress_egress_intent_workflow_contract_component_binding_and_constitution
+  source: admitted_ingress_egress_workflow_contract_component_binding_and_constitution
   carries: [debug_log, operations, workflows]
   omits: [prose, provenance]
   derivation:
@@ -61,7 +61,7 @@ declaration:
     - link_each_side_effect_import_to_the_platform_capability_that_serves_it
     - name_the_debug_log_and_the_lines_it_keeps
     - write_each_name_as_its_address
-  refuses_when: [two_components_realize_one_contract, two_workflows_serve_one_intent, an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
+  refuses_when: [two_components_realize_one_contract, two_workflows_name_one_ingress, an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED
     items: [A-5]

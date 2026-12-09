@@ -46,7 +46,6 @@ declaration:
       - domain_constitution
       - domain_authority
       - actor
-      - intent
       - workflow
       - capability_contract
       - domain_capability_transform

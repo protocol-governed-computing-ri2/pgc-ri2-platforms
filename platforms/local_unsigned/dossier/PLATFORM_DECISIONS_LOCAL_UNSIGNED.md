@@ -681,4 +681,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 364d0a8923f24579fd6c3ce51f21418bbd64b49fe9b15fba95db50e4de6e0e37
+  designer_said: >-
+    Merge IN_ into WF_: "Since we always have 1:1 correspondence between WF_ and IN_ I plan to consolidate them both as WF_ and blow away IN_." The platform no longer admits DBIN, the intent. Each workflow carries its intent as a section (design 02_design_domain_atom.md §15).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

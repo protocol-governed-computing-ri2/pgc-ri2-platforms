@@ -61,8 +61,7 @@ names the artifacts that govern it.
 | `change_and_versioning` | `PBUP` | Platform behavior | Operational | How the platform moves to a new version | Yes |
 | `platform_execution_runtime_binding` | `PERB` | Platform binding | Operational | Which module realizes a platform capability | Yes |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may act, and under what identity | Yes |
-| `intent` | `DBIN` | Domain behavior | Contractual | What an actor may ask for, and the input it must supply | Yes |
-| `workflow` | `DBWF` | Domain behavior | Operational | The order of capability contracts, and where each outcome goes | Yes |
+| `workflow` | `DBWF` | Domain behavior | Operational | What an actor may ask for and the input it must supply, the order of capability contracts, and where each outcome goes | Yes |
 | `capability_contract` | `DBCC` | Domain behavior | Contractual | One capability's inputs, steps and outcomes | Yes |
 | `domain_capability_transform` | `DBCT` | Domain behavior | Operational | A domain computation that changes nothing, called by a contract | Yes |
 | `domain_capability_side_effect` | `DBCS` | Domain behavior | Operational | A domain effect on its own state or the outside world | Yes |
@@ -147,7 +146,6 @@ declaration:
     - {kind: change_and_versioning, code: PBUP, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_execution_runtime_binding, code: PERB, part: platform_binding, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: actor, code: DBAC, lane: domain_behavior, governance_assertion: required, category: participatory, provenance_values: [derived]}
-    - {kind: intent, code: DBIN, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: workflow, code: DBWF, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: capability_contract, code: DBCC, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: domain_capability_transform, code: DBCT, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
@@ -194,7 +192,6 @@ declaration:
     - {kind: change_and_versioning, contract: platform::PPKC_CHANGE_AND_VERSIONING}
     - {kind: platform_execution_runtime_binding, contract: platform::PPKC_PLATFORM_EXECUTION_RUNTIME_BINDING}
     - {kind: actor, contract: platform::PPKC_ACTOR}
-    - {kind: intent, contract: platform::PPKC_INTENT}
     - {kind: workflow, contract: platform::PPKC_WORKFLOW}
     - {kind: capability_contract, contract: platform::PPKC_CAPABILITY_CONTRACT}
     - {kind: domain_capability_transform, contract: platform::PPKC_DOMAIN_CAPABILITY_TRANSFORM}

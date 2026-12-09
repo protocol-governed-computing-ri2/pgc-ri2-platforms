@@ -18,14 +18,13 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `operation_identity` | Yes | The public name the boundary resolves (B-6) |
-| `intent` | Yes | The intent it admits a request into (O-1) |
 | `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). Its `account` names the object type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. Only an operation that creates the account admits one. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
-| `normalization` | Yes | How each entry the caller sent becomes an input of the intent (P-3, O-1). An operation that takes no entries gives an empty list |
+| `normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
-**N1: an ingress carries its intent's name.** `DBTI_<NAME>` admits requests for `DBIN_<NAME>`. Construction refuses a name that does not mirror its reference.
+**N1: an ingress carries its workflow's name.** The workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>`, and the workflow contract refuses a name that does not mirror it.
 
 ## Machine block
 
@@ -48,7 +47,6 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     operation_identity: {required: true, holds: word}
-    intent: {required: true, holds: reference, to_kind: intent}
     authorization:
       required: true
       holds: mapping
@@ -93,13 +91,6 @@ declaration:
             digest: {required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
-  conditions:
-    - condition: declaration_value_misfits_contract
-      over: block
-      when: 'has(x.declaration.intent)'
-      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.intent)'
-      at: envelope.identity
-      says: '"N1: " + x.envelope.identity + " names intent " + x.declaration.intent + ", so its name ends in " + identity_name(x.declaration.intent)'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

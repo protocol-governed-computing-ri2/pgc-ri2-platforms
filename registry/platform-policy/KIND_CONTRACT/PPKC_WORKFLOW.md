@@ -2,7 +2,7 @@
 
 identity: `platform::PPKC_WORKFLOW`
 
-This contract sets the full rules for every `workflow` artifact: the order of capability contracts an operation runs, and where each outcome goes. A workflow never loops. The machine
+This contract sets the full rules for every `workflow` artifact: its intent, which is what a caller may ask the domain for and the typed inputs it must supply, then the order of capability contracts the operation runs, and where each outcome goes. A workflow never loops. The machine
 generates each one from a domain's ledger, and nobody edits it. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
@@ -17,9 +17,15 @@ question that answers each field is in brackets.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `intent` | Yes | The intent it serves (O-1) |
+| `intent` | Yes | What the operation is and what it takes and changes, in the fields below (O-1) |
+| `intent.operation` | Yes | The operation's name, as a word (O-1) |
+| `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty (O-1) |
+| `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
+| `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
+| `egress` | Yes | The transport egress that carries the workflow's outcomes to the caller (O-1, B-6) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
-| `steps` | Yes | Each capability contract, its inputs, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1). Each input names where its value comes from: `request` and a field of the intent, or an earlier step's contract and one of its outputs (EX-7, D24) |
+| `steps` | Yes | Each capability contract, its inputs, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1). Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step's contract and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -27,9 +33,20 @@ question that answers each field is in brackets.
 
 **A workflow never loops.** Each step's `next` names a later step or ends the workflow, so a checker finds every reachable outcome.
 
-**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's intent. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
+**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's `intent.inputs`. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
 
-**N1: a workflow carries its intent's name.** `DBWF_<NAME>` runs `DBIN_<NAME>`, and the check contract it steps through first is `DBCC_CHECK_<NAME>`. A reader finds every artifact of an operation from the workflow's name, and construction refuses a name that does not mirror its reference.
+**The intent declares what the workflow may take and change.**
+
+- **K1: an intent that changes something takes only what it changes.** Each input is a field of an
+  object type it affects, or names one of those records. For a link, the records are its two ends.
+  An input the operation's computation reads counts too, when everything the computation gives is
+  a field of an object type the intent affects.
+- **K2: every state change is a declared transition.** Each object type it affects changes along a
+  transition its lifecycle declares for this operation, and the intent lists every such transition.
+  A link says whether the operation adds or ends it.
+- **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
+
+**N1: a workflow's name runs through its operation.** A workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>` and its egress `DBTE_<NAME>`, and the check contract it steps through first is `DBCC_CHECK_<NAME>`. A reader finds every artifact of an operation from the workflow's name, and construction refuses a name that does not mirror its reference.
 
 ## Machine block
 
@@ -51,7 +68,31 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    intent: {required: true, holds: reference, to_kind: intent}
+    intent:
+      required: true
+      holds: mapping
+      fields:
+        operation: {required: true, holds: word}
+        inputs: {required: true, holds: field_definitions}
+        affects:
+          required: false
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            target: {required: true, holds: reference, to_kind: [object_type, link_type]}
+            change: {required: true, holds: text}
+            from: {required: false, holds: word}
+            to: {required: false, holds: word}
+            link: {required: false, holds: one_of, values: [adds, ends]}
+        works_out:
+          required: false
+          holds: mapping
+          fields:
+            from: {required: true, holds: list, min_items: 1, of: word}
+            gives: {required: true, holds: list, min_items: 1, of: word}
+    ingress: {required: true, holds: reference, to_kind: transport_ingress}
+    egress: {required: true, holds: reference, to_kind: transport_egress}
     outcomes: {required: true, holds: list, min_items: 1, of: word}
     steps:
       required: true
@@ -107,16 +148,72 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      when: 'has(x.declaration.intent)'
-      check: 'identity_name(x.envelope.identity) == identity_name(x.declaration.intent)'
+      each: '[get(x, "declaration.ingress"), get(x, "declaration.egress")].filter(r, r != null)'
+      check: 'identity_name(it) == identity_name(x.envelope.identity)'
       at: envelope.identity
-      says: '"N1: " + x.envelope.identity + " names intent " + x.declaration.intent + ", so its name ends in " + identity_name(x.declaration.intent)'
+      says: '"N1: " + x.envelope.identity + " names " + it + ", so that name ends in " + identity_name(x.envelope.identity)'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.map(s, s.contract).filter(c, identity_name(c).matches("^CHECK_"))'
       check: 'identity_name(it) == "CHECK_" + identity_name(x.envelope.identity)'
       at: declaration.steps
       says: '"N1: " + x.envelope.identity + " checks its request with " + it + ", and a check contract carries its workflow name, CHECK_" + identity_name(x.envelope.identity)'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "link_type")'
+      check: '!has(it.from) && !has(it.to) && has(it.link)'
+      at: declaration.intent.affects
+      says: '"K2: " + it.target + " is a link, so it has no state, and says whether the operation adds or ends it"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "object_type")'
+      check: '!has(it.link)'
+      at: declaration.intent.affects
+      says: '"K2: " + it.target + " is an object type, so it changes by a transition, not as a link"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "object_type" && (has(a.from) || has(a.to)))'
+      check: 'admitted[it.target].declaration.lifecycle.transitions.exists(t, get(t, "from") == get(it, "from") && t.to == get(it, "to") && t.by == x.declaration.intent.operation)'
+      at: declaration.intent.affects
+      says: '"K2: " + it.target + " declares no transition from " + string(get(it, "from")) + " to " + string(get(it, "to")) + " by " + x.declaration.intent.operation'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'flatten(artifacts("object_type").filter(o, o.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by)).map(o, o.declaration.lifecycle.transitions.filter(t, t.by == x.declaration.intent.operation).map(t, {"target": o.envelope.identity, "from": get(t, "from"), "to": t.to})))'
+      check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == it.target && get(a, "from") == it.from && get(a, "to") == it.to)'
+      at: declaration.intent.affects
+      says: '"K2: the transition by " + x.declaration.intent.operation + " to " + it.to + " on " + it.target + " is missing from affects"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      let:
+        - name: targets
+          value: 'as_list(get(x, "declaration.intent.affects")).map(a, a.target).filter(t, t in admitted)'
+        - name: objects
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+        - name: allowed
+          value: 'flatten(objects.map(o, [admitted[o].declaration.object] + admitted[o].declaration.fields.map(f, f.name)))'
+      each: 'size(targets) == 0 ? [] : keys(x.declaration.intent.inputs)'
+      check: 'it in allowed || it in as_list(get(x, "declaration.intent.works_out.from"))'
+      at: declaration.intent.inputs
+      says: '"K1: input " + it + " is neither a field of what " + x.declaration.intent.operation + " affects nor one of those records"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      let:
+        - name: targets
+          value: 'as_list(get(x, "declaration.intent.affects")).map(a, a.target).filter(t, t in admitted)'
+        - name: objects
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+        - name: allowed
+          value: 'flatten(objects.map(o, admitted[o].declaration.fields.map(f, f.name)))'
+      each: 'as_list(get(x, "declaration.intent.works_out.gives"))'
+      check: 'it in allowed'
+      at: declaration.intent.works_out
+      says: '"K1: the computation of " + x.declaration.intent.operation + " gives " + it + ", which is no field of what it affects"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == false)'
+      check: 'get(x.declaration.intent.inputs[it], "when_empty") != null'
+      at: declaration.intent.inputs
+      says: '"K4: optional input " + it + " states no when_empty value"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

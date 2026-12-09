@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "77bd19c71cab99692e9e6acc6c167fd6d46e5a52c6657ae2de8e1fc633c416e0"
+  "ledger_sha256": "dbad0eaa8f5789edb0777f3f651bfab44a57e41f82d4b30f9264176020813c6a"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"

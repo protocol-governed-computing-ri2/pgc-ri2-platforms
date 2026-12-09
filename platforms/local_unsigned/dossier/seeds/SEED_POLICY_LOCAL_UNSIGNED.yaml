@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "1a92b1be6175814ca3a459defe5b5d0baf8c8f31bfbaf420209550016dfc6f18"
+  "ledger_sha256": "90100002173171520aaac521b9e303e0d51d78c66160595d778295751969e082"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -52,7 +52,6 @@ seed:
         "PBUP change and versioning": true
         "PERB platform execution runtime binding": true
         "DBAC actor": true
-        "DBIN intent": true
         "DBWF workflow": true
         "DBCC capability contract": true
         "DBCT capability transform": true
