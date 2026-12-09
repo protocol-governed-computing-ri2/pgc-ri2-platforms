@@ -86,7 +86,7 @@ candidates:
   - {identity: platform::PBAC_OPERATOR, file: ../registry/platform-behavior/PLATFORM_ACTOR/PBAC_OPERATOR.yaml, sha256: c23501cdd3d7a2d1fded1051dcd230cb9468aa0eda368d27ccae7fbf8af5f691}
   - {identity: platform::PBBD_LOCAL_UNSIGNED, file: ../registry/platform-behavior/INTERACTION_BINDING/PBBD_LOCAL_UNSIGNED.yaml, sha256: e6ac0cb37360181b0b5893cafdaad8f41c58b07dbe3b46c68b89a1fad8674696}
   - {identity: platform::PBBG_LOCAL_UNSIGNED, file: ../registry/platform-behavior/BUDGET/PBBG_LOCAL_UNSIGNED.yaml, sha256: aa87f1e6b80a0453bf14d07d0e2aed8c539eda3f52917c324e6254b662d9e6f0}
-  - {identity: platform::PBCS_KEYED_HASH, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_KEYED_HASH.md, sha256: 5f892a2c21633975610c4c72f5918721e905d5c766169a12ee3e04677c509ad9}
+  - {identity: platform::PBCS_KEYED_HASH, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_KEYED_HASH.md, sha256: 712814ddd21697156035a1039cfc897f1921ceb6b1ac7b46d8c0afad2e461f90}
   - {identity: platform::PBCS_MUTATE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_MUTATE_EXTERNAL.md, sha256: 9e52ebaa5ebafeda846d3eeb358571d1fc972a1b59d1f41901501333e0cd1850}
   - {identity: platform::PBCS_OBSERVE_EXTERNAL, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_OBSERVE_EXTERNAL.md, sha256: a959547b8b2b7be0ecdf70fccbd6b29c66bb2621382df5fd2c6ec1885c000f99}
   - {identity: platform::PBCS_STORE_RECORDS, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_STORE_RECORDS.md, sha256: ed5755806aeb1a0b2e24b8ace8ec8d826a0a13f6709732af364897fc1282e2c3}

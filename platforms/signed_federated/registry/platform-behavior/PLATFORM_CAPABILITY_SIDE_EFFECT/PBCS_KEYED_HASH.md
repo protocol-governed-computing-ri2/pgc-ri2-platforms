@@ -24,7 +24,7 @@ replies `hashed`, with each name and the hash of its value. (C14-1)
 hex.** The same secret and the same value always give the same hash, so a replay that holds the
 secret gives the same values. Nobody without the secret can test a guess against a hash. (C14-1)
 
-**The platform keeps each domain's secret in a local secrets file,** `state/platform/secrets/<domain>.secret`:
+**The platform keeps each domain's secret in a local secrets file,** `data/platform/secrets/<domain>.secret`:
 64 hex characters that only the file's owner can read. No snapshot, ledger, request, record or
 evidence holds it. The host computes the hash itself, so the secret never enters this module's
 memory or the side effect's. (C14-2)

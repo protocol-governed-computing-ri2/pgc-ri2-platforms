@@ -88,7 +88,7 @@ candidates:
   - {identity: platform::PBAC_OPERATOR, file: ../registry/platform-behavior/PLATFORM_ACTOR/PBAC_OPERATOR.yaml, sha256: 2f0484e4adf9c3e02a5c3702f5ed7fac96e9f5ed9e2d308d5eb932bd97887d8b}
   - {identity: platform::PBBD_SIGNED_FEDERATED, file: ../registry/platform-behavior/INTERACTION_BINDING/PBBD_SIGNED_FEDERATED.yaml, sha256: 1404727ca0f0c9c239f908c022d346b9cea8e7ad306705c362f1406495b0eb53}
   - {identity: platform::PBBG_SIGNED_FEDERATED, file: ../registry/platform-behavior/BUDGET/PBBG_SIGNED_FEDERATED.yaml, sha256: b57f2367d8430360027fcba3e128cf1c2e876c01c9344c4494413d3fa9bd91ab}
-  - {identity: platform::PBCS_KEYED_HASH, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_KEYED_HASH.md, sha256: ecf683dfa2d0fdd322009ef72934356b81dbcd8a869a1bcd2d7b739f3ac39e31}
+  - {identity: platform::PBCS_KEYED_HASH, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_KEYED_HASH.md, sha256: 7c529905f3497630f279932e6bc6b30c17d320286d26f5ebdd1fb9051b82e777}
   - {identity: platform::PBCS_STORE_RECORDS, file: ../registry/platform-behavior/PLATFORM_CAPABILITY_SIDE_EFFECT/PBCS_STORE_RECORDS.md, sha256: a4b7665789e3f79d9fe07979c72b6d375bfe9fa716972bc3b639dbaa607f3d0e}
   - {identity: platform::PBDL_SIGNED_FEDERATED, file: ../registry/platform-behavior/DEBUG_LOG/PBDL_SIGNED_FEDERATED.yaml, sha256: 90a391d2823cf2320013b551ec96f78c6688c93615a0f146054b05aba41319e6}
   - {identity: platform::PBEF_SIGNED_FEDERATED, file: ../registry/platform-behavior/EXTERNAL_EFFECTS/PBEF_SIGNED_FEDERATED.yaml, sha256: f87b579038275dcb98316c2e7b2fae896d05f1f3bd16fedff6a6f0249eb80c2c}
