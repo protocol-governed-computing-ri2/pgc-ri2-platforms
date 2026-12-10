@@ -8,24 +8,8 @@ another part also states, and a row's reason names that part where it matters.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Architectural Invariants (`1c`) |
-| **Obligations** | AI-1 to AI-17, every requirement of `1c` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `1c`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_ARCHITECTURAL_INVARIANTS#AI-1`. Read each requirement
-in part `1c` of the standard, at the revision this constitution names.
+| **Obligations** | AI-1 to AI-18, every requirement of `1c` with AI-18 from the `v2` draft |
 
 ## Machine block
 
@@ -60,4 +44,5 @@ declaration:
     - {requirement: AI-15, title: "Evidence is output only", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Construction writes evidence/ and never reads it. Test: run with the folder missing and get the same result"}
     - {requirement: AI-16, title: "Evidence is checkable without its producer", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "The Python reader checks every record that the Rust construction writes"}
     - {requirement: AI-17, title: "Change occurs only by governed transformation", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "baseline: an amendment admitted through a proposal", reason: "Construction admits a change only through a proposal against a sealed baseline, and seals it in a new snapshot"}
+    - {requirement: AI-18, title: "standing is declared, never reached", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: a read without the operator token is refused", reason: "The inspector answers a reader only when it identifies the reader as a declared platform actor, by the way that actor names, and the profile's readers name that actor. Reaching 127.0.0.1 gives no standing"}
 ```

@@ -9,14 +9,8 @@ real state before the transformation is complete.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governed Transformation (`4d`) |
 | **Obligations** | TR-1 to TR-25, with TR-3a, TR-5a and TR-15a, every requirement of `4d` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -34,16 +28,6 @@ read, never asserted. Genesis alone has no baseline, and names a profile it did 
 **Realization follows the design alone**, covers everything asked, and never narrows an amendment.
 
 **A transformation is complete only when its result runs against real state.**
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4d`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNED_TRANSFORMATION#TR-1`. Read each requirement
-in part `4d` of the standard, at the revision this constitution names.
 
 ## Machine block
 

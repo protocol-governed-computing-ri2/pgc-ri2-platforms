@@ -8,14 +8,8 @@ declarations give no answer. It decides nothing of its own.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Execution Model (`3a`) |
-| **Obligations** | EX-1 to EX-18, every requirement of `3a` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
+| **Obligations** | EX-1 to EX-21, every requirement of `3a` with EX-19 to EX-21 from the `v2` draft |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ default on its own.
 starts a run, and how a request arrived changes nothing.
 
 **Every run leaves evidence of its path**, so a stranger can check it against the snapshot.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `3a`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_EXECUTION_MODEL#EX-1`. Read each requirement
-in part `3a` of the standard, at the revision this constitution names.
 
 ## Machine block
 
@@ -78,6 +62,9 @@ declaration:
     - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "Outcomes exist at execution"}
     - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
     - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "regression: an outcome its step does not route stops the run", reason: "Same as EX-5. Every step of the plan routes by its own declared outcomes, so an outcome with no continuation stops the run at any level"}
+    - {requirement: EX-19, title: "a store declares its entities, and an entity keeps its identity", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each object type declares typed fields and the fields that identify it, and no mutable field can alter that identity (law S1)"}
+    - {requirement: EX-20, title: "a relation names its two ends and its cardinality", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each link type joins two declared object types and states its cardinality (law S3)"}
+    - {requirement: EX-21, title: "every state is reachable, and every non-final state has a way out", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 8. The ledger checker and the object type contract refuse an unreachable state and a trapping one (law S4)"}
   conditions:
     - condition: step_input_unresolved
       over: candidates
@@ -86,7 +73,7 @@ declaration:
         - name: steps
           value: 'as_list(get(x, "declaration.steps"))'
         - name: asked
-          value: 'get(x, "declaration.intent") in admitted ? get(admitted[x.declaration.intent], "declaration.inputs") : null'
+          value: 'get(x, "declaration.intent.inputs")'
       each: 'steps.filter(s, get(s, "contract") in admitted && get(admitted[s.contract], "declaration.inputs") != null)'
       check: 'keys(admitted[it.contract].declaration.inputs).filter(k, admitted[it.contract].declaration.inputs[k].required == true).all(k, k in as_list(get(it, "inputs")).map(i, i.input)) && as_list(get(it, "inputs")).all(i, i.input in keys(admitted[it.contract].declaration.inputs) && (i.from == "request" ? asked != null && i.field in keys(asked) && get(asked[i.field], "holds") == get(admitted[it.contract].declaration.inputs[i.input], "holds") && get(asked[i.field], "of") == get(admitted[it.contract].declaration.inputs[i.input], "of") : i.from in admitted && steps.exists(s, get(s, "contract") == i.from && as_list(get(s, "on")).exists(o, get(o, "next") == it.contract)) && steps.filter(s, get(s, "contract") == i.from).all(s, as_list(get(s, "on")).filter(o, get(o, "next") == it.contract).all(o, lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs") != null && i.field in keys(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")) && get(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")[i.field], "holds") == get(admitted[it.contract].declaration.inputs[i.input], "holds") && get(lookup(as_list(get(admitted[i.from], "declaration.outcomes")), "outcome", o.outcome, "outputs")[i.field], "of") == get(admitted[it.contract].declaration.inputs[i.input], "of")))))'
       at: declaration.steps

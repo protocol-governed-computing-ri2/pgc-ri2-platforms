@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "b0f840298543c46b2ebd50b3e40cc84b748db8dde5c009bb7fc2d59a3eb74ef3"
+  "ledger_sha256": "0dafa62d4a7aa60f97d7dedf4c6bd84635c27b030eee7d87644959734131f8e3"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -46,24 +46,26 @@ seed:
         "PBDL debug log": true
         "PBBD interaction binding": true
         "PBRO read operation": true
+        "PBAC platform actor": true
         "PBEV evidence": true
         "PBBG budget": true
         "PBUP change and versioning": true
+        "PERB platform execution runtime binding": true
         "DBAC actor": true
-        "DBIN intent": true
         "DBWF workflow": true
         "DBCC capability contract": true
         "DBCT capability transform": true
         "DBCS capability side effect": true
         "DBEV event": true
-        "DBRB runtime binding": true
         "DBTI transport ingress": true
         "DBTE transport egress": true
         "DPNP domain profile": true
         "DPCN domain constitution": true
         "DPAU domain authority": true
+        "DPSD subdomain": true
         "DPOT object type": true
         "DPLT link type": true
+        "DERB domain execution runtime binding": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"
@@ -315,6 +317,32 @@ seed:
       "decided": true
       "requires": []
       "answers": []
+    "A-25":
+      "question": "Who may propose a change to construction?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the platform architect for the platform, a domain designer for domains": true
+        "the platform architect or the owner for the platform, a domain designer for domains": false
+    "A-26":
+      "question": "Which caller classes may read the platform?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+        - "PBAC"
+      "decided": true
+      "requires":
+        - "A-9"
+      "answers":
+        "operator": true
+        "client": true
+        "checker": true
+        "every caller": false
     "B-1":
       "question": "Which environment does the profile describe?"
       "type": "one"

@@ -9,14 +9,8 @@ authority.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Evidence, Attestation & Provenance (`3e`) |
 | **Obligations** | EV-1 to EV-19, every requirement of `3e` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -51,19 +45,10 @@ may never do the reverse.
 | `results` | Determinative | What each row found |
 | `resulting_state` | Determinative | What the consequence allowed |
 | `captured_inputs` | Determinative | Each captured input record the decision read, named by its digest (EV-18). An execution record names each request entry, and the caller, by the digest of its name and value, and never holds the value (C-5) |
-| `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the module it ran, the platform effect module a side effect ran through, and the fuel it used. A step the run stopped at says why (EV-1, EV-19) |
+| `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the platform effect component a side effect ran through, and the fuel it used. A step the run stopped at says why (EV-1, EV-19) |
 | `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `3e`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE#EV-1`. Read each requirement
-in part `3e` of the standard, at the revision this constitution names.
+| `previous` | Observational | Execution only: the digest of the domain's execution record before it, left out of the domain's first. The records form a chain, so a removed one shows (D52) |
 
 ## Conditions it defines
 
@@ -97,7 +82,7 @@ declaration:
           required: true
           holds: mapping
           fields:
-            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]}
+            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]}
             consequence: {required: true, holds: one_of, values: [admitted, refused_by_rule, refused_closure_failure]}
             governing_ref: {required: true, holds: identity}
             subject_ref: {required: true, holds: word}
@@ -107,6 +92,8 @@ declaration:
             results: {required: true, holds: list, of: mapping, fields: {rule: {required: true, holds: word}, result: {required: true, holds: one_of, values: [holds, violated]}, violations: {required: true, holds: list, of: word}}}
             resulting_state: {required: true, holds: word}
             captured_inputs: {required: true, holds: list, of: digest}
+            principal: {required: false, holds: word}
+            standing_ref: {required: false, holds: word}
             path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, stopped: {required: false, holds: text}}}
             announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: identity}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
         observational:
@@ -118,6 +105,7 @@ declaration:
             node: {required: true, holds: word}
             environment_readings: {required: false, holds: list, of: word}
             recorder: {required: true, holds: word}
+            previous: {required: false, holds: word}
   standard_revision: "06749db"
   enforcement:
     - {requirement: EV-1, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
@@ -134,7 +122,7 @@ declaration:
     - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A condition is still to write. Refuse a generated artifact without provenance. The contract states this only in prose today"}
     - {requirement: EV-13, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
     - {requirement: EV-14, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
-    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: four identities take different forms", reason: "Snapshot, record and actor identities take different forms"}
+    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: four identities take different forms", reason: "Snapshot, record and principal identities take different forms"}
     - {requirement: EV-16, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-16"}
     - {requirement: EV-17, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-18, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}

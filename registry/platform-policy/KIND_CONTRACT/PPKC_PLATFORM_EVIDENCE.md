@@ -8,22 +8,12 @@ against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_evidence`, code `PBEV` |
 | **Restates** | Evidence, Attestation & Provenance (`3e`) |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBEV_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile and the environment profile
-that judge it. It may never write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -35,21 +25,6 @@ that answers each field is in brackets.
 | `location` | Yes | Where evidence lives (C9-1) |
 | `protection` | Yes | What protects the evidence log from changes (C9-2) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profiles that
-judge it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

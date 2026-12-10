@@ -8,14 +8,8 @@ authors, repairs or runs anything.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governed Construction (`4a`) |
 | **Obligations** | GC-1 to GC-15, every requirement of `4a` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -40,16 +34,6 @@ the condition. A row without one gives a **property**. Most properties here say 
 itself behaves, and their gap is `by_construction`. Conformance proves such a property by examining
 construction's code, by varying what must not matter, or by re-deriving its output. No candidate
 shows a property, so nothing is refused under one.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4a`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNED_CONSTRUCTION#GC-1`. Read each requirement
-in part `4a` of the standard, at the revision this constitution names.
 
 ## Machine block
 

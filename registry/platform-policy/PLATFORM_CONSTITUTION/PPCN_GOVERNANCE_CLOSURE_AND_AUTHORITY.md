@@ -8,14 +8,8 @@ its kind. Construction settles the whole closure before it judges anything.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Governance Closure & Authority (`2e`) |
-| **Obligations** | CA-1 to CA-12, every requirement of `2e` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
+| **Obligations** | CA-1 to CA-13, every requirement of `2e` with CA-13 from the `v2` draft |
 
 ## What it holds
 
@@ -33,16 +27,6 @@ or lane.
 **A closure is complete before anything is judged.** When it cannot be established, construction
 refuses, and says so differently from a rule refusal.
 
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `2e`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-1`. Read each requirement
-in part `2e` of the standard, at the revision this constitution names.
-
 ## Conditions it defines
 
 **This constitution states each rule below as a condition, in the condition language.**
@@ -55,6 +39,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | `authority_not_constituted` | There is not exactly one genesis authority |
 | `two_authorities_claim_one_decision` | Two authorities claim one decision |
 | `profile_authority_governs_its_own_subjects` | The claimed profile's authority also governs a candidate |
+| `reader_not_a_declared_actor` | The claimed profile gives standing to read to a word that no platform actor declares |
 
 ## Machine block
 
@@ -72,7 +57,7 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: CA-1, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field"}
+    - {requirement: CA-1, title: "authority, ownership, scope, concern and standing stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field. Standing has its own fields in the profile, `proposers` and `read_surface.readers`"}
     - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "chose `authority_not_constituted` of `authority_lacks_jurisdiction_over_subject`, `authority_not_constituted"}
     - {requirement: CA-3, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: two_authorities_claim_one_decision, evidence: observational, reason: "chose `two_authorities_claim_one_decision` of `authority_not_constituted`, `two_authorities_claim_one_decision"}
     - {requirement: CA-4, title: "the profile's authority is not the platform's", checked: construction.composition, refuses_when: profile_authority_governs_its_own_subjects, evidence: observational}
@@ -84,6 +69,7 @@ declaration:
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
     - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Check: the record must mark a closure failure apart from a rule violation"}
+    - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, refuses_when: reader_not_a_declared_actor, evidence: observational}
   conditions:
     - condition: authority_lacks_jurisdiction_over_subject
       over: block
@@ -117,6 +103,21 @@ declaration:
       check: '!x.declaration.jurisdiction.decisions.exists(d, d in it.declaration.jurisdiction.decisions)'
       at: declaration.jurisdiction.decisions
       says: 'join(sorted(distinct(x.declaration.jurisdiction.decisions.filter(d, d in it.declaration.jurisdiction.decisions))), ", ") + " also claimed by " + it.envelope.identity'
+    - condition: reader_not_a_declared_actor
+      over: candidates
+      kind: platform_profile
+      let:
+        - name: actors
+          value: 'artifacts("platform_actor").map(a, a.declaration.actor)'
+        - name: missing
+          value: 'x.declaration.read_surface.readers.filter(r, !(r in actors))'
+        - name: pa
+          value: 'proposed.filter(c, get(c, "envelope.kind") == "platform_actor").map(c, get(c, "envelope.identity"))'
+      when: 'x.envelope.identity == profile_id'
+      check: 'size(missing) == 0'
+      blame: 'size(pa) > 0 ? pa : proposed.map(c, get(c, "envelope.identity"))'
+      at: declaration.actor
+      says: 'x.envelope.identity + " gives standing to read to " + join(missing, ", ") + ", and no platform actor declares it"'
     - condition: profile_authority_governs_its_own_subjects
       over: closure
       kind: platform_profile

@@ -8,11 +8,6 @@ against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `record_field_classification`, code `PPEC` |
 | **Restates** | Evidence, Attestation & Provenance §5 (`3e`) |
 
 ## Identity
@@ -50,21 +45,11 @@ Construction checks three rules across entries. The field definitions keep the f
    field determinative. Construction refuses, under `classification_misses_the_evidence_floor`, a
    classification that falls below the floor.
 
-## References
-
-**The declaration has no reference fields.** `provenance` is a trace field. Construction records it
-without resolving it.
-
 ## Changes
 
 **A change to `record_types` or `fields` changes the artifact's meaning.** Moving a field from one
 class to the other is such a change. The artifact keeps its identity, and the change arrives in a
 new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A classification has no projection of its own. It appears in the snapshot's kind index and identity
-index.
 
 ## Machine block
 
@@ -96,7 +81,7 @@ declaration:
       holds: list
       min_items: 1
       of: one_of
-      values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]
+      values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]
     fields:
       required: true
       holds: list
@@ -111,7 +96,7 @@ declaration:
           holds: either
           options:
             - {holds: fixed, value: every_record}
-            - {holds: list, min_items: 1, of: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases], listed_in: record_types}
+            - {holds: list, min_items: 1, of: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read], listed_in: record_types}
     unlisted_field:
       required: true
       holds: fixed

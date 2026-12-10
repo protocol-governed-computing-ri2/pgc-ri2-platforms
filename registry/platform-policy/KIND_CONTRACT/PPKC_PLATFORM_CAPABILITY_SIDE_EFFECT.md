@@ -4,27 +4,17 @@ identity: `platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT`
 
 This contract sets the full rules for every `platform_capability_side_effect` artifact: one platform
 capability that changes governed state. The contract closes the side effect's inputs, outcomes and
-outputs, says whether it is deterministic, names the state it touches, and binds it to the component
-that realizes it. A side effect is effecting by its kind.
+outputs, says whether it is deterministic, and names the state it touches. A platform execution
+runtime binding (`PERB`) names the component that realizes it. A side effect is effecting by its kind.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_capability_side_effect`, code `PBCS` |
 | **Restates** | Capability (`3d`) |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBCS_<NAME>`.** `<NAME>` names the capability,
 such as `WRITE_EVIDENCE`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -40,7 +30,6 @@ that answers a field, where one does, is in brackets.
 | `touches` | Yes | The state it reaches: the state-and-storage artifact, the store, and whether it reads, writes or both. A capability that only reads the outside world touches none |
 | `calls` | Yes | The transforms and side effects it calls. May be empty |
 | `asks` | No | Each request a door to an outside system answers: the request's name, the `blocks` it falls under, whether it `repeats_safely`, and its `request` and `outputs` in the field language |
-| `binding` | Yes | The digest of the WebAssembly component that realizes it |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules that span artifacts
@@ -57,16 +46,6 @@ changes.
 **`touches` and `calls` are the reference fields.** Each must resolve exactly, to an admitted
 artifact of a kind its definition names. `provenance` is a trace field. Construction records it
 without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 
@@ -137,11 +116,6 @@ declaration:
         repeats_safely: {required: true, holds: yes_no}
         request: {required: true, holds: field_definitions}
         outputs: {required: true, holds: field_definitions}
-    binding:
-      required: true
-      holds: mapping
-      fields:
-        component: {required: true, holds: digest}
     provenance:
       required: true
       holds: mapping

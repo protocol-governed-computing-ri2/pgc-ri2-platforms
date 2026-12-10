@@ -8,14 +8,8 @@ runs, and execution uses nothing else.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Snapshot (`3b`) |
 | **Obligations** | SN-1 to SN-14, every requirement of `3b` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -35,16 +29,6 @@ fails.
 **Execution uses only what the snapshot holds**, and means the same on every agent.
 
 **The first snapshot meets every one of these rules.**
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `3b`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_SNAPSHOT#SN-1`. Read each requirement
-in part `3b` of the standard, at the revision this constitution names.
 
 ## Machine block
 

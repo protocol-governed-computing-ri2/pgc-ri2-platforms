@@ -9,11 +9,6 @@ the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_constitution`, code `PPCN` |
 | **Restates** | Machine Block §9 (`2c`) |
 
 ## Identity
@@ -51,7 +46,7 @@ neither a condition nor a gap (EN-1). A gap is a finding, never a weaker form of
 ## The decision table
 
 **`enforcement` holds one row for each requirement of the restated part.** A person writes each
-row. `tools/checker/check_rows.py` checks the rows against the standard at `standard_revision`, and
+row. `tools/lanes/check_rows.py` checks the rows against the standard at `standard_revision`, and
 writes a reading view that joins each row with the standard's text. A refusal names a row by its
 constitution and requirement: `platform::PPCN_KIND_VOCABULARY#KV-8`.
 
@@ -61,7 +56,7 @@ constitution and requirement: `platform::PPCN_KIND_VOCABULARY#KV-8`.
 | `checked` | Yes | Where the rule runs, from the list in the machine block below |
 | `refuses_when` | For a refusal | The condition the checker reports when it refuses. Several rows may name one condition, and a refusal then violates each of those rows |
 | `evidence` | Yes | The evidence class: `observational` for a refusal, otherwise `structural`, `comparative` or `derivational` |
-| `gap` | For a property | Why no condition refuses it: `pending`, when a later activity or a later slice will refuse it; `by_construction`, when construction's own code makes it hold and a test of construction proves it; `not_platform`, when the requirement binds the standard rather than a platform; or `revised_in_v2`, when the proposed revision `v2` changes the requirement and the row's `reason` states the rule the platform keeps |
+| `gap` | For a property | Why no condition refuses it: `pending`, when a later activity or a later slice will refuse it; `by_construction`, when construction's own code makes it hold and a test of construction proves it; `not_platform`, when the requirement binds the standard rather than a platform; `revised_in_v2`, when the proposed revision `v2` changes the requirement and the row's `reason` states the rule the platform keeps; or `added_in_v2`, when the proposed revision `v2` adds the requirement and the row's `reason` states how the platform already meets it |
 | `title` | No | A few words that say what the requirement asks, shown beside the row in reports |
 | `proof` | For `by_construction` | What proves the row: the test of construction that would fail if the requirement broke, or `test to write` while none exists |
 | `reason` | No | Why the row is decided this way, in one or two sentences |
@@ -71,7 +66,7 @@ constitution and requirement: `platform::PPCN_KIND_VOCABULARY#KV-8`.
 **`conditions` states each rule that spans artifacts as data.** Each entry names the condition the
 checker reports, when it runs (`over`: on each block in admission, over the admitted closure, or over
 the admitted candidates), and the kind it ranges over. Expressions in the condition language
-(`doc/CONDITION_LANGUAGE.md`) give optional `let` bindings, an optional `when` guard, an optional
+(`reference/CONDITION_LANGUAGE.md`) give optional `let` bindings, an optional `when` guard, an optional
 `each` list, the `check` that must hold, an optional `blame` list and the `says` message. The checker
 refuses each artifact, and each item, where `check` is false. A condition has exactly one home: the
 constitution whose requirement it serves first.
@@ -91,11 +86,6 @@ no other artifact cites it, and no second perspective can disagree with it.
 **A change to any declaration field changes the constitution's meaning.** The constitution keeps its
 identity, and the change arrives in a new snapshot. Construction checks again every artifact the
 constitution's rules apply to. Rewording the prose changes no meaning.
-
-## Projection
-
-A constitution has no projection of its own. It appears in the snapshot's kind index and identity
-index like every artifact.
 
 ## Machine block
 
@@ -164,7 +154,7 @@ declaration:
             - inspection
         refuses_when: {required: false, holds: word}
         evidence: {required: true, holds: one_of, values: [observational, structural, comparative, derivational]}
-        gap: {required: false, holds: one_of, values: [pending, by_construction, not_platform, revised_in_v2]}
+        gap: {required: false, holds: one_of, values: [pending, by_construction, not_platform, revised_in_v2, added_in_v2]}
         title: {required: false, holds: text}
         proof: {required: false, holds: text}
         reason: {required: false, holds: text}

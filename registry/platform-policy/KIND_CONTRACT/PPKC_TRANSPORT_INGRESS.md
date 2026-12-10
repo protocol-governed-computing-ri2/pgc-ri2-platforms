@@ -8,21 +8,7 @@ artifact against this contract, and refuses anything the contract does not allow
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `transport_ingress`, code `DBTI`, lane domain behavior |
 | **Restates** | Governed Interaction Boundary (`5a`) §6 and §8 |
-
-## Identity
-
-**Each artifact's identity takes the form `<domain>::DBTI_<NAME>`.** `<domain>` is the domain's own
-namespace, such as `collatz_conjecture`. `<NAME>` comes from the ledger, in capitals.
-
-## Governance
-
-**Each artifact names what governs it:** the domain profile that judges it. It may never write `governed_by: genesis`.
 
 ## The declaration
 
@@ -32,24 +18,13 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `operation_identity` | Yes | The public name the boundary resolves (B-6) |
-| `intent` | Yes | The intent it admits a request into (O-1) |
 | `authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). Its `account` names the object type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. Only an operation that creates the account admits one. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
-| `normalization` | Yes | How each entry the caller sent becomes an input of the intent (P-3, O-1). An operation that takes no entries gives an empty list |
+| `normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
-## References
+## Rules within the declaration
 
-**`provenance` is a trace field.** Construction records it without resolving it. Every other reference resolves to an admitted artifact of the kind its field names.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
+**N1: an ingress carries its workflow's name.** The workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>`, and the workflow contract refuses a name that does not mirror it.
 
 ## Machine block
 
@@ -72,7 +47,6 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     operation_identity: {required: true, holds: word}
-    intent: {required: true, holds: reference, to_kind: intent}
     authorization:
       required: true
       holds: mapping

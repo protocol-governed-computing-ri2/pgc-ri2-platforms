@@ -9,8 +9,6 @@ to the owner.
 
 | | |
 |---|---|
-| **Kind** | `authority`, code `PPAU` |
-| **Lane** | Platform policy |
 | **Authority** | The owner, `platform::PPAU_OWNER`, which constitutes it |
 | **Proposed by** | The platform architect |
 | **Accepted by** | The domain-side party: the owner, until a domain exists |
@@ -53,10 +51,12 @@ declaration:
       - recovery
       - platform_capability_transform
       - platform_capability_side_effect
+      - platform_execution_runtime_binding
       - external_effects
       - debug_log
       - interaction_binding
       - read_operation
+      - platform_actor
       - platform_evidence
       - budget
       - change_and_versioning

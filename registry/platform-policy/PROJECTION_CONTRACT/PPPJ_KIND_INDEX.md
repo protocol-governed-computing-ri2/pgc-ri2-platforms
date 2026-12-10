@@ -2,17 +2,8 @@
 
 identity: `platform::PPPJ_KIND_INDEX`
 
-The kind index lists, for each kind, its lane, its contract and the identities of its admitted
-artifacts. Classification and inspection read it.
-
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `kind_index` |
-| **Seeded from** | Checklist item A-5 |
+The kind index lists, for each kind, its lane or its binding part, its contract and the identities
+of its admitted artifacts. Each row leaves the other of `lane` and `part` empty. Classification and inspection read it.
 
 ## What it governs
 
@@ -20,12 +11,10 @@ artifacts. Classification and inspection read it.
 |---|---|
 | **Use** | Finding every artifact of a kind, and the contract that judges it |
 | **Source** | The envelope of each admitted artifact, and the kind vocabulary |
-| **Carries** | `kind`, `code`, `lane`, `contract`, `identities` |
-| **Leaves out** | `declaration`, `prose` |
 
 ## How it is derived
 
-1. Read each kind, with its code, lane and contract, from the kind vocabulary.
+1. Read each kind, with its code, its lane or part, and its contract, from the kind vocabulary.
 2. Group the admitted identities by the kind each envelope names.
 3. Sort the kinds, and the identities within each kind.
 
@@ -51,7 +40,7 @@ declaration:
   projection: kind_index
   use: classification_and_inspection
   source: envelope_of_each_admitted_artifact_and_the_kind_vocabulary
-  carries: [kind, code, lane, contract, identities]
+  carries: [kind, code, lane, part, contract, identities]
   omits: [declaration, prose]
   derivation:
     - read_each_kind_from_the_vocabulary

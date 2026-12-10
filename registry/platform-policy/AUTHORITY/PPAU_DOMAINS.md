@@ -9,8 +9,6 @@ domain rules each have one authority.
 
 | | |
 |---|---|
-| **Kind** | `authority`, code `PPAU` |
-| **Lane** | Platform policy |
 | **Authority** | The owner, `platform::PPAU_OWNER`, which constitutes it |
 | **Proposed by** | The platform architect |
 | **Accepted by** | The domain-side party: the owner, until a domain exists |
@@ -48,15 +46,15 @@ declaration:
       - domain_constitution
       - domain_authority
       - actor
-      - intent
       - workflow
       - capability_contract
       - domain_capability_transform
       - domain_capability_side_effect
       - domain_event
-      - runtime_binding
+      - domain_execution_runtime_binding
       - transport_ingress
       - transport_egress
+      - subdomain
       - object_type
       - link_type
     decisions: [accept_domain_policy_change, accept_domain_behavior_change]

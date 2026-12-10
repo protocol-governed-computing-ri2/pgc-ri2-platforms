@@ -9,22 +9,12 @@ does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `external_effects`, code `PBEF` |
 | **Restates** | Capability §5.2 and Architectural Invariants AI-13 |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBEF_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -53,21 +43,6 @@ them: nowhere, or in a local secrets file beside the domain's state (C6-4).
 **An effect that changes the outside world always runs under intent, receipt and reconcile.**
 `effects` is `none`, a mapping with `observing` alone, or a mapping that also holds `mutating`. The
 only allowed value of `mutating` is `intent_receipt_and_reconcile`.
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profiles that
-judge it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

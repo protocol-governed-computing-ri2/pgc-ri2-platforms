@@ -72,7 +72,7 @@ requirement of that part. A row names the condition that refuses a violation, or
 A refusal names its row as `<constitution>#<requirement>`, such as
 `platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. The profile names each part of the standard that no constitution
 restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
-`tools/checker/census.py` proves it.
+`tools/lanes/check_census.py` proves it.
 
 ## 5. What it owns, and what it never does
 
@@ -87,8 +87,10 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 - **the shared registry,** `registry/`: the policy artifacts every platform shares. They are the
   kind contracts, projection contracts, constitutions, authorities, kind vocabulary, record field
   classification and admissibility table. A platform's answers select them, and
-  nothing generates them;
-- **its components:** the Rust source of its own capabilities, such as the effect module every
+  nothing generates them. Their authors write only what each block cannot say, and each reading
+  view adds the parts its kind shares (D59). `check_lane_map.py` proves the lane map
+  writes only what these contracts admit (D58);
+- **its components:** the Rust source of its own capabilities, such as the effect component every
   domain side effect reaches the world through;
 - **its proposals:** the genesis and each platform change;
 - **its planted defects:** the parity, baseline and acceptance cases that prove each rule refuses.
@@ -108,9 +110,9 @@ sealed genesis, and ask it one declared question:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED"' $W/snapshots/*/root.json))
+S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED","proposed_by":"platform_architect","seals":\["platform.binding"\]' $W/snapshots/*/root.json))
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S platform::PBRO_ARTIFACTS_BY_KIND kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/state/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
 ```
 
 ```
@@ -122,10 +124,14 @@ accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED; 
 
 Acceptance recomputed every digest from the bytes and ran the composition rules again, then named
 the one requirement still pending. The inspector answered only because the platform itself declares
-that read, `PBRO_ARTIFACTS_BY_KIND`. **A question no read operation declares gets a refusal**, so
-the platform decides what anyone may learn about it.
+that read, `PBRO_ARTIFACTS_BY_KIND`, and because the operator's token identified the reader. **A
+question no read operation declares gets a refusal**, and so does a reader the profile gives no
+standing. The profile names the readers in `read_surface.readers`, and the operator alone may read
+`local_unsigned`. Reaching the inspector on the same machine gives no standing (AI-18). The read left
+a record in `evidence/`.
 
-Add `--serve` in place of the read to browse the same answers as a web page on `127.0.0.1:7878`.
+Add `--serve` in place of the read to browse the same answers as a web page. Open the address it
+prints, which carries the token once.
 
 ## 7. Layout
 
@@ -181,7 +187,7 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/doc/DESIGN.md`: the platform policy lane (Part VI)
+- `pgc-ri2-transformation/reference/DESIGN.md`: the platform policy lane (Part VI)
   and the lane families (Part IV).
-- `pgc-ri2-transformation/doc/CONSTITUTION_ROWS.md`: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/doc/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.
+- `pgc-ri2-transformation/reference/DESIGN.md` §19a: how a constitution row decides a requirement.
+- `pgc-ri2-transformation/reference/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.

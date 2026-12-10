@@ -8,14 +8,8 @@ moving the thing would turn it into something else.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Identity and Addressing (`4c`) |
-| **Obligations** | ID-1 to ID-15, every requirement of `4c` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
+| **Obligations** | ID-1 to ID-16, every requirement of `4c` with ID-16 from the `v2` draft |
 
 ## What it holds
 
@@ -36,16 +30,6 @@ identity up. It never searches, never takes the closest match, and never falls b
 Every other rule depends on identity. A rule about `DBWF_CREATE_WALLET` means nothing if the
 platform can mistake which artifact that is. Evidence that names an identity proves nothing if two
 things can carry it. So construction checks identity first, before any other rule.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4c`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. Read each requirement
-in part `4c` of the standard, at the revision this constitution names.
 
 ## Machine block
 
@@ -78,4 +62,5 @@ declaration:
     - {requirement: ID-13, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-14, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-15, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The snapshot's identity covers every leaf's identity"}
+    - {requirement: ID-16, title: "a reference from outside a snapshot names the snapshot", checked: construction.throughout, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 4. Each evidence record names the snapshot it judged or ran, and a release names its head, beside each artifact's identity"}
 ```

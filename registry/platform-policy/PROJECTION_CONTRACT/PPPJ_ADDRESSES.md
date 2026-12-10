@@ -6,23 +6,12 @@ The addresses projection gives every name the execution plan uses an integer add
 dispatches by address, and the interaction boundary, the evidence and the debug log translate
 through it (D21).
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `addresses` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | Translating between names and the integer addresses execution dispatches by |
 | **Source** | The identity of each admitted artifact, and the words the execution plan uses |
-| **Carries** | `address`, `name`, `range` |
-| **Leaves out** | `declaration`, `prose` |
 
 ## How it is derived
 

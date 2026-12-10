@@ -10,8 +10,6 @@ claims it (`6a` §6).
 
 | | |
 |---|---|
-| **Kind** | `authority`, code `PPAU` |
-| **Lane** | Platform policy |
 | **Authority** | Itself. The root authority governs its own constituting act |
 | **Proposed by** | The platform architect |
 | **Accepted by** | The domain-side party: the owner, until a domain exists |

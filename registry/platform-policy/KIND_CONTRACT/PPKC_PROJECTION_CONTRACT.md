@@ -9,11 +9,6 @@ contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `projection_contract`, code `PPPJ` |
 | **Restates** | Projection §3.1 (`4b`) |
 
 ## Identity
@@ -52,21 +47,6 @@ Construction checks two rules that span artifacts. The row
 
 1. **Each projection has at most one contract.**
 2. **The name in the identity matches `projection`.**
-
-## References
-
-**The declaration has no reference fields.** `provenance` is a trace field. Construction records it
-without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A projection contract has no projection of its own. It appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

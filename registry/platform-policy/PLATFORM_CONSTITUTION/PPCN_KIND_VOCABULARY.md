@@ -8,14 +8,9 @@ else admits a kind.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Kind Vocabulary (`2d`) |
 | **Obligations** | KV-1 to KV-10, every requirement of `2d` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
+| **Applies to** | Artifacts in all four lanes and both binding parts |
 
 ## What it holds
 
@@ -59,7 +54,8 @@ The checker evaluates the condition, and refuses where it finds a violation.
 |---|---|
 | `vocabulary_and_registry_disagree` | The vocabulary lists a kind twice |
 | `vocabulary_and_registry_disagree` | The vocabulary lists a code twice |
-| `vocabulary_and_registry_disagree` | A code lacks its lane's prefix |
+| `vocabulary_and_registry_disagree` | An entry names both a lane and a binding part, or neither |
+| `vocabulary_and_registry_disagree` | A code lacks the prefix of its lane or part |
 | `vocabulary_and_registry_disagree` | The registry names a kind the vocabulary lacks |
 | `vocabulary_and_registry_disagree` | The registry lists a kind other than once |
 | `vocabulary_and_registry_disagree` | The registry names a contract for another kind |
@@ -112,12 +108,20 @@ declaration:
       kind: kind_vocabulary
       let:
         - name: prefix
-          value: '{"platform_policy": "PP", "platform_behavior": "PB", "domain_policy": "DP", "domain_behavior": "DB"}'
+          value: '{"platform_policy": "PP", "platform_behavior": "PB", "platform_binding": "PE", "domain_policy": "DP", "domain_behavior": "DB", "domain_binding": "DE"}'
       when: 'x.envelope.identity == vocabulary_id'
       each: 'x.declaration.vocabulary'
-      check: 'starts_with(it.code, prefix[it.lane])'
+      check: 'starts_with(it.code, prefix[has(it.lane) ? it.lane : it.part])'
       at: declaration.registry
-      says: '"code " + it.code + " lacks the " + prefix[it.lane] + " prefix of " + it.lane'
+      says: '"code " + it.code + " lacks the " + prefix[has(it.lane) ? it.lane : it.part] + " prefix of " + (has(it.lane) ? it.lane : it.part)'
+    - condition: vocabulary_and_registry_disagree
+      over: closure
+      kind: kind_vocabulary
+      when: 'x.envelope.identity == vocabulary_id'
+      each: 'x.declaration.vocabulary'
+      check: 'has(it.lane) != has(it.part)'
+      at: declaration.vocabulary
+      says: '"kind " + it.kind + " must name its lane or its binding part, and not both"'
     - condition: vocabulary_and_registry_disagree
       over: closure
       kind: kind_vocabulary

@@ -9,22 +9,12 @@ and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `interaction_binding`, code `PBBD` |
 | **Restates** | Governed Interaction Boundary §10 |
 
 ## Identity
 
 **Each artifact's identity takes the form `platform::PBBD_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
-
-## Governance
-
-**Each artifact always names what governs it:** the platform profile that judges it. It may never
-write `governed_by: genesis`, even at genesis.
 
 ## The declaration
 
@@ -43,21 +33,6 @@ that answers each field is in brackets.
 **A binding names protocol mechanics only.** It carries no governed or domain meaning. Each
 protocol's adapter translates between the protocol and the canonical interaction form, and decides
 nothing about what a request means (`5a` §10).
-
-## References
-
-**The declaration has no reference fields.** The envelope's `governed_by` carries the profiles that
-judge it. `provenance` is a trace field. Construction records it without resolving it.
-
-## Changes
-
-**A change to any declaration field changes the artifact's meaning.** The artifact keeps its
-identity, and the change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-This kind has no projection of its own. Each artifact appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

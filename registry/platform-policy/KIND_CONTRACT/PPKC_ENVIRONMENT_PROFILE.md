@@ -9,11 +9,6 @@ refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `environment_profile`, code `PPEP` |
 | **Restates** | Execution Environment Profiles (`6b`) |
 
 ## Identity
@@ -59,11 +54,6 @@ when they disagree. `provenance` is a trace field. Construction records it witho
 **A change to any declaration field changes the artifact's meaning**, and it needs the joint
 acceptance of rule 6 of the spine. The artifact keeps its identity, and the change arrives in a new
 snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-An environment profile has no projection of its own. It appears in the snapshot's kind index and
-identity index.
 
 ## Machine block
 

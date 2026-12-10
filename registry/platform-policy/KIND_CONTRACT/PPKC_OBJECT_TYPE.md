@@ -23,11 +23,13 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     object: {required: true, holds: word}
+    subdomain: {required: true, holds: reference, to_kind: subdomain}
     identified_by:
       required: true
       holds: either
       options:
         - {holds: fixed, value: assigned}
+        - {holds: fixed, value: keyed_address}
         - {holds: list, of: word, min_items: 1}
     same_when: {required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
     fields:
@@ -37,11 +39,13 @@ declaration:
       of: mapping
       fields:
         name: {required: true, holds: word}
-        type: {required: true, holds: one_of, values: [text, identifier, whole_number, yes_no]}
+        type: {required: true, holds: one_of, values: [text, identifier, whole_number, yes_no, reference]}
+        of: {required: false, holds: reference, to_kind: object_type}
         role: {required: true, holds: one_of, values: [identity, attribute, lifecycle]}
         required: {required: true, holds: yes_no}
         unique_within: {required: false, holds: one_of, values: [service, owner]}
         refuses_with: {required: false, holds: text}
+        numbered_within: {required: false, holds: list, of: word, min_items: 1}
     object_owner: {required: false, holds: word}
     lifecycle:
       required: true
@@ -81,11 +85,29 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      when: 'x.declaration.identified_by != "assigned"'
+      when: 'get(x, "declaration.subdomain") in admitted'
+      check: 'admitted[x.declaration.subdomain].envelope.governance.governed_by == x.envelope.governance.governed_by'
+      at: declaration.subdomain
+      says: '"M1: " + x.envelope.identity + " names the subdomain " + x.declaration.subdomain + ", which is not of its own domain"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields'
+      check: '(it.type == "reference") == has(it.of)'
+      at: declaration.fields
+      says: '"S8: field " + it.name + (it.type == "reference" ? " is a reference, and names no object type in of" : " names an object type in of, and only a reference does")'
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'x.declaration.identified_by != "assigned" && x.declaration.identified_by != "keyed_address"'
       each: 'as_list(x.declaration.identified_by)'
       check: 'x.declaration.fields.exists(f, f.name == it && f.role == "identity")'
       at: declaration.identified_by
       says: '"S1: identified_by names " + it + ", which is not a field with the role identity"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.numbered_within))'
+      check: 'it.type == "whole_number" && it.numbered_within.all(n, n != it.name && x.declaration.fields.exists(f, f.name == n))'
+      at: declaration.fields
+      says: '"S7: " + it.name + " is numbered within " + join(it.numbered_within, ", ") + "; a numbered field is a whole number, within other fields of its type"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.lifecycle.initial + x.declaration.lifecycle.final'

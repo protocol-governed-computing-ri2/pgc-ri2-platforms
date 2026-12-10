@@ -8,11 +8,6 @@ contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `admissibility_table`, code `PPAD` |
 | **Restates** | No ambient authority, AI-2 (`1c`), and evidence as output only, EV-4 (`3e`) |
 
 ## Identity
@@ -58,19 +53,10 @@ The field definitions keep three rules across entries:
 2. **The requester supplies no rule and no rule parameter.**
 3. **Only `captured_input` may name `declared_capture`.**
 
-## References
-
-**The declaration has no reference fields.** `provenance` is a trace field. Construction records it
-without resolving it.
-
 ## Changes
 
 **A change to `roles` changes the artifact's meaning.** The artifact keeps its identity, and the
 change arrives in a new snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A table has no projection of its own. It appears in the snapshot's kind index and identity index.
 
 ## Machine block
 

@@ -1,0 +1,6 @@
+system: local_unsigned
+decisions: PLATFORM_DECISIONS_LOCAL_UNSIGNED.md
+also: []
+changes:
+  - cr: 0
+    ledger: CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md

@@ -5,23 +5,12 @@ identity: `platform::PPPJ_IDENTITY_INDEX`
 The identity index maps each identity to the digest of its artifact's canonical form. Resolution
 looks a reference up here, and finds exactly one artifact or none (D2, ID-14).
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `identity_index` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | Resolving every reference by exact lookup |
 | **Source** | The canonical form of each admitted artifact |
-| **Carries** | `identity`, `kind`, `canonical_form_digest` |
-| **Leaves out** | `declaration`, `prose` |
 
 ## How it is derived
 

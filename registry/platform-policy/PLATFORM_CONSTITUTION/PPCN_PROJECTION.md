@@ -8,14 +8,8 @@ meaning that is already settled. It never adds meaning of its own.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Projection (`4b`) |
 | **Obligations** | PJ-1 to PJ-12, every requirement of `4b` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
 
 ## What it holds
 
@@ -29,16 +23,6 @@ derived, and when the derivation refuses.
 changes anything, and where the source leaves a value open, the derivation refuses.
 
 **The source governs.** Nobody edits a projection. A fresh derivation reproduces it exactly.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4b`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_PROJECTION#PJ-1`. Read each requirement
-in part `4b` of the standard, at the revision this constitution names.
 
 ## Conditions it defines
 

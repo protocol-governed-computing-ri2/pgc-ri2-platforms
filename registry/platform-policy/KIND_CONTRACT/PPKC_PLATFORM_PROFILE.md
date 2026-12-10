@@ -9,11 +9,6 @@ contract does not allow.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `platform_profile`, code `PPNP` |
 | **Restates** | Normative Platform Profile (`6a`) |
 
 ## Identity
@@ -46,7 +41,8 @@ that answers each field is in brackets.
 | `sufficiency` | Yes | The conditions construction requires before it builds (A-12) |
 | `partial_application` | Yes | What the platform does when a change fails partway (A-21) |
 | `trust_root` | Yes | What a checker trusts when it verifies the evidence (A-7) |
-| `read_surface` | Yes | Who may read, whether reads are recorded, and how a reader reaches the platform (A-9 to A-11) |
+| `read_surface` | Yes | Who may read, whether reads are recorded, how a reader reaches the platform, and the platform actors that hold standing to read (A-9 to A-11, A-26) |
+| `proposers` | Yes | Who may propose a platform change, and who may propose a domain change (A-25) |
 | `claims` | Yes | The conformance claims the profile makes (A-16) |
 | `genesis_discharge` | Yes | What proves the genesis claim, and what is still pending (A-15) |
 | `refers_to` | Yes | The other platform policy artifacts that complete the profile |
@@ -66,7 +62,7 @@ reason:
 | `facility_not_selected` | They govern a facility this profile does not select |
 | `domain_side` | They bind domain profiles, which the domain lanes restate |
 
-`tools/checker/census.py` checks the rule against the standard's document map at `revision`. Two
+`tools/lanes/check_census.py` checks the rule against the standard's document map at `revision`. Two
 constitutions never share a document, and a document is never both restated and left out. So the
 set of constitutions follows from the standard and the profile, and nobody chooses its size.
 
@@ -75,6 +71,21 @@ set of constitutions follows from the standard and the profile, and nobody choos
 **A profile without an interaction boundary states how its read surface is reached.** The row
 `platform::PPCN_GOVERNED_INSPECTION#IN-15` refuses a profile whose `facilities` leave out
 `interaction_boundary` and whose `read_surface.reach` is `not_applicable` (IN-15).
+
+## Standing
+
+**The profile gives every principal its standing (SM-13, CA-13).** Two fields name stated sets:
+
+- `read_surface.readers` names the platform actors that may read, each by its `actor` word. Each
+  actor says how the inspector identifies it (`platform::PPKC_PLATFORM_ACTOR`). The inspector
+  answers only a reader it identifies as an actor the list names. An actor identified by
+  `not_identified` stands for every caller. The row
+  `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a reader that no platform actor
+  declares.
+- `proposers` lists who may propose a platform change and who may propose a domain change. The row
+  `platform::PPCN_SEMANTIC_MODEL#SM-13` refuses a proposal whose `proposed_by` the list leaves out.
+
+A domain declares no standing on the platform's surfaces. No domain kind has a field that could.
 
 ## References
 
@@ -87,10 +98,6 @@ records it without resolving it.
 **A change to any declaration field changes the profile's meaning**, and it needs the joint
 acceptance of rule 6 of the spine. The profile keeps its identity, and the change arrives in a new
 snapshot. Rewording the prose changes no meaning.
-
-## Projection
-
-A profile has no projection of its own. It appears in the snapshot's kind index and identity index.
 
 ## Machine block
 
@@ -186,6 +193,13 @@ declaration:
         openness: {required: true, holds: one_of, values: [operator_only, named_caller_classes, all_callers]}
         reads_attributed: {required: true, holds: yes_no}
         reach: {required: true, holds: one_of, values: [not_applicable, declared_local_port, declared_inspection_binding, local_read_tool_on_same_host]}
+        readers: {required: true, holds: list, min_items: 1, of: word}
+    proposers:
+      required: true
+      holds: mapping
+      fields:
+        platform: {required: true, holds: list, min_items: 1, of: word}
+        domain: {required: true, holds: list, min_items: 1, of: word}
     claims:
       required: true
       holds: list

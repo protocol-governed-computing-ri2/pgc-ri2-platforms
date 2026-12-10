@@ -654,4 +654,85 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: e85b8f97152b6c90a8289e4d821a21263d50e97ba4bcd10b2d3b7357662f9225
+  designer_said: >-
+    D41, approved with "I agree introducing DExx (there is one artifact RB) and PERB" and "go ahead with step 1, three proposals": the runtime binding leaves domain behavior. DBRB becomes DERB, the domain execution runtime binding, and the platform gains PERB, the platform execution runtime binding.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-24
+  cr: 0
+  answer_digest: 26ace4e48321c9f084a82a621ec3e698a93e2de0a988f752f7072773b44565fc
+  designer_said: >-
+    Chosen in session for the authorization leak: "Operator token". The operator reads with a token that only the operator's account can read, and the inspector refuses any reader without it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: 8b7fb7df5c030b937df3bf19cf5e033d9d4dc2e4821852d743e738978391b436
+  designer_said: >-
+    Chosen in session: "Architect platform, designer domain". The platform architect proposes platform changes, and a domain designer proposes domain changes. Construction refuses any other proposer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-26
+  cr: 0
+  answer_digest: e0a50abdba129e38aaf7919e7a0ecd9ef305da594386ba9a8d9f9ce95361ec76
+  designer_said: >-
+    Chosen in session: "Declare all three; only operator identifiable now". The classes are the ones the designer named for A-9: operator, client and checker. The operator token identifies only the operator, so the inspector refuses clients and checkers until the platform has a way to identify them.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 232c8b07faae70ac19996ee36d83ec07d48b71859f85f5474121e364297182aa
+  designer_said: >-
+    D46, chosen in session for idea P25: "B: actors only". The platform admits PBAC, the platform actor. Each reader class A-26 names becomes a declared platform actor, and the profile's readers name those actors.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C14-1
+  cr: 0
+  answer_digest: 6c76a9331e7f5ff9db2754d119a61395717be0c0877d0d8bd462197dff961e4c
+  designer_said: >-
+    PGSpec-RI1 take-2 D-45, R-1, approved with "accept Q-20 and implement R-1": the platform offers a third door, PBCS_KEYED_HASH, which hashes a value with HMAC-SHA-256 under a secret only the domain's service holds, kept in a local secrets file for each domain, state/platform/secrets/<domain>.secret, outside every snapshot, ledger, request, record and evidence. Only a domain side effect that names the door reaches it; a transform never sees the secret.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C14-2
+  cr: 0
+  answer_digest: ca1cd7af2a2b0ebd6e19a3a30951500617e7610773da1036405934f6875a42cb
+  designer_said: >-
+    PGSpec-RI1 take-2 D-45, R-1, approved with "accept Q-20 and implement R-1": the platform offers a third door, PBCS_KEYED_HASH, which hashes a value with HMAC-SHA-256 under a secret only the domain's service holds, kept in a local secrets file for each domain, state/platform/secrets/<domain>.secret, outside every snapshot, ledger, request, record and evidence. Only a domain side effect that names the door reaches it; a transform never sees the secret.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 364d0a8923f24579fd6c3ce51f21418bbd64b49fe9b15fba95db50e4de6e0e37
+  designer_said: >-
+    Merge IN_ into WF_: "Since we always have 1:1 correspondence between WF_ and IN_ I plan to consolidate them both as WF_ and blow away IN_." The platform no longer admits DBIN, the intent. Each workflow carries its intent as a section (design 02_design_domain_atom.md §15).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 6e7bdf8373cabf6da2a80943c29fa0fe5b751105f4c2a5935e7d428efc7cde29
+  designer_said: >-
+    Slice 1, agreed D1 to D5 and "go ahead with steps 1 to 3 as one batch": the platform admits DPSD, the subdomain. A subdomain owns a domain's record types; each object type, link type and workflow names its one subdomain (paper 03_spec_subdomain_and_state_atom.md, laws M1 to M6). The designer renamed module to subdomain: "rename to subdomain with DPSD, keep M1 to M6".
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

@@ -8,10 +8,6 @@ requester supplies only what it asks for.
 
 | | |
 |---|---|
-| **Kind** | `admissibility_table`, code `PPAD` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Requirement** | AI-2, SM-3, EV-4, EV-7 |
 | **Checklist answer** | A-20: the default admissibility table |
 

@@ -6,23 +6,12 @@ The canonical form is the one exact byte form of each artifact's machine block. 
 computed over it, so the same meaning always gives the same digest, and editing prose or
 reformatting changes none (D1).
 
-| | |
-|---|---|
-| **Kind** | `projection_contract`, code `PPPJ` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Projection** | `canonical_form` |
-| **Seeded from** | Checklist item A-5 |
-
 ## What it governs
 
 | | |
 |---|---|
 | **Use** | The input to every digest, and so to the snapshot identity |
 | **Source** | The machine block of each admitted artifact |
-| **Carries** | `envelope`, `declaration` |
-| **Leaves out** | `prose`, `comments`, `formatting`, `file_name`, `folder` |
 
 ## How it is derived
 

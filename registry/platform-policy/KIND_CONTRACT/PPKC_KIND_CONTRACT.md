@@ -9,11 +9,6 @@ its own rules.
 
 | | |
 |---|---|
-| **Kind** | `kind_contract`, code `PPKC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
-| **Contract for** | `kind_contract`, code `PPKC` |
 | **Restates** | Machine Block §9 to §12 (`2c`) and Kind Vocabulary §3 and §5.1 (`2d`) |
 
 ## Identity
@@ -103,11 +98,6 @@ permission (`2d` §3).
 **A change to any rule changes the contract's meaning.** The contract keeps its identity, and the
 change arrives in a new snapshot. Construction then checks every artifact of the kind again.
 Rewording the prose changes no meaning.
-
-## Projection
-
-A kind contract has no projection of its own. It appears in the snapshot's kind index and identity
-index like every artifact.
 
 ## Machine block
 

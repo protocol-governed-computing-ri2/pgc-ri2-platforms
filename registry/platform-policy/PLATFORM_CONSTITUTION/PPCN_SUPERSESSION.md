@@ -8,14 +8,8 @@ record still keeps it.
 
 | | |
 |---|---|
-| **Kind** | `platform_constitution`, code `PPCN` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Restates** | Supersession (`4e`) |
-| **Obligations** | SU-1 to SU-12, every requirement of `4e` |
-| **Standard revision** | `06749db` |
-| **Applies to** | Artifacts in all four lanes |
+| **Obligations** | SU-1 to SU-13, every requirement of `4e` with SU-13 from the `v2` draft |
 
 ## What it holds
 
@@ -35,16 +29,6 @@ snapshot that holds it fixes its meaning.
 
 Supersession is optional. Most changes amend in place. A designer chooses supersession when the old
 identity must stay distinct: when something claimed it, ran under it, or must name it later.
-
-## How each requirement is enforced
-
-**The machine block's `enforcement` holds one row for each requirement of part `4e`.** A row
-names where the rule runs, and the condition the checker reports when it refuses. A row with no
-condition names its gap instead: `pending` when a later activity or slice refuses it,
-`by_construction` when construction's own code makes it hold, and `not_platform` when it binds
-the standard. A refusal names the row by its constitution and requirement:
-`platform::PPCN_SUPERSESSION#SU-1`. Read each requirement
-in part `4e` of the standard, at the revision this constitution names.
 
 ## Machine block
 
@@ -74,4 +58,5 @@ declaration:
     - {requirement: SU-10, title: "a superseded profile leaves past claims as they were", checked: acceptance, evidence: structural, gap: pending, reason: "Construction admits no supersession of a platform profile yet, so it has none to check"}
     - {requirement: SU-11, title: "an amendment changes meaning only in a new snapshot", checked: construction.admission, evidence: structural, gap: revised_in_v2, reason: "Proposed v2, Change 1. Construction admits an amendment only through a proposal against a sealed baseline, and seals it in a new snapshot"}
     - {requirement: SU-12, title: "only a recorded human decision deletes", checked: transformation, evidence: structural, gap: pending, reason: "waits for transformation"}
+    - {requirement: SU-13, title: "each snapshot names the snapshot it replaces", checked: sealing, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 5. Each sealed root names its baseline, and a release works out its changed artifacts from its head and its predecessor's head (RP14)"}
 ```

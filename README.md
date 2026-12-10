@@ -18,7 +18,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | Platform | Is |
 |---|---|
 | `platforms/local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
-| `platforms/signed_federated/` | A second platform: several node roles, no external effects, and every snapshot signed by the operator's key. Its genesis seals from its ledger, and crypto_wallet builds on it unchanged |
+| `platforms/signed_federated/` | A second platform: several node roles, no external effects, and every snapshot signed by the operator's key. Its genesis seals from its ledger, and web_wallet's first release builds on it unchanged |
 | `registry/` | The policy artifacts every platform shares: kind contracts, projection contracts, constitutions, authorities and defaults |
 
 ## Each platform's folder
@@ -26,7 +26,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | Folder | Holds |
 |---|---|
 | `dossier/` | The platform ledger (`CR_<n>_FULL_PLATFORM_LEDGER_<PLATFORM>.md`), its decision log, its change requests, and the seeds a tool writes from it |
-| `registry/` | The platform's own lane artifacts, one folder per kind. `platform_lanes.py` generates all but the capability side effects from the seeds, as `.yaml` that nobody edits |
+| `registry/` | The platform's own lane artifacts, one folder per kind. `seeds_to_platform_lanes.py` generates all but the capability side effects from the seeds, as `.yaml` that nobody edits |
 | `implementation/` | One folder per platform component (`PBCT`, `PBCS`), holding its Rust source |
 | `construction_proposals/` | The genesis and each change proposal construction seals |
 | `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses |
@@ -37,7 +37,7 @@ The runbook, `.github/process/RUNBOOK.md`, holds every command:
 
 | Task | Runbook section |
 |---|---|
-| Build a platform from its dossier: seeds, lanes, modules and genesis | 3 |
+| Build a platform from its dossier: seeds, lanes, components and genesis | 3 |
 | Check the platform: parity, baseline, acceptance, census and rows | 5 |
 | Check a platform ledger, regenerate its seeds, compare it with the capability map | 9a |
 | Redraft and reseal the genesis after a policy change | 9b |

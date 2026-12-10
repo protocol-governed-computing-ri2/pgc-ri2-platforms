@@ -25,7 +25,7 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBEV evidence · PBBG budget · PBUP change and versioning · DBAC actor · DBIN intent · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBRB runtime binding · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPOT object type · DPLT link type
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBAC platform actor · PBEV evidence · PBBG budget · PBUP change and versioning · PERB platform execution runtime binding · DBAC actor · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPOT object type · DPLT link type · DERB domain execution runtime binding
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
@@ -46,24 +46,26 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - PBDL debug log
 - PBBD interaction binding
 - PBRO read operation
+- PBAC platform actor
 - PBEV evidence
 - PBBG budget
 - PBUP change and versioning
+- PERB platform execution runtime binding
 - DBAC actor
-- DBIN intent
 - DBWF workflow
 - DBCC capability contract
 - DBCT capability transform
 - DBCS capability side effect
 - DBEV event
-- DBRB runtime binding
 - DBTI transport ingress
 - DBTE transport egress
 - DPNP domain profile
 - DPCN domain constitution
 - DPAU domain authority
+- DPSD subdomain
 - DPOT object type
 - DPLT link type
+- DERB domain execution runtime binding
 ```
 
 ### A-3 · Which outcomes may a contract declare?
@@ -224,6 +226,29 @@ refuse the run, never resume
 fields: each need the template does not offer, in plain words
 ```yaml
 []
+```
+
+### A-24 · How does the platform identify a reader?
+`one` · seeds `PBAC` · traces `6a` §7, SM-13, AI-18
+options: a token only the operator can read · the name the caller gives
+```yaml
+a token only the operator can read
+```
+
+### A-25 · Who may propose a change to construction?
+`one` · seeds `PPNP` · traces SM-13, `1b` §11, CA-13
+options: the platform architect for the platform, a domain designer for domains · the platform architect or the owner for the platform, a domain designer for domains
+```yaml
+"the platform architect for the platform, a domain designer for domains"
+```
+
+### A-26 · Which caller classes may read the platform?
+`many` · seeds `PPNP`, `PBAC` · requires A-9 · traces `5b` §11, CA-13
+options: operator · client · checker · every caller
+```yaml
+- operator
+- client
+- checker
 ```
 
 ## B. Platform policy — the environment
@@ -440,7 +465,7 @@ no
 ```
 
 #### C4-2 · What does the platform do with an open attempt when it restarts?
-`one` · seeds `PBRC` · requires C4-1 · traces D8
+`one` · seeds `PBRC` · requires C4-1 · when `(answer["C4-1"] == "yes") == (answer["C4-2"] != "not applicable")` · traces D8
 options: resume · discard · not applicable
 ```yaml
 "not applicable"
@@ -509,14 +534,14 @@ options: HTTP · CLI · MCP
 ```
 
 #### C7-2 · How does the platform establish who an actor is?
-`one` · seeds `PBBD` · requires A-1 · traces `5a`
+`one` · seeds `PBBD` · requires A-1 · when `("interaction boundary" in as_list(answer["A-1"])) == (answer["C7-2"] != "not applicable")` · traces `5a`
 options: declared by caller · verified credential at the adapter · not applicable
 ```yaml
 declared by caller
 ```
 
 #### C7-3 · Who can reach the boundary?
-`one` · seeds `PBBD` · requires A-1 · traces `5a`, `industry`
+`one` · seeds `PBBD` · requires A-1 · when `("interaction boundary" in as_list(answer["A-1"])) == (answer["C7-3"] != "not applicable")` · traces `5a`, `industry`
 options: this host only · the local network · anyone · not applicable
 ```yaml
 "the local network"
@@ -612,10 +637,26 @@ yes
 ```
 
 #### C13-2 · How does a log entry commit?
-`one` · seeds `PBST` · requires C13-1, C3-3 · traces SM-7a, D8
+`one` · seeds `PBST` · requires C13-1, C3-3, C3-1 · when `"append only log" in as_list(answer["C3-1"])` · traces SM-7a, D8
 options: with the run's changes, in one transaction · on its own
 ```yaml
 "with the run's changes, in one transaction"
+```
+
+### C14. Keyed hashing
+
+#### C14-1 · Does the platform hash a value with a secret that only the domain's service holds?
+`one` · seeds `PBCS` · traces `industry`
+options: yes · no
+```yaml
+yes
+```
+
+#### C14-2 · Where does the platform keep each domain's secret?
+`one` · seeds `PBCS` · requires C14-1 · when `(answer["C14-1"] == "yes") == (answer["C14-2"] != "not applicable")` · traces `industry`
+options: a local secrets file for each domain · not applicable
+```yaml
+a local secrets file for each domain
 ```
 
 ## X. Open, parked and unplaced

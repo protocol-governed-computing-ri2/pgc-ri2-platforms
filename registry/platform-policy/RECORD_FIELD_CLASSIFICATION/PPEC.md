@@ -13,10 +13,6 @@ floor calls determinative as determinative.
 
 | | |
 |---|---|
-| **Kind** | `record_field_classification`, code `PPEC` |
-| **Lane** | Platform policy |
-| **Authority** | The platform authority |
-| **Accepted by** | The platform architect |
 | **Requirement** | EV-5, EV-6, EV-7, EV-18 |
 | **Checklist answer** | A-19: the determination contract's default classification |
 
@@ -42,6 +38,8 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `results` | What each rule found, and any violations | Every record |
 | `resulting_state` | What the consequence allowed, and that nothing else went ahead | Every record |
 | `captured_inputs` | Each captured input the decision used. Each one lives in its own record (EV-18) | Every record |
+| `principal` | The platform actor the inspector identified the reader as, by identity, or `unidentified` (SM-13) | Read records only |
+| `standing_ref` | The profile field that gave the reader standing, as `<identity>#<field>`, or `none` when nothing did | Read records only |
 | `path` | The steps execution took | Execution records only |
 | `announced` | The events a run announced, and the records each carries | Execution records only |
 
@@ -57,6 +55,7 @@ and the platform keeps them.
 | `node` | Which node ran it |
 | `environment_readings` | What the environment measured at the time |
 | `recorder` | What the platform noted about writing the record |
+| `previous` | In an execution record: the digest of the domain's execution record before it, left out of the domain's first, so the records form a chain and a removed one shows |
 
 **A value that can change a consequence is a captured input, never an observational field.** If a
 time or a node identity must affect a result, the platform captures it as an input first (`3e`
@@ -75,7 +74,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   requirement: [EV-5, EV-6, EV-7, EV-18]
-  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases]
+  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]
   fields:
     - {field: record_type, class: determinative, in: every_record}
     - {field: consequence, class: determinative, in: every_record}
@@ -87,6 +86,8 @@ declaration:
     - {field: results, class: determinative, in: every_record}
     - {field: resulting_state, class: determinative, in: every_record}
     - {field: captured_inputs, class: determinative, in: every_record}
+    - {field: principal, class: determinative, in: [read]}
+    - {field: standing_ref, class: determinative, in: [read]}
     - {field: path, class: determinative, in: [execution]}
     - {field: announced, class: determinative, in: [execution]}
     - {field: occurred_at, class: observational, in: every_record}
@@ -94,6 +95,7 @@ declaration:
     - {field: node, class: observational, in: every_record}
     - {field: environment_readings, class: observational, in: every_record}
     - {field: recorder, class: observational, in: every_record}
+    - {field: previous, class: observational, in: [execution]}
   unlisted_field: never_written
   observational_read_by: nothing
   provenance:
