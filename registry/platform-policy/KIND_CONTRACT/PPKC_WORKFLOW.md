@@ -196,6 +196,18 @@ declaration:
       says: '"A1: a workflow owns its members: " + it + " serves " + x.envelope.identity + " and another workflow"'
     - condition: declaration_value_misfits_contract
       over: block
+      when: 'get(x, "declaration.steps") != null'
+      check: 'size(as_list(get(x, "declaration.announces"))) == 1'
+      at: declaration.announces
+      says: '"E1: " + x.envelope.identity + " announces " + string(size(as_list(get(x, "declaration.announces")))) + " events, and a workflow announces exactly one"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.announces")).filter(e, e in admitted && size(keys(get(admitted[e], "declaration.carries"))) == 0)'
+      check: 'as_list(get(x, "declaration.outcomes")).exists(o, upper(o) == identity_name(it))'
+      at: declaration.outcomes
+      says: '"E1: " + x.envelope.identity + " announces " + it + ", which carries nothing and takes the name of none of its outcomes, so it never announces"'
+    - condition: declaration_value_misfits_contract
+      over: block
       each: '[get(x, "declaration.ingress"), get(x, "declaration.egress")].filter(r, r != null)'
       check: 'identity_name(it) == identity_name(x.envelope.identity)'
       at: envelope.identity
