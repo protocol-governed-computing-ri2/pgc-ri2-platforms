@@ -1,9 +1,9 @@
-# PERB_MUTATE_EXTERNAL — Binding: the module behind PBCS_MUTATE_EXTERNAL
+# PERB_MUTATE_EXTERNAL — Binding: the component behind PBCS_MUTATE_EXTERNAL
 
 identity: `platform::PERB_MUTATE_EXTERNAL`
 
-This artifact names the WebAssembly module that realizes `platform::PBCS_MUTATE_EXTERNAL` on the
-local_unsigned platform. It holds no decision of the platform's behavior. Construction keeps the module
+This artifact names the component that realizes `platform::PBCS_MUTATE_EXTERNAL` on the
+local_unsigned platform. It holds no decision of the platform's behavior. Construction keeps the component
 as a component leaf of the snapshot, and the runtime loads it by this digest.
 
 | | |

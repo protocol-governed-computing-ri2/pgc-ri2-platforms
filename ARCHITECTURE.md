@@ -90,7 +90,7 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
   nothing generates them. Their authors write only what each block cannot say, and each reading
   view adds the parts its kind shares (D59). `check_lane_map.py` proves the lane map
   writes only what these contracts admit (D58);
-- **its components:** the Rust source of its own capabilities, such as the effect module every
+- **its components:** the Rust source of its own capabilities, such as the effect component every
   domain side effect reaches the world through;
 - **its proposals:** the genesis and each platform change;
 - **its planted defects:** the parity, baseline and acceptance cases that prove each rule refuses.

@@ -34,7 +34,7 @@ and the request's digest. Message content goes to the caller's page alone (C6-5)
 
 **A domain side effect imports it as `pgc.observe_external`.** This capability declares that it
 `serves` `observe_external`, so construction links the import to it by that field. The host links
-the one primitive it needs into this module alone.
+the one primitive it needs into this component alone.
 
 ## Machine block
 

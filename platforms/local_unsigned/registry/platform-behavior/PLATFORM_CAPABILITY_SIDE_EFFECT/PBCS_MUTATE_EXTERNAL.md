@@ -31,7 +31,7 @@ receipt for `unknown`, so the runtime reconciles the intent when it next starts,
 the entry blindly. A domain side
 effect imports it as `pgc.mutate_external`, and this capability declares that it `serves`
 `mutate_external`, so construction links the import to it by that field. The host links the two
-primitives it needs into this module alone.
+primitives it needs into this component alone.
 
 ## Machine block
 

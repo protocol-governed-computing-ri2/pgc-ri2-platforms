@@ -3,9 +3,9 @@
 identity: `platform::PPKC_PLATFORM_EXECUTION_RUNTIME_BINDING`
 
 This contract sets the full rules for every `platform_execution_runtime_binding` artifact: which
-module realizes a platform capability. It names a module, never an authority, and holds no
+component realizes a platform capability. It names a component, never an authority, and holds no
 decision of the platform's behavior. It belongs to the platform binding part, which is not a lane.
-The platform architect writes each one after the module builds. Construction checks every such
+The platform architect writes each one after the component builds. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
 | | |
@@ -25,7 +25,7 @@ The declaration holds exactly these fields. Construction refuses any other field
 | Field | Required | What it holds |
 |---|---|---|
 | `capability` | Yes | The platform transform or side effect it binds |
-| `component` | Yes | The digest of the WebAssembly module that realizes the capability |
+| `component` | Yes | The digest of the component that realizes the capability |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules within the declaration

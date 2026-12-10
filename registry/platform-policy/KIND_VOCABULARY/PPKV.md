@@ -24,7 +24,7 @@ the platform architect accepts a change to this vocabulary, in a new snapshot.
 an old name or a near spelling. It never corrects one.
 
 **Each kind belongs to one lane or to one binding part.** The four lanes hold policy and behavior.
-Each system also has a binding part, which ties its behavior to the modules that realize it and to
+Each system also has a binding part, which ties its behavior to the components that realize it and to
 the platform. A binding part is not a lane: its artifacts hold no business decision. Each entry
 names either its `lane` or its `part`, never both.
 
@@ -59,7 +59,7 @@ names the artifacts that govern it.
 | `platform_evidence` | `PBEV` | Platform behavior | Operational | What evidence the platform writes, and how | Yes |
 | `budget` | `PBBG` | Platform behavior | Normative | The fuel, memory and output limits on each execution | Yes |
 | `change_and_versioning` | `PBUP` | Platform behavior | Operational | How the platform moves to a new version | Yes |
-| `platform_execution_runtime_binding` | `PERB` | Platform binding | Operational | Which module realizes a platform capability | Yes |
+| `platform_execution_runtime_binding` | `PERB` | Platform binding | Operational | Which component realizes a platform capability | Yes |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may act, and under what identity | Yes |
 | `workflow` | `DBWF` | Domain behavior | Operational | What an actor may ask for and the input it must supply, the order of capability contracts, and where each outcome goes | Yes |
 | `capability_contract` | `DBCC` | Domain behavior | Contractual | One capability's inputs, steps and outcomes | Yes |
@@ -74,7 +74,7 @@ names the artifacts that govern it.
 | `subdomain` | `DPSD` | Domain policy | Definitional | A bounded part of a domain that owns record types | Yes |
 | `object_type` | `DPOT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle | Yes |
 | `link_type` | `DPLT` | Domain policy | Definitional | How records of two object types link, and what happens when one goes | Yes |
-| `domain_execution_runtime_binding` | `DERB` | Domain binding | Operational | Which module realizes a domain capability, and the place on this platform that serves it | Yes |
+| `domain_execution_runtime_binding` | `DERB` | Domain binding | Operational | Which component realizes a domain capability, and the place on this platform that serves it | Yes |
 
 ## The categories
 

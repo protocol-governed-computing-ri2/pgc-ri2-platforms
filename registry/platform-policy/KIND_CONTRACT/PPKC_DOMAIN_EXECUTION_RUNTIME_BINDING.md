@@ -3,7 +3,7 @@
 identity: `platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING`
 
 This contract sets the full rules for every `domain_execution_runtime_binding` artifact: which
-module realizes a domain capability, and which place on this platform serves it. It names a module
+component realizes a domain capability, and which place on this platform serves it. It names a component
 and a place, never an authority, and holds no business decision. It belongs to the domain's binding
 part, which is not a lane. The machine generates each one from a domain's ledger and a passing
 component check, and nobody edits it. Construction checks every such
@@ -22,7 +22,7 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `capability` | Yes | The transform or side effect it binds (C-2, C-3) |
-| `component` | Yes | The digest of the WebAssembly module the binding runs |
+| `component` | Yes | The digest of the component the binding runs |
 | `check` | Yes | The component-check record that passed for that digest, by its digest. Provenance only: construction never reads evidence (AI-15, EV-4). The derivation measure proves the record passed and checked this capability's declaration (D20) |
 | `place` | Yes | The place on this platform that serves the capability's declared effect (M-1). When the capability declares a store, the place names that store |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |

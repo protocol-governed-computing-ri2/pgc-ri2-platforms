@@ -26,12 +26,12 @@ secret gives the same values. Nobody without the secret can test a guess against
 
 **The platform keeps each domain's secret in a local secrets file,** `data/platform/secrets/<domain>.secret`:
 64 hex characters that only the file's owner can read. No snapshot, ledger, request, record or
-evidence holds it. The host computes the hash itself, so the secret never enters this module's
+evidence holds it. The host computes the hash itself, so the secret never enters this component's
 memory or the side effect's. (C14-2)
 
 **A domain side effect imports it as `pgc.keyed_hash`.** This capability declares that it `serves`
 `keyed_hash`, so construction links the import to it by that field. The host links the one
-primitive it needs, `pgc.secret_hash`, into this module alone. A transform imports nothing, so it
+primitive it needs, `pgc.secret_hash`, into this component alone. A transform imports nothing, so it
 never reaches the secret (D22).
 
 ## Machine block

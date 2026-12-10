@@ -5,7 +5,7 @@ identity: `platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT`
 This contract sets the full rules for every `platform_capability_side_effect` artifact: one platform
 capability that changes governed state. The contract closes the side effect's inputs, outcomes and
 outputs, says whether it is deterministic, and names the state it touches. A platform execution
-runtime binding (`PERB`) names the module that realizes it. A side effect is effecting by its kind.
+runtime binding (`PERB`) names the component that realizes it. A side effect is effecting by its kind.
 
 | | |
 |---|---|

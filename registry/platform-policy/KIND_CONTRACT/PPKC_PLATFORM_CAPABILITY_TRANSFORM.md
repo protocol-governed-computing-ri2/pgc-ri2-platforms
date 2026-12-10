@@ -5,7 +5,7 @@ identity: `platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM`
 This contract sets the full rules for every `platform_capability_transform` artifact: one platform
 capability that computes and changes nothing. The contract closes the transform's inputs, outcomes
 and outputs, and says whether it is deterministic. A platform execution runtime binding (`PERB`)
-names the module that realizes it. A transform is non-effecting by its kind, so it declares no
+names the component that realizes it. A transform is non-effecting by its kind, so it declares no
 effect.
 
 | | |

@@ -23,11 +23,11 @@ addresses of the addresses projection. Execution plans, generates and extends no
    - the contract, and each input with where it comes from (`0` for the request);
    - each outcome with its next step or its end;
    - its handler. A contract that blocks a check runs the domain constitution's rules for the
-     operation. Any other contract runs the component that realizes it, with the module its
+     operation. Any other contract runs the component that realizes it, with the component its
      runtime binding names. A side effect also names the one platform side effect that `serves`
-     the host function it imports, that capability's module, and the bound place.
+     the host function it imports, that capability's component, and the bound place.
 3. The debug log in force, and the number of lines it keeps, or `0` when none is in force.
-4. Write every name as its address. Module digests stay as written. `0` stands for none.
+4. Write every name as its address. Component digests stay as written. `0` stands for none.
 
 The derivation reads only its source. It reads no clock, no environment and no earlier projection.
 
@@ -35,7 +35,7 @@ The derivation reads only its source. It reads no clock, no environment and no e
 
 Two components that realize one contract, two workflows that name one ingress, a side effect
 import that no platform side effect serves or that several serve, or two debug logs in force. The
-plan would have to choose, or would have nothing to name. A component with no runtime binding gets no module, and execution refuses to dispatch
+plan would have to choose, or would have nothing to name. A component with no runtime binding gets no component, and execution refuses to dispatch
 it (`3d` §6).
 
 ## Machine block

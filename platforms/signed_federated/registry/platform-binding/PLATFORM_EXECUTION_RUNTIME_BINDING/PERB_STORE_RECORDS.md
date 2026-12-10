@@ -1,9 +1,9 @@
-# PERB_STORE_RECORDS — Binding: the module behind PBCS_STORE_RECORDS
+# PERB_STORE_RECORDS — Binding: the component behind PBCS_STORE_RECORDS
 
 identity: `platform::PERB_STORE_RECORDS`
 
-This artifact names the WebAssembly module that realizes `platform::PBCS_STORE_RECORDS` on the
-signed_federated platform. It holds no decision of the platform's behavior. Construction keeps the module
+This artifact names the component that realizes `platform::PBCS_STORE_RECORDS` on the
+signed_federated platform. It holds no decision of the platform's behavior. Construction keeps the component
 as a component leaf of the snapshot, and the runtime loads it by this digest.
 
 | | |
