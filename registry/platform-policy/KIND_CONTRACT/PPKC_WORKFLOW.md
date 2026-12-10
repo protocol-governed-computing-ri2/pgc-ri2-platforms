@@ -47,6 +47,9 @@ question that answers each field is in brackets.
   transition its lifecycle declares for this operation, and the intent lists every such transition.
   A link says whether the operation adds or ends it.
 - **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
+- **K9: a check step runs at least one rule.** Each check contract a workflow steps through runs
+  the request rules its domain constitution states for the workflow's operation. Construction
+  refuses a check step with no such rule, because that step would pass every request.
 
 **The subdomain bounds what a workflow takes and changes.**
 
@@ -218,6 +221,12 @@ declaration:
       check: 'identity_name(it) == "CHECK_" + identity_name(x.envelope.identity)'
       at: declaration.steps
       says: '"N1: " + x.envelope.identity + " checks its request with " + it + ", and a check contract carries its workflow name, CHECK_" + identity_name(x.envelope.identity)'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.map(s, s.contract).filter(c, c in admitted && "check" in as_list(get(admitted[c], "declaration.blocks")))'
+      check: 'artifacts("domain_constitution").exists(c, c.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(c, "declaration.conditions")).exists(r, get(r, "over") == "request" && get(r, "operation") == get(x, "declaration.intent.operation")))'
+      at: declaration.steps
+      says: '"K9: " + x.envelope.identity + " checks its request with " + it + ", and its domain constitution states no request rule for " + string(get(x, "declaration.intent.operation"))'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "link_type")'
