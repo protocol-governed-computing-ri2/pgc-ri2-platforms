@@ -41,14 +41,15 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: constituted_by
   fields:
-    who: {required: true, holds: word}
-    constituted_by: {required: true, holds: reference, to_kind: authority}
+    who: {position: 1, required: true, holds: word}
+    constituted_by: {position: 2, required: true, holds: reference, to_kind: authority}
     jurisdiction:
+      position: 3
       required: true
       holds: mapping
       fields:
-        subjects: {required: true, holds: list, min_items: 1, of: kind}
-        decisions: {required: true, holds: list, min_items: 1, of: word}
+        subjects: {position: 1, required: true, holds: list, min_items: 1, of: kind}
+        decisions: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: []
   changes:

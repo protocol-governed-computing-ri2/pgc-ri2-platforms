@@ -56,38 +56,45 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     answers:
+      position: 1
       required: true
       holds: one_of
       values: [what_it_contains, what_governs_what, what_it_determined, what_it_is]
     class:
+      position: 2
       required: true
       holds: either
       options:
         - {holds: fixed, value: read}
         - holds: mapping
           fields:
-            follows: {required: true, holds: list, min_items: 1, of: one_of, values: [references, governed_by, supersedes, constituted_by]}
+            follows: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [references, governed_by, supersedes, constituted_by]}
     reads:
+      position: 3
       required: true
       holds: list
       min_items: 1
       of: reference
       to_kind: projection_contract
     evidence:
+      position: 4
       required: true
       holds: yes_no
     inputs:
+      position: 5
       required: true
       holds: field_definitions
     answer:
+      position: 6
       required: true
       holds: field_definitions
     provenance:
+      position: 7
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

@@ -281,8 +281,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBRO_ARTIFACT_BY_IDENTITY.yaml",
-    "old": "    identity: {required: true, holds: identity}",
-    "new": "    kind: {required: true, holds: kind}"
+    "old": "    identity: {holds: identity, required: true}",
+    "new": "    kind: {holds: kind, required: true}"
    }
   ],
   "expect": {
@@ -311,7 +311,7 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
-    "old": "    observing: true\n    mutating: intent_receipt_and_reconcile\n",
+    "old": "    mutating: intent_receipt_and_reconcile\n    observing: true\n",
     "new": "    observing: false\n"
    }
   ],
@@ -341,7 +341,7 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
-    "old": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n",
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED]\n",
     "new": "    governed_by: genesis\n"
    }
   ],
@@ -401,8 +401,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBBG_LOCAL_UNSIGNED.yaml",
-    "old": "  budgets: none",
-    "new": "  budgets: none\n  limit: 5"
+    "old": "  budgets: deterministic_with_routable_exhaustion\n",
+    "new": "  budgets: deterministic_with_routable_exhaustion\n  limit: 5\n"
    }
   ],
   "expect": {
@@ -478,8 +478,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
-    "old": "      - platform::PPEP_LOCAL_UNSIGNED",
-    "new": "      - platform::PBST_LOCAL_UNSIGNED"
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]",
+    "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PBST_LOCAL_UNSIGNED]"
    }
   ],
   "expect": {
@@ -984,8 +984,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
-    "old": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n      - platform::PPEP_LOCAL_UNSIGNED\n",
-    "new": "    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n"
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
+    "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED]\n"
    }
   ],
   "expect": null
@@ -1023,8 +1023,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBSC_LOCAL_UNSIGNED.yaml",
-    "old": "      - platform::PPNP_LOCAL_UNSIGNED\n      - platform::PPEP_LOCAL_UNSIGNED\n",
-    "new": "      - platform::PPEP_LOCAL_UNSIGNED\n      - platform::PPNP_LOCAL_UNSIGNED\n"
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
+    "new": "    governed_by: [platform::PPEP_LOCAL_UNSIGNED, platform::PPNP_LOCAL_UNSIGNED]\n"
    }
   ],
   "expect": null
@@ -1193,5 +1193,35 @@
    }
   ],
   "expect": null
+ },
+ {
+  "name": "O1: two fields share a position",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKC_ACTOR.md",
+    "old": "    identified_by: {position: 2, required: true,",
+    "new": "    identified_by: {position: 1, required: true,"
+   }
+  ],
+  "expect": {
+   "file": "PPKC_ACTOR.md",
+   "requirement": "AI-5"
+  }
+ },
+ {
+  "name": "O1: two fields of a workflow step share a position",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKC_WORKFLOW.md",
+    "old": "        contract: {position: 1, required: true, holds: reference, to_kind: capability_contract}",
+    "new": "        contract: {position: 2, required: true, holds: reference, to_kind: capability_contract}"
+   }
+  ],
+  "expect": {
+   "file": "PPKC_WORKFLOW.md",
+   "requirement": "AI-5"
+  }
  }
 ]

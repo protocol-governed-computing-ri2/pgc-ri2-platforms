@@ -3,8 +3,9 @@
 identity: `platform::PPKC_BUDGET`
 
 This contract sets the full rules for every `budget` artifact: whether each capability carries a
-deterministic budget. Construction checks every such artifact against this contract, and refuses
-anything the contract does not allow.
+deterministic budget. Each run earns its fuel from the data it is handed, as its domain binding
+states (B1). Construction checks every such artifact
+against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
@@ -45,13 +46,14 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    budgets: {required: true, holds: one_of, values: [none, deterministic_with_routable_exhaustion]}
+    budgets: {position: 1, required: true, holds: one_of, values: [none, deterministic_with_routable_exhaustion]}
     provenance:
+      position: 2
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

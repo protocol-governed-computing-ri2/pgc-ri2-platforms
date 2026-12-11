@@ -68,60 +68,68 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     serves:
+      position: 1
       required: true
       holds: word
     inputs:
+      position: 2
       required: true
       holds: field_definitions
     outcomes:
+      position: 3
       required: true
       holds: list
       min_items: 1
       unique: outcome
       of: mapping
       fields:
-        outcome: {required: true, holds: word}
-        failure: {required: true, holds: yes_no}
-        outputs: {required: true, holds: field_definitions}
+        outcome: {position: 1, required: true, holds: word}
+        failure: {position: 2, required: true, holds: yes_no}
+        outputs: {position: 3, required: true, holds: field_definitions}
     determinism:
+      position: 4
       required: true
       holds: either
       options:
         - {holds: fixed, value: deterministic}
         - holds: mapping
           fields:
-            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier, outside]}
+            captures: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier, outside]}
     touches:
+      position: 5
       required: true
       holds: list
       of: mapping
       fields:
-        state: {required: true, holds: reference, to_kind: state_and_storage}
-        store: {required: true, holds: word}
-        access: {required: true, holds: one_of, values: [read, write, read_and_write]}
+        state: {position: 1, required: true, holds: reference, to_kind: state_and_storage}
+        store: {position: 2, required: true, holds: word}
+        access: {position: 3, required: true, holds: one_of, values: [read, write, read_and_write]}
     calls:
+      position: 6
       required: true
       holds: list
       of: reference
       to_kind: [platform_capability_transform, platform_capability_side_effect]
     asks:
+      position: 7
       required: false
       holds: list
       min_items: 1
       unique: ask
       of: mapping
       fields:
-        ask: {required: true, holds: word}
-        blocks: {required: true, holds: one_of, values: [read, change, write]}
-        repeats_safely: {required: true, holds: yes_no}
-        request: {required: true, holds: field_definitions}
-        outputs: {required: true, holds: field_definitions}
+        ask: {position: 1, required: true, holds: word}
+        blocks: {position: 2, required: true, holds: one_of, values: [read, change, write]}
+        repeats_safely: {position: 3, required: true, holds: yes_no}
+        request: {position: 4, required: true, holds: field_definitions}
+        outputs: {position: 5, required: true, holds: field_definitions}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   semantic_constraints:

@@ -24,6 +24,7 @@ that answers each field is in brackets.
 |---|---|---|
 | `location` | Yes | Where evidence lives (C9-1) |
 | `protection` | Yes | What protects the evidence log from changes (C9-2) |
+| `event_envelope` | Yes | The fields the runtime adds to each event it announces in a domain's log, in the field language. Every platform declares the same envelope, from the lane map. A logged event holds exactly these fields and its `carries` |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Machine block
@@ -46,14 +47,16 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile_and_environment_profile
   fields:
-    location: {required: true, holds: one_of, values: [per_node, shared_store_held_by_no_executing_node]}
-    protection: {required: true, holds: one_of, values: [none, hash_chain, hash_chain_with_signed_checkpoints]}
+    location: {position: 1, required: true, holds: one_of, values: [per_node, shared_store_held_by_no_executing_node]}
+    protection: {position: 2, required: true, holds: one_of, values: [none, hash_chain, hash_chain_with_signed_checkpoints]}
+    event_envelope: {position: 3, required: true, holds: field_definitions}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

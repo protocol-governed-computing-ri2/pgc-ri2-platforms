@@ -76,65 +76,78 @@ declaration:
   after_genesis_governed_by: serves
   fields:
     serves:
+      position: 1
       required: true
       holds: reference
       to_kind: platform_profile
     environment:
+      position: 2
       required: true
       holds: one_of
       values: [single_node, single_node_multi_worker, multi_node_federated, edge]
     availability:
+      position: 3
       required: true
       holds: mapping
       fields:
-        reachable_before_execution: {required: true, holds: list, of: one_of, values: [snapshot, evidence_store, coordinator]}
-        on_worker_lost: {required: true, holds: one_of, values: [refuse_the_run, redispatch_work_not_yet_begun]}
+        reachable_before_execution: {position: 1, required: true, holds: list, of: one_of, values: [snapshot, evidence_store, coordinator]}
+        on_worker_lost: {position: 2, required: true, holds: one_of, values: [refuse_the_run, redispatch_work_not_yet_begun]}
     placement:
+      position: 4
       required: true
       holds: list
       of: one_of
       values: [no_executing_node_holds_signing_key, only_boundary_node_reachable_from_outside, no_executing_node_holds_evidence_store]
     allows_roles:
+      position: 5
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [boundary, coordinator, worker, evidence_store, signer]
     resource:
+      position: 6
       required: true
       holds: word
     timing:
+      position: 7
       required: true
       holds: word
     isolation:
+      position: 8
       required: true
       holds: list
       of: one_of
       values: [network_segmentation, encryption_at_rest, isolation_between_tenants]
     failure_model:
+      position: 9
       required: true
       holds: one_of
       values: [crash_stop, crash_recovery, crash_recovery_with_partitions]
     distribution:
+      position: 10
       required: true
       holds: list
       of: one_of
       values: [replication, reachability, bounded_staleness, agreement_on_current_snapshot]
     excludes:
+      position: 11
       required: true
       holds: list
       of: word
     claims:
+      position: 12
       required: true
       holds: list
       of: one_of
       values: [relocation_changes_no_determination, equivalence_across_environments]
     provenance:
+      position: 13
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

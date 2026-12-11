@@ -4,8 +4,7 @@ envelope:
   kind: read_operation
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_SIGNED_FEDERATED
+    governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
@@ -14,17 +13,17 @@ declaration:
   reads: [platform::PPPJ_IDENTITY_INDEX]
   evidence: true
   inputs:
-    identity: {required: true, holds: identity}
+    identity: {holds: identity, required: true}
   answer:
     records:
-      required: true
+      fields:
+        consequence: {holds: word, required: true}
+        governing_ref: {holds: identity, required: true}
+        record_type: {holds: word, required: true}
+        subject_ref: {holds: identity, required: true}
       holds: list
       of: mapping
-      fields:
-        record_type: {required: true, holds: word}
-        consequence: {required: true, holds: word}
-        governing_ref: {required: true, holds: identity}
-        subject_ref: {required: true, holds: identity}
+      required: true
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
     items: [C8-2]

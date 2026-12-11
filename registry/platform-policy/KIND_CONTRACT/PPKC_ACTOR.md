@@ -42,22 +42,24 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    actor: {required: true, holds: word}
-    identified_by: {required: true, holds: one_of, values: [declared_name, verified_credential]}
-    declared_as: {required: false, holds: text}
+    actor: {position: 1, required: true, holds: word}
+    identified_by: {position: 2, required: true, holds: one_of, values: [declared_name, verified_credential]}
+    declared_as: {position: 3, required: false, holds: text}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

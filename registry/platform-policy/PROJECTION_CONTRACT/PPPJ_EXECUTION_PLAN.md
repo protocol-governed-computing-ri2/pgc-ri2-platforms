@@ -24,7 +24,8 @@ addresses of the addresses projection. Execution plans, generates and extends no
    - each outcome with its next step or its end;
    - its handler. A contract that blocks a check runs the domain constitution's rules for the
      operation. Any other contract runs the component that realizes it, with the component its
-     runtime binding names. A side effect also names the one platform side effect that `serves`
+     runtime binding names, and the credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A
+     side effect also names the one platform side effect that `serves`
      the host function it imports, that capability's component, and the bound place.
 3. The debug log in force, and the number of lines it keeps, or `0` when none is in force.
 4. Write every name as its address. Component digests stay as written. `0` stands for none.

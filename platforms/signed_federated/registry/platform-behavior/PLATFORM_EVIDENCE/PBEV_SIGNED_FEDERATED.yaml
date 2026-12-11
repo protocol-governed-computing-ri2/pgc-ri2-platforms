@@ -4,14 +4,24 @@ envelope:
   kind: platform_evidence
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_SIGNED_FEDERATED
-      - platform::PPEP_SIGNED_FEDERATED
+    governed_by: [platform::PPNP_SIGNED_FEDERATED, platform::PPEP_SIGNED_FEDERATED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
   location: shared_store_held_by_no_executing_node
   protection: none
+  event_envelope:
+    causation_id: {holds: digest, required: true}
+    content_digest: {holds: digest, required: true}
+    correlation_id: {holds: digest, required: true}
+    event: {holds: identity, required: true}
+    event_id: {holds: digest, required: true}
+    initiating_actor_id: {holds: text, required: true}
+    occurred_at: {holds: text, required: true}
+    run: {holds: digest, required: true}
+    snapshot: {holds: digest, required: true}
+    trigger: {holds: one_of, required: true, values: [command, event, deadline]}
+    workflow: {holds: identity, required: true}
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
     items: [C9-1, C9-2]

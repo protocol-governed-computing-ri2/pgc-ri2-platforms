@@ -65,27 +65,29 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     effects:
+      position: 1
       required: true
       holds: either
       options:
         - {holds: fixed, value: none}
         - holds: mapping
           fields:
-            observing: {required: true, holds: fixed, value: true}
+            observing: {position: 1, required: true, holds: fixed, value: true}
         - holds: mapping
           fields:
-            observing: {required: true, holds: yes_no}
-            mutating: {required: true, holds: fixed, value: intent_receipt_and_reconcile}
-    systems: {required: true, holds: list, of: one_of, values: [local_place, mail_server]}
-    credentials: {required: true, holds: one_of, values: [none, local_secrets_file]}
-    answers_in_evidence: {required: true, holds: one_of, values: [whole_answer, identifiers_and_outcomes]}
-    run_cases_reach: {required: true, holds: one_of, values: [live_system, local_stand_in, not_applicable]}
+            observing: {position: 1, required: true, holds: yes_no}
+            mutating: {position: 2, required: true, holds: fixed, value: intent_receipt_and_reconcile}
+    systems: {position: 2, required: true, holds: list, of: one_of, values: [local_place, mail_server]}
+    credentials: {position: 3, required: true, holds: one_of, values: [none, local_secrets_file]}
+    answers_in_evidence: {position: 4, required: true, holds: one_of, values: [whole_answer, identifiers_and_outcomes]}
+    run_cases_reach: {position: 5, required: true, holds: one_of, values: [live_system, local_stand_in, not_applicable]}
     provenance:
+      position: 6
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

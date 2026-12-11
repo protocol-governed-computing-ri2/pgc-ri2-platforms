@@ -59,6 +59,7 @@ declaration:
       - platform_actor
       - platform_evidence
       - budget
+      - listener
       - change_and_versioning
     decisions: [accept_platform_policy_change, accept_platform_behavior_change]
   relations:

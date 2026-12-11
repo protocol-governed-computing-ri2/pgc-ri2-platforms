@@ -101,27 +101,31 @@ declaration:
       holds: mapping
       fields:
         envelope:
+          position: 1
           required: true
           holds: mapping
           fields:
-            identity: {required: true, holds: identity}
-            kind: {required: true, holds: kind}
+            identity: {position: 1, required: true, holds: identity}
+            kind: {position: 2, required: true, holds: kind}
             governance:
+              position: 3
               required: true
               holds: mapping
               fields:
-                authority: {required: true, holds: reference, to_kind: authority}
+                authority: {position: 1, required: true, holds: reference, to_kind: authority}
                 governed_by:
+                  position: 2
                   required: true
                   holds: either
                   options:
                     - {holds: fixed, value: genesis}
                     - {holds: list, of: reference, to_kind: any, min_items: 1}
-                proposed_by: {required: true, holds: word}
-                accepted_by: {required: true, holds: list, of: word, min_items: 1}
-                externality: {required: false, holds: word}
-                supersedes: {required: false, holds: reference, to_kind: any}
+                proposed_by: {position: 3, required: true, holds: word}
+                accepted_by: {position: 4, required: true, holds: list, of: word, min_items: 1}
+                externality: {position: 5, required: false, holds: word}
+                supersedes: {position: 6, required: false, holds: reference, to_kind: any}
         declaration:
+          position: 2
           required: true
           holds: kind_declaration
   standard_revision: "06749db"

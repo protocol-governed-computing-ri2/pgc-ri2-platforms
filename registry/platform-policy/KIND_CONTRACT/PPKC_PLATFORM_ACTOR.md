@@ -70,14 +70,15 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    actor: {required: true, holds: word}
-    identified_by: {required: true, holds: one_of, values: [operator_token, declared_name, verified_credential, not_identified]}
+    actor: {position: 1, required: true, holds: word}
+    identified_by: {position: 2, required: true, holds: one_of, values: [operator_token, declared_name, verified_credential, not_identified]}
     provenance:
+      position: 3
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

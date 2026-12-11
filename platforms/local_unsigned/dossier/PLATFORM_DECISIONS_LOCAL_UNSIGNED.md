@@ -699,4 +699,49 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C10-1
+  cr: 0
+  answer_digest: 38adf7432947cfc9cf6818ad865090dc79a889545308506435da0fab56dad9ef
+  designer_said: >-
+    Slice 2a feature 3: "yes, margin 4, go with the two-pass build". Each domain binding declares its component's fuel budget. The machine sets it to the most fuel the component check measures across its runs, times the margin the platform's BUDGET declares, and the run cases then run under those budgets.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C15-1
+  cr: 0
+  answer_digest: 49e9fcfb5617aad332d56d58ffd0c7020d29ec1d0d0a03b7d7c47f268820acf3
+  designer_said: >-
+    Slice 2b plan, decision 2b-3, approved with "go with A, web_wallet, start step 1": C15-1 asks for the partition count, with one option for now: one. One partition runs every event in commit order on one worker, and slice 4 raises the number.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C15-2
+  cr: 0
+  answer_digest: 6688889cb7c04bc82356b104bba40412e5d90a25a0c2367432f4f0495889c3ea
+  designer_said: >-
+    "Once". The listener parks a delivery on its first stop, such as a closure failure or a spent budget. A refusal is a declared outcome, so it completes the delivery and never counts.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C15-3
+  cr: 0
+  answer_digest: 3d36e78dcd746b8d588c00eaf1b93a4d6bd589fb1f221549b51ba83b47f9eb1c
+  designer_said: >-
+    Slice 2b plan, decision 2b-3, approved with "go with A, web_wallet, start step 1": C15-3 asks who releases a parked event: the operator. The release delivers the parked event, and the events about the same record that wait behind it follow in order.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: c72a4a9726a7b7ab8980c729859aa336b602d28afdec94c9dad31c7d48124c65
+  designer_said: >-
+    Slice 2b plan, decision 2b-3, approved with "go with A, web_wallet, start step 1": the C15 answers seed a new platform behavior kind, PBLS, the listener. The platform admits it beside the budget.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

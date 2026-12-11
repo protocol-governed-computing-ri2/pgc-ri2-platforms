@@ -55,25 +55,29 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     protocols:
+      position: 1
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [http, cli, mcp]
     actor_identity:
+      position: 2
       required: true
       holds: one_of
       values: [declared_by_caller, verified_credential_at_adapter]
     reach:
+      position: 3
       required: true
       holds: one_of
       values: [this_host_only, local_network, anyone]
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

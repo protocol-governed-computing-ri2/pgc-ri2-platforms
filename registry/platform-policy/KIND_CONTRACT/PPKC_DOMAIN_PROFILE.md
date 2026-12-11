@@ -53,47 +53,52 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    domain: {required: true, holds: word}
-    change: {required: true, holds: one_of, values: [new, existing]}
-    subjects: {required: true, holds: text}
+    domain: {position: 1, required: true, holds: word}
+    change: {position: 2, required: true, holds: one_of, values: [new, existing]}
+    subjects: {position: 3, required: true, holds: text}
     authority_claim:
+      position: 4
       required: true
       holds: either
       options:
         - holds: mapping
           fields:
-            authority: {required: true, holds: fixed, value: claimed}
-            basis: {required: true, holds: text}
+            authority: {position: 1, required: true, holds: fixed, value: claimed}
+            basis: {position: 2, required: true, holds: text}
         - holds: mapping
           fields:
-            concern_of: {required: true, holds: reference, to_kind: authority}
+            concern_of: {position: 1, required: true, holds: reference, to_kind: authority}
     depends_on:
+      position: 5
       required: true
       holds: list
       of: mapping
       fields:
-        domain: {required: true, holds: word}
-        surface: {required: true, holds: identity}
-    kinds_proposed: {required: true, holds: list, of: word}
+        domain: {position: 1, required: true, holds: word}
+        surface: {position: 2, required: true, holds: identity}
+    kinds_proposed: {position: 6, required: true, holds: list, of: word}
     request_log:
+      position: 7
       required: false
       holds: mapping
       fields:
-        reviewed_by: {required: true, holds: word}
-        removed_by: {required: true, holds: text}
+        reviewed_by: {position: 1, required: true, holds: word}
+        removed_by: {position: 2, required: true, holds: text}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:
