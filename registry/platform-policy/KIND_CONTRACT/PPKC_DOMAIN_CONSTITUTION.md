@@ -48,20 +48,23 @@ declaration:
   after_genesis_governed_by: domain_profile
   fields:
     restates:
+      position: 1
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
-        digest: {required: true, holds: digest}
-    applies_to: {required: true, holds: list, min_items: 1, of: one_of, values: [domain_policy, domain_behavior]}
+        ledger: {position: 1, required: true, holds: identity}
+        digest: {position: 2, required: true, holds: digest}
+    applies_to: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [domain_policy, domain_behavior]}
     enforcement:
+      position: 3
       required: true
       holds: list
       min_items: 1
       of: mapping
       fields:
-        requirement: {required: true, holds: standard_requirement_id}
+        requirement: {position: 1, required: true, holds: standard_requirement_id}
         checked:
+          position: 2
           required: true
           holds: one_of
           values:
@@ -84,35 +87,38 @@ declaration:
             - execution
             - transformation
             - inspection
-        refuses_when: {required: false, holds: word}
-        evidence: {required: true, holds: one_of, values: [observational, structural, comparative, derivational]}
-        gap: {required: false, holds: one_of, values: [pending, by_construction]}
-        title: {required: false, holds: text}
-        reason: {required: false, holds: text}
+        refuses_when: {position: 3, required: false, holds: word}
+        evidence: {position: 4, required: true, holds: one_of, values: [observational, structural, comparative, derivational]}
+        gap: {position: 5, required: false, holds: one_of, values: [pending, by_construction]}
+        title: {position: 6, required: false, holds: text}
+        reason: {position: 7, required: false, holds: text}
     conditions:
+      position: 4
       required: false
       holds: list
       min_items: 1
       of: mapping
       fields:
-        condition: {required: true, holds: word}
-        over: {required: true, holds: one_of, values: [request]}
-        operation: {required: true, holds: word}
-        check: {required: true, holds: text}
-        says: {required: true, holds: text}
+        condition: {position: 1, required: true, holds: word}
+        over: {position: 2, required: true, holds: one_of, values: [request]}
+        operation: {position: 3, required: true, holds: word}
+        check: {position: 4, required: true, holds: text}
+        says: {position: 5, required: true, holds: text}
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

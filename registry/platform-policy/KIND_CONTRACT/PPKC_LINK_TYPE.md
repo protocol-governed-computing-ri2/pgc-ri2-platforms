@@ -22,26 +22,28 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    link: {required: true, holds: word}
-    subdomain: {required: true, holds: reference, to_kind: subdomain}
-    from: {required: true, holds: reference, to_kind: object_type}
-    to: {required: true, holds: reference, to_kind: object_type}
-    cardinality: {required: true, holds: one_of, values: [one_to_one, one_to_many, many_to_many]}
-    when_from_goes: {required: true, holds: one_of, values: [ends_the_link, removes_the_other, refuses]}
-    when_to_goes: {required: true, holds: one_of, values: [ends_the_link, removes_the_other, refuses]}
+    link: {position: 1, required: true, holds: word}
+    subdomain: {position: 2, required: true, holds: reference, to_kind: subdomain}
+    from: {position: 3, required: true, holds: reference, to_kind: object_type}
+    to: {position: 4, required: true, holds: reference, to_kind: object_type}
+    cardinality: {position: 5, required: true, holds: one_of, values: [one_to_one, one_to_many, many_to_many]}
+    when_from_goes: {position: 6, required: true, holds: one_of, values: [ends_the_link, removes_the_other, refuses]}
+    when_to_goes: {position: 7, required: true, holds: one_of, values: [ends_the_link, removes_the_other, refuses]}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

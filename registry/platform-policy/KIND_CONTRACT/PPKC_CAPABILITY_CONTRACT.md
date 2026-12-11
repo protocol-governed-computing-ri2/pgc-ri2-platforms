@@ -42,31 +42,34 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    inputs: {required: true, holds: field_definitions}
-    blocks: {required: true, holds: list, min_items: 1, of: one_of, values: [check, form, look_up, resolve, read, query, claim, release, write, change, remove, record]}
+    inputs: {position: 1, required: true, holds: field_definitions}
+    blocks: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [check, form, look_up, resolve, read, query, claim, release, write, change, remove, record]}
     outcomes:
+      position: 3
       required: true
       holds: list
       min_items: 1
       unique: outcome
       of: mapping
       fields:
-        outcome: {required: true, holds: word}
-        failure: {required: true, holds: yes_no}
-        outputs: {required: true, holds: field_definitions}
+        outcome: {position: 1, required: true, holds: word}
+        failure: {position: 2, required: true, holds: yes_no}
+        outputs: {position: 3, required: true, holds: field_definitions}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

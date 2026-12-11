@@ -46,49 +46,55 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    operation_identity: {required: true, holds: word}
+    operation_identity: {position: 1, required: true, holds: word}
     authorization:
+      position: 2
       required: true
       holds: mapping
       fields:
-        when: {required: true, holds: text}
-        refuses_with: {required: true, holds: text}
-        checked: {required: true, holds: fixed, value: before_the_entries}
+        when: {position: 1, required: true, holds: text}
+        refuses_with: {position: 2, required: true, holds: text}
+        checked: {position: 3, required: true, holds: fixed, value: before_the_entries}
         account:
+          position: 4
           required: false
           holds: mapping
           fields:
-            object_type: {required: true, holds: reference, to_kind: object_type}
-            field: {required: true, holds: word}
-            if_none: {required: true, holds: one_of, values: [refuse, admit]}
+            object_type: {position: 1, required: true, holds: reference, to_kind: object_type}
+            field: {position: 2, required: true, holds: word}
+            if_none: {position: 3, required: true, holds: one_of, values: [refuse, admit]}
         on_record:
+          position: 5
           required: false
           holds: list
           min_items: 1
           of: mapping
           fields:
-            input: {required: true, holds: word}
-            object_type: {required: true, holds: reference, to_kind: object_type}
+            input: {position: 1, required: true, holds: word}
+            object_type: {position: 2, required: true, holds: reference, to_kind: object_type}
     normalization:
+      position: 3
       required: true
       holds: list
       of: mapping
       fields:
-        input: {required: true, holds: word}
-        from: {required: true, holds: text}
+        input: {position: 1, required: true, holds: word}
+        from: {position: 2, required: true, holds: text}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

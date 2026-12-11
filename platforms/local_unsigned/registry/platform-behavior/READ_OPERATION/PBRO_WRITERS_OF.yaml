@@ -4,8 +4,7 @@ envelope:
   kind: read_operation
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_LOCAL_UNSIGNED
+    governed_by: [platform::PPNP_LOCAL_UNSIGNED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
@@ -14,9 +13,9 @@ declaration:
   reads: [platform::PPPJ_IDENTITY_INDEX, platform::PPPJ_KIND_INDEX, platform::PPPJ_CANONICAL_FORM]
   evidence: false
   inputs:
-    identity: {required: true, holds: identity}
+    identity: {holds: identity, required: true}
   answer:
-    writers: {required: true, holds: list, of: mapping}
+    writers: {holds: list, of: mapping, required: true}
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C8-2]

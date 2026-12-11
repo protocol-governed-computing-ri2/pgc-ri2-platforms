@@ -57,59 +57,64 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    realizes: {required: true, holds: reference, to_kind: capability_contract}
-    inputs: {required: true, holds: field_definitions}
+    realizes: {position: 1, required: true, holds: reference, to_kind: capability_contract}
+    inputs: {position: 2, required: true, holds: field_definitions}
     outcomes:
+      position: 3
       required: true
       holds: list
       min_items: 1
       unique: outcome
       of: mapping
       fields:
-        outcome: {required: true, holds: word}
-        failure: {required: true, holds: yes_no}
-        outputs: {required: true, holds: field_definitions}
+        outcome: {position: 1, required: true, holds: word}
+        failure: {position: 2, required: true, holds: yes_no}
+        outputs: {position: 3, required: true, holds: field_definitions}
     effect:
+      position: 4
       required: true
       holds: either
       options:
         - holds: mapping
           fields:
-            store: {required: true, holds: word}
-            access: {required: true, holds: one_of, values: [read, write, read_and_write]}
+            store: {position: 1, required: true, holds: word}
+            access: {position: 2, required: true, holds: one_of, values: [read, write, read_and_write]}
         - holds: mapping
           fields:
-            external: {required: true, holds: one_of, values: [observing, mutating]}
-            reaches: {required: true, holds: one_of, values: [local_place, mail_server]}
-            mode: {required: false, holds: one_of, values: [append_only, replace]}
-            asks: {required: false, holds: word}
-            removed_by: {required: false, holds: text}
+            external: {position: 1, required: true, holds: one_of, values: [observing, mutating]}
+            reaches: {position: 2, required: true, holds: one_of, values: [local_place, mail_server]}
+            mode: {position: 3, required: false, holds: one_of, values: [append_only, replace]}
+            asks: {position: 4, required: false, holds: word}
+            removed_by: {position: 5, required: false, holds: text}
         - holds: mapping
           fields:
-            reads: {required: true, holds: one_of, values: [domain_secret]}
+            reads: {position: 1, required: true, holds: one_of, values: [domain_secret]}
     determinism:
+      position: 5
       required: true
       holds: either
       options:
         - {holds: fixed, value: deterministic}
         - holds: mapping
           fields:
-            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, outside]}
-    idempotent: {required: true, holds: yes_no}
-    imports: {required: true, holds: list, of: word}
+            captures: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, outside]}
+    idempotent: {position: 6, required: true, holds: yes_no}
+    imports: {position: 7, required: true, holds: list, of: word}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   conditions:

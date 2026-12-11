@@ -120,129 +120,151 @@ declaration:
   after_genesis_governed_by: derives_from
   fields:
     derives_from:
+      position: 1
       required: true
       holds: either
       options:
         - {holds: fixed, value: none}
         - {holds: reference, to_kind: platform_profile}
     facilities:
+      position: 2
       required: true
       holds: list
       of: one_of
       values: [interaction_boundary, inspection_read_surface, transformation, federation]
     domains:
+      position: 3
       required: true
       holds: mapping
       fields:
-        required: {required: true, holds: list, of: word}
-        excluded: {required: true, holds: list, of: word}
+        required: {position: 1, required: true, holds: list, of: word}
+        excluded: {position: 2, required: true, holds: list, of: word}
     outcomes:
+      position: 4
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [succeeded, refused, not_applicable, failed]
     result_classes:
+      position: 5
       required: true
       holds: list
       of: one_of
       values: [accepted, refused, invalid, unavailable]
     interaction_forms_governed:
+      position: 6
       required: true
       holds: one_of
       values: [yes_governed, not_governed, not_applicable]
     protocol_bindings_governed:
+      position: 7
       required: true
       holds: one_of
       values: [yes_governed, not_governed, not_applicable]
     projections:
+      position: 8
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan, boundary_table, read_surface, closure_table]
     namespaces:
+      position: 9
       required: true
       holds: mapping
       fields:
-        form: {required: true, holds: fixed, value: "<namespace>::<IDENTITY>"}
-        closed: {required: true, holds: yes_no}
+        form: {position: 1, required: true, holds: fixed, value: "<namespace>::<IDENTITY>"}
+        closed: {position: 2, required: true, holds: yes_no}
     evidence_retention:
+      position: 10
       required: true
       holds: either
       options:
         - {holds: fixed, value: indefinite}
         - {holds: number}
     sufficiency:
+      position: 11
       required: true
       holds: list
       of: one_of
       values: [every_outcome_routed, every_workflow_reaches_a_terminal_state, every_reference_closed, every_side_effect_names_its_state, every_effect_ordering_declared]
     partial_application:
+      position: 12
       required: true
       holds: one_of
       values: [never_resumed, resumed_from_declared_state]
     trust_root:
+      position: 13
       required: true
       holds: one_of
       values: [none, one_operator_key, separate_builder_and_operator_keys, quorum_of_keys, hardware_backed_key]
     read_surface:
+      position: 14
       required: true
       holds: mapping
       fields:
-        openness: {required: true, holds: one_of, values: [operator_only, named_caller_classes, all_callers]}
-        reads_attributed: {required: true, holds: yes_no}
-        reach: {required: true, holds: one_of, values: [not_applicable, declared_local_port, declared_inspection_binding, local_read_tool_on_same_host]}
-        readers: {required: true, holds: list, min_items: 1, of: word}
+        openness: {position: 1, required: true, holds: one_of, values: [operator_only, named_caller_classes, all_callers]}
+        reads_attributed: {position: 2, required: true, holds: yes_no}
+        reach: {position: 3, required: true, holds: one_of, values: [not_applicable, declared_local_port, declared_inspection_binding, local_read_tool_on_same_host]}
+        readers: {position: 4, required: true, holds: list, min_items: 1, of: word}
     proposers:
+      position: 15
       required: true
       holds: mapping
       fields:
-        platform: {required: true, holds: list, min_items: 1, of: word}
-        domain: {required: true, holds: list, min_items: 1, of: word}
+        platform: {position: 1, required: true, holds: list, min_items: 1, of: word}
+        domain: {position: 2, required: true, holds: list, min_items: 1, of: word}
     claims:
+      position: 16
       required: true
       holds: list
       of: one_of
       values: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
     genesis_discharge:
+      position: 17
       required: true
       holds: mapping
       fields:
         discharged_by:
+          position: 1
           required: true
           holds: list
           of: one_of
           values: [signed_manifest_verified_by_every_node, independent_rebuild_reproduces_identity, checker_rederives_closure, integrity_recomputed_from_constituent_bytes, composition_conformance_rules_pass]
-        pending: {required: true, holds: list, of: word}
+        pending: {position: 2, required: true, holds: list, of: word}
     refers_to:
+      position: 18
       required: true
       holds: mapping
       fields:
-        environment_profile: {required: true, holds: reference, to_kind: environment_profile}
-        kind_vocabulary: {required: true, holds: reference, to_kind: kind_vocabulary}
-        record_field_classification: {required: true, holds: reference, to_kind: record_field_classification}
-        admissibility_table: {required: true, holds: reference, to_kind: admissibility_table}
-        constitutions: {required: true, holds: fixed, value: derived_from_facilities}
+        environment_profile: {position: 1, required: true, holds: reference, to_kind: environment_profile}
+        kind_vocabulary: {position: 2, required: true, holds: reference, to_kind: kind_vocabulary}
+        record_field_classification: {position: 3, required: true, holds: reference, to_kind: record_field_classification}
+        admissibility_table: {position: 4, required: true, holds: reference, to_kind: admissibility_table}
+        constitutions: {position: 5, required: true, holds: fixed, value: derived_from_facilities}
     standard_coverage:
+      position: 19
       required: true
       holds: mapping
       fields:
-        revision: {required: true, holds: word}
+        revision: {position: 1, required: true, holds: word}
         not_restated:
+          position: 2
           required: true
           holds: list
           unique: part
           of: mapping
           fields:
-            part: {required: true, holds: word}
-            reason: {required: true, holds: one_of, values: [specification_subject, conformance_subject, facility_not_selected, domain_side]}
+            part: {position: 1, required: true, holds: word}
+            reason: {position: 2, required: true, holds: one_of, values: [specification_subject, conformance_subject, facility_not_selected, domain_side]}
     provenance:
+      position: 20
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

@@ -85,63 +85,72 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     restates:
+      position: 1
       required: true
       holds: fixed
       value: 2d
     aliases:
+      position: 2
       required: true
       holds: fixed
       value: none
     naming_convention:
+      position: 3
       required: true
       holds: fixed
       value: identity_starts_with_code
     vocabulary:
+      position: 4
       required: true
       holds: list
       min_items: 1
       of: mapping
       fields:
-        kind: {required: true, holds: word}
-        code: {required: true, holds: word}
-        lane: {required: false, holds: one_of, values: [platform_policy, platform_behavior, domain_policy, domain_behavior]}
-        part: {required: false, holds: one_of, values: [platform_binding, domain_binding]}
-        governance_assertion: {required: true, holds: one_of, values: [genesis_may_omit, required]}
-        category: {required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
-        provenance_values: {required: true, holds: list, min_items: 1, of: one_of, values: [authored, derived, produced]}
+        kind: {position: 1, required: true, holds: word}
+        code: {position: 2, required: true, holds: word}
+        lane: {position: 3, required: false, holds: one_of, values: [platform_policy, platform_behavior, domain_policy, domain_behavior]}
+        part: {position: 4, required: false, holds: one_of, values: [platform_binding, domain_binding]}
+        governance_assertion: {position: 5, required: true, holds: one_of, values: [genesis_may_omit, required]}
+        category: {position: 6, required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
+        provenance_values: {position: 7, required: true, holds: list, min_items: 1, of: one_of, values: [authored, derived, produced]}
     categories:
+      position: 5
       required: true
       holds: list
       min_items: 6
       of: mapping
       fields:
-        category: {required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
-        may_reference: {required: true, holds: list, of: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
-        grants_authority: {required: true, holds: one_of, values: [grants_authority, no_authority]}
-        runs: {required: true, holds: one_of, values: [not_executable, not_independently_executable, executable, through_an_operational_element, produced_by_execution]}
+        category: {position: 1, required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
+        may_reference: {position: 2, required: true, holds: list, of: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
+        grants_authority: {position: 3, required: true, holds: one_of, values: [grants_authority, no_authority]}
+        runs: {position: 4, required: true, holds: one_of, values: [not_executable, not_independently_executable, executable, through_an_operational_element, produced_by_execution]}
     registry:
+      position: 6
       required: true
       holds: list
       min_items: 1
       of: mapping
       fields:
-        kind: {required: true, holds: kind}
+        kind: {position: 1, required: true, holds: kind}
         contract:
+          position: 2
           required: true
           holds: either
           options:
             - {holds: reference, to_kind: kind_contract}
             - {holds: fixed, value: pending}
     pending_contract_admits:
+      position: 7
       required: true
       holds: fixed
       value: nothing
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

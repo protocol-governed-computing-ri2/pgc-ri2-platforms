@@ -3,8 +3,8 @@
 identity: `platform::PPKC_BUDGET`
 
 This contract sets the full rules for every `budget` artifact: whether each capability carries a
-deterministic budget. Construction checks every such artifact against this contract, and refuses
-anything the contract does not allow.
+deterministic budget, and the margin each budget holds. Construction checks every such artifact
+against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
@@ -23,6 +23,7 @@ that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `budgets` | Yes | `none`, or deterministic budgets with a routable `BUDGET_EXHAUSTED` outcome (C10-1) |
+| `margin` | No | The number the machine multiplies by the most fuel a component's checks use, to set the budget in its domain binding. Deterministic budgets state it (C10-2) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Machine block
@@ -45,13 +46,15 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    budgets: {required: true, holds: one_of, values: [none, deterministic_with_routable_exhaustion]}
+    budgets: {position: 1, required: true, holds: one_of, values: [none, deterministic_with_routable_exhaustion]}
+    margin: {position: 2, required: false, holds: number}
     provenance:
+      position: 3
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

@@ -4,12 +4,12 @@ envelope:
   kind: budget
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_SIGNED_FEDERATED
+    governed_by: [platform::PPNP_SIGNED_FEDERATED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  budgets: none
+  budgets: deterministic_with_routable_exhaustion
+  margin: 64
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
-    items: [C10-1]
+    items: [C10-1, C10-2]

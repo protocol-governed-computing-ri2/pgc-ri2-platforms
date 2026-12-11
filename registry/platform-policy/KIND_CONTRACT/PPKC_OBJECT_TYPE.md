@@ -22,60 +22,66 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    object: {required: true, holds: word}
-    subdomain: {required: true, holds: reference, to_kind: subdomain}
+    object: {position: 1, required: true, holds: word}
+    subdomain: {position: 2, required: true, holds: reference, to_kind: subdomain}
     identified_by:
+      position: 3
       required: true
       holds: either
       options:
         - {holds: fixed, value: assigned}
         - {holds: fixed, value: keyed_address}
         - {holds: list, of: word, min_items: 1}
-    same_when: {required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
+    same_when: {position: 4, required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
     fields:
+      position: 5
       required: true
       holds: list
       unique: name
       of: mapping
       fields:
-        name: {required: true, holds: word}
-        type: {required: true, holds: one_of, values: [text, identifier, whole_number, yes_no, reference]}
-        of: {required: false, holds: reference, to_kind: object_type}
-        role: {required: true, holds: one_of, values: [identity, attribute, lifecycle]}
-        required: {required: true, holds: yes_no}
-        unique_within: {required: false, holds: one_of, values: [service, owner]}
-        refuses_with: {required: false, holds: text}
-        numbered_within: {required: false, holds: list, of: word, min_items: 1}
-    object_owner: {required: false, holds: word}
+        name: {position: 1, required: true, holds: word}
+        type: {position: 2, required: true, holds: one_of, values: [text, identifier, whole_number, yes_no, reference]}
+        of: {position: 3, required: false, holds: reference, to_kind: object_type}
+        role: {position: 4, required: true, holds: one_of, values: [identity, attribute, lifecycle]}
+        required: {position: 5, required: true, holds: yes_no}
+        unique_within: {position: 6, required: false, holds: one_of, values: [service, owner]}
+        refuses_with: {position: 7, required: false, holds: text}
+        numbered_within: {position: 8, required: false, holds: list, of: word, min_items: 1}
+    object_owner: {position: 6, required: false, holds: word}
     lifecycle:
+      position: 7
       required: true
       holds: mapping
       fields:
-        states: {required: true, holds: list, of: word, min_items: 1}
-        initial: {required: true, holds: list, of: word, min_items: 1}
-        final: {required: true, holds: list, of: word}
+        states: {position: 1, required: true, holds: list, of: word, min_items: 1}
+        initial: {position: 2, required: true, holds: list, of: word, min_items: 1}
+        final: {position: 3, required: true, holds: list, of: word}
         transitions:
+          position: 4
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            from: {required: false, holds: word}
-            to: {required: true, holds: word}
-            by: {required: true, holds: word}
+            from: {position: 1, required: false, holds: word}
+            to: {position: 2, required: true, holds: word}
+            by: {position: 3, required: true, holds: word}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

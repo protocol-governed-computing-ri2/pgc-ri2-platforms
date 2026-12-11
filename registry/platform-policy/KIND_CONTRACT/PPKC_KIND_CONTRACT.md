@@ -42,7 +42,8 @@ A contract's declaration holds exactly these fields. Construction refuses any ot
 ## How a field is defined
 
 Each entry under `fields` names one field and says what it may hold. Every definition has
-`required` and `holds`. Some kinds of value need one more entry:
+`required` and `holds`. A definition inside the `fields` of a kind or of a mapping also has
+`position`. Some kinds of value need one more entry:
 
 | `holds` | Means | Also needs |
 |---|---|---|
@@ -65,13 +66,22 @@ Each entry under `fields` names one field and says what it may hold. Every defin
 
 Every mapping is closed too. A field nested inside a mapping must appear in that mapping's `fields`.
 
-Two optional entries add a check to a definition:
+Three optional entries add a check to a definition:
 
 - **`unique`** goes on a list of mappings and names one of their fields. Construction refuses the
   list when two items hold the same value in that field.
 - **`listed_in`** names another field of the same declaration, by its path from the declaration's
   top. Construction refuses a value that field does not hold. When that field is a mapping, the
   value must be one of its field names. On a list, the check applies to each item.
+- **`positioned`** goes on a `field_definitions` definition. It says that the definitions it holds,
+  and every definition in a `fields` mapping nested inside them, carry positions (law O1). This
+  contract puts it on `fields`, so every kind contract numbers its fields.
+
+**Each field has a position among its siblings (law O1).** Every definition inside a `fields`
+mapping of a kind contract holds `position`: a whole number from 1 to the number of fields there,
+each number once. A writer lays the fields out in that order. Sealing sorts a mapping's keys, so a
+position is the only order that survives sealing. Construction refuses a position that is missing,
+repeated, or out of that range, at every level.
 
 ## Rules that span artifacts
 
@@ -120,78 +130,92 @@ declaration:
   after_genesis_governed_by: kind_vocabulary
   fields:
     contract_for:
+      position: 1
       required: true
       holds: kind
     identity_rules:
+      position: 2
       required: true
       holds: mapping
       fields:
-        namespace: {required: true, holds: word}
-        pattern: {required: true, holds: word}
-        name_characters: {required: true, holds: one_of, values: [capitals_digits_underscores]}
+        namespace: {position: 1, required: true, holds: word}
+        pattern: {position: 2, required: true, holds: word}
+        name_characters: {position: 3, required: true, holds: one_of, values: [capitals_digits_underscores]}
     governance_assertion:
+      position: 3
       required: true
       holds: one_of
       values: [genesis_may_omit, required]
     after_genesis_governed_by:
+      position: 4
       required: false
       holds: word
     fields:
+      position: 5
       required: true
       holds: field_definitions
+      positioned: true
     closed:
+      position: 6
       required: true
       holds: fixed
       value: true
     trace_fields:
+      position: 7
       required: true
       holds: list
       of: word
       listed_in: fields
     semantic_constraints:
+      position: 8
       required: false
       holds: list
       of: word
     changes:
+      position: 9
       required: true
       holds: mapping
       fields:
-        meaning_changes_when: {required: true, holds: list, of: word}
-        meaning_kept_when: {required: true, holds: list, of: word}
+        meaning_changes_when: {position: 1, required: true, holds: list, of: word}
+        meaning_kept_when: {position: 2, required: true, holds: list, of: word}
     projection:
+      position: 10
       required: true
       holds: word
     field_language:
+      position: 11
       required: false
       holds: list
       min_items: 1
       unique: holds
       of: mapping
       fields:
-        holds: {required: true, holds: word}
-        needs: {required: true, holds: list, of: word}
+        holds: {position: 1, required: true, holds: word}
+        needs: {position: 2, required: true, holds: list, of: word}
     conditions:
+      position: 12
       required: false
       holds: list
       min_items: 1
       of: mapping
       fields:
-        condition: {required: true, holds: word}
-        over: {required: true, holds: one_of, values: [block]}
+        condition: {position: 1, required: true, holds: word}
+        over: {position: 2, required: true, holds: one_of, values: [block]}
         let:
+          position: 3
           required: false
           holds: list
           min_items: 1
           of: mapping
           fields:
-            name: {required: true, holds: word}
-            value: {required: true, holds: text}
-        when: {required: false, holds: text}
-        each: {required: false, holds: text}
-        check: {required: true, holds: text}
-        blame: {required: false, holds: text}
-        at: {required: true, holds: word}
-        says: {required: true, holds: text}
+            name: {position: 1, required: true, holds: word}
+            value: {position: 2, required: true, holds: text}
+        when: {position: 4, required: false, holds: text}
+        each: {position: 5, required: false, holds: text}
+        check: {position: 6, required: true, holds: text}
+        blame: {position: 7, required: false, holds: text}
+        at: {position: 8, required: true, holds: word}
+        says: {position: 9, required: true, holds: text}
   field_language:
     - {holds: word, needs: []}
     - {holds: text, needs: []}

@@ -55,34 +55,39 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     store_classes:
+      position: 1
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [mutable_record, append_only_log, registry]
     stores:
+      position: 2
       required: true
       holds: list
       unique: store
       of: mapping
       fields:
-        store: {required: true, holds: word}
-        class: {required: true, holds: one_of, values: [mutable_record, append_only_log, registry], listed_in: store_classes}
-        commits_with: {required: false, holds: word}
+        store: {position: 1, required: true, holds: word}
+        class: {position: 2, required: true, holds: one_of, values: [mutable_record, append_only_log, registry], listed_in: store_classes}
+        commits_with: {position: 3, required: false, holds: word}
     writers:
+      position: 3
       required: true
       holds: one_of
       values: [one_writer, one_writer_per_partition, one_writer_per_conflict_unit]
     commit:
+      position: 4
       required: true
       holds: one_of
       values: [step_by_step, one_transaction_per_execution]
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

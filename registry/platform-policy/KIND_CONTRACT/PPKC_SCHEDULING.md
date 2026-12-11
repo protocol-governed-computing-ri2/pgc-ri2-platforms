@@ -48,15 +48,16 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile_and_environment_profile
   fields:
-    schedule: {required: true, holds: one_of, values: [serial_one_worker, parallel_several_workers]}
-    write_order_unit: {required: true, holds: one_of, values: [whole_store, conflict_unit]}
-    independent_steps: {required: true, holds: one_of, values: [never, where_the_workflow_declares_independence]}
+    schedule: {position: 1, required: true, holds: one_of, values: [serial_one_worker, parallel_several_workers]}
+    write_order_unit: {position: 2, required: true, holds: one_of, values: [whole_store, conflict_unit]}
+    independent_steps: {position: 3, required: true, holds: one_of, values: [never, where_the_workflow_declares_independence]}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

@@ -57,24 +57,26 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     kept:
+      position: 1
       required: true
       holds: either
       options:
         - {holds: fixed, value: not_kept}
         - holds: mapping
           fields:
-            lines_at: {required: true, holds: list, min_items: 1, of: one_of, values: [run_start, run_end]}
-            line_holds: {required: true, holds: list, min_items: 1, of: one_of, values: [time, public_operation, outcome, result_class, error]}
-            keeps_lines: {required: true, holds: number}
-            time: {required: true, holds: one_of, values: [utc_iso8601_milliseconds]}
-            readers: {required: true, holds: one_of, values: [operator_only, platform_readers]}
-            evidence: {required: true, holds: fixed, value: never}
+            lines_at: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [run_start, run_end]}
+            line_holds: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [time, public_operation, outcome, result_class, error]}
+            keeps_lines: {position: 3, required: true, holds: number}
+            time: {position: 4, required: true, holds: one_of, values: [utc_iso8601_milliseconds]}
+            readers: {position: 5, required: true, holds: one_of, values: [operator_only, platform_readers]}
+            evidence: {position: 6, required: true, holds: fixed, value: never}
     provenance:
+      position: 2
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

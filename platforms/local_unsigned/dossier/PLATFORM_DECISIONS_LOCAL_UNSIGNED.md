@@ -699,4 +699,40 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: C10-1
+  cr: 0
+  answer_digest: 38adf7432947cfc9cf6818ad865090dc79a889545308506435da0fab56dad9ef
+  designer_said: >-
+    Slice 2a feature 3: "yes, margin 4, go with the two-pass build". Each domain binding declares its component's fuel budget. The machine sets it to the most fuel the component check measures across its runs, times the margin the platform's BUDGET declares, and the run cases then run under those budgets.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C10-2
+  cr: 0
+  answer_digest: 52ae5ac8505a97223897bdb3586093fc4576f6d686a2b9787441a77e813fba19
+  designer_said: >-
+    Slice 2a feature 3: "yes, margin 4, go with the two-pass build". Each domain binding declares its component's fuel budget. The machine sets it to the most fuel the component check measures across its runs, times the margin the platform's BUDGET declares, and the run cases then run under those budgets. The designer chose a margin of 4.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C10-2
+  cr: 0
+  answer_digest: 6b0d341efa96c79d7fb3530a444eb83f7d357c414680bc3ba9b06b4a3d62fe0e
+  designer_said: >-
+    "yes, go with sixteen and verify in scratch". The margin of 4 ran out in the address_book scenario, since a component that reads the store uses fuel in proportion to its records, and its check measures it on a small store. The margin is the safety factor over the measured fuel, set large enough that no test reaches it; the Profile page's fuel data will tune it later.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: C10-2
+  cr: 0
+  answer_digest: 6aafb8cd9d3d98f786474ec584a1149d78c355a73054b1992924dfe01be86b82
+  designer_said: >-
+    "yes, go with sixty-four and raise the ceiling". Sixteen ran out too: review_activity uses about 1.9M fuel per log entry, and the address_book scenario's 26 entries need 48.3M, against a measure of 1.64M. Sixty-four gives it twice what the scenario needs, and the node's fuel ceiling rises from 100M to 1,000M so the budget fits under it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

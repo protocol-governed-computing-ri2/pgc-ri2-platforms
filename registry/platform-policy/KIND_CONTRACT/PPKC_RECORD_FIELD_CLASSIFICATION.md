@@ -72,45 +72,52 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     requirement:
+      position: 1
       required: true
       holds: list
       min_items: 1
       of: standard_requirement_id
     record_types:
+      position: 2
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]
     fields:
+      position: 3
       required: true
       holds: list
       min_items: 1
       unique: field
       of: mapping
       fields:
-        field: {required: true, holds: word}
-        class: {required: true, holds: one_of, values: [determinative, observational]}
+        field: {position: 1, required: true, holds: word}
+        class: {position: 2, required: true, holds: one_of, values: [determinative, observational]}
         in:
+          position: 3
           required: true
           holds: either
           options:
             - {holds: fixed, value: every_record}
             - {holds: list, min_items: 1, of: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read], listed_in: record_types}
     unlisted_field:
+      position: 4
       required: true
       holds: fixed
       value: never_written
     observational_read_by:
+      position: 5
       required: true
       holds: fixed
       value: nothing
     provenance:
+      position: 6
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

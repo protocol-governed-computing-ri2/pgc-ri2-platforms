@@ -69,39 +69,47 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     projection:
+      position: 1
       required: true
       holds: one_of
       values: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan, boundary_table, read_surface, closure_table]
     use:
+      position: 2
       required: true
       holds: word
     source:
+      position: 3
       required: true
       holds: word
     carries:
+      position: 4
       required: true
       holds: list
       min_items: 1
       of: word
     omits:
+      position: 5
       required: true
       holds: list
       of: word
     derivation:
+      position: 6
       required: true
       holds: list
       min_items: 1
       of: word
     refuses_when:
+      position: 7
       required: true
       holds: list
       of: word
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

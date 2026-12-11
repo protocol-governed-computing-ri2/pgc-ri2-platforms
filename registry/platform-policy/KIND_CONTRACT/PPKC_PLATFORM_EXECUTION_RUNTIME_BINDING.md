@@ -58,18 +58,20 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    capability: {required: true, holds: reference, to_kind: [platform_capability_transform, platform_capability_side_effect]}
+    capability: {position: 1, required: true, holds: reference, to_kind: [platform_capability_transform, platform_capability_side_effect]}
     component:
+      position: 2
       required: true
       holds: mapping
       fields:
-        digest: {required: true, holds: digest}
+        digest: {position: 1, required: true, holds: digest}
     provenance:
+      position: 3
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   conditions:

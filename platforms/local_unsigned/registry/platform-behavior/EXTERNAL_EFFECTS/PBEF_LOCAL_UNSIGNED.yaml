@@ -4,14 +4,13 @@ envelope:
   kind: external_effects
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_LOCAL_UNSIGNED
+    governed_by: [platform::PPNP_LOCAL_UNSIGNED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
   effects:
-    observing: true
     mutating: intent_receipt_and_reconcile
+    observing: true
   systems: [local_place, mail_server]
   credentials: local_secrets_file
   answers_in_evidence: identifiers_and_outcomes

@@ -19,8 +19,19 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `event` | Yes | The event's name (O-4) |
-| `carries` | Yes | What it carries (O-4) |
+| `meaning` | No | One sentence for the fact the event reports (O-4). A domain answers it when its ledger does |
+| `subject` | No | The carried record the fact is about, by its name in `carries` (O-4). Its identity is the event's partition key |
+| `carries` | Yes | Each record the event carries, by state name. Each is a reference to its record type, and may name in `with` the fields it brings along (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+
+**V1: an event that carries a record names its subject.** The subject names one of the event's
+carried records. With one carried record, the machine names it. With several, the designer does.
+
+**V2: a carried record is typed.** Each carried value is a reference to an object type, in `of`.
+The workflow that announces the event changes a record of that type.
+
+**V3: a carried field belongs to its record type.** Each name in a carried record's `with` is a
+field of the object type it references.
 
 ## Machine block
 
@@ -42,21 +53,43 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    event: {required: true, holds: word}
-    carries: {required: true, holds: field_definitions}
+    event: {position: 1, required: true, holds: word}
+    meaning: {position: 2, required: false, holds: text}
+    subject: {position: 3, required: false, holds: word, listed_in: carries}
+    carries: {position: 4, required: true, holds: field_definitions}
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
+  conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      check: 'size(keys(x.declaration.carries)) == 0 || get(x, "declaration.subject") != null'
+      at: declaration.subject
+      says: '"V1: " + x.envelope.identity + " carries " + join(sorted(keys(x.declaration.carries)), ", ") + ", and names no subject"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.carries)'
+      check: 'get(x.declaration.carries[it], "holds") == "reference" && get(x.declaration.carries[it], "of") in admitted && admitted[x.declaration.carries[it].of].envelope.kind == "object_type"'
+      at: declaration.carries
+      says: '"V2: " + x.envelope.identity + " carries " + it + ", which references no object type in `of`"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.carries).filter(c, get(x.declaration.carries[c], "of") in admitted)'
+      check: 'as_list(get(x.declaration.carries[it], "with")).all(f, admitted[x.declaration.carries[it].of].declaration.fields.exists(g, g.name == f))'
+      at: declaration.carries
+      says: '"V3: " + x.envelope.identity + " carries fields of " + it + " that its object type does not declare"'
   closed: true
   trace_fields: [provenance]
   changes:

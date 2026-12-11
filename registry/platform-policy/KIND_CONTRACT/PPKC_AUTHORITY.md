@@ -75,26 +75,30 @@ declaration:
   after_genesis_governed_by: constituted_by
   fields:
     who:
+      position: 1
       required: true
       holds: word
     constituted_by:
+      position: 2
       required: true
       holds: either
       options:
         - {holds: fixed, value: genesis}
         - {holds: reference, to_kind: authority}
     jurisdiction:
+      position: 3
       required: true
       holds: mapping
       fields:
-        subjects: {required: true, holds: list, min_items: 1, of: kind}
-        decisions: {required: true, holds: list, min_items: 1, of: word}
+        subjects: {position: 1, required: true, holds: list, min_items: 1, of: kind}
+        decisions: {position: 2, required: true, holds: list, min_items: 1, of: word}
     relations:
+      position: 4
       required: true
       holds: mapping
       fields:
-        above: {required: true, holds: list, of: reference, to_kind: authority}
-        beside: {required: true, holds: list, of: reference, to_kind: authority}
+        above: {position: 1, required: true, holds: list, of: reference, to_kind: authority}
+        beside: {position: 2, required: true, holds: list, of: reference, to_kind: authority}
   closed: true
   trace_fields: []
   changes:

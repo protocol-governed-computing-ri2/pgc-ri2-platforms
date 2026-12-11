@@ -20,7 +20,8 @@ question that answers each field is in brackets.
 | `subdomain` | Yes | The subdomain the workflow belongs to (O-1) |
 | `intent` | Yes | What the operation is and what it takes and changes, in the fields below (O-1) |
 | `intent.operation` | Yes | The operation's name, as a word (O-1) |
-| `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty (O-1) |
+| `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (O-1, C-1) |
+| `intent.key` | No | The input that names the existing record the operation changes (O-1) |
 | `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
 | `intent.reads` | No | Each object type or link type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
@@ -47,6 +48,11 @@ question that answers each field is in brackets.
   transition its lifecycle declares for this operation, and the intent lists every such transition.
   A link says whether the operation adds or ends it.
 - **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
+- **I1: an input that names a record says which record type.** Each input that holds a
+  `reference` names in `of` an object type construction has admitted.
+- **K10: a workflow that changes an existing record names it in `key`.** Each object type the
+  intent moves `from` a state is the `of` of the input that `key` names. That input holds a
+  `reference`. The runtime and its readers find the record by that one input.
 - **K9: a check step runs at least one rule.** Each check contract a workflow steps through runs
   the request rules its domain constitution states for the workflow's operation. Construction
   refuses a check step with no such rule, because that step would pass every request.
@@ -61,6 +67,9 @@ question that answers each field is in brackets.
 - **M5: a workflow declares every record type it reads.** Each read names a record type of its own
   domain. A read into another subdomain is a dependency, and the inspector lists it. The runtime
   refuses a read the workflow does not declare.
+
+**V2: a workflow announces only records it changes.** Each record type an announced event carries is
+one the workflow's intent affects.
 
 **A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
 through, so each contract serves one atom.
@@ -87,83 +96,94 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    subdomain: {required: true, holds: reference, to_kind: subdomain}
+    subdomain: {position: 1, required: true, holds: reference, to_kind: subdomain}
     intent:
+      position: 2
       required: true
       holds: mapping
       fields:
-        operation: {required: true, holds: word}
-        inputs: {required: true, holds: field_definitions}
-        reads: {required: false, holds: list, min_items: 1, of: reference, to_kind: [object_type, link_type]}
+        operation: {position: 1, required: true, holds: word}
+        inputs: {position: 2, required: true, holds: field_definitions}
+        key: {position: 3, required: false, holds: word}
+        reads: {position: 4, required: false, holds: list, min_items: 1, of: reference, to_kind: [object_type, link_type]}
         affects:
+          position: 5
           required: false
           holds: list
           min_items: 1
           of: mapping
           fields:
-            target: {required: true, holds: reference, to_kind: [object_type, link_type]}
-            change: {required: true, holds: text}
-            from: {required: false, holds: word}
-            to: {required: false, holds: word}
-            link: {required: false, holds: one_of, values: [adds, ends]}
+            target: {position: 1, required: true, holds: reference, to_kind: [object_type, link_type]}
+            change: {position: 2, required: true, holds: text}
+            from: {position: 3, required: false, holds: word}
+            to: {position: 4, required: false, holds: word}
+            link: {position: 5, required: false, holds: one_of, values: [adds, ends]}
         works_out:
+          position: 6
           required: false
           holds: mapping
           fields:
-            from: {required: true, holds: list, min_items: 1, of: word}
-            gives: {required: true, holds: list, min_items: 1, of: word}
-    ingress: {required: true, holds: reference, to_kind: transport_ingress}
-    egress: {required: true, holds: reference, to_kind: transport_egress}
-    outcomes: {required: true, holds: list, min_items: 1, of: word}
+            from: {position: 1, required: true, holds: list, min_items: 1, of: word}
+            gives: {position: 2, required: true, holds: list, min_items: 1, of: word}
+    ingress: {position: 3, required: true, holds: reference, to_kind: transport_ingress}
+    egress: {position: 4, required: true, holds: reference, to_kind: transport_egress}
+    outcomes: {position: 5, required: true, holds: list, min_items: 1, of: word}
     steps:
+      position: 6
       required: true
       holds: list
       min_items: 1
       of: mapping
       fields:
-        contract: {required: true, holds: reference, to_kind: capability_contract}
+        contract: {position: 1, required: true, holds: reference, to_kind: capability_contract}
         inputs:
+          position: 2
           required: true
           holds: list
           of: mapping
           fields:
-            input: {required: true, holds: word}
+            input: {position: 1, required: true, holds: word}
             from:
+              position: 2
               required: true
               holds: either
               options:
                 - {holds: fixed, value: request}
                 - {holds: reference, to_kind: capability_contract}
-            field: {required: true, holds: word}
+            field: {position: 3, required: true, holds: word}
         on:
+          position: 3
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            outcome: {required: true, holds: word}
+            outcome: {position: 1, required: true, holds: word}
             next:
+              position: 2
               required: true
               holds: either
               options:
                 - {holds: reference, to_kind: capability_contract}
                 - holds: mapping
                   fields:
-                    end: {required: true, holds: word}
-    announces: {required: false, holds: list, of: reference, to_kind: domain_event}
+                    end: {position: 1, required: true, holds: word}
+    announces: {position: 7, required: false, holds: list, of: reference, to_kind: domain_event}
     provenance:
+      position: 8
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   conditions:
@@ -209,6 +229,12 @@ declaration:
       check: 'as_list(get(x, "declaration.outcomes")).exists(o, upper(o) == identity_name(it))'
       at: declaration.outcomes
       says: '"E1: " + x.envelope.identity + " announces " + it + ", which carries nothing and takes the name of none of its outcomes, so it never announces"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.announces")).filter(e, e in admitted)'
+      check: 'values(admitted[it].declaration.carries).all(c, as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(c, "of")))'
+      at: declaration.announces
+      says: '"V2: " + x.envelope.identity + " announces " + it + ", which carries a record of a type the workflow does not change"'
     - condition: declaration_value_misfits_contract
       over: block
       each: '[get(x, "declaration.ingress"), get(x, "declaration.egress")].filter(r, r != null)'
@@ -277,6 +303,18 @@ declaration:
       check: 'it in allowed'
       at: declaration.intent.works_out
       says: '"K1: the computation of " + x.declaration.intent.operation + " gives " + it + ", which is no field of what it affects"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "holds") == "reference")'
+      check: 'get(x.declaration.intent.inputs[it], "of") in admitted && admitted[x.declaration.intent.inputs[it].of].envelope.kind == "object_type"'
+      at: declaration.intent.inputs
+      says: '"I1: " + x.envelope.identity + " takes " + it + ", which references no object type in `of`"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "from") != null).map(a, a.target)'
+      check: 'get(x, "declaration.intent.key") != null && get(x.declaration.intent.inputs, x.declaration.intent.key) != null && get(x.declaration.intent.inputs[x.declaration.intent.key], "holds") == "reference" && get(x.declaration.intent.inputs[x.declaration.intent.key], "of") == it'
+      at: declaration.intent.key
+      says: '"K10: " + x.envelope.identity + " changes an existing " + it + ", and its key names no input that references it"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == false)'

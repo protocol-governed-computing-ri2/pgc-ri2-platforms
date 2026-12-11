@@ -52,30 +52,33 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: domain_profile
   fields:
-    subdomain: {required: true, holds: word}
-    purpose: {required: true, holds: text}
+    subdomain: {position: 1, required: true, holds: word}
+    purpose: {position: 2, required: true, holds: text}
     terms:
+      position: 3
       required: false
       holds: list
       unique: term
       min_items: 1
       of: mapping
       fields:
-        term: {required: true, holds: text}
-        means: {required: true, holds: text}
+        term: {position: 1, required: true, holds: text}
+        means: {position: 2, required: true, holds: text}
     provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
-        ledger: {required: true, holds: identity}
+        ledger: {position: 1, required: true, holds: identity}
         answers:
+          position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {required: true, holds: word}
-            digest: {required: true, holds: digest}
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
   changes:

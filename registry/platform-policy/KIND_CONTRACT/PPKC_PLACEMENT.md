@@ -57,29 +57,34 @@ declaration:
   after_genesis_governed_by: platform_profile_and_environment_profile
   fields:
     roles:
+      position: 1
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [boundary, coordinator, worker, evidence_store, signer]
     acceptance_location:
+      position: 2
       required: true
       holds: one_of
       values: [every_node, the_coordinator]
     assignment:
+      position: 3
       required: true
       holds: one_of
       values: [any_worker, pinned_by_domain, pinned_by_conflict_unit]
     isolation:
+      position: 4
       required: true
       holds: one_of
       values: [process, container, wasm_instance_per_execution]
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

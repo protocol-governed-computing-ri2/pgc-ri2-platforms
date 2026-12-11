@@ -53,19 +53,21 @@ declaration:
   after_genesis_governed_by: platform_profile_and_environment_profile
   fields:
     attempts:
+      position: 1
       required: true
       holds: either
       options:
         - {holds: fixed, value: not_recorded}
         - holds: mapping
           fields:
-            on_restart: {required: true, holds: one_of, values: [resume, discard]}
+            on_restart: {position: 1, required: true, holds: one_of, values: [resume, discard]}
     provenance:
+      position: 2
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

@@ -578,7 +578,14 @@ none
 `one` · seeds `PBBG` · requires C1-4 · traces P13
 options: no · yes, with a routable BUDGET_EXHAUSTED outcome
 ```yaml
-no
+yes, with a routable BUDGET_EXHAUSTED outcome
+```
+
+#### C10-2 · What margin does each budget hold over the most fuel its component's checks use?
+`one` · seeds `PBBG` · requires C10-1 · when `(answer["C10-1"] == "no") == (answer["C10-2"] == "not applicable")` · traces P13
+options: twice · four times · eight times · sixteen times · sixty-four times · not applicable
+```yaml
+sixty-four times
 ```
 
 ### C11. Change and versioning

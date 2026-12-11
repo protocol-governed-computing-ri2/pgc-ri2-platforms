@@ -79,11 +79,13 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     requirement:
+      position: 1
       required: true
       holds: list
       min_items: 1
       of: standard_requirement_id
     roles:
+      position: 2
       required: true
       holds: list
       min_items: 4
@@ -92,34 +94,37 @@ declaration:
       options:
         - holds: mapping
           fields:
-            role: {required: true, holds: fixed, value: rule}
-            sources: {required: true, holds: list, min_items: 1, of: one_of, values: [policy]}
+            role: {position: 1, required: true, holds: fixed, value: rule}
+            sources: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [policy]}
         - holds: mapping
           fields:
-            role: {required: true, holds: fixed, value: rule_parameter}
-            sources: {required: true, holds: list, min_items: 1, of: one_of, values: [policy, governed_state]}
+            role: {position: 1, required: true, holds: fixed, value: rule_parameter}
+            sources: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [policy, governed_state]}
         - holds: mapping
           fields:
-            role: {required: true, holds: fixed, value: proposal_content}
-            sources: {required: true, holds: list, min_items: 1, of: one_of, values: [requester]}
+            role: {position: 1, required: true, holds: fixed, value: proposal_content}
+            sources: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [requester]}
         - holds: mapping
           fields:
-            role: {required: true, holds: fixed, value: captured_input}
-            sources: {required: true, holds: list, min_items: 1, of: one_of, values: [declared_capture]}
+            role: {position: 1, required: true, holds: fixed, value: captured_input}
+            sources: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [declared_capture]}
     fills_no_role:
+      position: 3
       required: true
       holds: fixed
       value: [evidence, observational_content]
     unlisted_source:
+      position: 4
       required: true
       holds: fixed
       value: refused
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

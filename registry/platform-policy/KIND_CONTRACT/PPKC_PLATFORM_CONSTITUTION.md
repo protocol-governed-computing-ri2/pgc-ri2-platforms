@@ -108,28 +108,34 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     restates:
+      position: 1
       required: true
       holds: word
     applies_to:
+      position: 2
       required: true
       holds: list
       min_items: 1
       of: one_of
       values: [platform_policy, platform_behavior, domain_policy, domain_behavior]
     defines:
+      position: 3
       required: false
       holds: field_definitions
     standard_revision:
+      position: 4
       required: true
       holds: word
     enforcement:
+      position: 5
       required: true
       holds: list
       min_items: 1
       of: mapping
       fields:
-        requirement: {required: true, holds: standard_requirement_id}
+        requirement: {position: 1, required: true, holds: standard_requirement_id}
         checked:
+          position: 2
           required: true
           holds: one_of
           values:
@@ -152,35 +158,37 @@ declaration:
             - execution
             - transformation
             - inspection
-        refuses_when: {required: false, holds: word}
-        evidence: {required: true, holds: one_of, values: [observational, structural, comparative, derivational]}
-        gap: {required: false, holds: one_of, values: [pending, by_construction, not_platform, revised_in_v2, added_in_v2]}
-        title: {required: false, holds: text}
-        proof: {required: false, holds: text}
-        reason: {required: false, holds: text}
+        refuses_when: {position: 3, required: false, holds: word}
+        evidence: {position: 4, required: true, holds: one_of, values: [observational, structural, comparative, derivational]}
+        gap: {position: 5, required: false, holds: one_of, values: [pending, by_construction, not_platform, revised_in_v2, added_in_v2]}
+        title: {position: 6, required: false, holds: text}
+        proof: {position: 7, required: false, holds: text}
+        reason: {position: 8, required: false, holds: text}
     conditions:
+      position: 6
       required: false
       holds: list
       min_items: 1
       of: mapping
       fields:
-        condition: {required: true, holds: word}
-        over: {required: true, holds: one_of, values: [block, closure, candidates]}
-        kind: {required: false, holds: kind}
+        condition: {position: 1, required: true, holds: word}
+        over: {position: 2, required: true, holds: one_of, values: [block, closure, candidates]}
+        kind: {position: 3, required: false, holds: kind}
         let:
+          position: 4
           required: false
           holds: list
           min_items: 1
           of: mapping
           fields:
-            name: {required: true, holds: word}
-            value: {required: true, holds: text}
-        when: {required: false, holds: text}
-        each: {required: false, holds: text}
-        check: {required: true, holds: text}
-        blame: {required: false, holds: text}
-        at: {required: true, holds: word}
-        says: {required: true, holds: text}
+            name: {position: 1, required: true, holds: word}
+            value: {position: 2, required: true, holds: text}
+        when: {position: 5, required: false, holds: text}
+        each: {position: 6, required: false, holds: text}
+        check: {position: 7, required: true, holds: text}
+        blame: {position: 8, required: false, holds: text}
+        at: {position: 9, required: true, holds: word}
+        says: {position: 10, required: true, holds: text}
   closed: true
   trace_fields: []
   changes:

@@ -4,9 +4,7 @@ envelope:
   kind: recovery
   governance:
     authority: platform::PPAU_PLATFORM
-    governed_by:
-      - platform::PPNP_LOCAL_UNSIGNED
-      - platform::PPEP_LOCAL_UNSIGNED
+    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:

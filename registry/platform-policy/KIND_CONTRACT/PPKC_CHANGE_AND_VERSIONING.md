@@ -46,14 +46,15 @@ declaration:
   governance_assertion: required
   after_genesis_governed_by: platform_profile
   fields:
-    switch: {required: true, holds: one_of, values: [stop_and_switch, each_node_accepts_and_switches]}
-    schema_change: {required: true, holds: one_of, values: [not_allowed, migration_declared_by_transformation]}
+    switch: {position: 1, required: true, holds: one_of, values: [stop_and_switch, each_node_accepts_and_switches]}
+    schema_change: {position: 2, required: true, holds: one_of, values: [not_allowed, migration_declared_by_transformation]}
     provenance:
+      position: 3
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:

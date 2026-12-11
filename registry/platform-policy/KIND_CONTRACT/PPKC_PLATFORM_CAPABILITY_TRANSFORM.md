@@ -64,37 +64,42 @@ declaration:
   after_genesis_governed_by: platform_profile
   fields:
     inputs:
+      position: 1
       required: true
       holds: field_definitions
     outcomes:
+      position: 2
       required: true
       holds: list
       min_items: 1
       unique: outcome
       of: mapping
       fields:
-        outcome: {required: true, holds: word}
-        failure: {required: true, holds: yes_no}
-        outputs: {required: true, holds: field_definitions}
+        outcome: {position: 1, required: true, holds: word}
+        failure: {position: 2, required: true, holds: yes_no}
+        outputs: {position: 3, required: true, holds: field_definitions}
     determinism:
+      position: 3
       required: true
       holds: either
       options:
         - {holds: fixed, value: deterministic}
         - holds: mapping
           fields:
-            captures: {required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier]}
+            captures: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [clock, random, region, tier]}
     calls:
+      position: 4
       required: true
       holds: list
       of: reference
       to_kind: platform_capability_transform
     provenance:
+      position: 5
       required: true
       holds: mapping
       fields:
-        seed: {required: true, holds: identity}
-        items: {required: true, holds: list, min_items: 1, of: word}
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
   closed: true
   trace_fields: [provenance]
   changes:
