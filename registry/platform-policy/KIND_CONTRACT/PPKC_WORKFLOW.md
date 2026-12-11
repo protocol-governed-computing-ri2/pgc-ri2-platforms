@@ -53,6 +53,8 @@ question that answers each field is in brackets.
 - **K10: a workflow that changes an existing record names it in `key`.** Each object type the
   intent moves `from` a state is the `of` of the input that `key` names. That input holds a
   `reference`. The runtime and its readers find the record by that one input.
+- **T1: each path of its ingress fills its intent.** A command path normalizes, and an event path
+  maps, every required input of the intent, and names no input the intent lacks.
 - **K9: a check step runs at least one rule.** Each check contract a workflow steps through runs
   the request rules its domain constitution states for the workflow's operation. Construction
   refuses a check step with no such rule, because that step would pass every request.
@@ -315,6 +317,12 @@ declaration:
       check: 'get(x, "declaration.intent.key") != null && get(x.declaration.intent.inputs, x.declaration.intent.key) != null && get(x.declaration.intent.inputs[x.declaration.intent.key], "holds") == "reference" && get(x.declaration.intent.inputs[x.declaration.intent.key], "of") == it'
       at: declaration.intent.key
       says: '"K10: " + x.envelope.identity + " changes an existing " + it + ", and its key names no input that references it"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")) : []'
+      check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, "event.inputs")).map(i, i.input))) && (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, "event.inputs")).map(i, i.input)).all(k, k in keys(x.declaration.intent.inputs))'
+      at: declaration.ingress
+      says: '"T1: " + x.envelope.identity + " has an ingress path that leaves a required input of its intent unfilled, or fills an input its intent lacks"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == false)'

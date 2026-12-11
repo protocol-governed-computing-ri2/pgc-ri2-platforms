@@ -42,6 +42,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `standing_ref` | The profile field that gave the reader standing, as `<identity>#<field>`, or `none` when nothing did | Read records only |
 | `path` | The steps execution took | Execution records only |
 | `announced` | The events a run announced, and the records each carries | Execution records only |
+| `trigger` | The path that started the run | Execution records only |
 
 ## Observational fields
 
@@ -90,6 +91,7 @@ declaration:
     - {field: standing_ref, class: determinative, in: [read]}
     - {field: path, class: determinative, in: [execution]}
     - {field: announced, class: determinative, in: [execution]}
+    - {field: trigger, class: determinative, in: [execution]}
     - {field: occurred_at, class: observational, in: every_record}
     - {field: duration, class: observational, in: every_record}
     - {field: node, class: observational, in: every_record}

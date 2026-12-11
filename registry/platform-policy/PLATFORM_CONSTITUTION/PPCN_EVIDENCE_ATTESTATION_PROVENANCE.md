@@ -47,6 +47,7 @@ may never do the reverse.
 | `captured_inputs` | Determinative | Each captured input record the decision read, named by its digest (EV-18). An execution record names each request entry, and the caller, by the digest of its name and value, and never holds the value (C-5) |
 | `path` | Determinative | Execution only: each step, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the platform effect component a side effect ran through, and the fuel it used. A step the run stopped at says why (EV-1, EV-19) |
 | `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
+| `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
 | `previous` | Observational | Execution only: the digest of the domain's execution record before it, left out of the domain's first. The records form a chain, so a removed one shows (D52) |
 
@@ -96,6 +97,7 @@ declaration:
             standing_ref: {required: false, holds: word}
             path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, stopped: {required: false, holds: text}}}
             announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: identity}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
+            trigger: {required: false, holds: one_of, values: [command, event, deadline]}
         observational:
           required: true
           holds: mapping
