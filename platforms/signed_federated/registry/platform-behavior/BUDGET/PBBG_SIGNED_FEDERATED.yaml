@@ -9,7 +9,6 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   budgets: deterministic_with_routable_exhaustion
-  margin: 64
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
-    items: [C10-1, C10-2]
+    items: [C10-1]

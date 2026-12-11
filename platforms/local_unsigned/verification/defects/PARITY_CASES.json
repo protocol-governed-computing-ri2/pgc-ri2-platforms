@@ -401,8 +401,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBBG_LOCAL_UNSIGNED.yaml",
-    "old": "  margin: 64\n",
-    "new": "  margin: 64\n  limit: 5\n"
+    "old": "  budgets: deterministic_with_routable_exhaustion\n",
+    "new": "  budgets: deterministic_with_routable_exhaustion\n  limit: 5\n"
    }
   ],
   "expect": {

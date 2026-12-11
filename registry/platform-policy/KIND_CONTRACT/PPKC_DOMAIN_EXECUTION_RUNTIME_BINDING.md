@@ -25,17 +25,22 @@ question that answers each field is in brackets.
 | `component` | Yes | The digest of the component the binding runs |
 | `check` | Yes | The component-check record that passed for that digest, by its digest. Provenance only: construction never reads evidence (AI-15, EV-4). The derivation measure proves the record passed and checked this capability's declaration (D20) |
 | `place` | Yes | The place on this platform that serves the capability's declared effect (M-1). When the capability declares a store, the place names that store |
-| `budget` | Yes | The fuel each run of the component may use. The machine sets it to the most fuel the component check measured, times the margin the platform's `BUDGET` declares (C10-2). The runtime gives each run exactly this fuel |
+| `base` | Yes | The fuel each run of the component starts with: the fixed cost of its longest path. The machine measures it in the component check |
+| `per_record` | Yes | The fuel the host adds for each record a store read returns to the component. The machine measures it in the component check, and a component that reads no store has none |
+| `per_byte` | Yes | The fuel the host adds for each byte of the component's request, at the start of the run. The machine measures it in the component check |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
 **N1: a binding carries its capability's name.** `DERB_<NAME>` binds `DBCS_<NAME>` or `DBCT_<NAME>`. Construction refuses a name that does not mirror its reference.
 
-**B1: a binding's budget is the measured fuel times the platform's margin.** The build measures the
-most fuel the component check uses, and the binding's budget is that measure times the margin. The
-build then runs every run case under these budgets, and refuses the domain when a case runs out of
-fuel. Construction refuses a budget below one unit of fuel.
+**B1: a run earns its fuel from the data it is handed.** A run starts with `base` plus `per_byte`
+for each byte of its request, and the host adds `per_record` for each record a store read returns.
+The component check measures the three: it reruns each input set with more records and with longer
+text, and takes the steepest rise per record and per byte. `base` is the most fuel any measured run
+used beyond what the other two credit it. The build then runs every run case on these credits, and
+refuses the domain when a case runs out of fuel. Construction refuses a `base` below one unit of
+fuel, and a rate below none.
 
 ## Machine block
 
@@ -71,9 +76,11 @@ declaration:
       fields:
         record: {position: 1, required: true, holds: digest}
     place: {position: 4, required: true, holds: text}
-    budget: {position: 5, required: true, holds: number}
+    base: {position: 5, required: true, holds: number}
+    per_record: {position: 6, required: true, holds: number}
+    per_byte: {position: 7, required: true, holds: number}
     provenance:
-      position: 6
+      position: 8
       required: true
       holds: mapping
       fields:
@@ -98,10 +105,10 @@ declaration:
       says: '"N1: " + x.envelope.identity + " binds capability " + x.declaration.capability + ", so its name ends in " + identity_name(x.declaration.capability)'
     - condition: declaration_value_misfits_contract
       over: block
-      when: 'has(x.declaration.budget)'
-      check: 'x.declaration.budget > 0'
-      at: declaration.budget
-      says: '"B1: " + x.envelope.identity + " gives its component a budget of " + string(x.declaration.budget) + " fuel, and a run needs at least one"'
+      when: 'has(x.declaration.base)'
+      check: 'x.declaration.base > 0 && x.declaration.per_record >= 0 && x.declaration.per_byte >= 0'
+      at: declaration.base
+      says: '"B1: " + x.envelope.identity + " gives its component a base of " + string(x.declaration.base) + " fuel and rates of " + string(x.declaration.per_record) + " and " + string(x.declaration.per_byte) + ", and a run needs a base of at least one and rates of at least zero"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

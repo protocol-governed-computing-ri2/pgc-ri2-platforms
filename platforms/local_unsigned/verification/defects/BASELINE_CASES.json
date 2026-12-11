@@ -91,8 +91,8 @@
       "new": "Nobody edits this file. It names platform::PBEV_LOCAL_UNSIGNED."
      },
      {
-      "old": "  margin: 64",
-      "new": "  margin: 8"
+      "old": "  budgets: deterministic_with_routable_exhaustion",
+      "new": "  budgets: none"
      }
     ]
    }

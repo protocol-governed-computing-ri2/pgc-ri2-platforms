@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "f1d8e6ddd694676ea8ea7c993948fe409570985ff20e59de2295e39889754ed8"
+  "ledger_sha256": "30e63d82b529ef5c663d346bd0e8138a631996efa6cbf4cbe1efa4e2c0548335"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -350,22 +350,6 @@ seed:
       "answers":
         "no": false
         "yes, with a routable BUDGET_EXHAUSTED outcome": true
-    "C10-2":
-      "question": "What margin does each budget hold over the most fuel its component's checks use?"
-      "type": "one"
-      "class": "semantic"
-      "seeds":
-        - "PBBG"
-      "decided": true
-      "requires":
-        - "C10-1"
-      "answers":
-        "twice": false
-        "four times": false
-        "eight times": false
-        "sixteen times": false
-        "sixty-four times": true
-        "not applicable": false
     "C11-1":
       "question": "How does a platform move to a new snapshot?"
       "type": "one"

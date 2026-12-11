@@ -17,12 +17,14 @@ declaration:
   answer:
     steps:
       fields:
-        budget: {holds: number, required: true}
+        base: {holds: number, required: true}
         component: {holds: identity, required: true}
         max: {holds: number, required: true}
         median: {holds: number, required: true}
         p95: {holds: number, required: true}
         peak_percent: {holds: number, required: true}
+        per_byte: {holds: number, required: true}
+        per_record: {holds: number, required: true}
         runs: {holds: number, required: true}
         step: {holds: identity, required: true}
         workflow: {holds: identity, required: true}
