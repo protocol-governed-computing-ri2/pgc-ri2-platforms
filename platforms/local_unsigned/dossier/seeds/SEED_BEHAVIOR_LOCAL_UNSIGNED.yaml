@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "c3c801ba2b5f329202241c6211403b5964ba1d33ac0b3ca3fc031ef69dcd7ad7"
+  "ledger_sha256": "f859dad8a505ba92d86ffdb145fe319b519a043e2d80ed6394f28c9aef5c8a37"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -484,3 +484,35 @@ seed:
       "answers":
         "a local secrets file for each domain": true
         "not applicable": false
+    "C15-1":
+      "question": "Into how many partitions does the listener divide each domain's events?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBLS"
+      "decided": true
+      "requires": []
+      "answers":
+        "one": true
+    "C15-2":
+      "question": "How many times does the listener attempt a delivery before it parks the event?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBLS"
+      "decided": true
+      "requires": []
+      "answers":
+        "once": true
+        "three times": false
+        "five times": false
+    "C15-3":
+      "question": "Who releases a parked event?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBLS"
+      "decided": true
+      "requires": []
+      "answers":
+        "the operator": true

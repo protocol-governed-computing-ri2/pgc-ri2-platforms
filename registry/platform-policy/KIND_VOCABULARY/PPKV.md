@@ -58,6 +58,7 @@ names the artifacts that govern it.
 | `platform_actor` | `PBAC` | Platform behavior | Participatory | Who may read the platform, and how the platform identifies them | Yes |
 | `platform_evidence` | `PBEV` | Platform behavior | Operational | What evidence the platform writes, and how | Yes |
 | `budget` | `PBBG` | Platform behavior | Normative | The fuel, memory and output limits on each execution | Yes |
+| `listener` | `PBLS` | Platform behavior | Operational | How the platform delivers a domain's events to the operations they start | Yes |
 | `change_and_versioning` | `PBUP` | Platform behavior | Operational | How the platform moves to a new version | Yes |
 | `platform_execution_runtime_binding` | `PERB` | Platform binding | Operational | Which component realizes a platform capability | Yes |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may act, and under what identity | Yes |
@@ -144,6 +145,7 @@ declaration:
     - {kind: platform_actor, code: PBAC, lane: platform_behavior, governance_assertion: required, category: participatory, provenance_values: [authored]}
     - {kind: platform_evidence, code: PBEV, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: budget, code: PBBG, lane: platform_behavior, governance_assertion: required, category: normative, provenance_values: [authored]}
+    - {kind: listener, code: PBLS, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: change_and_versioning, code: PBUP, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_execution_runtime_binding, code: PERB, part: platform_binding, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: actor, code: DBAC, lane: domain_behavior, governance_assertion: required, category: participatory, provenance_values: [derived]}
@@ -191,6 +193,7 @@ declaration:
     - {kind: platform_actor, contract: platform::PPKC_PLATFORM_ACTOR}
     - {kind: platform_evidence, contract: platform::PPKC_PLATFORM_EVIDENCE}
     - {kind: budget, contract: platform::PPKC_BUDGET}
+    - {kind: listener, contract: platform::PPKC_LISTENER}
     - {kind: change_and_versioning, contract: platform::PPKC_CHANGE_AND_VERSIONING}
     - {kind: platform_execution_runtime_binding, contract: platform::PPKC_PLATFORM_EXECUTION_RUNTIME_BINDING}
     - {kind: actor, contract: platform::PPKC_ACTOR}

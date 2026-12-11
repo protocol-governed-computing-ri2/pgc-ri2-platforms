@@ -55,6 +55,9 @@ question that answers each field is in brackets.
   `reference`. The runtime and its readers find the record by that one input.
 - **T1: each path of its ingress fills its intent.** A command path normalizes, and an event path
   maps, every required input of the intent, and names no input the intent lacks.
+- **T3: a standing policy authorizes each event path of its ingress.** The path's `authorized_by`
+  names a row of a constitution of the workflow's own domain. That row `authorizes` the workflow's
+  operation on the path's event, in `on_event`.
 - **K9: a check step runs at least one rule.** Each check contract a workflow steps through runs
   the request rules its domain constitution states for the workflow's operation. Construction
   refuses a check step with no such rule, because that step would pass every request.
@@ -323,6 +326,12 @@ declaration:
       check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, "event.inputs")).map(i, i.input))) && (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, "event.inputs")).map(i, i.input)).all(k, k in keys(x.declaration.intent.inputs))'
       at: declaration.ingress
       says: '"T1: " + x.envelope.identity + " has an ingress path that leaves a required input of its intent unfilled, or fills an input its intent lacks"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")).filter(p, get(p, "event") != null) : []'
+      check: 'get(it, "event.authorized_by.constitution") in admitted && admitted[it.event.authorized_by.constitution].envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(admitted[it.event.authorized_by.constitution], "declaration.enforcement")).exists(r, r.requirement == it.event.authorized_by.requirement && get(r, "authorizes.operation") == get(x, "declaration.intent.operation") && get(it, "event.event") in admitted && get(r, "authorizes.on_event") == get(admitted[it.event.event], "declaration.event"))'
+      at: declaration.ingress
+      says: '"T3: " + x.envelope.identity + " starts on an event that no row of its own constitution authorizes it to act on"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == false)'

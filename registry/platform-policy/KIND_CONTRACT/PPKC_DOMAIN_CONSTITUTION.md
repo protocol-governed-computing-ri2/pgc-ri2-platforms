@@ -19,13 +19,18 @@ question that answers each field is in brackets.
 |---|---|---|
 | `restates` | Yes | The ledger it restates, by identity and digest (O-2) |
 | `applies_to` | Yes | `domain_policy` and `domain_behavior` |
-| `enforcement` | Yes | One row per rule, as in a platform constitution (O-2) |
-| `conditions` | No | Its rules in the condition language (O-2) |
+| `enforcement` | Yes | One row per rule, as in a platform constitution (O-2). A standing policy's row also holds `authorizes`: the `operation` it authorizes and the event it authorizes it on, `on_event`, each by its name in the domain (O-6) |
+| `conditions` | No | Its rules in the condition language, each over a `request` or an `event` (O-2, O-6) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
 **The machine generates the whole constitution from the ledger.** Nobody writes one by hand.
+
+**A standing policy is a row that authorizes.** An event grants no authority. A row with
+`authorizes` lets one operation act on one event, and an event path names that row in
+`authorized_by` (T3). The row names the operation and the event by their names in the domain,
+because policy seals before the behavior it governs.
 
 ## Machine block
 
@@ -92,6 +97,13 @@ declaration:
         gap: {position: 5, required: false, holds: one_of, values: [pending, by_construction]}
         title: {position: 6, required: false, holds: text}
         reason: {position: 7, required: false, holds: text}
+        authorizes:
+          position: 8
+          required: false
+          holds: mapping
+          fields:
+            operation: {position: 1, required: true, holds: word}
+            on_event: {position: 2, required: true, holds: word}
     conditions:
       position: 4
       required: false
@@ -100,7 +112,7 @@ declaration:
       of: mapping
       fields:
         condition: {position: 1, required: true, holds: word}
-        over: {position: 2, required: true, holds: one_of, values: [request]}
+        over: {position: 2, required: true, holds: one_of, values: [request, event]}
         operation: {position: 3, required: true, holds: word}
         check: {position: 4, required: true, holds: text}
         says: {position: 5, required: true, holds: text}

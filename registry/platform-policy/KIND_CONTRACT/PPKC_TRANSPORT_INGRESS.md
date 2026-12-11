@@ -22,6 +22,7 @@ question that answers each field is in brackets.
 | `paths[].command.authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). Its `account` names the object type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. Only an operation that creates the account admits one. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
 | `paths[].command.normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `paths[].event.event` | Yes | The event whose announcement starts a run |
+| `paths[].event.authorized_by` | Yes | The standing policy that authorizes the run: a domain constitution and the requirement of its row that authorizes this workflow on this event (O-6) |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent comes from the event: `carried`, the record the event carries, and `field`, one of the fields the event carries with it. Without `field`, the input takes the record's identity |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -32,8 +33,11 @@ neither, and a second command path. The workflow contract also holds each path t
 path fills every required input, and names no input the intent lacks.
 
 **T2: an event path takes only what its event carries.** Each input comes from a record the event
-carries, or from a field the event carries with that record. The runtime starts a run from an event
-path in slice 2b; slice 2a fixes its grammar.
+carries, or from a field the event carries with that record.
+
+**T3: an event path names its authority.** The event grants no authority. The path's
+`authorized_by` names a row of its own domain's constitution, and the workflow contract checks that
+the row authorizes this workflow's operation on this event.
 
 **N1: an ingress carries its workflow's name.** The workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>`, and the workflow contract refuses a name that does not mirror it.
 
@@ -109,8 +113,15 @@ declaration:
           holds: mapping
           fields:
             event: {position: 1, required: true, holds: reference, to_kind: domain_event}
-            inputs:
+            authorized_by:
               position: 2
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 3
               required: true
               holds: list
               min_items: 1
