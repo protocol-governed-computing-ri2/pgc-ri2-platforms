@@ -100,6 +100,7 @@ candidates:
   - {identity: platform::PBRO_DETERMINATIONS_ABOUT, file: ../registry/platform-behavior/READ_OPERATION/PBRO_DETERMINATIONS_ABOUT.yaml, sha256: 1c0f02a1628f5158ed119fab96fa9bc06ff07613daba0fbdee621dcc8cb3385e}
   - {identity: platform::PBRO_GOVERNANCE_OF, file: ../registry/platform-behavior/READ_OPERATION/PBRO_GOVERNANCE_OF.yaml, sha256: a24a2488a7b34defbcdf800b80478e087b11eef11d04ee2e2c80810d7f78845b}
   - {identity: platform::PBRO_OPERATIONS, file: ../registry/platform-behavior/READ_OPERATION/PBRO_OPERATIONS.yaml, sha256: e7f0c387f0ee76f0d48af4072f8448f77eeaad56f0ce66f5e76a125bdbc76e54}
+  - {identity: platform::PBRO_PROFILE, file: ../registry/platform-behavior/READ_OPERATION/PBRO_PROFILE.yaml, sha256: de656a2588fe15aa7ebbd47fdcfb32ae38c35f6c66209b63b7c665a3c7fe1673}
   - {identity: platform::PBRO_SNAPSHOT_SELF, file: ../registry/platform-behavior/READ_OPERATION/PBRO_SNAPSHOT_SELF.yaml, sha256: d096aeb7d04ccf177197308c66ad53ff40f033a83ba7fefdd44f105c71b3436e}
   - {identity: platform::PBRO_TRANSITIONS_OF, file: ../registry/platform-behavior/READ_OPERATION/PBRO_TRANSITIONS_OF.yaml, sha256: 8758639b4df1bbc6d93c429a7b5ddca7f8bbc6a0e622c474150d3a050c643df3}
   - {identity: platform::PBRO_WRITERS_OF, file: ../registry/platform-behavior/READ_OPERATION/PBRO_WRITERS_OF.yaml, sha256: caa558550b1a999714f7752a7e87a05decdd5378b4318d9496aa3542237f72a7}
