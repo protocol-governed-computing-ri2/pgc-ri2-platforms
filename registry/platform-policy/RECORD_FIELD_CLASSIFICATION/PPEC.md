@@ -43,6 +43,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `path` | The steps execution took | Execution records only |
 | `announced` | The events a run announced, and the records each carries | Execution records only |
 | `trigger` | The path that started the run | Execution records only |
+| `cause` | The event that started the run, by its `event_id` | Execution records of runs an event started |
 
 ## Observational fields
 
@@ -92,6 +93,7 @@ declaration:
     - {field: path, class: determinative, in: [execution]}
     - {field: announced, class: determinative, in: [execution]}
     - {field: trigger, class: determinative, in: [execution]}
+    - {field: cause, class: determinative, in: [execution]}
     - {field: occurred_at, class: observational, in: every_record}
     - {field: duration, class: observational, in: every_record}
     - {field: node, class: observational, in: every_record}
