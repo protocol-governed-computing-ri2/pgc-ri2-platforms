@@ -17,19 +17,25 @@ question that answers each field is in brackets.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `paths` | Yes | Each way a run of the workflow starts. A path holds one `command` or one `event`. An ingress holds at most one command path |
+| `paths` | Yes | Each way a run of the workflow starts. A path holds one `command`, one `event` or one `deadline`. An ingress holds at most one command path |
 | `paths[].command.operation_identity` | Yes | The public name the boundary resolves (B-6) |
 | `paths[].command.authorization` | Yes | The CEL condition over the actor and the request, the refusal note, and when it is checked. The condition names the actors it admits: a contract never refers to a participant (B-5). Its `account` names the object type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. Only an operation that creates the account admits one. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
 | `paths[].command.normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `paths[].event.event` | Yes | The event whose announcement starts a run |
 | `paths[].event.authorized_by` | Yes | The standing policy that authorizes the run: a domain constitution and the requirement of its row that authorizes this workflow on this event (O-6) |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent comes from the event: `carried`, the record the event carries, and `field`, one of the fields the event carries with it. Without `field`, the input takes the record's identity |
+| `paths[].event.when` | No | The join (paper 05 §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
+| `paths[].deadline.record` | Yes | The object type whose records wait (O-7) |
+| `paths[].deadline.state` | Yes | The lifecycle state a record waits in (O-7) |
+| `paths[].deadline.after` | Yes | How many seconds a record may stay in that state before the platform raises a time event (O-7) |
+| `paths[].deadline.authorized_by` | Yes | The standing policy that authorizes the run, as on an event path (O-7) |
+| `paths[].deadline.inputs` | Yes | Each input of the intent, `from: record`, the identity of the record that waited (O-7) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
-**T1: each path is one command or one event.** Construction refuses a path that holds both or
-neither, and a second command path. The workflow contract also holds each path to its intent: the
+**T1: each path is one command, one event or one deadline.** Construction refuses a path that holds
+none or more than one, and a second command path. The workflow contract also holds each path to its intent: the
 path fills every required input, and names no input the intent lacks.
 
 **T2: an event path takes only what its event carries.** Each input comes from a record the event
@@ -38,6 +44,10 @@ carries, or from a field the event carries with that record.
 **T3: an event path names its authority.** The event grants no authority. The path's
 `authorized_by` names a row of its own domain's constitution, and the workflow contract checks that
 the row authorizes this workflow's operation on this event.
+
+**Time enters only through a deadline path.** The platform scheduler raises a time event when a
+record has stayed in the declared state for the declared seconds. The workflow contract holds the
+path to its record type (law D1), and the join on an event path to the record's lifecycle (law W1).
 
 **N1: an ingress carries its workflow's name.** The workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>`, and the workflow contract refuses a name that does not mirror it.
 
@@ -130,6 +140,37 @@ declaration:
                 input: {position: 1, required: true, holds: word}
                 carried: {position: 2, required: true, holds: word}
                 field: {position: 3, required: false, holds: word}
+            when:
+              position: 4
+              required: false
+              holds: mapping
+              fields:
+                carried: {position: 1, required: true, holds: word}
+                in: {position: 2, required: true, holds: list, min_items: 1, of: word}
+        deadline:
+          position: 3
+          required: false
+          holds: mapping
+          fields:
+            record: {position: 1, required: true, holds: reference, to_kind: object_type}
+            state: {position: 2, required: true, holds: word}
+            after: {position: 3, required: true, holds: number}
+            authorized_by:
+              position: 4
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 5
+              required: true
+              holds: list
+              min_items: 1
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                from: {position: 2, required: true, holds: fixed, value: record}
     provenance:
       position: 2
       required: true
@@ -150,9 +191,9 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      check: 'x.declaration.paths.all(p, (get(p, "command") != null) != (get(p, "event") != null)) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
+      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
       at: declaration.paths
-      says: '"T1: " + x.envelope.identity + " holds a path that is neither one command nor one event, or a second command path"'
+      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, one event or one deadline, or a second command path"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "event.event") in admitted)'
