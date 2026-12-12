@@ -24,7 +24,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 1c
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
     - {requirement: AI-1, title: "Behavior originates in declaration", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}

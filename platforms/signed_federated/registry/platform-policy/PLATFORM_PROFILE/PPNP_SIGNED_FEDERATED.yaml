@@ -34,6 +34,7 @@ declaration:
   proposers:
     platform: [platform_architect]
     domain: [domain_designer]
+    federation: [federation_steward]
   claims: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
   genesis_discharge:
     discharged_by: [signed_manifest_verified_by_every_node]

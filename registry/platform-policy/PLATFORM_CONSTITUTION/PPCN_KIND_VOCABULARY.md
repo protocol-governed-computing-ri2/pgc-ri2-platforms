@@ -73,7 +73,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 2d
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
     - {requirement: KV-1, title: "the profile names the vocabulary", checked: construction.composition, refuses_when: vocabulary_not_named_by_profile, evidence: observational}
@@ -108,7 +108,7 @@ declaration:
       kind: kind_vocabulary
       let:
         - name: prefix
-          value: '{"platform_policy": "PP", "platform_behavior": "PB", "platform_binding": "PE", "domain_policy": "DP", "domain_behavior": "DB", "domain_binding": "DE"}'
+          value: '{"platform_policy": "PP", "platform_behavior": "PB", "platform_binding": "PE", "domain_policy": "DP", "domain_behavior": "DB", "domain_binding": "DE", "federation_policy": "FP"}'
       when: 'x.envelope.identity == vocabulary_id'
       each: 'x.declaration.vocabulary'
       check: 'starts_with(it.code, prefix[has(it.lane) ? it.lane : it.part])'

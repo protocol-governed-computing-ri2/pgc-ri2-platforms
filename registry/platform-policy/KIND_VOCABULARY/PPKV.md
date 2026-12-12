@@ -23,7 +23,8 @@ the platform architect accepts a change to this vocabulary, in a new snapshot.
 **The vocabulary accepts no aliases.** Construction refuses a block that names its kind by a code,
 an old name or a near spelling. It never corrects one.
 
-**Each kind belongs to one lane or to one binding part.** The four lanes hold policy and behavior.
+**Each kind belongs to one lane or to one binding part.** Four lanes hold policy and behavior. A
+fifth, federation policy, holds what a federation composes.
 Each system also has a binding part, which ties its behavior to the components that realize it and to
 the platform. A binding part is not a lane: its artifacts hold no business decision. Each entry
 names either its `lane` or its `part`, never both.
@@ -76,6 +77,8 @@ names the artifacts that govern it.
 | `object_type` | `DPOT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle | Yes |
 | `link_type` | `DPLT` | Domain policy | Definitional | How records of two object types link, and what happens when one goes | Yes |
 | `domain_execution_runtime_binding` | `DERB` | Domain binding | Operational | Which component realizes a domain capability, and the place on this platform that serves it | Yes |
+| `federation_profile` | `FPNP` | Federation policy | Normative | What a federation is, who stewards it, and which platform's policy judges it | Yes |
+| `federation_manifest` | `FPMF` | Federation policy | Normative | Which domain releases a federation composes | Yes |
 
 ## The categories
 
@@ -163,6 +166,8 @@ declaration:
     - {kind: object_type, code: DPOT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: link_type, code: DPLT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: domain_execution_runtime_binding, code: DERB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
+    - {kind: federation_profile, code: FPNP, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
+    - {kind: federation_manifest, code: FPMF, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
   categories:
     - {category: definitional, may_reference: [definitional], grants_authority: no_authority, runs: not_executable}
     - {category: normative, may_reference: [definitional, normative], grants_authority: grants_authority, runs: not_executable}
@@ -211,6 +216,8 @@ declaration:
     - {kind: object_type, contract: platform::PPKC_OBJECT_TYPE}
     - {kind: link_type, contract: platform::PPKC_LINK_TYPE}
     - {kind: domain_execution_runtime_binding, contract: platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING}
+    - {kind: federation_profile, contract: platform::PPKC_FEDERATION_PROFILE}
+    - {kind: federation_manifest, contract: platform::PPKC_FEDERATION_MANIFEST}
   pending_contract_admits: nothing
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED

@@ -28,7 +28,7 @@ The declaration holds exactly these fields. Construction refuses any other field
 | Field | Required | What it holds |
 |---|---|---|
 | `restates` | Yes | The part of the standard this constitution covers, such as `4c` |
-| `applies_to` | Yes | The lanes whose artifacts its rules govern, as a stated set: at least one of `platform_policy`, `platform_behavior`, `domain_policy` and `domain_behavior`. A scope is never "everything" (CA-7). Each row's `checked` says when its rule runs |
+| `applies_to` | Yes | The lanes whose artifacts its rules govern, as a stated set: at least one of `platform_policy`, `platform_behavior`, `domain_policy`, `domain_behavior` and `federation_policy`. A scope is never "everything" (CA-7). Each row's `checked` says when its rule runs |
 | `defines` | No | Structures its conditions check, written in the field language of `platform::PPKC_KIND_CONTRACT`. Most constitutions leave it out |
 | `standard_revision` | Yes | The revision of the standard this constitution restates, such as `"06749db"` |
 | `enforcement` | Yes | One row for each requirement of the restated part. Each row is the rule in force for its requirement. See below |
@@ -117,7 +117,7 @@ declaration:
       holds: list
       min_items: 1
       of: one_of
-      values: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+      values: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
     defines:
       position: 3
       required: false

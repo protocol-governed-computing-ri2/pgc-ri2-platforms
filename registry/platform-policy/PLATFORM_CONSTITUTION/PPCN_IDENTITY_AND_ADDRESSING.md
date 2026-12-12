@@ -44,7 +44,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 4c
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
     - {requirement: ID-1, title: "each artifact declares its own identity", checked: construction.admission, refuses_when: candidate_declares_no_identity, evidence: observational}

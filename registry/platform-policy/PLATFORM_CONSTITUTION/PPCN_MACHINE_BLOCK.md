@@ -94,7 +94,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 2c
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   defines:
     machine_block:
       required: true
