@@ -22,6 +22,7 @@ question that answers each field is in brackets.
 | `meaning` | No | One sentence for the fact the event reports (O-4). A domain answers it when its ledger does |
 | `subject` | No | The carried record the fact is about, by its name in `carries` (O-4). Its identity is the event's partition key |
 | `carries` | Yes | Each record the event carries, by state name. Each is a reference to its record type, and may name in `with` the fields it brings along (O-4) |
+| `published` | No | `true` when other members of a federation may subscribe to the event (O-4). An event without it stays inside its domain |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 **V1: an event that carries a record names its subject.** The subject names one of the event's
@@ -57,8 +58,9 @@ declaration:
     meaning: {position: 2, required: false, holds: text}
     subject: {position: 3, required: false, holds: word, listed_in: carries}
     carries: {position: 4, required: true, holds: field_definitions}
+    published: {position: 5, required: false, holds: yes_no}
     provenance:
-      position: 5
+      position: 6
       required: true
       holds: mapping
       fields:

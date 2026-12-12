@@ -21,6 +21,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `federation` | Yes | The federation's profile. A reference to a `federation_profile` (F-1) |
 | `members` | Yes | Each member: its `domain`, its `release` name, and `binding`, the identity of the release's sealed binding (F-2) |
+| `subscriptions` | No | Each event one member publishes and another takes: its `publisher`, its `event` word and its `subscriber` (F-3) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -33,6 +34,17 @@ with any other member, and names the member.
 
 **F2: each domain appears once in a manifest version.** Construction refuses a manifest that lists
 one domain twice.
+
+**F3: each subscription joins a published event to a path that takes it.** Construction reads the
+publisher's sealed binding, which must hold the event and mark it `published`. It reads the
+subscriber's sealed binding, which must hold a member event path from the publisher that takes the
+event. Each input that path takes from a carried record or field must be one the event carries.
+
+**F4: each member event path is listed.** Construction refuses a manifest whose member holds a member
+event path that no subscription lists. So the manifest names every interaction between members.
+
+**The platform relays each listed event.** The relay copies each new event a subscription lists from
+the publisher's trail to the subscriber's trail. No member reads another member's store.
 
 **A manifest points, and copies nothing.** It holds no member's artifacts. A member that leaves
 takes its own artifacts with it, and the next version stops pointing to it.
@@ -69,8 +81,18 @@ declaration:
         domain: {position: 1, required: true, holds: word}
         release: {position: 2, required: true, holds: word}
         binding: {position: 3, required: true, holds: digest}
-    provenance:
+    subscriptions:
       position: 3
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        publisher: {position: 1, required: true, holds: word}
+        event: {position: 2, required: true, holds: word}
+        subscriber: {position: 3, required: true, holds: word}
+    provenance:
+      position: 4
       required: true
       holds: mapping
       fields:
