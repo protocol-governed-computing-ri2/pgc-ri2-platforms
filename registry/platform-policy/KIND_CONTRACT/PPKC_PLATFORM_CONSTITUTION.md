@@ -66,7 +66,7 @@ constitution and requirement: `platform::PPCN_KIND_VOCABULARY#KV-8`.
 **`conditions` states each rule that spans artifacts as data.** Each entry names the condition the
 checker reports, when it runs (`over`: on each block in admission, over the admitted closure, or over
 the admitted candidates), and the kind it ranges over. Expressions in the condition language
-(`reference/CONDITION_LANGUAGE.md`) give optional `let` bindings, an optional `when` guard, an optional
+(`design/4c_design_condition_language.md`) give optional `let` bindings, an optional `when` guard, an optional
 `each` list, the `check` that must hold, an optional `blame` list and the `says` message. The checker
 refuses each artifact, and each item, where `check` is false. A condition has exactly one home: the
 constitution whose requirement it serves first.

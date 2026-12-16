@@ -187,7 +187,7 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/reference/DESIGN.md`: the platform policy lane (Part VI)
+- `pgc-ri2-transformation/design/DESIGN.md`: the platform policy lane (Part VI)
   and the lane families (Part IV).
-- `pgc-ri2-transformation/reference/DESIGN.md` §19a: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/reference/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.
+- `pgc-ri2-transformation/design/DESIGN.md` §19a: how a constitution row decides a requirement.
+- `pgc-ri2-transformation/design/4a_design_dossier_process.md`: how the designer answers the platform ledger.

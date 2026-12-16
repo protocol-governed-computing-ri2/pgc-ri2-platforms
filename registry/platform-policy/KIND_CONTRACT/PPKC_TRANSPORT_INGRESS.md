@@ -24,7 +24,7 @@ question that answers each field is in brackets.
 | `paths[].event.event` | Yes | The event whose announcement starts a run |
 | `paths[].event.authorized_by` | Yes | The standing policy that authorizes the run: a domain constitution and the requirement of its row that authorizes this workflow on this event (O-6) |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent comes from the event: `carried`, the record the event carries, and `field`, one of the fields the event carries with it. Without `field`, the input takes the record's identity |
-| `paths[].event.when` | No | The join (paper 05 §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
+| `paths[].event.when` | No | The join (design 3d §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
 | `paths[].deadline.record` | Yes | The object type whose records wait (O-7) |
 | `paths[].deadline.state` | Yes | The lifecycle state a record waits in (O-7) |
 | `paths[].deadline.after` | Yes | How many seconds a record may stay in that state before the platform raises a time event (O-7) |
