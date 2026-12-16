@@ -105,7 +105,7 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 ## 6. Try it: read the genesis
 
-Seal the platform with the regression first (`.github/process/regression.sh --live`). Then check the
+Seal the platform with the regression first (`pgc-ri2-conformance/conform.sh --clean`). Then check the
 sealed genesis, and ask it one declared question:
 
 ```sh
@@ -176,7 +176,7 @@ block. A tool writes `.yaml`, the machine block alone, and nobody edits it. Each
 
 ```sh
 cd ~/protocol-governed-computing-ri2
-bash .github/process/regression.sh --clean
+bash pgc-ri2-conformance/conform.sh --clean
 ```
 
 For the platform, the regression regenerates the seeds from each ledger and compares them, checks
