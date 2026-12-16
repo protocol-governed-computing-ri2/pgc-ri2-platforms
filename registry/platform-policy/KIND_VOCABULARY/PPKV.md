@@ -52,6 +52,7 @@ names the artifacts that govern it.
 | `recovery` | `PBRC` | Platform behavior | Operational | What the platform does after a failure | Yes |
 | `platform_capability_transform` | `PBCT` | Platform behavior | Operational | A platform computation that changes nothing | Yes |
 | `platform_capability_side_effect` | `PBCS` | Platform behavior | Operational | A platform computation that changes state | Yes |
+| `state_workflow` | `PBSW` | Platform behavior | Operational | One of the eight workflows that alone read and change records and record types | Yes |
 | `external_effects` | `PBEF` | Platform behavior | Operational | Effects that leave the platform | Yes |
 | `debug_log` | `PBDL` | Platform behavior | Operational | The log support staff read to troubleshoot a run. Never evidence | Yes |
 | `interaction_binding` | `PBBD` | Platform behavior | Contractual | How the interaction boundary connects to a protocol | Yes |
@@ -141,6 +142,7 @@ declaration:
     - {kind: recovery, code: PBRC, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_capability_transform, code: PBCT, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_capability_side_effect, code: PBCS, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
+    - {kind: state_workflow, code: PBSW, lane: platform_behavior, governance_assertion: genesis_may_omit, category: operational, provenance_values: [authored]}
     - {kind: external_effects, code: PBEF, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: debug_log, code: PBDL, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: interaction_binding, code: PBBD, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
@@ -191,6 +193,7 @@ declaration:
     - {kind: recovery, contract: platform::PPKC_RECOVERY}
     - {kind: platform_capability_transform, contract: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM}
     - {kind: platform_capability_side_effect, contract: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT}
+    - {kind: state_workflow, contract: platform::PPKC_STATE_WORKFLOW}
     - {kind: external_effects, contract: platform::PPKC_EXTERNAL_EFFECTS}
     - {kind: debug_log, contract: platform::PPKC_DEBUG_LOG}
     - {kind: interaction_binding, contract: platform::PPKC_INTERACTION_BINDING}

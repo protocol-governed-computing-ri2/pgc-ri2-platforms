@@ -51,6 +51,7 @@ declaration:
       - recovery
       - platform_capability_transform
       - platform_capability_side_effect
+      - state_workflow
       - platform_execution_runtime_binding
       - external_effects
       - debug_log

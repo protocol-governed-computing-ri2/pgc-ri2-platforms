@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "c0e16bb8b3596b907d673504daf7fa38bbaecab14cbaedd7510f5a408ee86efc"
+  "ledger_sha256": "50b3a485b5df574e481accf7a33dea730aa50a1568c3e9435f17c25f4ec7f0de"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -42,6 +42,7 @@ seed:
         "PBRC recovery": true
         "PBCT platform capability transform": true
         "PBCS platform capability side effect": true
+        "PBSW state workflow": true
         "PBEF external effects": true
         "PBDL debug log": true
         "PBBD interaction binding": true

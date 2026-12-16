@@ -798,4 +798,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 0cdcb2177b071097aa05250317b5b8d6a723285f39be0f2add7bc8abb0b89097
+  designer_said: >-
+    Slice 1 sweep 1, approved with "approve PBSW shape, go ahead": the platform admits the state workflow, PBSW, the eight workflows that alone read and change records and record types (D104).
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```
