@@ -106,6 +106,9 @@ at all: a check step and its state steps are enough.
   step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
   earlier step. The platform supplies the record type, the record's identity from `intent.key`, and
   the caller.
+- **S9: a read names what it shows.** A step that calls a read state workflow names `visible`, the
+  fields of its record type it shows, and may name `at_most`, the most records a selection shows. No
+  other step names either.
 - **S8: a state step takes the transition its verb names.** A create takes a transition into the
   record's lifecycle, so its `affects` entry names no `from`. An update or a delete moves an
   existing record, so its entry names a `from`.
@@ -192,6 +195,8 @@ declaration:
             equals: {position: 3, required: false, holds: one_of, values: [caller]}
             in_state: {position: 4, required: false, holds: list, min_items: 1, of: word}
         erases: {position: 7, required: false, holds: list, min_items: 1, of: word}
+        visible: {position: 8, required: false, holds: list, of: word}
+        at_most: {position: 9, required: false, holds: number}
         inputs:
           position: 2
           required: true
@@ -298,6 +303,18 @@ declaration:
       check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "contract") == i.from || get(s, "state") == i.from)))'
       at: declaration.steps
       says: '"S7: " + x.envelope.identity + " gives " + string(get(it, "state")) + " an input that is no field of " + it.record_type + ", or that resolves to nothing"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted)'
+      check: '(get(it, "visible") != null) == (admitted[it.state].declaration.verb == "read") && (get(it, "at_most") == null || get(it, "visible") != null)'
+      at: declaration.steps
+      says: '"S9: " + x.envelope.identity + " calls " + it.state + ", and only a read names the fields it shows and how many"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "visible") != null && get(s, "record_type") in admitted)'
+      check: 'as_list(it.visible).all(v, admitted[it.record_type].declaration.fields.exists(f, f.name == v))'
+      at: declaration.steps
+      says: '"S9: " + x.envelope.identity + " shows a field that is no field of " + it.record_type'
     - condition: declaration_value_misfits_contract
       over: block
       when: 'get(x, "declaration.subdomain") in admitted'

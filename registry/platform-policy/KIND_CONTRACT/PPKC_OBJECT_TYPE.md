@@ -33,8 +33,9 @@ declaration:
         - {holds: fixed, value: keyed_address}
         - {holds: list, of: word, min_items: 1}
     same_when: {position: 4, required: false, holds: one_of, values: [exactly, ignoring_case_and_repeated_spaces]}
+    key: {position: 5, required: false, holds: word}
     fields:
-      position: 5
+      position: 6
       required: true
       holds: list
       unique: name
@@ -49,9 +50,9 @@ declaration:
         refuses_with: {position: 7, required: false, holds: text}
         numbered_within: {position: 8, required: false, holds: list, of: word, min_items: 1}
         erased_by: {position: 9, required: false, holds: word}
-    object_owner: {position: 6, required: false, holds: word}
+    object_owner: {position: 7, required: false, holds: word}
     lifecycle:
-      position: 7
+      position: 8
       required: true
       holds: mapping
       fields:
@@ -69,7 +70,7 @@ declaration:
             to: {position: 2, required: true, holds: word}
             by: {position: 3, required: true, holds: word}
     provenance:
-      position: 8
+      position: 9
       required: true
       holds: mapping
       fields:
@@ -109,6 +110,12 @@ declaration:
       check: 'x.declaration.fields.exists(f, f.name == it && f.role == "identity")'
       at: declaration.identified_by
       says: '"S1: identified_by names " + it + ", which is not a field with the role identity"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      when: 'has(x.declaration.key)'
+      check: 'x.declaration.fields.exists(f, f.name == x.declaration.key && has(f.unique_within) && f.unique_within == "service")'
+      at: declaration.key
+      says: '"S9: key names " + x.declaration.key + ", which is not a field unique within the service"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.fields.filter(f, has(f.numbered_within))'
