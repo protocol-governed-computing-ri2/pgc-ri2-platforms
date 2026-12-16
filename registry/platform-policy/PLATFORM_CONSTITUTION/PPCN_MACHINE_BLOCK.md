@@ -45,7 +45,7 @@ envelope:
   identity: <namespace>::<IDENTITY>       # written, never worked out
   kind: <canonical kind name>             # the only place the kind appears
   governance:
-    authority: <identity>                 # the authority artifact that governs it
+    authority: <identity>                 # the authority, or domain authority, that governs it
     governed_by: genesis | [<identity>, ...]
     proposed_by: <role>
     accepted_by: [<role>, ...]
@@ -112,7 +112,7 @@ declaration:
               required: true
               holds: mapping
               fields:
-                authority: {position: 1, required: true, holds: reference, to_kind: authority}
+                authority: {position: 1, required: true, holds: reference, to_kind: [authority, domain_authority]}
                 governed_by:
                   position: 2
                   required: true

@@ -34,6 +34,11 @@ The workflow that announces the event changes a record of that type.
 **V3: a carried field belongs to its record type.** Each name in a carried record's `with` is a
 field of the object type it references.
 
+**V4: an event carries no field that an operation erases.** Construction refuses an event whose
+`with` names a field its object type marks `erased_by`. The trail keeps every event, and the relay
+copies an event into other members' trails. So a value that can be erased stays in its record, and
+never enters a trail or another member.
+
 ## Machine block
 
 ```yaml
@@ -92,6 +97,12 @@ declaration:
       check: 'as_list(get(x.declaration.carries[it], "with")).all(f, admitted[x.declaration.carries[it].of].declaration.fields.exists(g, g.name == f))'
       at: declaration.carries
       says: '"V3: " + x.envelope.identity + " carries fields of " + it + " that its object type does not declare"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.carries).filter(c, get(x.declaration.carries[c], "of") in admitted)'
+      check: 'as_list(get(x.declaration.carries[it], "with")).all(f, !admitted[x.declaration.carries[it].of].declaration.fields.exists(g, g.name == f && has(g.erased_by)))'
+      at: declaration.carries
+      says: '"V4: " + x.envelope.identity + " carries a field of " + it + " that an operation erases, and no event may carry one"'
   closed: true
   trace_fields: [provenance]
   changes:

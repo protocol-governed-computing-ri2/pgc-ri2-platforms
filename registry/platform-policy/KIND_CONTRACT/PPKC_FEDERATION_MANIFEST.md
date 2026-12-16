@@ -43,6 +43,19 @@ event. Each input that path takes from a carried record or field must be one the
 **F4: each member event path is listed.** Construction refuses a manifest whose member holds a member
 event path that no subscription lists. So the manifest names every interaction between members.
 
+**F5: each manifest version replaces the one before it.** The federation's change `n` seals version
+`n`. Version 0 seals on the genesis of its platform release. Version `n` seals on version `n-1` of
+the same federation, so its baseline names the version it replaces. Construction refuses any other
+baseline.
+
+**F6: each member accepts the federation.** The profile of each member's sealed binding must name
+the federation in `federations`. Construction refuses a manifest that lists a member whose authority
+has not accepted it.
+
+**A composition, or a federation.** Construction counts the authorities the members answer to: each
+member's own domain authority, or the authority it is a concern of. Members under one authority make
+a composition. Members under two or more, each of which accepts the manifest, make a federation.
+
 **The platform relays each listed event.** The relay copies each new event a subscription lists from
 the publisher's trail to the subscriber's trail. No member reads another member's store.
 

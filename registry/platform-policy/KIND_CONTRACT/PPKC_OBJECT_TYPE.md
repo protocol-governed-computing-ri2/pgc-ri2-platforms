@@ -48,6 +48,7 @@ declaration:
         unique_within: {position: 6, required: false, holds: one_of, values: [service, owner]}
         refuses_with: {position: 7, required: false, holds: text}
         numbered_within: {position: 8, required: false, holds: list, of: word, min_items: 1}
+        erased_by: {position: 9, required: false, holds: word}
     object_owner: {position: 6, required: false, holds: word}
     lifecycle:
       position: 7
@@ -153,4 +154,10 @@ declaration:
       check: 'x.declaration.fields.exists(f, f.name == x.declaration.object_owner)'
       at: declaration.object_owner
       says: '"G1: object_owner " + x.declaration.object_owner + " is not one of its fields"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.erased_by))'
+      check: '!it.required && it.role == "attribute"'
+      at: declaration.fields
+      says: '"P1: " + it.name + " is erased by " + it.erased_by + ", so it is an attribute no record requires"'
 ```
