@@ -28,7 +28,7 @@ question that answers each field is in brackets.
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
 | `egress` | Yes | The transport egress that carries the workflow's outcomes to the caller (O-1, B-6) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
-| `steps` | Yes | Each capability contract, its inputs, and for each of its outcomes, the next contract or the workflow outcome it ends with (O-1). Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step's contract and one of its outputs (EX-7, D24) |
+| `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). A step names either a capability `contract` or a `state` workflow (design 3b, D104). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -86,8 +86,34 @@ question that answers each field is in brackets.
 **V2: a workflow announces only records it changes.** Each record type an announced event carries is
 one the workflow's intent affects.
 
+**A workflow reaches records only through state workflow steps (D104).** It may hold no component
+at all: a check step and its state steps are enough.
+
+- **S1: a step names one thing.** Each step names either a capability `contract` or a `state`
+  workflow, never both.
+- **S2: a state step acts on records, in a run.** Its `state` names a state workflow that a run
+  calls, and its `record_type` names an object type.
+- **S3: a change names a record type the intent affects.** A state step that creates, updates or
+  deletes names a record type in `intent.affects`, so the step takes a transition its workflow owns
+  (K2). A read names one in `intent.affects` or `intent.reads`.
+- **S4: an erasure names only fields the intent erases.** A state step's `erases` lists only fields
+  that the intent's `affects` entry for its record type lists in `erases`.
+- **S5: a guard tests only what it may.** A guard is a list of alternatives, and a step passes when
+  one holds. An alternative tests the caller's name (`caller_is`), a field of the record against the
+  caller (`field` and `equals`), or the record's lifecycle state (`in_state`). Each field it names is
+  a field of the step's record type. The contract admits no other test.
+- **S7: a state step's inputs are fields of its record type.** Each input names a field of the
+  step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
+  earlier step. The platform supplies the record type, the record's identity from `intent.key`, and
+  the caller.
+- **S8: a state step takes the transition its verb names.** A create takes a transition into the
+  record's lifecycle, so its `affects` entry names no `from`. An update or a delete moves an
+  existing record, so its entry names a `from`.
+- **S6: a workflow calls each state workflow once.** Each step's `next` names the next step by what
+  it names, so each state workflow appears in at most one step.
+
 **A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
-through, so each contract serves one atom.
+through, so each contract serves one atom. The eight state workflows serve every workflow.
 
 **N1: a workflow's name runs through its operation.** A workflow `DBWF_<NAME>` names its ingress `DBTI_<NAME>` and its egress `DBTE_<NAME>`, and the check contract it steps through first is `DBCC_CHECK_<NAME>`. A reader finds every artifact of an operation from the workflow's name, and construction refuses a name that does not mirror its reference.
 
@@ -133,6 +159,7 @@ declaration:
             from: {position: 3, required: false, holds: word}
             to: {position: 4, required: false, holds: word}
             link: {position: 5, required: false, holds: one_of, values: [adds, ends]}
+            erases: {position: 6, required: false, holds: list, min_items: 1, of: word}
         works_out:
           position: 6
           required: false
@@ -150,7 +177,21 @@ declaration:
       min_items: 1
       of: mapping
       fields:
-        contract: {position: 1, required: true, holds: reference, to_kind: capability_contract}
+        contract: {position: 1, required: false, holds: reference, to_kind: capability_contract}
+        state: {position: 4, required: false, holds: reference, to_kind: state_workflow}
+        record_type: {position: 5, required: false, holds: reference, to_kind: object_type}
+        guard:
+          position: 6
+          required: false
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            caller_is: {position: 1, required: false, holds: text}
+            field: {position: 2, required: false, holds: word}
+            equals: {position: 3, required: false, holds: one_of, values: [caller]}
+            in_state: {position: 4, required: false, holds: list, min_items: 1, of: word}
+        erases: {position: 7, required: false, holds: list, min_items: 1, of: word}
         inputs:
           position: 2
           required: true
@@ -165,6 +206,7 @@ declaration:
               options:
                 - {holds: fixed, value: request}
                 - {holds: reference, to_kind: capability_contract}
+                - {holds: reference, to_kind: state_workflow}
             field: {position: 3, required: true, holds: word}
         on:
           position: 3
@@ -180,6 +222,7 @@ declaration:
               holds: either
               options:
                 - {holds: reference, to_kind: capability_contract}
+                - {holds: reference, to_kind: state_workflow}
                 - holds: mapping
                   fields:
                     end: {position: 1, required: true, holds: word}
@@ -202,6 +245,59 @@ declaration:
   closed: true
   trace_fields: [provenance]
   conditions:
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps"))'
+      check: '(get(it, "contract") != null) != (get(it, "state") != null)'
+      at: declaration.steps
+      says: '"S1: a step of " + x.envelope.identity + " names a contract or a state workflow, and exactly one"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null)'
+      check: 'get(it, "record_type") != null && it.state in admitted && admitted[it.state].declaration.called_by == "run"'
+      at: declaration.steps
+      says: '"S2: " + x.envelope.identity + " calls " + it.state + ", and a state step calls a state workflow a run calls, on a record type it names"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
+      check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type"))'
+      at: declaration.steps
+      says: '"S3: " + x.envelope.identity + " calls " + it.state + " on " + string(get(it, "record_type")) + ", which its intent does not affect"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb == "read")'
+      check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type")) || get(it, "record_type") in as_list(get(x, "declaration.intent.reads"))'
+      at: declaration.steps
+      says: '"S3: " + x.envelope.identity + " reads " + string(get(it, "record_type")) + ", which its intent neither affects nor reads"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "erases") != null)'
+      check: 'it.erases.all(f, as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type") && f in as_list(get(a, "erases"))))'
+      at: declaration.steps
+      says: '"S4: " + x.envelope.identity + " erases a field of " + string(get(it, "record_type")) + " that its intent does not erase"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "guard") != null && get(s, "record_type") in admitted)'
+      check: 'it.guard.all(g, (get(g, "field") == null) == (get(g, "equals") == null) && (get(g, "field") == null || admitted[it.record_type].declaration.fields.exists(f, f.name == g.field)) && (get(g, "caller_is") != null || get(g, "field") != null || get(g, "in_state") != null))'
+      at: declaration.steps
+      says: '"S5: a guard of " + x.envelope.identity + " tests something other than the caller, a field of " + string(get(it, "record_type")) + " against the caller, or its state"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      check: 'size(distinct(as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null).map(s, s.state))) == size(as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null))'
+      at: declaration.steps
+      says: '"S6: " + x.envelope.identity + " calls a state workflow twice"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
+      check: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target == get(it, "record_type")).all(a, (admitted[it.state].declaration.verb == "create") == (get(a, "from") == null))'
+      at: declaration.steps
+      says: '"S8: " + x.envelope.identity + " calls " + it.state + ", whose verb does not take the transition its intent declares on " + string(get(it, "record_type"))'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && get(s, "record_type") in admitted)'
+      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "contract") == i.from || get(s, "state") == i.from)))'
+      at: declaration.steps
+      says: '"S7: " + x.envelope.identity + " gives " + string(get(it, "state")) + " an input that is no field of " + it.record_type + ", or that resolves to nothing"'
     - condition: declaration_value_misfits_contract
       over: block
       when: 'get(x, "declaration.subdomain") in admitted'
@@ -228,7 +324,7 @@ declaration:
       says: '"M5: " + x.envelope.identity + " reads " + it + ", which is not of its own domain; across domains a subdomain reads only its own projections"'
     - condition: declaration_value_misfits_contract
       over: block
-      each: 'get(x, "declaration.steps") == null ? [] : distinct(x.declaration.steps.map(s, s.contract))'
+      each: 'get(x, "declaration.steps") == null ? [] : distinct(x.declaration.steps.filter(s, get(s, "contract") != null).map(s, s.contract))'
       check: '!(artifacts("workflow") + proposed.filter(c, get(c, "envelope.kind") == "workflow")).exists(w, get(w, "envelope.identity") != x.envelope.identity && as_list(get(w, "declaration.steps")).exists(s, get(s, "contract") == it))'
       at: declaration.steps
       says: '"A1: a workflow owns its members: " + it + " serves " + x.envelope.identity + " and another workflow"'
@@ -258,13 +354,13 @@ declaration:
       says: '"N1: " + x.envelope.identity + " names " + it + ", so that name ends in " + identity_name(x.envelope.identity)'
     - condition: declaration_value_misfits_contract
       over: block
-      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.map(s, s.contract).filter(c, identity_name(c).matches("^CHECK_"))'
+      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.filter(s, get(s, "contract") != null).map(s, s.contract).filter(c, identity_name(c).matches("^CHECK_"))'
       check: 'identity_name(it) == "CHECK_" + identity_name(x.envelope.identity)'
       at: declaration.steps
       says: '"N1: " + x.envelope.identity + " checks its request with " + it + ", and a check contract carries its workflow name, CHECK_" + identity_name(x.envelope.identity)'
     - condition: declaration_value_misfits_contract
       over: block
-      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.map(s, s.contract).filter(c, c in admitted && "check" in as_list(get(admitted[c], "declaration.blocks")))'
+      each: 'get(x, "declaration.steps") == null ? [] : x.declaration.steps.filter(s, get(s, "contract") != null).map(s, s.contract).filter(c, c in admitted && "check" in as_list(get(admitted[c], "declaration.blocks")))'
       check: 'artifacts("domain_constitution").exists(c, c.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(c, "declaration.conditions")).exists(r, get(r, "over") == "request" && get(r, "operation") == get(x, "declaration.intent.operation")))'
       at: declaration.steps
       says: '"K9: " + x.envelope.identity + " checks its request with " + it + ", and its domain constitution states no request rule for " + string(get(x, "declaration.intent.operation"))'

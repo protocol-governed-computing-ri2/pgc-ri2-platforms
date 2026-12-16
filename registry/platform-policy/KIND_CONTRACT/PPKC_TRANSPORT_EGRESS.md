@@ -57,6 +57,13 @@ declaration:
         outcome: {position: 1, required: true, holds: word}
         result_class: {position: 2, required: true, holds: one_of, values: [accepted, refused, invalid, unavailable]}
         says: {position: 3, required: false, holds: text}
+        adds:
+          position: 4
+          required: false
+          holds: mapping
+          fields:
+            when: {position: 1, required: true, holds: text}
+            words: {position: 2, required: true, holds: text}
     normalization:
       position: 3
       required: true
