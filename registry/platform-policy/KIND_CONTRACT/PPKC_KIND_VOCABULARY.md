@@ -44,7 +44,7 @@ Construction checks five rules the field definitions alone cannot show. The row
 2. **Each entry names its lane or its binding part, and never both.**
 3. **Each code starts with the prefix of its lane or part:** `PP` for platform policy, `PB` for
    platform behavior, `PE` for the platform binding, `DP` for domain policy, `DB` for domain
-   behavior, `DE` for the domain binding.
+   behavior, `DE` for the domain binding, `FP` for federation policy.
 4. **Both ends agree.** Each contract the registry names has `contract_for` set to that kind (GS-2).
 5. **No two kinds share a name or a code.**
 
@@ -108,7 +108,7 @@ declaration:
       fields:
         kind: {position: 1, required: true, holds: word}
         code: {position: 2, required: true, holds: word}
-        lane: {position: 3, required: false, holds: one_of, values: [platform_policy, platform_behavior, domain_policy, domain_behavior]}
+        lane: {position: 3, required: false, holds: one_of, values: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]}
         part: {position: 4, required: false, holds: one_of, values: [platform_binding, domain_binding]}
         governance_assertion: {position: 5, required: true, holds: one_of, values: [genesis_may_omit, required]}
         category: {position: 6, required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}

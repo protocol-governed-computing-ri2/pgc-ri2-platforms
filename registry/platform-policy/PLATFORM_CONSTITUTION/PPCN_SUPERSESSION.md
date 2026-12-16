@@ -43,7 +43,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 4e
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
     - {requirement: SU-1, title: "supersession never moves a reference", checked: construction.throughout, refuses_when: reference_to_superseded_identity, evidence: observational, reason: "Baseline case: a candidate that still names the superseded artifact"}

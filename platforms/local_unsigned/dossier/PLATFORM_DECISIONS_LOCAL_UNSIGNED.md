@@ -744,4 +744,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 2f8902fa5faf5fb3a6e3233cc7f1b58130a5e04c227e9027c086724d7ded9955
+  designer_said: >-
+    Slice 3 step 3a, approved with "Go for it in one sweep" on the plan: a fifth lane, federation policy (FP), whose manifest kind reads FPMF. The platform admits FPNP federation profile and FPMF federation manifest.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: d61807076ddfdb4c62339391f9fb5f70e23d36946064f9d81550b08882337370
+  designer_said: >-
+    Slice 3 step 3a, approved with "Go for it in one sweep" on the plan, whose federation steward proposes each manifest version. A federation steward gains standing to propose a federation change.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```

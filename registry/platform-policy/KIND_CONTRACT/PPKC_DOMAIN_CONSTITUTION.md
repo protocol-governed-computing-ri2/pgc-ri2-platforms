@@ -113,6 +113,7 @@ declaration:
               fields:
                 record: {position: 1, required: true, holds: word}
                 state: {position: 2, required: true, holds: word}
+            from: {position: 4, required: false, holds: word}
     conditions:
       position: 4
       required: false

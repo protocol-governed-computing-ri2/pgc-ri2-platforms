@@ -22,6 +22,7 @@ question that answers each field is in brackets.
 | `subjects` | Yes | The functional problem it owns (P-2) |
 | `authority_claim` | Yes | An authority with its basis, or a concern of a named authority (B-2) |
 | `depends_on` | Yes | The domains it reads, each through a declared surface. May be empty (B-3) |
+| `federations` | Yes | The federations that may compose the domain, each by name. May be empty (B-8) |
 | `kinds_proposed` | Yes | Domain kinds it proposes for the vocabulary. May be empty |
 | `request_log` | No | The request log the domain asks the platform to keep: who reviews it, and who removes it (C-5, platform C13) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -32,6 +33,10 @@ question that answers each field is in brackets.
 
 **G2: the domain owner holds a domain role, never a platform role.** No role that accepts the
 profile proposes a platform artifact.
+
+**The domain's authority accepts each federation that composes it.** A federation's manifest may
+list the domain only when the profile of the member's sealed binding names that federation (F6). The
+domain names a federation by its word, so the domain seals before any manifest that lists it.
 
 ## Machine block
 
@@ -76,16 +81,17 @@ declaration:
       fields:
         domain: {position: 1, required: true, holds: word}
         surface: {position: 2, required: true, holds: identity}
-    kinds_proposed: {position: 6, required: true, holds: list, of: word}
+    federations: {position: 6, required: true, holds: list, of: word}
+    kinds_proposed: {position: 7, required: true, holds: list, of: word}
     request_log:
-      position: 7
+      position: 8
       required: false
       holds: mapping
       fields:
         reviewed_by: {position: 1, required: true, holds: word}
         removed_by: {position: 2, required: true, holds: text}
     provenance:
-      position: 8
+      position: 9
       required: true
       holds: mapping
       fields:

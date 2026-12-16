@@ -42,7 +42,7 @@ that answers each field is in brackets.
 | `partial_application` | Yes | What the platform does when a change fails partway (A-21) |
 | `trust_root` | Yes | What a checker trusts when it verifies the evidence (A-7) |
 | `read_surface` | Yes | Who may read, whether reads are recorded, how a reader reaches the platform, and the platform actors that hold standing to read (A-9 to A-11, A-26) |
-| `proposers` | Yes | Who may propose a platform change, and who may propose a domain change (A-25) |
+| `proposers` | Yes | Who may propose a platform change, a domain change and a federation change (A-25) |
 | `claims` | Yes | The conformance claims the profile makes (A-16) |
 | `genesis_discharge` | Yes | What proves the genesis claim, and what is still pending (A-15) |
 | `refers_to` | Yes | The other platform policy artifacts that complete the profile |
@@ -82,7 +82,7 @@ set of constitutions follows from the standard and the profile, and nobody choos
   `not_identified` stands for every caller. The row
   `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a reader that no platform actor
   declares.
-- `proposers` lists who may propose a platform change and who may propose a domain change. The row
+- `proposers` lists who may propose a platform change, a domain change and a federation change. The row
   `platform::PPCN_SEMANTIC_MODEL#SM-13` refuses a proposal whose `proposed_by` the list leaves out.
 
 A domain declares no standing on the platform's surfaces. No domain kind has a field that could.
@@ -215,6 +215,7 @@ declaration:
       fields:
         platform: {position: 1, required: true, holds: list, min_items: 1, of: word}
         domain: {position: 2, required: true, holds: list, min_items: 1, of: word}
+        federation: {position: 3, required: true, holds: list, min_items: 1, of: word}
     claims:
       position: 16
       required: true

@@ -49,7 +49,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   restates: 2b
-  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
     - {requirement: GO-1, title: "every kind declares one category and its provenance", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Check that the vocabulary gives each kind exactly one category"}

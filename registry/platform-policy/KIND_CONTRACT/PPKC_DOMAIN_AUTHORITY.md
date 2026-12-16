@@ -20,6 +20,7 @@ question that answers each field is in brackets.
 | `who` | Yes | Who holds the authority |
 | `constituted_by` | Yes | The authority that constituted it |
 | `jurisdiction` | Yes | The subjects and decisions it holds |
+| `provenance` | Yes | The ledger and the confirmed answer it came from, B-2, by digest. A trace field |
 
 ## Machine block
 
@@ -50,8 +51,23 @@ declaration:
       fields:
         subjects: {position: 1, required: true, holds: list, min_items: 1, of: kind}
         decisions: {position: 2, required: true, holds: list, min_items: 1, of: word}
+    provenance:
+      position: 4
+      required: true
+      holds: mapping
+      fields:
+        ledger: {position: 1, required: true, holds: identity}
+        answers:
+          position: 2
+          required: true
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            question: {position: 1, required: true, holds: word}
+            digest: {position: 2, required: true, holds: digest}
   closed: true
-  trace_fields: []
+  trace_fields: [provenance]
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

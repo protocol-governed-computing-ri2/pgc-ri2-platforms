@@ -34,12 +34,18 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**T1: each path is one command, one event or one deadline.** Construction refuses a path that holds
-none or more than one, and a second command path. The workflow contract also holds each path to its intent: the
+**T1: each path is one command, one event, one deadline or one member event.** Construction refuses a
+path that holds none or more than one, and a second command path. The workflow contract also holds each path to its intent: the
 path fills every required input, and names no input the intent lacks.
 
 **T2: an event path takes only what its event carries.** Each input comes from a record the event
 carries, or from a field the event carries with that record.
+
+**A member event path takes another member's published event.** It names the member in `from` and
+the event by its word in `event`. Each input comes from a record the event carries, from a field it
+carries with that record, or from a fixed `value`. Construction admits the path without resolving
+the event, since the domain's snapshot holds no other member's artifact. The federation's manifest
+checks it against the publisher's sealed binding (laws S1 and S2).
 
 **T3: an event path names its authority.** The event grants no authority. The path's
 `authorized_by` names a row of its own domain's constitution, and the workflow contract checks that
@@ -171,6 +177,31 @@ declaration:
               fields:
                 input: {position: 1, required: true, holds: word}
                 from: {position: 2, required: true, holds: fixed, value: record}
+        member_event:
+          position: 4
+          required: false
+          holds: mapping
+          fields:
+            from: {position: 1, required: true, holds: word}
+            event: {position: 2, required: true, holds: word}
+            authorized_by:
+              position: 3
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 4
+              required: true
+              holds: list
+              min_items: 1
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                carried: {position: 2, required: false, holds: word}
+                field: {position: 3, required: false, holds: word}
+                value: {position: 4, required: false, holds: text}
     provenance:
       position: 2
       required: true
@@ -191,9 +222,15 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
+      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "member_event"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
       at: declaration.paths
-      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, one event or one deadline, or a second command path"'
+      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, one event, one deadline or one member event, or a second command path"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.paths.filter(p, get(p, "member_event") != null)'
+      check: 'as_list(get(it, "member_event.inputs")).all(i, (get(i, "carried") != null) != (get(i, "value") != null) && (get(i, "field") == null || get(i, "carried") != null))'
+      at: declaration.paths
+      says: '"T2: " + x.envelope.identity + " takes an input from " + it.member_event.from + " that names neither or both a carried record and a fixed value"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "event.event") in admitted)'

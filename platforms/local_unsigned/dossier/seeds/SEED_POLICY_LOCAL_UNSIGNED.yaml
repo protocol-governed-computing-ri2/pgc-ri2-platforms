@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "a1116da22ef687b1540c9abc8287db96f08a26c726c368c9d295755013e3a48d"
+  "ledger_sha256": "9780988169fa2444c20f85cdcbbca771274b0b225afa83a35d4bb28afe049d30"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -67,6 +67,8 @@ seed:
         "DPOT object type": true
         "DPLT link type": true
         "DERB domain execution runtime binding": true
+        "FPNP federation profile": true
+        "FPMF federation manifest": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"
@@ -327,8 +329,8 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "the platform architect for the platform, a domain designer for domains": true
-        "the platform architect or the owner for the platform, a domain designer for domains": false
+        "the platform architect for the platform, a domain designer for domains, a federation steward for federations": true
+        "the platform architect or the owner for the platform, a domain designer for domains, a federation steward for federations": false
     "A-26":
       "question": "Which caller classes may read the platform?"
       "type": "many"

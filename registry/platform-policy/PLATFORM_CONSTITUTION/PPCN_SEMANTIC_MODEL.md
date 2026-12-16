@@ -81,7 +81,7 @@ declaration:
       over: candidates
       let:
         - name: side
-          value: 'proposed.all(b, starts_with(get(b, "envelope.identity"), "platform::")) ? "platform" : "domain"'
+          value: 'proposed.all(b, starts_with(get(b, "envelope.identity"), "platform::")) ? "platform" : (proposed.all(b, get(b, "envelope.kind") in ["federation_profile", "federation_manifest"]) ? "federation" : "domain")'
         - name: may
           value: 'as_list(get(admitted, profile_id + ".declaration.proposers." + side))'
       when: 'proposer != null'

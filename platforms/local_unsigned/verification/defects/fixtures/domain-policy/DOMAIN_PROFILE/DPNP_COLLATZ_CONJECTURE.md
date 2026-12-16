@@ -37,6 +37,7 @@ declaration:
   authority_claim:
     concern_of: platform::PPAU_DOMAINS
   depends_on: []
+  federations: []
   kinds_proposed: []
   provenance:
     ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
