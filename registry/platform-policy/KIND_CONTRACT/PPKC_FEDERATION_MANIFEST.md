@@ -22,6 +22,7 @@ question that answers each field is in brackets.
 | `federation` | Yes | The federation's profile. A reference to a `federation_profile` (F-1) |
 | `members` | Yes | Each member: its `domain`, its `release` name, and `binding`, the identity of the release's sealed binding (F-2) |
 | `subscriptions` | No | Each event one member publishes and another takes: its `publisher`, its `event` word and its `subscriber` (F-3) |
+| `requests` | No | Each service request one member may make of another: its `caller`, and the provider's service `contract`, by identity. The relay carries only these requests, and their replies |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -104,8 +105,17 @@ declaration:
         publisher: {position: 1, required: true, holds: word}
         event: {position: 2, required: true, holds: word}
         subscriber: {position: 3, required: true, holds: word}
-    provenance:
+    requests:
       position: 4
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        caller: {position: 1, required: true, holds: word}
+        contract: {position: 2, required: true, holds: identity}
+    provenance:
+      position: 5
       required: true
       holds: mapping
       fields:

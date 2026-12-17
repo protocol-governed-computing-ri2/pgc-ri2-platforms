@@ -25,11 +25,10 @@ The machine refuses a ledger answer whose digest has no entry here.
   worker: Claude, model claude-opus-5-5
 - question: A-2
   cr: 0
-  answer_digest: 671dbd9c69e51af2ed42355f8deb710c0804bdb35ba231d37227494013bc215c
-  designer_said: Ticked in the checklist, with no words beside the choice.
+  answer_digest: 5a1e71582f77b0e0651d395515b8a4c21b68b3ff74f31b5f1f8292028be6ab90
+  designer_said: The owner approved slice 2's service request design, which adds the service contract, DBSC.
   confirmed_by: the platform designer
-  confirmation: carried
-  carried_from: "pgc-ri2-platforms 4625580, local_unsigned/dossier/CHECKLIST_LOCAL_UNSIGNED_V0.md"
+  confirmation: explicit
   worker: Claude, model claude-opus-5-5
 - question: A-3
   cr: 0

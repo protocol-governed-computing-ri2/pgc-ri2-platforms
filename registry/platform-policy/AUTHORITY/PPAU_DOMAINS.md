@@ -51,6 +51,7 @@ declaration:
       - domain_capability_transform
       - domain_capability_side_effect
       - domain_event
+      - service_contract
       - domain_execution_runtime_binding
       - transport_ingress
       - transport_egress

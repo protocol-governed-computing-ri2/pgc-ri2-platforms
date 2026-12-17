@@ -202,6 +202,57 @@ declaration:
                 carried: {position: 2, required: false, holds: word}
                 field: {position: 3, required: false, holds: word}
                 value: {position: 4, required: false, holds: text}
+        service:
+          position: 5
+          required: false
+          holds: mapping
+          fields:
+            contract: {position: 1, required: true, holds: reference, to_kind: service_contract}
+            authorized_by:
+              position: 2
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 3
+              required: true
+              holds: list
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                field: {position: 2, required: true, holds: word}
+        reply:
+          position: 6
+          required: false
+          holds: mapping
+          fields:
+            contract: {position: 1, required: true, holds: identity}
+            outcome: {position: 2, required: true, holds: word}
+            authorized_by:
+              position: 3
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 4
+              required: true
+              holds: list
+              min_items: 1
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                from: {position: 2, required: false, holds: fixed, value: about}
+                field: {position: 3, required: false, holds: word}
+            when:
+              position: 5
+              required: false
+              holds: mapping
+              fields:
+                in: {position: 1, required: true, holds: list, min_items: 1, of: word}
     provenance:
       position: 2
       required: true

@@ -30,6 +30,7 @@ question that answers each field is in brackets.
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
 | `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names either a capability `contract` or a `state` workflow (design 3b, D104). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
+| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and where each field the request `takes` comes from: an input of the intent, or `reference`, the provider's own reference for the record. The request commits with the run (design 2a §7.4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -118,6 +119,10 @@ at all: a check step and its state steps are enough.
   the workflow uses, and never `request`, the word an input uses for the request. Each route's `next`
   names one of the workflow's steps by that identity. A workflow may therefore call one state
   workflow several times, as a registration creates several records in one transaction.
+
+**Q1: a request rests on what the workflow does.** Each request names one of the workflow's own
+outcomes in `on`, names in `about` the object word of a record type its intent affects, and takes
+each field from an input of its intent or from `reference`.
 
 **A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
 through, so each contract serves one atom. The eight state workflows serve every workflow.
@@ -232,8 +237,19 @@ declaration:
                   fields:
                     end: {position: 1, required: true, holds: word}
     announces: {position: 7, required: false, holds: list, of: reference, to_kind: domain_event}
-    provenance:
+    requests:
       position: 8
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        contract: {position: 1, required: true, holds: identity}
+        on: {position: 2, required: true, holds: word}
+        about: {position: 3, required: true, holds: word}
+        takes: {position: 4, required: true, holds: mapping}
+    provenance:
+      position: 9
       required: true
       holds: mapping
       fields:
@@ -503,6 +519,12 @@ declaration:
       check: 'get(x.declaration.intent.inputs[it], "when_empty") != null'
       at: declaration.intent.inputs
       says: '"K4: optional input " + it + " states no when_empty value"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.requests"))'
+      check: 'it.on in as_list(get(x, "declaration.outcomes")) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && values(it.takes).all(v, v == "reference" || v in keys(get(x, "declaration.intent.inputs")))'
+      at: declaration.requests
+      says: '"Q1: " + x.envelope.identity + " requests " + it.contract + " on " + it.on + " about " + it.about + ", and rests on an outcome, a record type or an input it does not have"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]
