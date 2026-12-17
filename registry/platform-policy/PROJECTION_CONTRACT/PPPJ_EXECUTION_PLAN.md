@@ -20,8 +20,10 @@ addresses of the addresses projection. Execution plans, generates and extends no
    namespace declares.
 2. For each workflow, the inputs its intent declares, its first step, each egress result class,
    and each step:
-   - the contract, and each input with where it comes from (`0` for the request);
-   - each outcome with its next step or its end;
+   - the step's identity, a word, which is its address;
+   - the contract or state workflow, and each input with the step it comes from (`0` for the
+     request);
+   - each outcome with its next step, by its identity, or its end;
    - its handler. A contract that blocks a check runs the domain constitution's rules for the
      operation. Any other contract runs the component that realizes it, with the component its
      runtime binding names, and the credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A

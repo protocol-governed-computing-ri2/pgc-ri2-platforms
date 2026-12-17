@@ -28,7 +28,7 @@ question that answers each field is in brackets.
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
 | `egress` | Yes | The transport egress that carries the workflow's outcomes to the caller (O-1, B-6) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
-| `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). A step names either a capability `contract` or a `state` workflow (design 3b, D104). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step and one of its outputs (EX-7, D24) |
+| `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names either a capability `contract` or a `state` workflow (design 3b, D104). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -36,7 +36,7 @@ question that answers each field is in brackets.
 
 **A workflow never loops.** Each step's `next` names a later step or ends the workflow, so a checker finds every reachable outcome.
 
-**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's `intent.inputs`. An input from a contract names a step whose outcome routes to this one, and an output that each such outcome gives. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
+**Each step's inputs come from declared references (EX-7).** A step declares every required input of its contract. An input from `request` names a field of the workflow's `intent.inputs`. An input from a step names that step's identity. The step routes an outcome to this one, and each such outcome gives the output. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
 
 **The intent declares what the workflow may take and change.**
 
@@ -104,8 +104,8 @@ at all: a check step and its state steps are enough.
   a field of the step's record type. The contract admits no other test.
 - **S7: a state step's inputs are fields of its record type.** Each input names a field of the
   step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
-  earlier step. The platform supplies the record type, the record's identity from `intent.key`, and
-  the caller.
+  earlier step, by its identity. The platform supplies the record type, the record's identity from
+  `intent.key`, and the caller.
 - **S10: a guard with no record tests only the caller.** A guard on a create, or on a read that
   selects records, names only `caller_is` alternatives.
 - **S9: a read names what it shows.** A step that calls a read state workflow names `visible`, the
@@ -114,8 +114,10 @@ at all: a check step and its state steps are enough.
 - **S8: a state step takes the transition its verb names.** A create takes a transition into the
   record's lifecycle, so its `affects` entry names no `from`. An update or a delete moves an
   existing record, so its entry names a `from`.
-- **S6: a workflow calls each state workflow once.** Each step's `next` names the next step by what
-  it names, so each state workflow appears in at most one step.
+- **S6: each step has its own identity.** Each step names in `step` a word that no other step of
+  the workflow uses, and never `request`, the word an input uses for the request. Each route's `next`
+  names one of the workflow's steps by that identity. A workflow may therefore call one state
+  workflow several times, as a registration creates several records in one transaction.
 
 **A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
 through, so each contract serves one atom. The eight state workflows serve every workflow.
@@ -182,11 +184,12 @@ declaration:
       min_items: 1
       of: mapping
       fields:
-        contract: {position: 1, required: false, holds: reference, to_kind: capability_contract}
-        state: {position: 4, required: false, holds: reference, to_kind: state_workflow}
-        record_type: {position: 5, required: false, holds: reference, to_kind: object_type}
+        step: {position: 1, required: true, holds: word}
+        contract: {position: 2, required: false, holds: reference, to_kind: capability_contract}
+        state: {position: 5, required: false, holds: reference, to_kind: state_workflow}
+        record_type: {position: 6, required: false, holds: reference, to_kind: object_type}
         guard:
-          position: 6
+          position: 7
           required: false
           holds: list
           min_items: 1
@@ -196,30 +199,23 @@ declaration:
             field: {position: 2, required: false, holds: word}
             equals: {position: 3, required: false, holds: one_of, values: [caller]}
             in_state: {position: 4, required: false, holds: list, min_items: 1, of: word}
-        erases: {position: 7, required: false, holds: list, min_items: 1, of: word}
-        visible: {position: 8, required: false, holds: list, of: word}
-        at_most: {position: 9, required: false, holds: number}
-        answers: {position: 10, required: false, holds: word}
-        states: {position: 11, required: false, holds: list, min_items: 1, of: word}
-        when_none: {position: 12, required: false, holds: one_of, values: [lists_nothing, lists_every_record]}
+        erases: {position: 8, required: false, holds: list, min_items: 1, of: word}
+        visible: {position: 9, required: false, holds: list, of: word}
+        at_most: {position: 10, required: false, holds: number}
+        answers: {position: 11, required: false, holds: word}
+        states: {position: 12, required: false, holds: list, min_items: 1, of: word}
+        when_none: {position: 13, required: false, holds: one_of, values: [lists_nothing, lists_every_record]}
         inputs:
-          position: 2
+          position: 3
           required: true
           holds: list
           of: mapping
           fields:
             input: {position: 1, required: true, holds: word}
-            from:
-              position: 2
-              required: true
-              holds: either
-              options:
-                - {holds: fixed, value: request}
-                - {holds: reference, to_kind: capability_contract}
-                - {holds: reference, to_kind: state_workflow}
+            from: {position: 2, required: true, holds: word}
             field: {position: 3, required: true, holds: word}
         on:
-          position: 3
+          position: 4
           required: true
           holds: list
           min_items: 1
@@ -231,8 +227,7 @@ declaration:
               required: true
               holds: either
               options:
-                - {holds: reference, to_kind: capability_contract}
-                - {holds: reference, to_kind: state_workflow}
+                - {holds: word}
                 - holds: mapping
                   fields:
                     end: {position: 1, required: true, holds: word}
@@ -293,9 +288,15 @@ declaration:
       says: '"S5: a guard of " + x.envelope.identity + " tests something other than the caller, a field of " + string(get(it, "record_type")) + " against the caller, or its state"'
     - condition: declaration_value_misfits_contract
       over: block
-      check: 'size(distinct(as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null).map(s, s.state))) == size(as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null))'
+      check: 'size(distinct(as_list(get(x, "declaration.steps")).map(s, get(s, "step")))) == size(as_list(get(x, "declaration.steps"))) && !as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == "request")'
       at: declaration.steps
-      says: '"S6: " + x.envelope.identity + " calls a state workflow twice"'
+      says: '"S6: " + x.envelope.identity + " gives two steps one identity, or names a step request"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'flatten(as_list(get(x, "declaration.steps")).map(s, as_list(get(s, "on")))).filter(o, get(o, "next.end") == null)'
+      check: 'as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == get(it, "next"))'
+      at: declaration.steps
+      says: '"S6: " + x.envelope.identity + " routes " + string(get(it, "outcome")) + " to " + string(get(it, "next")) + ", which is none of its steps"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
@@ -305,7 +306,7 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && get(s, "record_type") in admitted)'
-      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "contract") == i.from || get(s, "state") == i.from)))'
+      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == i.from)))'
       at: declaration.steps
       says: '"S7: " + x.envelope.identity + " gives " + string(get(it, "state")) + " an input that is no field of " + it.record_type + ", or that resolves to nothing"'
     - condition: declaration_value_misfits_contract
