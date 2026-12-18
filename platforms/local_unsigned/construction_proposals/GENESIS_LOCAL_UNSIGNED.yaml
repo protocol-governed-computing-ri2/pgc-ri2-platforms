@@ -79,7 +79,7 @@ closure:
     - {identity: platform::PPKC_SUBDOMAIN, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_SUBDOMAIN.md, sha256: de1512f5020330063979c38cacb131e92236ae33a50e57c9d3f5005df0026b38}
     - {identity: platform::PPKC_TRANSPORT_EGRESS, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_EGRESS.md, sha256: 29445d206926daf426eda982f6a8e98f3c1429ac02e040981ea2f7d67dbc043b}
     - {identity: platform::PPKC_TRANSPORT_INGRESS, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_TRANSPORT_INGRESS.md, sha256: 251c27991d8fae12544e7f6f7dbe757ed41793238dd1cfef008312963b2a4b80}
-    - {identity: platform::PPKC_WORKFLOW, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_WORKFLOW.md, sha256: 5b40a2638335dfbbbf93d7a5da1e8f198194ef5e53616c0d9e685c4bcee91207}
+    - {identity: platform::PPKC_WORKFLOW, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_WORKFLOW.md, sha256: 1c82d48d4a21059d55a042cabe364e55745624f6666d9561178b3af691d7537d}
     - {identity: platform::PPKV, file: ../../../registry/platform-policy/KIND_VOCABULARY/PPKV.md, sha256: 0ee1f66263b6fc4aed32514fbb4cadef47e5b4254947793417533454d00cfc5e}
     - {identity: platform::PPNP_LOCAL_UNSIGNED, file: ../registry/platform-policy/PLATFORM_PROFILE/PPNP_LOCAL_UNSIGNED.yaml, sha256: 2a809422d827fca0bbf66eeb0cde9499eed48286a4fb705a23a86e4bf280b84f}
     - {identity: platform::PPPJ_ADDRESSES, file: ../../../registry/platform-policy/PROJECTION_CONTRACT/PPPJ_ADDRESSES.md, sha256: b4b6a4071e84626bd7f7ee36400c3cf81dff428d23705f0d482b9c57f7c2f1da}

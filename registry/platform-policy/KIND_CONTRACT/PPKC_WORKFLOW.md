@@ -30,7 +30,7 @@ question that answers each field is in brackets.
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
 | `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names one of a capability `contract`, a `state` workflow (design 3b, D104), or another member's interactive service contract it `ask`s (design 2a §7.4). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. An ask step names the reply fields it uses in `gives`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
-| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and where each field the request `takes` comes from: an input of the intent, or `reference`, the provider's own reference for the record. The request commits with the run (design 2a §7.4) |
+| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. The request commits with the run (design 2a §7.4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -111,7 +111,8 @@ at all: a check step and its state steps are enough.
   selects records, names only `caller_is` alternatives.
 - **S9: a read names what it shows.** A step that calls a read state workflow names `visible`, the
   fields of its record type it shows, and may name `at_most`, the most records a selection shows. No
-  other step names either.
+  other step names either. A read may also name `states`: a selection lists only the records in
+  them, and a read of one record finds it only in one of them.
 - **S8: a state step takes the transition its verb names.** A create takes a transition into the
   record's lifecycle, so its `affects` entry names no `from`. An update or a delete moves an
   existing record, so its entry names a `from`.
@@ -254,7 +255,15 @@ declaration:
         contract: {position: 1, required: true, holds: identity}
         on: {position: 2, required: true, holds: word}
         about: {position: 3, required: true, holds: word}
-        takes: {position: 4, required: true, holds: mapping}
+        takes:
+          position: 4
+          required: true
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            field: {position: 1, required: true, holds: word}
+            from: {position: 2, required: true, holds: word}
     provenance:
       position: 9
       required: true
@@ -535,7 +544,7 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.requests"))'
-      check: 'it.on in as_list(get(x, "declaration.outcomes")) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && values(it.takes).all(v, v == "reference" || v in keys(get(x, "declaration.intent.inputs")))'
+      check: 'it.on in as_list(get(x, "declaration.outcomes")) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && it.takes.all(t, t.from == "reference" || t.from in keys(get(x, "declaration.intent.inputs")))'
       at: declaration.requests
       says: '"Q1: " + x.envelope.identity + " requests " + it.contract + " on " + it.on + " about " + it.about + ", and rests on an outcome, a record type or an input it does not have"'
   changes:
