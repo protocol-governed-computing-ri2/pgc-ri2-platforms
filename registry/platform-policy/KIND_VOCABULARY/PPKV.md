@@ -69,7 +69,7 @@ names the artifacts that govern it.
 | `domain_capability_transform` | `DBCT` | Domain behavior | Operational | A domain computation that changes nothing, called by a contract | Yes |
 | `domain_capability_side_effect` | `DBCS` | Domain behavior | Operational | A domain effect on its own state or the outside world | Yes |
 | `domain_event` | `DBEV` | Domain behavior | Definitional | A governed fact a workflow announces | Yes |
-| `service_contract` | `DBSC` | Domain behavior | Definitional | One request a domain serves for other members, and its replies | Yes |
+| `service_contract` | `DBSC` | Domain behavior | Contractual | One request a domain serves for other members, and its replies | Yes |
 | `transport_ingress` | `DBTI` | Domain behavior | Contractual | How a request comes in through the interaction boundary | Yes |
 | `transport_egress` | `DBTE` | Domain behavior | Contractual | How a result goes out through the interaction boundary | Yes |
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and whether it claims authority | Yes |
@@ -160,7 +160,7 @@ declaration:
     - {kind: domain_capability_transform, code: DBCT, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: domain_capability_side_effect, code: DBCS, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: domain_event, code: DBEV, lane: domain_behavior, governance_assertion: required, category: definitional, provenance_values: [derived]}
-    - {kind: service_contract, code: DBSC, lane: domain_behavior, governance_assertion: required, category: definitional, provenance_values: [derived]}
+    - {kind: service_contract, code: DBSC, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: transport_ingress, code: DBTI, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: transport_egress, code: DBTE, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: domain_profile, code: DPNP, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}

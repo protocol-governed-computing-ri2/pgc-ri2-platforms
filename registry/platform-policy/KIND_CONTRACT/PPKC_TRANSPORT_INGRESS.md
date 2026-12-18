@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**T1: each path is one command, one event, one deadline or one member event.** Construction refuses a
+**T1: each path is one command, event, deadline, member event, service or reply.** Construction refuses a
 path that holds none or more than one, and a second command path. The workflow contract also holds each path to its intent: the
 path fills every required input, and names no input the intent lacks.
 
@@ -273,9 +273,9 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "member_event"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
+      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "member_event", "service", "reply"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
       at: declaration.paths
-      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, one event, one deadline or one member event, or a second command path"'
+      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, event, deadline, member event, service or reply, or a second command path"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "member_event") != null)'

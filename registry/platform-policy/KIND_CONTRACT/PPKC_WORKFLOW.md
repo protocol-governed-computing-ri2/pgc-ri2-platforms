@@ -28,7 +28,7 @@ question that answers each field is in brackets.
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
 | `egress` | Yes | The transport egress that carries the workflow's outcomes to the caller (O-1, B-6) |
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
-| `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names either a capability `contract` or a `state` workflow (design 3b, D104). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
+| `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names one of a capability `contract`, a `state` workflow (design 3b, D104), or another member's interactive service contract it `ask`s (design 2a §7.4). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. An ask step names the reply fields it uses in `gives`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
 | `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and where each field the request `takes` comes from: an input of the intent, or `reference`, the provider's own reference for the record. The request commits with the run (design 2a §7.4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -90,8 +90,8 @@ one the workflow's intent affects.
 **A workflow reaches records only through state workflow steps (D104).** It may hold no component
 at all: a check step and its state steps are enough.
 
-- **S1: a step names one thing.** Each step names either a capability `contract` or a `state`
-  workflow, never both.
+- **S1: a step names one thing.** Each step names exactly one of a capability `contract`, a
+  `state` workflow, or an interactive service contract it `ask`s.
 - **S2: a state step acts on records, in a run.** Its `state` names a state workflow that a run
   calls, and its `record_type` names an object type.
 - **S3: a change names a record type the intent affects.** A state step that creates, updates or
@@ -115,6 +115,11 @@ at all: a check step and its state steps are enough.
 - **S8: a state step takes the transition its verb names.** A create takes a transition into the
   record's lifecycle, so its `affects` entry names no `from`. An update or a delete moves an
   existing record, so its entry names a `from`.
+- **S11: an ask step waits for a reply, and may get none.** A step that names `ask` names the
+  reply fields it uses in `gives`, and routes `no_reply`, the outcome the platform gives when no
+  reply arrives within the contract's `reply_within`. Only an ask step names `gives`. The reply's
+  fields reach the steps after it in the same run, and no trail, event, log or evidence record
+  keeps them.
 - **S6: each step has its own identity.** Each step names in `step` a word that no other step of
   the workflow uses, and never `request`, the word an input uses for the request. Each route's `next`
   names one of the workflow's steps by that identity. A workflow may therefore call one state
@@ -210,6 +215,8 @@ declaration:
         answers: {position: 11, required: false, holds: word}
         states: {position: 12, required: false, holds: list, min_items: 1, of: word}
         when_none: {position: 13, required: false, holds: one_of, values: [lists_nothing, lists_every_record]}
+        ask: {position: 14, required: false, holds: identity}
+        gives: {position: 15, required: false, holds: field_definitions}
         inputs:
           position: 3
           required: true
@@ -269,9 +276,15 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.steps"))'
-      check: '(get(it, "contract") != null) != (get(it, "state") != null)'
+      check: '(get(it, "contract") != null ? 1 : 0) + (get(it, "state") != null ? 1 : 0) + (get(it, "ask") != null ? 1 : 0) == 1'
       at: declaration.steps
-      says: '"S1: a step of " + x.envelope.identity + " names a contract or a state workflow, and exactly one"'
+      says: '"S1: a step of " + x.envelope.identity + " names a contract, a state workflow or a service it asks, and exactly one"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.steps"))'
+      check: '(get(it, "ask") != null) == (get(it, "gives") != null) && (get(it, "ask") == null || as_list(get(it, "on")).exists(o, o.outcome == "no_reply"))'
+      at: declaration.steps
+      says: '"S11: a step of " + x.envelope.identity + " asks a service without naming the fields it uses or routing no_reply, or names gives without asking"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null)'
@@ -474,7 +487,7 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")) : []'
-      check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : "member_event.inputs"))).map(i, i.input))) && (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : "member_event.inputs"))).map(i, i.input)).all(k, k in keys(x.declaration.intent.inputs))'
+      check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : (get(it, "member_event") != null ? "member_event.inputs" : (get(it, "service") != null ? "service.inputs" : "reply.inputs"))))).map(i, i.input))) && (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : (get(it, "member_event") != null ? "member_event.inputs" : (get(it, "service") != null ? "service.inputs" : "reply.inputs"))))).map(i, i.input)).all(k, k in keys(x.declaration.intent.inputs))'
       at: declaration.ingress
       says: '"T1: " + x.envelope.identity + " has an ingress path that leaves a required input of its intent unfilled, or fills an input its intent lacks"'
     - condition: declaration_value_misfits_contract

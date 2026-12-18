@@ -33,6 +33,16 @@ contract's own domain, and a row it holds.
 
 **R3: each reply has its own outcome.** No two replies name one outcome.
 
+## How each delivery class reaches its caller
+
+- **A queued request** commits with the caller's run. The relay carries it to the provider, and the
+  provider's reply comes back through the caller's reply path, in a run of its own.
+- **An interactive request** is a step of the caller's run, which names the contract in `ask`. The
+  platform runs the provider's service path at once, and hands the reply's fields to the steps
+  after the ask. When no reply arrives within `reply_within`, the step ends in `no_reply`. The
+  reply's fields stay in that run: no trail, relay envelope, request binding, event, log or
+  evidence record keeps them. The provider's run keeps only its outcome.
+
 ## Machine block
 
 ```yaml

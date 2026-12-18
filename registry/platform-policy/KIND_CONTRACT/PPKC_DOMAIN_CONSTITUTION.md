@@ -19,7 +19,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `restates` | Yes | The ledger it restates, by identity and digest (O-2) |
 | `applies_to` | Yes | `domain_policy` and `domain_behavior` |
-| `enforcement` | Yes | One row per rule, as in a platform constitution (O-2). A standing policy's row also holds `authorizes`: the `operation` it authorizes, and exactly one of: the event it authorizes it on, `on_event`; the deadline, `on_deadline`, the record type and the state a record waits in; a service request under the domain's own contract, `on_request`, with the member that asks in `from`; or a reply under another member's contract, `on_reply`, with the reply's `outcome`. Each is named as the domain names it (O-6, O-7) |
+| `enforcement` | Yes | One row per rule, as in a platform constitution (O-2). A standing policy's row also holds `authorizes`: the `operation` it authorizes, and exactly one of: the event it authorizes it on, `on_event`; the deadline, `on_deadline`, the record type and the state a record waits in; a service request under the domain's own contract, `on_request`, by the contract's service word, with the member that asks in `from`; or a reply under another member's contract, `on_reply`, with the reply's `outcome`. Each is named as the domain names it (O-6, O-7) |
 | `conditions` | No | Its rules in the condition language, each over a `request` or an `event` (O-2, O-6) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -114,7 +114,7 @@ declaration:
                 record: {position: 1, required: true, holds: word}
                 state: {position: 2, required: true, holds: word}
             from: {position: 4, required: false, holds: word}
-            on_request: {position: 5, required: false, holds: reference, to_kind: service_contract}
+            on_request: {position: 5, required: false, holds: word}
             on_reply: {position: 6, required: false, holds: identity}
             outcome: {position: 7, required: false, holds: word}
     conditions:
