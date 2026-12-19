@@ -680,6 +680,17 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: a77f66f76bf3314dd89ff3f053030725c74bce14711ccfde32ac2e5dd5afbb67
+  designer_said: >-
+    "map old role names to new roles, unify owner spelling" and "go ahead" (design 2c). A
+    forward-deployed business architect proposes domain changes in place of the domain designer.
+    The platform architect still proposes platform changes, and a federation steward federation changes.
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 - question: A-26
   cr: 0
   answer_digest: e0a50abdba129e38aaf7919e7a0ecd9ef305da594386ba9a8d9f9ce95361ec76

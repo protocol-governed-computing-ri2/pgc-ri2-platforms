@@ -32,8 +32,8 @@ envelope:
     authority: platform::PPAU_DOMAINS
     governed_by:
       - collatz_conjecture::DPNP_COLLATZ_CONJECTURE
-    proposed_by: domain_designer
-    accepted_by: [collatz_owner]
+    proposed_by: forward_deployed_business_architect
+    accepted_by: [collatz_conjecture_domain_owner]
 declaration:
   restates:
     ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
