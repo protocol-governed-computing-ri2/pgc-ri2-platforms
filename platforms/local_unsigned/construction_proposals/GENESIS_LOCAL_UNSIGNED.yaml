@@ -52,7 +52,7 @@ closure:
     - {identity: platform::PPKC_DOMAIN_PROFILE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_DOMAIN_PROFILE.md, sha256: 149f759596aeb58a238b314c5cf91d01941d93a465d20224f1d423511030a601}
     - {identity: platform::PPKC_ENVIRONMENT_PROFILE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_ENVIRONMENT_PROFILE.md, sha256: 34f7e0c249cc419375f026c64d285ed1a8db097994dcf3f8a5b0d12ad4268233}
     - {identity: platform::PPKC_EXTERNAL_EFFECTS, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_EXTERNAL_EFFECTS.md, sha256: a610856e0111fafe6958fa5f57fb31a5a2537e587f463b55bc56d418a6322739}
-    - {identity: platform::PPKC_FEDERATION_MANIFEST, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_FEDERATION_MANIFEST.md, sha256: a9ad43125191bf6b3d9c4396c240e5f38b0a5362add8b65ee7ef2ad1d68587b8}
+    - {identity: platform::PPKC_FEDERATION_MANIFEST, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_FEDERATION_MANIFEST.md, sha256: 4e73ed61f35e6385b619a7b40fa3f0d9a4793c2cea9f950f70fa0ecbcdf4e9d2}
     - {identity: platform::PPKC_FEDERATION_PROFILE, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_FEDERATION_PROFILE.md, sha256: 8ea8d9ae67deeff47f34844f1a5120be8099ef1f1c397fef1ffc8db28fd5d767}
     - {identity: platform::PPKC_INTERACTION_BINDING, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_INTERACTION_BINDING.md, sha256: f046bb4dba40f4113dcc2fde98980a7c5f3f3b92e39b217ea57ee1eefdafb4f6}
     - {identity: platform::PPKC_KIND_CONTRACT, file: ../../../registry/platform-policy/KIND_CONTRACT/PPKC_KIND_CONTRACT.md, sha256: ad1bbb8e6b2f07aa1b7625943bdada84451dc2800cab3b26b75154e8e813386f}
