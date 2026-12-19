@@ -22,7 +22,7 @@ question that answers each field is in brackets.
 | `intent.operation` | Yes | The operation's name, as a word (O-1) |
 | `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (O-1, C-1) |
 | `intent.key` | No | The input that names the existing record the operation changes (O-1) |
-| `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
 | `intent.reads` | No | Each object type or link type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
@@ -174,7 +174,13 @@ declaration:
           fields:
             target: {position: 1, required: true, holds: reference, to_kind: [object_type, link_type]}
             change: {position: 2, required: true, holds: text}
-            from: {position: 3, required: false, holds: word}
+            from:
+              position: 3
+              required: false
+              holds: either
+              options:
+                - {holds: word}
+                - {holds: list, min_items: 2, of: word}
             to: {position: 4, required: false, holds: word}
             link: {position: 5, required: false, holds: one_of, values: [adds, ends]}
             erases: {position: 6, required: false, holds: list, min_items: 1, of: word}
@@ -446,13 +452,13 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "object_type" && (has(a.from) || has(a.to)))'
-      check: 'admitted[it.target].declaration.lifecycle.transitions.exists(t, get(t, "from") == get(it, "from") && t.to == get(it, "to") && t.by == x.declaration.intent.operation)'
+      check: '(size(as_list(get(it, "from"))) > 0 ? as_list(get(it, "from")) : [get(it, "from")]).all(f, admitted[it.target].declaration.lifecycle.transitions.exists(t, get(t, "from") == f && t.to == get(it, "to") && t.by == x.declaration.intent.operation))'
       at: declaration.intent.affects
       says: '"K2: " + it.target + " declares no transition from " + string(get(it, "from")) + " to " + string(get(it, "to")) + " by " + x.declaration.intent.operation'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'flatten(artifacts("object_type").filter(o, o.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by)).map(o, o.declaration.lifecycle.transitions.filter(t, t.by == x.declaration.intent.operation).map(t, {"target": o.envelope.identity, "from": get(t, "from"), "to": t.to})))'
-      check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == it.target && get(a, "from") == it.from && get(a, "to") == it.to)'
+      check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == it.target && it.from in (size(as_list(get(a, "from"))) > 0 ? as_list(get(a, "from")) : [get(a, "from")]) && get(a, "to") == it.to)'
       at: declaration.intent.affects
       says: '"K2: the transition by " + x.declaration.intent.operation + " to " + it.to + " on " + it.target + " is missing from affects"'
     - condition: declaration_value_misfits_contract

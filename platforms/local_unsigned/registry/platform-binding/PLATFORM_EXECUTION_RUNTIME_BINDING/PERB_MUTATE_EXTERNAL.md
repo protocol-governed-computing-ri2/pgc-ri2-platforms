@@ -30,7 +30,7 @@ envelope:
 declaration:
   capability: platform::PBCS_MUTATE_EXTERNAL
   component:
-    digest: 4d8c622ec2c4ade0c7c12f5dfa656d43ef9dc870d51f67f4a3e32cd0c1c923e8
+    digest: 5794ee1d3684b11f43072a555f7af6d300dc05112622df0b3cb383d2c36453e4
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C6-1, C6-2, C6-3]
