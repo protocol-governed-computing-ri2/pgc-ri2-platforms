@@ -20,7 +20,7 @@ it.
 The platform architect and the owner work here, under the platform authority and the owner.
 
 **What this repo is not.** It holds no machine. Construction, the snapshot format and the runtime
-live in their own repositories. It holds no domain: every domain lives in `pgc-ri2-domains` and
+live in their own repositories. It holds no domain: every domain lives in `pgc-ri2-conformance` and
 reaches a platform only through the platform's sealed snapshot.
 
 ## 2. Where it sits
