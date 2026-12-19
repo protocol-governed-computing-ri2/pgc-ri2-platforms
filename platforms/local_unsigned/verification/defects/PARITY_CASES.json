@@ -1178,7 +1178,7 @@
  },
  {
   "name": "lookalike: a profile gives standing to a second declared actor",
-  "near": "reader_not_a_declared_actor",
+  "near": "principal_without_standing",
   "steps": [
    {
     "do": "replace",
