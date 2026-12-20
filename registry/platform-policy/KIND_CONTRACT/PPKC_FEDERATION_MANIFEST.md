@@ -56,7 +56,8 @@ has not accepted it.
 
 **F7: each permitted request joins a caller that makes it to a provider that serves it.** Each
 request's `caller` and the namespace of its `contract` must be two members. The caller's seal must
-hold a workflow that requests the contract or asks it. The provider's seal must hold the contract,
+hold a workflow that requests the contract or asks it, or an actor the platform signs in through it
+(D138). The provider's seal must hold the contract,
 as a `service_contract`, and an ingress `service` path that takes it.
 
 **F8: each request a member makes is listed.** Construction refuses a manifest whose member holds a
