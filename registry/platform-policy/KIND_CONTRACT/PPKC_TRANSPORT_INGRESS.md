@@ -47,6 +47,9 @@ carries with that record, or from a fixed `value`. Construction admits the path 
 the event, since the domain's snapshot holds no other member's artifact. The federation's manifest
 checks it against the publisher's sealed binding (laws S1 and S2).
 
+**A service path takes another member's request.** Each input comes from a field the request takes,
+or from a fixed `value` the serving domain chooses (D142).
+
 **T3: an event path names its authority.** The event grants no authority. The path's
 `authorized_by` names a row of its own domain's constitution, and the workflow contract checks that
 the row authorizes this workflow's operation on this event.
@@ -222,7 +225,8 @@ declaration:
               of: mapping
               fields:
                 input: {position: 1, required: true, holds: word}
-                field: {position: 2, required: true, holds: word}
+                field: {position: 2, required: false, holds: word}
+                value: {position: 3, required: false, holds: text}
         reply:
           position: 6
           required: false
@@ -282,6 +286,12 @@ declaration:
       check: 'as_list(get(it, "member_event.inputs")).all(i, (get(i, "carried") != null) != (get(i, "value") != null) && (get(i, "field") == null || get(i, "carried") != null))'
       at: declaration.paths
       says: '"T2: " + x.envelope.identity + " takes an input from " + it.member_event.from + " that names neither or both a carried record and a fixed value"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.paths.filter(p, get(p, "service") != null)'
+      check: 'as_list(get(it, "service.inputs")).all(i, (get(i, "field") != null) != (get(i, "value") != null))'
+      at: declaration.paths
+      says: '"T2: " + x.envelope.identity + " takes an input from " + it.service.contract + " that names neither or both a field and a fixed value"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "event.event") in admitted)'

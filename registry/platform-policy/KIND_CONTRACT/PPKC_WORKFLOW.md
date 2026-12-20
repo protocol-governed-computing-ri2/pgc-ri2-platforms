@@ -51,6 +51,10 @@ question that answers each field is in brackets.
 - **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
 - **I1: an input that names a record says which record type.** Each input that holds a
   `reference` names in `of` an object type construction has admitted.
+- **I2: an input found by a field names a field unique within the service.** An input that names
+  `by` names in `of` an object type, and `by` is a field of that type unique within the service.
+  The runtime finds the one record whose field holds the input's value before the run, and a value
+  no record holds stays as given, so the run finds nothing (D141).
 - **K10: a workflow that changes an existing record names it in `key`.** Each object type the
   intent moves `from` a state is the `of` of the input that `key` names. That input holds a
   `reference`. The runtime and its readers find the record by that one input.
@@ -493,6 +497,12 @@ declaration:
       check: 'get(x.declaration.intent.inputs[it], "of") in admitted && admitted[x.declaration.intent.inputs[it].of].envelope.kind == "object_type"'
       at: declaration.intent.inputs
       says: '"I1: " + x.envelope.identity + " takes " + it + ", which references no object type in `of`"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "by") != null)'
+      check: 'get(x.declaration.intent.inputs[it], "of") in admitted && as_list(get(admitted[x.declaration.intent.inputs[it].of], "declaration.fields")).exists(f, f.name == x.declaration.intent.inputs[it].by && get(f, "unique_within") == "service")'
+      at: declaration.intent.inputs
+      says: '"I2: " + x.envelope.identity + " finds " + it + " by a field its object type keeps unique within no service"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "from") != null).map(a, a.target)'
