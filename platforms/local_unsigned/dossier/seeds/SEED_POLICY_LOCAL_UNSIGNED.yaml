@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "9780988169fa2444c20f85cdcbbca771274b0b225afa83a35d4bb28afe049d30"
+  "ledger_sha256": "d0c789ce26344f243a57f69efd749793c9857bc0e5ad50f405f6511a3043da1c"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -42,6 +42,7 @@ seed:
         "PBRC recovery": true
         "PBCT platform capability transform": true
         "PBCS platform capability side effect": true
+        "PBSW state workflow": true
         "PBEF external effects": true
         "PBDL debug log": true
         "PBBD interaction binding": true
@@ -58,6 +59,7 @@ seed:
         "DBCT capability transform": true
         "DBCS capability side effect": true
         "DBEV event": true
+        "DBSC service contract": true
         "DBTI transport ingress": true
         "DBTE transport egress": true
         "DPNP domain profile": true
@@ -329,8 +331,8 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "the platform architect for the platform, a domain designer for domains, a federation steward for federations": true
-        "the platform architect or the owner for the platform, a domain designer for domains, a federation steward for federations": false
+        "the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations": true
+        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a federation steward for federations": false
     "A-26":
       "question": "Which caller classes may read the platform?"
       "type": "many"

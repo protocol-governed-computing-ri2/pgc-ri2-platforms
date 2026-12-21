@@ -33,7 +33,7 @@ declaration:
     readers: [operator]
   proposers:
     platform: [platform_architect]
-    domain: [domain_designer]
+    domain: [forward_deployed_business_architect]
     federation: [federation_steward]
   claims: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
   genesis_discharge:

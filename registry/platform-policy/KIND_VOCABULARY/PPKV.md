@@ -52,6 +52,7 @@ names the artifacts that govern it.
 | `recovery` | `PBRC` | Platform behavior | Operational | What the platform does after a failure | Yes |
 | `platform_capability_transform` | `PBCT` | Platform behavior | Operational | A platform computation that changes nothing | Yes |
 | `platform_capability_side_effect` | `PBCS` | Platform behavior | Operational | A platform computation that changes state | Yes |
+| `state_workflow` | `PBSW` | Platform behavior | Operational | One of the eight workflows that alone read and change records and record types | Yes |
 | `external_effects` | `PBEF` | Platform behavior | Operational | Effects that leave the platform | Yes |
 | `debug_log` | `PBDL` | Platform behavior | Operational | The log support staff read to troubleshoot a run. Never evidence | Yes |
 | `interaction_binding` | `PBBD` | Platform behavior | Contractual | How the interaction boundary connects to a protocol | Yes |
@@ -68,6 +69,7 @@ names the artifacts that govern it.
 | `domain_capability_transform` | `DBCT` | Domain behavior | Operational | A domain computation that changes nothing, called by a contract | Yes |
 | `domain_capability_side_effect` | `DBCS` | Domain behavior | Operational | A domain effect on its own state or the outside world | Yes |
 | `domain_event` | `DBEV` | Domain behavior | Definitional | A governed fact a workflow announces | Yes |
+| `service_contract` | `DBSC` | Domain behavior | Contractual | One request a domain serves for other members, and its replies | Yes |
 | `transport_ingress` | `DBTI` | Domain behavior | Contractual | How a request comes in through the interaction boundary | Yes |
 | `transport_egress` | `DBTE` | Domain behavior | Contractual | How a result goes out through the interaction boundary | Yes |
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and whether it claims authority | Yes |
@@ -141,6 +143,7 @@ declaration:
     - {kind: recovery, code: PBRC, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_capability_transform, code: PBCT, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: platform_capability_side_effect, code: PBCS, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
+    - {kind: state_workflow, code: PBSW, lane: platform_behavior, governance_assertion: genesis_may_omit, category: operational, provenance_values: [authored]}
     - {kind: external_effects, code: PBEF, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: debug_log, code: PBDL, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: interaction_binding, code: PBBD, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
@@ -157,6 +160,7 @@ declaration:
     - {kind: domain_capability_transform, code: DBCT, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: domain_capability_side_effect, code: DBCS, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: domain_event, code: DBEV, lane: domain_behavior, governance_assertion: required, category: definitional, provenance_values: [derived]}
+    - {kind: service_contract, code: DBSC, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: transport_ingress, code: DBTI, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: transport_egress, code: DBTE, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
     - {kind: domain_profile, code: DPNP, lane: domain_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
@@ -191,6 +195,7 @@ declaration:
     - {kind: recovery, contract: platform::PPKC_RECOVERY}
     - {kind: platform_capability_transform, contract: platform::PPKC_PLATFORM_CAPABILITY_TRANSFORM}
     - {kind: platform_capability_side_effect, contract: platform::PPKC_PLATFORM_CAPABILITY_SIDE_EFFECT}
+    - {kind: state_workflow, contract: platform::PPKC_STATE_WORKFLOW}
     - {kind: external_effects, contract: platform::PPKC_EXTERNAL_EFFECTS}
     - {kind: debug_log, contract: platform::PPKC_DEBUG_LOG}
     - {kind: interaction_binding, contract: platform::PPKC_INTERACTION_BINDING}
@@ -206,6 +211,7 @@ declaration:
     - {kind: capability_contract, contract: platform::PPKC_CAPABILITY_CONTRACT}
     - {kind: domain_capability_transform, contract: platform::PPKC_DOMAIN_CAPABILITY_TRANSFORM}
     - {kind: domain_event, contract: platform::PPKC_DOMAIN_EVENT}
+    - {kind: service_contract, contract: platform::PPKC_SERVICE_CONTRACT}
     - {kind: transport_ingress, contract: platform::PPKC_TRANSPORT_INGRESS}
     - {kind: transport_egress, contract: platform::PPKC_TRANSPORT_EGRESS}
     - {kind: domain_capability_side_effect, contract: platform::PPKC_DOMAIN_CAPABILITY_SIDE_EFFECT}

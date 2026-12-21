@@ -20,7 +20,7 @@ it.
 The platform architect and the owner work here, under the platform authority and the owner.
 
 **What this repo is not.** It holds no machine. Construction, the snapshot format and the runtime
-live in their own repositories. It holds no domain: every domain lives in `pgc-ri2-domains` and
+live in their own repositories. It holds no domain: every domain lives in `pgc-ri2-conformance` and
 reaches a platform only through the platform's sealed snapshot.
 
 ## 2. Where it sits
@@ -105,7 +105,7 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 ## 6. Try it: read the genesis
 
-Seal the platform with the regression first (`.github/process/regression.sh --live`). Then check the
+Seal the platform with the regression first (`pgc-ri2-conformance/conform.sh --clean`). Then check the
 sealed genesis, and ask it one declared question:
 
 ```sh
@@ -176,7 +176,7 @@ block. A tool writes `.yaml`, the machine block alone, and nobody edits it. Each
 
 ```sh
 cd ~/protocol-governed-computing-ri2
-bash .github/process/regression.sh --clean
+bash pgc-ri2-conformance/conform.sh --clean
 ```
 
 For the platform, the regression regenerates the seeds from each ledger and compares them, checks
@@ -187,7 +187,7 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/reference/DESIGN.md`: the platform policy lane (Part VI)
+- `pgc-ri2-transformation/design/DESIGN.md`: the platform policy lane (Part VI)
   and the lane families (Part IV).
-- `pgc-ri2-transformation/reference/DESIGN.md` §19a: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/reference/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.
+- `pgc-ri2-transformation/design/DESIGN.md` §19a: how a constitution row decides a requirement.
+- `pgc-ri2-transformation/design/4a_design_dossier_process.md`: how the designer answers the platform ledger.

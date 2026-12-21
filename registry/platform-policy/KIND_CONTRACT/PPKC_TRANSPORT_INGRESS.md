@@ -24,7 +24,7 @@ question that answers each field is in brackets.
 | `paths[].event.event` | Yes | The event whose announcement starts a run |
 | `paths[].event.authorized_by` | Yes | The standing policy that authorizes the run: a domain constitution and the requirement of its row that authorizes this workflow on this event (O-6) |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent comes from the event: `carried`, the record the event carries, and `field`, one of the fields the event carries with it. Without `field`, the input takes the record's identity |
-| `paths[].event.when` | No | The join (paper 05 §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
+| `paths[].event.when` | No | The join (design 3d §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
 | `paths[].deadline.record` | Yes | The object type whose records wait (O-7) |
 | `paths[].deadline.state` | Yes | The lifecycle state a record waits in (O-7) |
 | `paths[].deadline.after` | Yes | How many seconds a record may stay in that state before the platform raises a time event (O-7) |
@@ -34,7 +34,7 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**T1: each path is one command, one event, one deadline or one member event.** Construction refuses a
+**T1: each path is one command, event, deadline, member event, service or reply.** Construction refuses a
 path that holds none or more than one, and a second command path. The workflow contract also holds each path to its intent: the
 path fills every required input, and names no input the intent lacks.
 
@@ -46,6 +46,9 @@ the event by its word in `event`. Each input comes from a record the event carri
 carries with that record, or from a fixed `value`. Construction admits the path without resolving
 the event, since the domain's snapshot holds no other member's artifact. The federation's manifest
 checks it against the publisher's sealed binding (laws S1 and S2).
+
+**A service path takes another member's request.** Each input comes from a field the request takes,
+or from a fixed `value` the serving domain chooses (D142).
 
 **T3: an event path names its authority.** The event grants no authority. The path's
 `authorized_by` names a row of its own domain's constitution, and the workflow contract checks that
@@ -202,6 +205,58 @@ declaration:
                 carried: {position: 2, required: false, holds: word}
                 field: {position: 3, required: false, holds: word}
                 value: {position: 4, required: false, holds: text}
+        service:
+          position: 5
+          required: false
+          holds: mapping
+          fields:
+            contract: {position: 1, required: true, holds: reference, to_kind: service_contract}
+            authorized_by:
+              position: 2
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 3
+              required: true
+              holds: list
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                field: {position: 2, required: false, holds: word}
+                value: {position: 3, required: false, holds: text}
+        reply:
+          position: 6
+          required: false
+          holds: mapping
+          fields:
+            contract: {position: 1, required: true, holds: identity}
+            outcome: {position: 2, required: true, holds: word}
+            authorized_by:
+              position: 3
+              required: true
+              holds: mapping
+              fields:
+                constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution}
+                requirement: {position: 2, required: true, holds: standard_requirement_id}
+            inputs:
+              position: 4
+              required: true
+              holds: list
+              min_items: 1
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                from: {position: 2, required: false, holds: fixed, value: about}
+                field: {position: 3, required: false, holds: word}
+            when:
+              position: 5
+              required: false
+              holds: mapping
+              fields:
+                in: {position: 1, required: true, holds: list, min_items: 1, of: word}
     provenance:
       position: 2
       required: true
@@ -222,15 +277,21 @@ declaration:
   conditions:
     - condition: declaration_value_misfits_contract
       over: block
-      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "member_event"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
+      check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "member_event", "service", "reply"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1'
       at: declaration.paths
-      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, one event, one deadline or one member event, or a second command path"'
+      says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, event, deadline, member event, service or reply, or a second command path"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "member_event") != null)'
       check: 'as_list(get(it, "member_event.inputs")).all(i, (get(i, "carried") != null) != (get(i, "value") != null) && (get(i, "field") == null || get(i, "carried") != null))'
       at: declaration.paths
       says: '"T2: " + x.envelope.identity + " takes an input from " + it.member_event.from + " that names neither or both a carried record and a fixed value"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.paths.filter(p, get(p, "service") != null)'
+      check: 'as_list(get(it, "service.inputs")).all(i, (get(i, "field") != null) != (get(i, "value") != null))'
+      at: declaration.paths
+      says: '"T2: " + x.envelope.identity + " takes an input from " + it.service.contract + " that names neither or both a field and a fixed value"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "event.event") in admitted)'

@@ -24,7 +24,7 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBAC platform actor · PBEV evidence · PBBG budget · PBLS listener · PBUP change and versioning · PERB platform execution runtime binding · DBAC actor · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPOT object type · DPLT link type · DERB domain execution runtime binding · FPNP federation profile · FPMF federation manifest
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBSW state workflow · PBEF external effects · PBDL debug log · PBBD interaction binding · PBRO read operation · PBAC platform actor · PBEV evidence · PBBG budget · PBLS listener · PBUP change and versioning · PERB platform execution runtime binding · DBAC actor · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBSC service contract · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPOT object type · DPLT link type · DERB domain execution runtime binding · FPNP federation profile · FPMF federation manifest
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
@@ -41,6 +41,7 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - PBRC recovery
 - PBCT platform capability transform
 - PBCS platform capability side effect
+- PBSW state workflow
 - PBEF external effects
 - PBDL debug log
 - PBBD interaction binding
@@ -57,6 +58,7 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - DBCT capability transform
 - DBCS capability side effect
 - DBEV event
+- DBSC service contract
 - DBTI transport ingress
 - DBTE transport egress
 - DPNP domain profile
@@ -239,9 +241,9 @@ a token only the operator can read
 
 ### A-25 · Who may propose a change to construction?
 `one` · seeds `PPNP` · traces SM-13, `1b` §11, CA-13
-options: the platform architect for the platform, a domain designer for domains, a federation steward for federations · the platform architect or the owner for the platform, a domain designer for domains, a federation steward for federations
+options: the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations · the platform architect or the owner for the platform, a forward-deployed business architect for domains, a federation steward for federations
 ```yaml
-"the platform architect for the platform, a domain designer for domains, a federation steward for federations"
+"the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations"
 ```
 
 ### A-26 · Which caller classes may read the platform?

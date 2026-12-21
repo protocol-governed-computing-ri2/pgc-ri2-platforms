@@ -3,8 +3,8 @@
 identity: `platform::PPKC_FEDERATION_MANIFEST`
 
 This contract sets the full rules for every `federation_manifest` artifact. A manifest names the
-domain releases a federation composes. It points to each member's sealed binding, and copies
-nothing from it. The machine generates each manifest from a federation's ledger and the store, and
+domain releases a federation composes, and the service requests it lets one member make of another.
+It points to each member's executable seal, and copies nothing from it. The machine generates each manifest from a federation's ledger and the store, and
 nobody edits it. Construction checks every such artifact against this contract, and refuses
 anything the contract does not allow.
 
@@ -20,15 +20,17 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `federation` | Yes | The federation's profile. A reference to a `federation_profile` (F-1) |
-| `members` | Yes | Each member: its `domain`, its `release` name, and `binding`, the identity of the release's sealed binding (F-2) |
+| `members` | Yes | Each member: its `domain`, its `release` name, and `seal`, the identity of the release's executable seal: its binding, or its behavior when the release binds no component (F-2) |
 | `subscriptions` | No | Each event one member publishes and another takes: its `publisher`, its `event` word and its `subscriber` (F-3) |
+| `requests` | No | Each service request one member may make of another: its `caller`, and the provider's service `contract`, by identity (F-4). The relay carries only these requests and their replies, and a caller asks only these interactive services |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
 
-**F1: each member is a sealed domain binding on the federation's platform.** Construction looks up
-each member's `binding` in the store it seals into. The store must hold that identity under the
-member's `release` name, as a `binding` seal of that domain, and the seal must pass acceptance. Its
+**F1: each member is a sealed domain release on the federation's platform.** Construction looks up
+each member's `seal` in the store it seals into. The store must hold that identity under the
+member's `release` name, as the release's `binding` seal, or as its `behavior` seal when the release
+holds no binding seal. The seal must pass acceptance. Its
 release must sit on the platform release the manifest seals against. Construction refuses a manifest
 with any other member, and names the member.
 
@@ -36,8 +38,8 @@ with any other member, and names the member.
 one domain twice.
 
 **F3: each subscription joins a published event to a path that takes it.** Construction reads the
-publisher's sealed binding, which must hold the event and mark it `published`. It reads the
-subscriber's sealed binding, which must hold a member event path from the publisher that takes the
+publisher's seal, which must hold the event and mark it `published`. It reads the
+subscriber's seal, which must hold a member event path from the publisher that takes the
 event. Each input that path takes from a carried record or field must be one the event carries.
 
 **F4: each member event path is listed.** Construction refuses a manifest whose member holds a member
@@ -48,16 +50,29 @@ event path that no subscription lists. So the manifest names every interaction b
 the same federation, so its baseline names the version it replaces. Construction refuses any other
 baseline.
 
-**F6: each member accepts the federation.** The profile of each member's sealed binding must name
+**F6: each member accepts the federation.** The profile in each member's seal must name
 the federation in `federations`. Construction refuses a manifest that lists a member whose authority
 has not accepted it.
+
+**F7: each permitted request joins a caller that makes it to a provider that serves it.** Each
+request's `caller` and the namespace of its `contract` must be two members. The caller's seal must
+hold a workflow that requests the contract or asks it, or an actor the platform signs in through it
+(D138). The provider's seal must hold the contract,
+as a `service_contract`, and an ingress `service` path that takes it.
+
+**F8: each request a member makes is listed.** Construction refuses a manifest whose member holds a
+workflow that requests or asks a contract the manifest does not permit that member. So the manifest
+names every request between members, as F4 names every event.
 
 **A composition, or a federation.** Construction counts the authorities the members answer to: each
 member's own domain authority, or the authority it is a concern of. Members under one authority make
 a composition. Members under two or more, each of which accepts the manifest, make a federation.
 
-**The platform relays each listed event.** The relay copies each new event a subscription lists from
-the publisher's trail to the subscriber's trail. No member reads another member's store.
+**The platform relays each listed event and request.** The relay copies each new event a
+subscription lists from the publisher's trail to the subscriber's trail. It copies each queued
+request the manifest permits into the provider's trail, and each reply back. An interactive request
+reaches its provider only through the asker the manifest feeds. No member reads another member's
+store.
 
 **A manifest points, and copies nothing.** It holds no member's artifacts. A member that leaves
 takes its own artifacts with it, and the next version stops pointing to it.
@@ -93,7 +108,7 @@ declaration:
       fields:
         domain: {position: 1, required: true, holds: word}
         release: {position: 2, required: true, holds: word}
-        binding: {position: 3, required: true, holds: digest}
+        seal: {position: 3, required: true, holds: digest}
     subscriptions:
       position: 3
       required: false
@@ -104,8 +119,17 @@ declaration:
         publisher: {position: 1, required: true, holds: word}
         event: {position: 2, required: true, holds: word}
         subscriber: {position: 3, required: true, holds: word}
-    provenance:
+    requests:
       position: 4
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        caller: {position: 1, required: true, holds: word}
+        contract: {position: 2, required: true, holds: identity}
+    provenance:
+      position: 5
       required: true
       holds: mapping
       fields:

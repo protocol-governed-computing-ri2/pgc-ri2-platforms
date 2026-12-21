@@ -25,11 +25,10 @@ The machine refuses a ledger answer whose digest has no entry here.
   worker: Claude, model claude-opus-5-5
 - question: A-2
   cr: 0
-  answer_digest: 671dbd9c69e51af2ed42355f8deb710c0804bdb35ba231d37227494013bc215c
-  designer_said: Ticked in the checklist, with no words beside the choice.
+  answer_digest: 5a1e71582f77b0e0651d395515b8a4c21b68b3ff74f31b5f1f8292028be6ab90
+  designer_said: The owner approved slice 2's service request design, which adds the service contract, DBSC.
   confirmed_by: the platform designer
-  confirmation: carried
-  carried_from: "pgc-ri2-platforms 4625580, local_unsigned/dossier/CHECKLIST_LOCAL_UNSIGNED_V0.md"
+  confirmation: explicit
   worker: Claude, model claude-opus-5-5
 - question: A-3
   cr: 0
@@ -645,6 +644,17 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-25
+  cr: 0
+  answer_digest: a77f66f76bf3314dd89ff3f053030725c74bce14711ccfde32ac2e5dd5afbb67
+  designer_said: >-
+    "map old role names to new roles, unify owner spelling" and "go ahead" (design 2c). A
+    forward-deployed business architect proposes domain changes in place of the domain designer.
+    The platform architect still proposes platform changes, and a federation steward federation changes.
+  origin: designer_supplied
+  confirmed_by: the owner
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 - question: A-26
   cr: 0
   answer_digest: b9ae2502eb39bceb2002f6bc3eb67556ad45bc0da7841055ddad15bd3eee3877
@@ -758,6 +768,15 @@ The machine refuses a ledger answer whose digest has no entry here.
   answer_digest: d61807076ddfdb4c62339391f9fb5f70e23d36946064f9d81550b08882337370
   designer_said: >-
     Slice 3 step 3a, approved with "Go for it in one sweep" on the plan, whose federation steward proposes each manifest version. A federation steward gains standing to propose a federation change.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 0cdcb2177b071097aa05250317b5b8d6a723285f39be0f2add7bc8abb0b89097
+  designer_said: >-
+    Slice 1 sweep 1, approved with "approve PBSW shape, go ahead": the platform admits the state workflow, PBSW, the eight workflows that alone read and change records and record types (D104).
   origin: designer_confirmed_translation
   confirmed_by: the platform designer
   confirmation: explicit

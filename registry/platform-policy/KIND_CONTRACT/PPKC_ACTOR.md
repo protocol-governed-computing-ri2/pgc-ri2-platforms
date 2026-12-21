@@ -20,6 +20,7 @@ question that answers each field is in brackets.
 | `actor` | Yes | The actor's name, as a word (B-4) |
 | `identified_by` | Yes | `declared_name` or `verified_credential` (B-4) |
 | `declared_as` | No | The exact name a caller declares, for `declared_name` (B-4) |
+| `signs_in_through` | No | Another member's service contract, by identity, through which the platform signs this actor in: the actor reaches the domain only under the reference that service gives for them (B-4, D138) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Machine block
@@ -45,8 +46,9 @@ declaration:
     actor: {position: 1, required: true, holds: word}
     identified_by: {position: 2, required: true, holds: one_of, values: [declared_name, verified_credential]}
     declared_as: {position: 3, required: false, holds: text}
+    signs_in_through: {position: 4, required: false, holds: text}
     provenance:
-      position: 4
+      position: 5
       required: true
       holds: mapping
       fields:
