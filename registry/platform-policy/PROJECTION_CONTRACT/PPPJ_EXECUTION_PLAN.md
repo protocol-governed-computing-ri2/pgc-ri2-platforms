@@ -11,13 +11,13 @@ addresses of the addresses projection. Execution plans, generates and extends no
 | | |
 |---|---|
 | **Use** | Running a request: which workflow serves an operation, and each step's inputs, handler and routing |
-| **Source** | The admitted ingresses, egresses, workflows, contracts, components, runtime bindings, domain constitutions and platform side effects |
+| **Source** | The admitted ingresses, egresses, workflows, contracts, components, runtime and security bindings, domain constitutions and platform side effects |
 
 ## How it is derived
 
 1. For each ingress, an operation: its public name, its ingress, its egress, the workflow that
-   names the ingress, the ingress again when it declares an authorization, and the actors its
-   namespace declares.
+   names the ingress, the workflow's security binding (`0` before its binding), and the actors its
+   namespace declares. Execution starts a run only through a grant of that binding.
 2. For each workflow, the inputs its intent declares, its first step, each egress result class,
    and each step:
    - the step's identity, a word, which is its address;
@@ -55,11 +55,12 @@ envelope:
 declaration:
   projection: execution_plan
   use: dispatch_by_integer_address
-  source: admitted_ingress_egress_workflow_contract_component_binding_and_constitution
+  source: admitted_ingress_egress_workflow_contract_component_runtime_and_security_binding_and_constitution
   carries: [debug_log, operations, workflows]
   omits: [prose, provenance]
   derivation:
     - one_operation_per_ingress_with_the_actors_its_namespace_declares
+    - name_each_operation_security_binding
     - one_entry_per_workflow_with_its_steps_inputs_routing_and_handlers
     - link_each_side_effect_import_to_the_platform_capability_that_serves_it
     - name_the_debug_log_and_the_lines_it_keeps

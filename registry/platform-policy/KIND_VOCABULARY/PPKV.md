@@ -79,6 +79,7 @@ names the artifacts that govern it.
 | `object_type` | `DPOT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle | Yes |
 | `link_type` | `DPLT` | Domain policy | Definitional | How records of two object types link, and what happens when one goes | Yes |
 | `domain_execution_runtime_binding` | `DERB` | Domain binding | Operational | Which component realizes a domain capability, and the place on this platform that serves it | Yes |
+| `domain_security_binding` | `DESB` | Domain binding | Operational | The grants that let one workflow start: each trigger, and the authority behind it | Yes |
 | `federation_profile` | `FPNP` | Federation policy | Normative | What a federation is, who stewards it, and which platform's policy judges it | Yes |
 | `federation_manifest` | `FPMF` | Federation policy | Normative | Which domain releases a federation composes | Yes |
 
@@ -170,6 +171,7 @@ declaration:
     - {kind: object_type, code: DPOT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: link_type, code: DPLT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: domain_execution_runtime_binding, code: DERB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
+    - {kind: domain_security_binding, code: DESB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: federation_profile, code: FPNP, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: federation_manifest, code: FPMF, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
   categories:
@@ -222,6 +224,7 @@ declaration:
     - {kind: object_type, contract: platform::PPKC_OBJECT_TYPE}
     - {kind: link_type, contract: platform::PPKC_LINK_TYPE}
     - {kind: domain_execution_runtime_binding, contract: platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING}
+    - {kind: domain_security_binding, contract: platform::PPKC_DOMAIN_SECURITY_BINDING}
     - {kind: federation_profile, contract: platform::PPKC_FEDERATION_PROFILE}
     - {kind: federation_manifest, contract: platform::PPKC_FEDERATION_MANIFEST}
   pending_contract_admits: nothing

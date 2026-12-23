@@ -817,4 +817,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 4b557fd157482d71b3dc78ffb48037677f64686a3edaa58c30d72f86f37f7feb
+  designer_said: >-
+    Slice 2 step 3.3, approved with "yes, write the design patch for the security binding" and "start stages A to E for the security binding": the platform admits DESB, the domain security binding, which holds the grants that let each workflow start.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```
