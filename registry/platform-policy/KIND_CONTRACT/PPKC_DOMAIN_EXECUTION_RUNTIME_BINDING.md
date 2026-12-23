@@ -4,14 +4,14 @@ identity: `platform::PPKC_DOMAIN_EXECUTION_RUNTIME_BINDING`
 
 This contract sets the full rules for every `domain_execution_runtime_binding` artifact: which
 component realizes a domain capability, and which place on this platform serves it. It names a component
-and a place, never an authority, and holds no business decision. It belongs to the domain's binding
-part, which is not a lane. The machine generates each one from a domain's ledger and a passing
+and a place, never an authority, and holds no business decision. It belongs to the domain binding
+lane. The machine generates each one from a domain's ledger and a passing
 component check, and nobody edits it. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Contract for** | `domain_execution_runtime_binding`, code `DERB`, the domain binding part |
+| **Contract for** | `domain_execution_runtime_binding`, code `DERB`, in the domain binding lane |
 | **Restates** | Capability Standard (`3d`) |
 
 ## The declaration

@@ -23,11 +23,10 @@ the platform architect accepts a change to this vocabulary, in a new snapshot.
 **The vocabulary accepts no aliases.** Construction refuses a block that names its kind by a code,
 an old name or a near spelling. It never corrects one.
 
-**Each kind belongs to one lane or to one binding part.** Four lanes hold policy and behavior. A
-fifth, federation policy, holds what a federation composes.
-Each system also has a binding part, which ties its behavior to the components that realize it and to
-the platform. A binding part is not a lane: its artifacts hold no business decision. Each entry
-names either its `lane` or its `part`, never both.
+**Each kind belongs to one lane.** The platform and each domain have three lanes: policy, behavior
+and binding. Federation policy holds what a federation composes. A binding lane ties behavior to the
+components that realize it, to the platform, and to the grants that let a caller start it. Each
+entry names its `lane`.
 
 **Each kind says whether its artifacts must name what governs them.** Platform policy kinds form the
 platform at genesis, so they may write `governed_by: genesis` then, and only then. Every other kind
@@ -35,7 +34,7 @@ names the artifacts that govern it.
 
 ## The vocabulary
 
-| Kind | Code | Lane or part | Category | What it covers | Names what governs it |
+| Kind | Code | Lane | Category | What it covers | Names what governs it |
 |---|---|---|---|---|---|
 | `platform_profile` | `PPNP` | Platform policy | Normative | What the platform guarantees, including its trust root and read policy | Not at genesis |
 | `environment_profile` | `PPEP` | Platform policy | Normative | What the platform needs from the environment it runs in | Not at genesis |
@@ -154,7 +153,7 @@ declaration:
     - {kind: budget, code: PBBG, lane: platform_behavior, governance_assertion: required, category: normative, provenance_values: [authored]}
     - {kind: listener, code: PBLS, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: change_and_versioning, code: PBUP, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
-    - {kind: platform_execution_runtime_binding, code: PERB, part: platform_binding, governance_assertion: required, category: operational, provenance_values: [authored]}
+    - {kind: platform_execution_runtime_binding, code: PERB, lane: platform_binding, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: actor, code: DBAC, lane: domain_behavior, governance_assertion: required, category: participatory, provenance_values: [derived]}
     - {kind: workflow, code: DBWF, lane: domain_behavior, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: capability_contract, code: DBCC, lane: domain_behavior, governance_assertion: required, category: contractual, provenance_values: [derived]}
@@ -170,8 +169,8 @@ declaration:
     - {kind: subdomain, code: DPSD, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: object_type, code: DPOT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
     - {kind: link_type, code: DPLT, lane: domain_policy, governance_assertion: required, category: definitional, provenance_values: [derived]}
-    - {kind: domain_execution_runtime_binding, code: DERB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
-    - {kind: domain_security_binding, code: DESB, part: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
+    - {kind: domain_execution_runtime_binding, code: DERB, lane: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
+    - {kind: domain_security_binding, code: DESB, lane: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: federation_profile, code: FPNP, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: federation_manifest, code: FPMF, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
   categories:

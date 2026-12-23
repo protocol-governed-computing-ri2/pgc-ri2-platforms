@@ -4,14 +4,14 @@ identity: `platform::PPKC_DOMAIN_SECURITY_BINDING`
 
 This contract sets the full rules for every `domain_security_binding` artifact: the grants that let
 one atomic workflow start. Each grant names one way the workflow may start, and the authority
-behind it. The binding belongs to the domain's binding part, which is not a lane, and stands outside
+behind it. The binding belongs to the domain binding lane, and stands outside
 the workflow's membership. The machine generates each one from a domain's ledger, and nobody edits
 it. Construction checks every such artifact against this contract, and refuses anything the
 contract does not allow.
 
 | | |
 |---|---|
-| **Contract for** | `domain_security_binding`, code `DESB`, the domain binding part |
+| **Contract for** | `domain_security_binding`, code `DESB`, in the domain binding lane |
 | **Restates** | Governed Interaction Boundary (`5a`) §6 and §8 |
 
 ## The declaration
