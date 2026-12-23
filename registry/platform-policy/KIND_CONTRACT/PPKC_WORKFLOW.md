@@ -60,10 +60,6 @@ question that answers each field is in brackets.
   `reference`. The runtime and its readers find the record by that one input.
 - **T1: each path of its ingress fills its intent.** A command path normalizes, and an event path
   maps, every required input of the intent, and names no input the intent lacks.
-- **T3: a standing policy authorizes each event path and each deadline path of its ingress.** The
-  path's `authorized_by` names a row of a constitution of the workflow's own domain. That row
-  `authorizes` the workflow's operation on the path's event, in `on_event`, or on its deadline, in
-  `on_deadline`. A member event path's row also names the publishing member, in `from`.
 - **C1: an event finds the record a run advances through the key.** An event path into a workflow
   that names a `key` fills that input from a record the event carries, of the key's type, and never
   from a field.
@@ -515,24 +511,6 @@ declaration:
       check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : (get(it, "member_event") != null ? "member_event.inputs" : (get(it, "service") != null ? "service.inputs" : "reply.inputs"))))).map(i, i.input))) && (get(it, "command") != null ? as_list(get(it, "command.normalization")).map(n, n.input) : as_list(get(it, get(it, "event") != null ? "event.inputs" : (get(it, "deadline") != null ? "deadline.inputs" : (get(it, "member_event") != null ? "member_event.inputs" : (get(it, "service") != null ? "service.inputs" : "reply.inputs"))))).map(i, i.input)).all(k, k in keys(x.declaration.intent.inputs))'
       at: declaration.ingress
       says: '"T1: " + x.envelope.identity + " has an ingress path that leaves a required input of its intent unfilled, or fills an input its intent lacks"'
-    - condition: declaration_value_misfits_contract
-      over: block
-      each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")).filter(p, get(p, "event") != null) : []'
-      check: 'get(it, "event.authorized_by.constitution") in admitted && admitted[it.event.authorized_by.constitution].envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(admitted[it.event.authorized_by.constitution], "declaration.enforcement")).exists(r, r.requirement == it.event.authorized_by.requirement && get(r, "authorizes.operation") == get(x, "declaration.intent.operation") && get(it, "event.event") in admitted && get(r, "authorizes.on_event") == get(admitted[it.event.event], "declaration.event"))'
-      at: declaration.ingress
-      says: '"T3: " + x.envelope.identity + " starts on an event that no row of its own constitution authorizes it to act on"'
-    - condition: declaration_value_misfits_contract
-      over: block
-      each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")).filter(p, get(p, "deadline") != null) : []'
-      check: 'get(it, "deadline.authorized_by.constitution") in admitted && get(it, "deadline.record") in admitted && admitted[it.deadline.authorized_by.constitution].envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(admitted[it.deadline.authorized_by.constitution], "declaration.enforcement")).exists(r, r.requirement == it.deadline.authorized_by.requirement && get(r, "authorizes.operation") == get(x, "declaration.intent.operation") && get(r, "authorizes.on_deadline.record") == get(admitted[it.deadline.record], "declaration.object") && get(r, "authorizes.on_deadline.state") == it.deadline.state)'
-      at: declaration.ingress
-      says: '"T3: " + x.envelope.identity + " starts on a deadline that no row of its own constitution authorizes it to act on"'
-    - condition: declaration_value_misfits_contract
-      over: block
-      each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")).filter(p, get(p, "member_event") != null) : []'
-      check: 'get(it, "member_event.authorized_by.constitution") in admitted && admitted[it.member_event.authorized_by.constitution].envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(admitted[it.member_event.authorized_by.constitution], "declaration.enforcement")).exists(r, r.requirement == it.member_event.authorized_by.requirement && get(r, "authorizes.operation") == get(x, "declaration.intent.operation") && get(r, "authorizes.on_event") == it.member_event.event && get(r, "authorizes.from") == it.member_event.from)'
-      at: declaration.ingress
-      says: '"T3: " + x.envelope.identity + " starts on " + it.member_event.event + " from " + it.member_event.from + ", and no row of its own constitution authorizes it to act on that event"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'get(x, "declaration.intent.key") != null && get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")).filter(p, get(p, "event.event") in admitted) : []'

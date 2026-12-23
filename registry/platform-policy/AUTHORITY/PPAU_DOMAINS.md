@@ -53,6 +53,7 @@ declaration:
       - domain_event
       - service_contract
       - domain_execution_runtime_binding
+      - domain_security_binding
       - transport_ingress
       - transport_egress
       - subdomain
