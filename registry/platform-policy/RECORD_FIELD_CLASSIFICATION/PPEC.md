@@ -44,7 +44,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `announced` | The events a run announced, and the records each carries | Execution records only |
 | `trigger` | The path that started the run | Execution records only |
 | `cause` | The event that started the run, by its `event_id` | Execution records of runs an event started |
-| `role` | The role the principal acted in | Execution records of runs a command started |
+| `role` | The role the principal acted in, or the role a role change assigned or revoked | Execution records of runs a command started, and role change records |
 | `run` | The run's identity | Execution records |
 | `replay_of` | The run whose outcome a retry under a bound request identity returns | Execution records of retries |
 
@@ -79,7 +79,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   requirement: [EV-5, EV-6, EV-7, EV-18]
-  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]
+  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]
   fields:
     - {field: record_type, class: determinative, in: every_record}
     - {field: consequence, class: determinative, in: every_record}
@@ -91,13 +91,13 @@ declaration:
     - {field: results, class: determinative, in: every_record}
     - {field: resulting_state, class: determinative, in: every_record}
     - {field: captured_inputs, class: determinative, in: every_record}
-    - {field: principal, class: determinative, in: [read, execution]}
+    - {field: principal, class: determinative, in: [read, execution, role_change]}
     - {field: standing_ref, class: determinative, in: [read]}
     - {field: path, class: determinative, in: [execution]}
     - {field: announced, class: determinative, in: [execution]}
     - {field: trigger, class: determinative, in: [execution]}
     - {field: cause, class: determinative, in: [execution]}
-    - {field: role, class: determinative, in: [execution]}
+    - {field: role, class: determinative, in: [execution, role_change]}
     - {field: run, class: determinative, in: [execution]}
     - {field: replay_of, class: determinative, in: [execution]}
     - {field: occurred_at, class: observational, in: every_record}

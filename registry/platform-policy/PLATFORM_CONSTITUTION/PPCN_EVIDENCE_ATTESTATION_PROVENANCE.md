@@ -50,7 +50,7 @@ may never do the reverse.
 | `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
 | `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The standing policy that authorized the run is among `rules_supplied`, with its result |
 | `principal` | Determinative | For a read: the platform actor the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
-| `role` | Determinative | Execution only, for a run a command started: the role the principal acted in, as the domain declares it |
+| `role` | Determinative | For a run a command started: the role the principal acted in, as the domain declares it. For a role change: the role assigned or revoked, and `principal` names who changed it |
 | `run` | Determinative | Execution only: the run's identity, from its interaction, the snapshot and the store's commit sequence, so a restart finds the record it owes |
 | `replay_of` | Determinative | Execution only, for a retry under a bound request identity: the run whose outcome it returns |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
@@ -88,7 +88,7 @@ declaration:
           required: true
           holds: mapping
           fields:
-            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read]}
+            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]}
             consequence: {required: true, holds: one_of, values: [admitted, refused_by_rule, refused_closure_failure]}
             governing_ref: {required: true, holds: identity}
             subject_ref: {required: true, holds: word}
