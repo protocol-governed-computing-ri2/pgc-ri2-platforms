@@ -4,13 +4,13 @@ identity: `platform::PPKC_PLATFORM_EXECUTION_RUNTIME_BINDING`
 
 This contract sets the full rules for every `platform_execution_runtime_binding` artifact: which
 component realizes a platform capability. It names a component, never an authority, and holds no
-decision of the platform's behavior. It belongs to the platform binding part, which is not a lane.
+decision of the platform's behavior. It belongs to the platform binding lane.
 The platform architect writes each one after the component builds. Construction checks every such
 artifact against this contract, and refuses anything the contract does not allow.
 
 | | |
 |---|---|
-| **Contract for** | `platform_execution_runtime_binding`, code `PERB`, the platform binding part |
+| **Contract for** | `platform_execution_runtime_binding`, code `PERB`, in the platform binding lane |
 | **Restates** | Capability (`3d`) |
 
 ## Identity

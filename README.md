@@ -33,7 +33,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 
 ## Use
 
-The runbook, `.github/process/RUNBOOK.md`, holds every command:
+The runbook, `pgc-ri2-transformation/doc/RUNBOOK.md`, holds every command:
 
 | Task | Runbook section |
 |---|---|

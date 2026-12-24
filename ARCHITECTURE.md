@@ -48,7 +48,8 @@ A platform folder holds two lanes, and they are not peers.
 | Lane | States | Example kinds |
 |---|---|---|
 | **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind contracts, the record shape | `PPNP` profile · `PPCN` constitution · `PPKC` kind contract · `PPEC` record field classification |
-| **Platform behavior** (`PB`) | How this platform runs: placement, storage, evidence, read operations, its own capabilities | `PBEV` evidence · `PBRO` read operation · `PBCS` capability side effect · `PBBD` interaction binding |
+| **Platform behavior** (`PB`) | How this platform runs: placement, storage, evidence, read operations, its own capabilities | `PBEV` evidence · `PBRO` read operation · `PBCS` capability side effect |
+| **Platform binding** (`PE`) | What ties the platform to the outside: the components that realize its capabilities, and the protocols that reach its boundary | `PERB` platform execution runtime binding · `PEIB` interaction binding |
 
 **Behavior claims policy, and policy judges behavior.** The platform's behavior claims exactly one
 profile, and the profile's constitutions judge every artifact construction admits.

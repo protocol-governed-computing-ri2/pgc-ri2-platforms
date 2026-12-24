@@ -21,6 +21,8 @@ question that answers each field is in brackets.
 | `identified_by` | Yes | `declared_name` or `verified_credential` (B-4) |
 | `declared_as` | No | The exact name a caller declares, for `declared_name` (B-4) |
 | `signs_in_through` | No | Another member's service contract, by identity, through which the platform signs this actor in: the actor reaches the domain only under the reference that service gives for them (B-4, D138) |
+| `kind` | No | `person`, any signed-in principal acting as themselves; `role`, which a principal acts in only while they hold it; or `member`, a federation member the manifest proves (B-4). An actor without a kind is matched by its declared name alone |
+| `apart_from` | No | For a `role`: the other roles of the domain that one principal never holds together with it (B-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Machine block
@@ -47,8 +49,10 @@ declaration:
     identified_by: {position: 2, required: true, holds: one_of, values: [declared_name, verified_credential]}
     declared_as: {position: 3, required: false, holds: text}
     signs_in_through: {position: 4, required: false, holds: text}
+    kind: {position: 5, required: false, holds: one_of, values: [person, role, member]}
+    apart_from: {position: 6, required: false, holds: list, of: word}
     provenance:
-      position: 5
+      position: 7
       required: true
       holds: mapping
       fields:

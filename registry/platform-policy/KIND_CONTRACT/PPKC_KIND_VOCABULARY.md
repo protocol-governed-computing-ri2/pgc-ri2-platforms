@@ -29,7 +29,7 @@ The declaration holds exactly these fields. Construction refuses any other field
 | `restates` | Yes | The part of the standard it restates: `2d` |
 | `aliases` | Yes | Always `none`. Construction accepts no other name for a kind |
 | `naming_convention` | Yes | Always `identity_starts_with_code` |
-| `vocabulary` | Yes | One entry per kind: its full name, its code, its lane or its binding part, whether it must name what governs it, its semantic category, and the provenance values it permits |
+| `vocabulary` | Yes | One entry per kind: its full name, its code, its lane, whether it must name what governs it, its semantic category, and the provenance values it permits |
 | `categories` | Yes | The contract of each of the six semantic categories: which categories it may refer to, whether it carries authority, and how it stands toward execution |
 | `registry` | Yes | One entry per kind: the kind and its contract, or `pending` |
 | `pending_contract_admits` | Yes | Always `nothing` |
@@ -41,10 +41,10 @@ Construction checks five rules the field definitions alone cannot show. The row
 `platform::PPCN_KIND_VOCABULARY#KV-3` refuses a vocabulary that breaks any of them:
 
 1. **Each kind appears once** in `vocabulary` and once in `registry`.
-2. **Each entry names its lane or its binding part, and never both.**
-3. **Each code starts with the prefix of its lane or part:** `PP` for platform policy, `PB` for
-   platform behavior, `PE` for the platform binding, `DP` for domain policy, `DB` for domain
-   behavior, `DE` for the domain binding, `FP` for federation policy.
+2. **Each entry names its lane.**
+3. **Each code starts with the prefix of its lane:** `PP` for platform policy, `PB` for platform
+   behavior, `PE` for platform binding, `DP` for domain policy, `DB` for domain behavior, `DE` for
+   domain binding, `FP` for federation policy.
 4. **Both ends agree.** Each contract the registry names has `contract_for` set to that kind (GS-2).
 5. **No two kinds share a name or a code.**
 
@@ -108,11 +108,10 @@ declaration:
       fields:
         kind: {position: 1, required: true, holds: word}
         code: {position: 2, required: true, holds: word}
-        lane: {position: 3, required: false, holds: one_of, values: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]}
-        part: {position: 4, required: false, holds: one_of, values: [platform_binding, domain_binding]}
-        governance_assertion: {position: 5, required: true, holds: one_of, values: [genesis_may_omit, required]}
-        category: {position: 6, required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
-        provenance_values: {position: 7, required: true, holds: list, min_items: 1, of: one_of, values: [authored, derived, produced]}
+        lane: {position: 3, required: true, holds: one_of, values: [platform_policy, platform_behavior, platform_binding, domain_policy, domain_behavior, domain_binding, federation_policy]}
+        governance_assertion: {position: 4, required: true, holds: one_of, values: [genesis_may_omit, required]}
+        category: {position: 5, required: true, holds: one_of, values: [definitional, normative, contractual, operational, participatory, evidential]}
+        provenance_values: {position: 6, required: true, holds: list, min_items: 1, of: one_of, values: [authored, derived, produced]}
     categories:
       position: 5
       required: true

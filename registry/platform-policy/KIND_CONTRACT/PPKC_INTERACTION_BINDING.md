@@ -13,7 +13,7 @@ and refuses anything the contract does not allow.
 
 ## Identity
 
-**Each artifact's identity takes the form `platform::PBBD_<NAME>`.** `<NAME>` names the platform it
+**Each artifact's identity takes the form `platform::PEIB_<NAME>`.** `<NAME>` names the platform it
 serves, such as `LOCAL_UNSIGNED`.
 
 ## The declaration
@@ -49,7 +49,7 @@ declaration:
   contract_for: interaction_binding
   identity_rules:
     namespace: platform
-    pattern: PBBD_<NAME>
+    pattern: PEIB_<NAME>
     name_characters: capitals_digits_underscores
   governance_assertion: required
   after_genesis_governed_by: platform_profile

@@ -1,0 +1,47 @@
+# Generated from the platform ledger. Do not edit.
+seed:
+  "identity": "platform::SEED_BINDING_SIGNED_FEDERATED"
+  "lane": "platform_binding"
+  "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
+  "ledger_sha256": "8e8fc849028c1cd2567717d6cacc0c1ac1c23be96e48652b25e7a0d0b7a94792"
+  "items":
+    "C7-1":
+      "question": "Which protocols connect to the boundary?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "HTTP": true
+        "CLI": false
+        "MCP": false
+    "C7-2":
+      "question": "How does the platform establish who an actor is?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "declared by caller": true
+        "verified credential at the adapter": false
+        "not applicable": false
+    "C7-3":
+      "question": "Who can reach the boundary?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "this host only": false
+        "the local network": true
+        "anyone": false
+        "not applicable": false

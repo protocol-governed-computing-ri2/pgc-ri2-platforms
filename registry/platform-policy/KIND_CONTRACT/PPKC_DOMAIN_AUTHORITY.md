@@ -20,6 +20,7 @@ question that answers each field is in brackets.
 | `who` | Yes | Who holds the authority |
 | `constituted_by` | Yes | The authority that constituted it |
 | `jurisdiction` | Yes | The subjects and decisions it holds |
+| `owner` | No | The principal who owns the domain: they hold the role `domain owner` without a holding record, and assign every other role (B-2) |
 | `provenance` | Yes | The ledger and the confirmed answer it came from, B-2, by digest. A trace field |
 
 ## Machine block
@@ -51,8 +52,9 @@ declaration:
       fields:
         subjects: {position: 1, required: true, holds: list, min_items: 1, of: kind}
         decisions: {position: 2, required: true, holds: list, min_items: 1, of: word}
+    owner: {position: 4, required: false, holds: text}
     provenance:
-      position: 4
+      position: 5
       required: true
       holds: mapping
       fields:
