@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "a5c6cc989e8e059d4f4d40577d0616e4a965a91240b36cc8fdfc2e5109ca4d04"
+  "ledger_sha256": "a904263bc34dd6ecd7b384ffdf5795b61ff36c407cb860f49674383fd95f95e7"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -45,7 +45,7 @@ seed:
         "PBSW state workflow": true
         "PBEF external effects": true
         "PBDL debug log": true
-        "PBBD interaction binding": true
+        "PEIB interaction binding": true
         "PBRO read operation": true
         "PBAC platform actor": true
         "PBEV evidence": true

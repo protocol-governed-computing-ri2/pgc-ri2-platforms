@@ -25,7 +25,8 @@ an old name or a near spelling. It never corrects one.
 
 **Each kind belongs to one lane.** The platform and each domain have three lanes: policy, behavior
 and binding. Federation policy holds what a federation composes. A binding lane ties behavior to the
-components that realize it, to the platform, and to the grants that let a caller start it. Each
+components that realize it, to the protocols that reach it, and to the grants that let a caller
+start it. Each
 entry names its `lane`.
 
 **Each kind says whether its artifacts must name what governs them.** Platform policy kinds form the
@@ -54,7 +55,6 @@ names the artifacts that govern it.
 | `state_workflow` | `PBSW` | Platform behavior | Operational | One of the eight workflows that alone read and change records and record types | Yes |
 | `external_effects` | `PBEF` | Platform behavior | Operational | Effects that leave the platform | Yes |
 | `debug_log` | `PBDL` | Platform behavior | Operational | The log support staff read to troubleshoot a run. Never evidence | Yes |
-| `interaction_binding` | `PBBD` | Platform behavior | Contractual | How the interaction boundary connects to a protocol | Yes |
 | `read_operation` | `PBRO` | Platform behavior | Contractual | One allowed way to read state or evidence | Yes |
 | `platform_actor` | `PBAC` | Platform behavior | Participatory | Who may read the platform, and how the platform identifies them | Yes |
 | `platform_evidence` | `PBEV` | Platform behavior | Operational | What evidence the platform writes, and how | Yes |
@@ -62,6 +62,7 @@ names the artifacts that govern it.
 | `listener` | `PBLS` | Platform behavior | Operational | How the platform delivers a domain's events to the operations they start | Yes |
 | `change_and_versioning` | `PBUP` | Platform behavior | Operational | How the platform moves to a new version | Yes |
 | `platform_execution_runtime_binding` | `PERB` | Platform binding | Operational | Which component realizes a platform capability | Yes |
+| `interaction_binding` | `PEIB` | Platform binding | Contractual | How the interaction boundary connects to a protocol | Yes |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may act, and under what identity | Yes |
 | `workflow` | `DBWF` | Domain behavior | Operational | What an actor may ask for and the input it must supply, the order of capability contracts, and where each outcome goes | Yes |
 | `capability_contract` | `DBCC` | Domain behavior | Contractual | One capability's inputs, steps and outcomes | Yes |
@@ -102,6 +103,11 @@ machine block below.
 A tool generates each one from a domain's ledger, and nobody edits it. A rule is no kind of its
 own: it is a row of its constitution. Produced elements, such as projections and records, are not artifact
 kinds. They carry their own provenance.
+
+**No kind is evidential.** A run produces what occurred, as the records in the evidence folder,
+and nobody authors or seals it. The evidential category states what those records may refer to.
+The kinds that declare evidence, `platform_evidence` and `debug_log`, say what the platform writes,
+so they are operational.
 
 ## The registry
 
@@ -146,7 +152,7 @@ declaration:
     - {kind: state_workflow, code: PBSW, lane: platform_behavior, governance_assertion: genesis_may_omit, category: operational, provenance_values: [authored]}
     - {kind: external_effects, code: PBEF, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
     - {kind: debug_log, code: PBDL, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}
-    - {kind: interaction_binding, code: PBBD, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
+    - {kind: interaction_binding, code: PEIB, lane: platform_binding, governance_assertion: required, category: contractual, provenance_values: [authored]}
     - {kind: read_operation, code: PBRO, lane: platform_behavior, governance_assertion: required, category: contractual, provenance_values: [authored]}
     - {kind: platform_actor, code: PBAC, lane: platform_behavior, governance_assertion: required, category: participatory, provenance_values: [authored]}
     - {kind: platform_evidence, code: PBEV, lane: platform_behavior, governance_assertion: required, category: operational, provenance_values: [authored]}

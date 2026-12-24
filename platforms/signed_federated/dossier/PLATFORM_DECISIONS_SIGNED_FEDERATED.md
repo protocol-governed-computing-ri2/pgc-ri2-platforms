@@ -826,4 +826,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 2140b455489c027b5c2784e47a6e85e30eb5d03b2dd0ecaf276c7cc237e731d0
+  designer_said: >-
+    Approved with "yes, do the interaction binding move next" and "I would prefer PEIB": the interaction binding moves to the platform binding lane, with the code PEIB, since it ties the boundary to the protocols that reach it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-5
 ```
