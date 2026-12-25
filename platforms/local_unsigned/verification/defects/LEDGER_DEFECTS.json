@@ -69,5 +69,18 @@
   ],
   "finding": "requires",
   "says": "C6-2  the answers break the rule"
+ },
+ {
+  "name": "TR-17: an answer nobody has decided",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "options: the default admissibility table · extension\n```yaml\nthe default admissibility table\n```",
+    "new": "options: the default admissibility table · extension\n```yaml\n~\n```"
+   }
+  ],
+  "finding": "undecided",
+  "says": "A-20  nobody has answered it"
  }
 ]

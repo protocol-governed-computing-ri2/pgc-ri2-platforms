@@ -49,14 +49,14 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: EE-1, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
-    - {requirement: EE-2, title: "an environment constrains execution and governs nothing", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "The environment profile's contract defines no field for a kind, an authority or a determination point"}
+    - {requirement: EE-1, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "Only one platform seals domain releases, so no second environment runs one. The test on a second platform waits until RI-2 is public (R36)"}
+    - {requirement: EE-2, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of the environment profile holds no field for a kind, an authority or a determination point"}
     - {requirement: EE-3, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: not_platform, reason: "the text binds the standard"}
-    - {requirement: EE-4, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EE-5, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EE-6, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
+    - {requirement: EE-4, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a module with an unknown import is refused", reason: "A component gets no clock, no random source and no address. The runtime records each value it captures, and a declaration names it"}
+    - {requirement: EE-5, title: "an undeclared environment fact changes no consequence", checked: execution, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of the environment profile holds no field that could turn a fact about the environment into an input of a run"}
+    - {requirement: EE-6, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "Same as EE-1"}
     - {requirement: EE-7, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Same as CA-12"}
-    - {requirement: EE-8, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: pending, reason: "Construction does not yet check that an environment profile governs nothing"}
+    - {requirement: EE-8, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: pending, reason: "One node has run every release so far. The signed_federated platform describes several, and its test waits until RI-2 is public (R36)"}
   conditions:
     - condition: placement_role_outside_environment
       over: candidates

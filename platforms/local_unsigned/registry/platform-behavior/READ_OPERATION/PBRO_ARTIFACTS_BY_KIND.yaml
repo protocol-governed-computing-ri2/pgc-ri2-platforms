@@ -10,7 +10,7 @@ envelope:
 declaration:
   answers: what_it_contains
   class: read
-  reads: [platform::PPPJ_KIND_INDEX]
+  reads: [platform::PPDV_KIND_INDEX]
   evidence: false
   inputs:
     kind: {holds: kind, required: true}

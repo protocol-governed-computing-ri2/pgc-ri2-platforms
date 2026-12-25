@@ -10,7 +10,7 @@ envelope:
 declaration:
   answers: what_it_determined
   class: read
-  reads: [platform::PPPJ_KIND_INDEX, platform::PPPJ_CANONICAL_FORM]
+  reads: [platform::PPDV_KIND_INDEX, platform::PPDV_CANONICAL_FORM]
   evidence: true
   inputs:
     system: {holds: word, required: true}

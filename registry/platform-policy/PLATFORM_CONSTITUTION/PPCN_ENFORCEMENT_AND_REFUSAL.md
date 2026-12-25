@@ -17,7 +17,9 @@ step has its own rule.
 **Every obligation in force has an assertion.** Each row of a constitution's decision table is
 one obligation. Its condition is the assertion, or its gap says why none exists yet.
 
-**Every assertion names its obligation, refuses only what it forbids, and can actually refuse.**
+**Every assertion names its obligation, refuses only what it forbids, and can actually refuse.** Each
+condition carries one name, and a row holds that name. So a refusal names the rule it rests on, and no
+other.
 
 **Every determination runs every rule its closure supplies, before the effect it governs.**
 
@@ -42,9 +44,12 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | Condition | Refuses |
 |---|---|
 | `row_form_and_evidence_disagree` | A row that names a condition takes evidence other than observational, or a gap; a row without one takes observational evidence |
+| `row_form_and_evidence_disagree` | A pending row gives no reason, or a row that holds by construction names no proof |
+| `row_form_and_evidence_disagree` | A row runs ahead of the standard and names no change, or names a change and does not run ahead |
 | `obligation_without_assertion` | A row names neither a condition nor a gap |
-| `condition_has_no_home` | A row names a condition that construction does not report itself and no constitution defines |
-| `condition_has_no_home` | A constitution defines a condition construction reports itself, or one another constitution also defines |
+| `condition_has_no_home` | A row names a condition that construction does not report itself, and that no constitution and no kind definition states |
+| `condition_has_no_home` | A constitution defines a condition that construction reports itself, or that another constitution or a kind definition also states |
+| `condition_no_row_names` | No row names a condition that a constitution or a kind definition states, or that construction reports itself |
 
 ## Machine block
 
@@ -63,14 +68,14 @@ declaration:
   standard_revision: "06749db"
   enforcement:
     - {requirement: EN-1, title: "every obligation in force has an assertion", checked: construction.composition, refuses_when: obligation_without_assertion, evidence: observational}
-    - {requirement: EN-2, title: "every assertion names the obligation it enforces", checked: construction.throughout, refuses_when: declaration_value_misfits_contract, evidence: observational, reason: "Each condition sits in the row of the requirement it enforces, and the constitution contract requires the requirement field"}
-    - {requirement: EN-3, title: "an assertion refuses only what its obligation forbids", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A lookalike changes what a condition reads and stays within its requirement, and construction must admit it. Lookalikes cover 31 of 34 conditions. For the other 3, the clean genesis is the only configuration the requirement permits. A lookalike samples the permitted side and proves nothing for all of it"}
-    - {requirement: EN-4, title: "an assertion refuses only what its obligation forbids", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A lookalike that construction refuses shows a condition that differs from its obligation. The condition is then fixed to match the obligation"}
+    - {requirement: EN-2, title: "every assertion names the obligation it enforces", checked: construction.composition, refuses_when: condition_no_row_names, evidence: observational, reason: "A row names each condition, and a row belongs to one requirement. Construction refuses a condition no row names"}
+    - {requirement: EN-3, title: "an assertion refuses only what its obligation forbids", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "parity: every lookalike case", reason: "A lookalike changes what a condition reads and stays within its requirement, and construction admits it. Lookalikes sample the permitted side, and prove nothing for all of it"}
+    - {requirement: EN-4, title: "an assertion refuses only what its obligation forbids", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "parity: every lookalike case", reason: "A lookalike that construction refuses shows a condition that differs from its obligation. The condition is then fixed to match the obligation"}
     - {requirement: EN-5, title: "every refusal row can actually refuse", checked: construction.composition, refuses_when: row_form_and_evidence_disagree, evidence: observational}
     - {requirement: EN-6, title: "every supplied rule runs, before its effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction applies every condition of the closure to every proposal"}
     - {requirement: EN-7, title: "every supplied rule runs, before its effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-4"}
-    - {requirement: EN-8, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Check: the record must name the closure and the authority, not only the proposal and the violations"}
-    - {requirement: EN-9, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "regression: closure failures and rule refusals", reason: "Same as CA-12. Construction and the runtime record a closure failure as `refused_closure_failure` and a rule refusal as `refused_by_rule`"}
+    - {requirement: EN-8, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "The record names the proposal, the closure, the authority, and each rule that failed"}
+    - {requirement: EN-9, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences; runtime: an outcome its step does not route stops the run", reason: "Same as CA-12. Construction and the runtime record a closure failure as `refused_closure_failure` and a rule refusal as `refused_by_rule`"}
     - {requirement: EN-10, title: "a refusal is total, final and never a warning", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-7 and GC-6"}
     - {requirement: EN-11, title: "a refusal is total, final and never a warning", checked: construction.composition, refuses_when: condition_has_no_home, evidence: observational, reason: "Construction refuses a row whose condition nothing evaluates. Its violation would produce not even a report"}
     - {requirement: EN-12, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-14"}
@@ -81,16 +86,16 @@ declaration:
       over: closure
       kind: platform_constitution
       each: 'as_list(get(x, "declaration.enforcement")).filter(r, has(r.refuses_when)).map(r, r.refuses_when)'
-      check: 'it in built_in || artifacts("platform_constitution").exists(c, it in as_list(get(c, "declaration.conditions")).map(e, e.condition))'
+      check: 'it in built_in || (artifacts("platform_constitution") + artifacts("kind_definition")).exists(c, it in as_list(get(c, "declaration.conditions")).map(e, e.condition))'
       at: declaration.enforcement
       says: '"nothing evaluates " + it'
     - condition: condition_has_no_home
       over: closure
       kind: platform_constitution
       each: 'distinct(as_list(get(x, "declaration.conditions")).map(e, e.condition))'
-      check: '!(it in built_in) && size(artifacts("platform_constitution").filter(c, it in as_list(get(c, "declaration.conditions")).map(e, e.condition))) == 1'
+      check: '!(it in built_in) && size(artifacts("platform_constitution").filter(c, it in as_list(get(c, "declaration.conditions")).map(e, e.condition))) == 1 && !artifacts("kind_definition").exists(d, it in as_list(get(d, "declaration.conditions")).map(e, e.condition))'
       at: declaration.conditions
-      says: 'it in built_in ? it + " is reported by construction itself, and defined again here" : it + " is defined by more than one constitution"'
+      says: 'it in built_in ? it + " is reported by construction itself, and defined again here" : it + " is defined by more than one constitution, or by a kind definition as well"'
     - condition: row_form_and_evidence_disagree
       over: closure
       kind: platform_constitution
@@ -105,4 +110,40 @@ declaration:
       check: 'has(it.refuses_when) || has(it.gap)'
       at: declaration.enforcement
       says: 'it.requirement + " names neither a condition nor a gap"'
+    - condition: row_form_and_evidence_disagree
+      over: closure
+      kind: platform_constitution
+      each: 'as_list(get(x, "declaration.enforcement"))'
+      check: '(get(it, "gap") != "pending" || has(it.reason)) && (get(it, "gap") != "by_construction" || has(it.proof))'
+      at: declaration.enforcement
+      says: 'it.requirement + (get(it, "gap") == "pending" ? " is pending, and gives no reason to wait" : " holds by construction, and names no proof")'
+    - condition: row_form_and_evidence_disagree
+      over: closure
+      kind: platform_constitution
+      each: 'as_list(get(x, "declaration.enforcement"))'
+      check: 'has(it.ahead) == has(it.change)'
+      at: declaration.enforcement
+      says: 'it.requirement + (has(it.ahead) ? " runs ahead of the standard, and names no change" : " names a change, and says nothing about running ahead")'
+    - condition: condition_no_row_names
+      over: closure
+      kind: platform_constitution
+      each: 'distinct(as_list(get(x, "declaration.conditions")).map(e, e.condition))'
+      check: 'artifacts("platform_constitution").exists(c, as_list(get(c, "declaration.enforcement")).exists(r, get(r, "refuses_when") == it))'
+      at: declaration.conditions
+      says: '"no row names " + it + ", so a refusal under it names no requirement"'
+    - condition: condition_no_row_names
+      over: closure
+      kind: kind_definition
+      each: 'distinct(as_list(get(x, "declaration.conditions")).map(e, e.condition))'
+      check: 'artifacts("platform_constitution").exists(c, as_list(get(c, "declaration.enforcement")).exists(r, get(r, "refuses_when") == it))'
+      at: declaration.conditions
+      says: '"no row names " + it + ", so a refusal under it names no requirement"'
+    - condition: condition_no_row_names
+      over: closure
+      kind: kind_vocabulary
+      when: 'x.envelope.identity == vocabulary_id'
+      each: 'built_in'
+      check: 'artifacts("platform_constitution").exists(c, as_list(get(c, "declaration.enforcement")).exists(r, get(r, "refuses_when") == it))'
+      at: declaration
+      says: '"no row names " + it + ", which construction itself reports"'
 ```

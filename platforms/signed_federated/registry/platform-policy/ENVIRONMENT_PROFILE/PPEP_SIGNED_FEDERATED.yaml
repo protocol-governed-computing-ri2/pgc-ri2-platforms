@@ -9,7 +9,6 @@ envelope:
     accepted_by: [platform_architect, domain_side_party]
     externality: pending_second_acceptor
 declaration:
-  serves: platform::PPNP_SIGNED_FEDERATED
   environment: multi_node_federated
   availability:
     reachable_before_execution: [snapshot, evidence_store, coordinator]
@@ -23,6 +22,13 @@ declaration:
   distribution: [reachability, agreement_on_current_snapshot]
   excludes: []
   claims: [relocation_changes_no_determination, equivalence_across_environments]
+  trusts:
+    - covers: "the clock of the machine, which gives each run and each deadline its time"
+      looked_at: "how the runtime uses it: the scheduler compares it with the time a record entered its state, and every other reading is a stamp that decides nothing"
+      look_again: when a deadline has to be more exact than the clock
+    - covers: "the people who run the machines, who can read and change every file on them"
+      looked_at: "who can sign in to each machine, and which files only the operator can read"
+      look_again: when anyone else can sign in to one of the machines
   provenance:
     seed: platform::SEED_POLICY_SIGNED_FEDERATED
-    items: [B-1, B-2, B-3, B-4, B-5, B-6, B-7, B-8, B-9, B-11, B-12, B-13]
+    items: [B-1, B-2, B-3, B-4, B-5, B-6, B-7, B-8, B-9, B-11, B-12, B-13, B-14]

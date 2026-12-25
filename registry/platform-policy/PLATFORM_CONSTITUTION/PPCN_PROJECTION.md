@@ -13,8 +13,8 @@ meaning that is already settled. It never adds meaning of its own.
 
 ## What it holds
 
-**A projection contract governs every projection.** The profile selects the projections. Each
-projection contract states the source, what the projection carries and leaves out, how it is
+**A disclosure view governs every projection.** The profile selects the projections. Each
+disclosure view states the source, what the projection carries and leaves out, how it is
 derived, and when the derivation refuses.
 
 **A derivation reads only its source**, and the same source always gives the same projection.
@@ -31,9 +31,9 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 | Condition | Refuses |
 |---|---|
-| `selected_projection_has_no_contract` | The claimed profile selects a projection no contract defines |
-| `projection_contract_misnamed_or_shared` | A projection contract's name differs from its projection |
-| `projection_contract_misnamed_or_shared` | Two contracts define one projection |
+| `selected_projection_has_no_contract` | The claimed profile selects a projection that no disclosure view defines |
+| `projection_contract_misnamed_or_shared` | A disclosure view's name differs from its projection |
+| `projection_contract_misnamed_or_shared` | Two disclosure views define one projection |
 
 ## Machine block
 
@@ -53,14 +53,14 @@ declaration:
   enforcement:
     - {requirement: PJ-1, title: "every selected projection has a contract", checked: construction.projection, refuses_when: selected_projection_has_no_contract, evidence: observational}
     - {requirement: PJ-2, title: "a derivation reads only its source", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Sealing derives projections in code from the leaves alone"}
-    - {requirement: PJ-3, title: "every selected projection has a contract", checked: construction.composition, refuses_when: projection_contract_misnamed_or_shared, evidence: observational, reason: "chose `projection_contract_misnamed_or_shared` of `projection_contract_misnamed_or_shared`, `selected_projection_has_no_contract"}
+    - {requirement: PJ-3, title: "every selected projection has a contract", checked: construction.composition, refuses_when: projection_contract_misnamed_or_shared, evidence: observational, reason: "Each disclosure view describes one projection, and carries its name"}
     - {requirement: PJ-4, title: "a projection claims only what its source entails", checked: construction.projection, evidence: derivational, gap: by_construction, proof: "none needed", reason: "Same as PJ-2"}
-    - {requirement: PJ-5, title: "a derivation refuses where its source leaves a value open", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Sealing refuses where the source leaves a gap. It claimed `source_leaves_projection_open`, which nothing evaluates"}
-    - {requirement: PJ-6, title: "a projection carries everything its contract lists", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Acceptance checks every projection the profile selects. It claimed `projection_lacks_what_its_contract_carries`, which nothing evaluates"}
+    - {requirement: PJ-5, title: "a derivation refuses where its source leaves a value open", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Sealing refuses where the source leaves a value open"}
+    - {requirement: PJ-6, title: "a projection carries everything its contract lists", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Acceptance checks every projection the profile selects"}
     - {requirement: PJ-7, title: "the source governs, and nobody edits a projection", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Projections are regenerated, never compared, so the source always governs"}
-    - {requirement: PJ-8, title: "the source governs, and nobody edits a projection", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "acceptance: a projection edited after sealing", reason: "Check: acceptance must derive each projection again and refuse one that was edited"}
+    - {requirement: PJ-8, title: "the source governs, and nobody edits a projection", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "acceptance: a projection edited after sealing", reason: "Acceptance derives each projection again, and refuses one that somebody edited"}
     - {requirement: PJ-9, title: "a projection claims only what its source entails", checked: construction.projection, evidence: derivational, gap: by_construction, proof: "acceptance: a projection edited after sealing", reason: "Same as PJ-8"}
-    - {requirement: PJ-10, title: "a projection names its source and gains no authority", checked: construction.projection, evidence: structural, gap: pending, reason: "A condition is still to write. Check whether a projection's file carries its source and derivation"}
+    - {requirement: PJ-10, title: "a projection names its source and gains no authority", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection edited after sealing", reason: "The root lists each projection beside the leaves it came from, and the disclosure view says how it is worked out. Acceptance works it out again"}
     - {requirement: PJ-11, title: "a projection names its source and gains no authority", checked: construction.projection, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction never reads a projection as an authority"}
     - {requirement: PJ-12, title: "a projection claims only what its source entails", checked: construction.projection, evidence: derivational, gap: by_construction, proof: "none needed", reason: "Each projection is derived from the same leaves by one rule"}
   conditions:
@@ -69,23 +69,23 @@ declaration:
       kind: platform_profile
       let:
         - name: missing
-          value: 'x.declaration.projections.filter(p, !(p in artifacts("projection_contract").map(c, c.declaration.projection)))'
+          value: 'x.declaration.projections.filter(p, !(p in artifacts("disclosure_view").map(c, c.declaration.projection)))'
       when: 'x.envelope.identity == profile_id'
       check: 'size(missing) == 0'
       at: declaration.projections
-      says: '"no admitted projection contract for " + join(missing, ", ")'
+      says: '"no admitted disclosure view for " + join(missing, ", ")'
     - condition: projection_contract_misnamed_or_shared
       over: closure
-      kind: projection_contract
+      kind: disclosure_view
       check: 'identity_name(x.envelope.identity) == upper(x.declaration.projection)'
       at: block.envelope.identity
       says: 'x.envelope.identity + " names " + identity_name(x.envelope.identity) + ", but declares projection " + x.declaration.projection'
     - condition: projection_contract_misnamed_or_shared
       over: closure
-      kind: projection_contract
+      kind: disclosure_view
       let:
         - name: owners
-          value: 'artifacts("projection_contract").filter(c, c.declaration.projection == x.declaration.projection).map(c, c.envelope.identity)'
+          value: 'artifacts("disclosure_view").filter(c, c.declaration.projection == x.declaration.projection).map(c, c.envelope.identity)'
       check: 'size(owners) == 1'
       at: declaration.projection
       says: 'x.declaration.projection + " has " + string(size(owners)) + " contracts: " + join(sorted(owners), ", ")'

@@ -36,7 +36,6 @@ declaration:
   subjects: "The Collatz conjecture says that any positive whole number reaches 1 if you repeat one step: halve it when it is even, or triple it and add 1 when it is odd. The domain works out the sequence of a positive whole number within a step budget, and must never loop forever."
   authority_claim:
     concern_of: platform::PPAU_DOMAINS
-  depends_on: []
   federations: []
   kinds_proposed: []
   provenance:

@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "b2c122f3bcc13df179bb7f99cbec2d86f1d7708b6b20be163e13eaed23ccf962"
+  "ledger_sha256": "40aeb9b29f52ff0fd51aa9c959b12cb90802118ba252d4570d4729b60fa2ef57"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -30,48 +30,52 @@ seed:
         "PPNP platform profile": true
         "PPEP environment profile": true
         "PPKV kind vocabulary": true
-        "PPKC kind contract": true
-        "PPEC record field classification": true
+        "PPKD kind definition": true
+        "PPEC evidence content rule": true
         "PPAD admissibility table": true
-        "PPPJ projection contract": true
-        "PPAU authority": true
-        "PPCN constitution": true
+        "PPDV disclosure view": true
+        "PPAU platform authority": true
+        "PPCN platform constitution": true
+        "PPOS outside system": true
         "PBPL placement": true
-        "PBSC scheduling": true
-        "PBST state and storage": true
+        "PBSH scheduling": true
+        "PBST storage": true
         "PBRC recovery": true
-        "PBCT platform capability transform": true
-        "PBCS platform capability side effect": true
-        "PBSW state workflow": true
+        "PBCS door": true
+        "PBSW state operation": true
         "PBEF external effects": true
         "PBDL debug log": true
-        "PEIB interaction binding": true
         "PBRO read operation": true
-        "PBAC platform actor": true
-        "PBEV evidence": true
+        "PBAC reader": true
+        "PBED evidence store": true
         "PBBG budget": true
-        "PBLS listener": true
-        "PBUP change and versioning": true
-        "PERB platform execution runtime binding": true
+        "PBDY delivery": true
+        "PBCV change and versioning": true
+        "PEIB boundary": true
+        "PERB platform realization binding": true
+        "PEID platform identification": true
+        "PEEO platform evidence obligation": true
         "DBAC actor": true
-        "DBWF workflow": true
-        "DBCC capability contract": true
-        "DBCT capability transform": true
-        "DBCS capability side effect": true
+        "DBWF atomic workflow": true
+        "DBCC component contract": true
+        "DBCT transform": true
+        "DBCS side effect": true
         "DBEV event": true
         "DBSC service contract": true
-        "DBTI transport ingress": true
-        "DBTE transport egress": true
+        "DBTI ingress": true
+        "DBTE egress": true
         "DPNP domain profile": true
         "DPCN domain constitution": true
         "DPAU domain authority": true
         "DPSD subdomain": true
-        "DPOT object type": true
+        "DPRT record type": true
         "DPLT link type": true
-        "DERB domain execution runtime binding": true
-        "DESB domain security binding": true
+        "DERB domain realization binding": true
+        "DEGS grant set": true
+        "DEID domain identification": true
+        "DEEO domain evidence obligation": true
         "FPNP federation profile": true
-        "FPMF federation manifest": true
+        "FPMF manifest": true
         "FPCN federation constitution": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
@@ -350,6 +354,18 @@ seed:
         "client": false
         "checker": false
         "every caller": false
+    "A-27":
+      "question": "Which forms may a workflow's step take?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "state operation": true
+        "component contract": true
+        "service request": true
     "B-1":
       "question": "Which environment does the profile describe?"
       "type": "one"
@@ -489,3 +505,38 @@ seed:
         "worker": true
         "evidence store": true
         "signer": false
+    "B-14":
+      "question": "What does the platform take on trust about its environment?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the clock": true
+        "whoever runs the machines": true
+    "C6-3":
+      "question": "Which outside systems may an effect reach?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPOS"
+      "decided": true
+      "requires":
+        - "C6-1"
+      "answers":
+        "local places": true
+        "mail servers": true
+    "C6-7":
+      "question": "What does the platform trust an outside system's answer for?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPOS"
+      "decided": true
+      "requires":
+        - "C6-3"
+      "answers":
+        "its own word about what it did and what it holds": true
+        "nothing": false

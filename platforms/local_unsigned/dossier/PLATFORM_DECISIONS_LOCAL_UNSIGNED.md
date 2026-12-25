@@ -808,4 +808,58 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: a7b4f0b0b15d60b799f62ee86d4f52ea5495d3b5537a380ba248dd0425cdd3f5
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan" and "proceed with group 5.1 once regression passes". Group 5.1 takes the names and codes of the canonical vocabulary (R28), and adds the kinds it lists (R29): the outside system, the identification, the evidence obligation. The pure door joins the door.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-27
+  cr: 0
+  answer_digest: cde41f6f13240d71446a169aca1c8e92fefbf43192ac837c5d7aec2564619f23
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan" and "proceed with group 5.1 once regression passes". Group 5.1 lets a platform profile state the call forms it admits (R27): this platform admits all three, a state operation, a component contract and a service request.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-14
+  cr: 0
+  answer_digest: e676f47b919a18c96cc1be8131094a8d439bbf43e504b1fdd3cb5cd9093c8b74
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan" and "proceed with group 5.1 once regression passes". Group 5.1 says what the platform takes on trust about its environment (R27): the clock, and whoever runs the machines.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-7
+  cr: 0
+  answer_digest: c62049a28aacae9a366a9c5d6058fc0dc388859db79f8d332a8873e85ff9cceb
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan" and "proceed with group 5.1 once regression passes". Group 5.1 says what each outside system's answers are trusted for (R12): its own word about what it did and what it holds, where the platform reaches one, and nothing where it reaches none.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-14
+  cr: 0
+  answer_digest: e676f47b919a18c96cc1be8131094a8d439bbf43e504b1fdd3cb5cd9093c8b74
+  designer_said: >-
+    Approved with "approved, inspector stopped, proceed with final regression", in answer to the question whether the platform's eight trust decisions stand as worded. This answer gives two of them: the clock of the machine, and the people who run the machines.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-7
+  cr: 0
+  answer_digest: c62049a28aacae9a366a9c5d6058fc0dc388859db79f8d332a8873e85ff9cceb
+  designer_said: >-
+    Approved with "approved, inspector stopped, proceed with final regression", in answer to the question whether the platform's eight trust decisions stand as worded. This answer gives two of them: the mail server, and the local place that keeps a log.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

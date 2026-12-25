@@ -23,10 +23,22 @@ result that does not fit its contract.
 **Where the declarations are silent, the run refuses.** Nothing retries, falls back or picks a
 default on its own.
 
-**Only a store's owner writes it**, every effect leaves through a declared surface, an event never
-starts a run, and how a request arrived changes nothing.
+**Only a store's owner writes it**, every effect leaves through a declared surface, and how a request
+arrived changes nothing.
+
+**An event by itself starts nothing.** A run starts on an event only along a path its receiver declares,
+under a grant its receiver's policy states.
 
 **Every run leaves evidence of its path**, so a stranger can check it against the snapshot.
+
+## Conditions it defines
+
+**This constitution states each rule below as a condition, in the condition language.**
+The checker evaluates the condition, and refuses where it finds a violation.
+
+| Condition | Refuses |
+|---|---|
+| `step_input_unresolved` | A step takes an input that resolves to nothing or holds something else, or leaves out one its contract requires |
 
 ## Machine block
 
@@ -44,31 +56,31 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: EX-1, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-2, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-3, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-4, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-5, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: the plan check tests; regression: an outcome its step does not route stops the run", reason: "The runtime routes only an outcome its step declares. Any other outcome stops the run as a closure failure, and nothing is committed"}
-    - {requirement: EX-6, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
+    - {requirement: EX-1, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds", reason: "Same as AI-1"}
+    - {requirement: EX-2, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a route to no step is refused; runtime: an outcome its step does not route stops the run", reason: "The runtime finds each next step by the outcome's address in the sealed plan"}
+    - {requirement: EX-3, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds", reason: "The runtime routes on the outcome alone. A step's route has no field for a payload, a caller or an environment"}
+    - {requirement: EX-4, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a step no route reaches is refused", reason: "The runtime reads the plan and never writes it"}
+    - {requirement: EX-5, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an outcome its step does not route stops the run", reason: "The runtime routes only an outcome its step declares. Any other outcome stops the run as a closure failure, and nothing is committed"}
+    - {requirement: EX-6, title: "where the declarations are silent, the run refuses", checked: construction.structure, refuses_when: routed_outcome, evidence: observational, reason: "A failure is an outcome like any other, so each step routes it. The platform adds one path of its own, a parked delivery, and the delivery artifact declares it"}
     - {requirement: EX-7, title: "a step's inputs come from declared references", checked: construction.structure, refuses_when: step_input_unresolved, evidence: observational, reason: "Each workflow step names where each input comes from. Construction refuses a reference that resolves to nothing, a missing required input, or a value that holds something else, so execution never searches"}
-    - {requirement: EX-8, title: "every change is a governed transition", checked: construction.throughout, evidence: structural, gap: pending, reason: "Transitions happen at execution"}
-    - {requirement: EX-9, title: "only a store's owner writes it", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-10, title: "effects leave only through declared surfaces", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-11, title: "an event never starts a run", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-12, title: "a step's result fits its contract", checked: execution, evidence: structural, gap: pending, reason: "Execution does not exist yet. It claimed `step_result_misfits_contract`, which nothing evaluates"}
-    - {requirement: EX-13, title: "how a request arrived changes nothing", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-14, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a module the store lacks stops the run; an entry the operation does not declare is refused", reason: "The runtime reads every step, module and entry from the sealed snapshot. Where the snapshot gives no answer, it refuses or stops, and never defaults"}
+    - {requirement: EX-8, title: "every change is a governed transition", checked: construction.structure, refuses_when: declared_transition, evidence: observational, reason: "Each change a workflow claims is a move its record type lists. At a run, the state operation takes only that move, from the state it names"}
+    - {requirement: EX-9, title: "only a store's owner writes it", checked: construction.composition, refuses_when: changes_stay_home, evidence: observational, proof: "runtime: a run writes only its subdomain's database", reason: "A workflow changes only record types of its own subdomain. At a run, only the platform's state operations write, and only into that subdomain's store"}
+    - {requirement: EX-10, title: "effects leave only through declared surfaces", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a module with an unknown import is refused", reason: "Same as CP-8"}
+    - {requirement: EX-11, title: "an event never starts a run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an operation with no grant set starts no run; regression: construction refuses a request or event path with no grant", ahead: revised_in_v2, change: 19, reason: "An event by itself starts nothing. A run may start on an event along a path its receiver declares, under a grant of the receiver"}
+    - {requirement: EX-12, title: "a step's result fits its contract", checked: execution, evidence: structural, gap: by_construction, proof: "component check: interface; runtime: an outcome its step does not route stops the run", reason: "The component check runs each component against its contract's cases, and the runtime takes no undeclared outcome"}
+    - {requirement: EX-13, title: "how a request arrived changes nothing", checked: execution, evidence: structural, gap: by_construction, proof: "none needed", reason: "A step takes its inputs from the workflow's intent and from earlier steps, so no step can ask how the request arrived"}
+    - {requirement: EX-14, title: "where the declarations are silent, the run refuses", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a component the snapshot lacks stops the run; runtime: an operation the snapshot does not declare is refused", reason: "The runtime reads every step, module and entry from the sealed snapshot. Where the snapshot gives no answer, it refuses or stops, and never defaults"}
     - {requirement: EX-15, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
-    - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "Outcomes exist at execution"}
-    - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "regression: an outcome its step does not route stops the run", reason: "Same as EX-5. Every step of the plan routes by its own declared outcomes, so an outcome with no continuation stops the run at any level"}
-    - {requirement: EX-19, title: "a store declares its entities, and an entity keeps its identity", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each object type declares typed fields and the fields that identify it, and no mutable field can alter that identity (law S1)"}
-    - {requirement: EX-20, title: "a relation names its two ends and its cardinality", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 7. Each link type joins two declared object types and states its cardinality (law S3)"}
-    - {requirement: EX-21, title: "every state is reachable, and every non-final state has a way out", checked: construction.declaration, evidence: structural, gap: added_in_v2, reason: "Proposed v2, Change 8. The ledger checker and the object type contract refuse an unreachable state and a trapping one (law S4)"}
+    - {requirement: EX-16, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences", reason: "The record keeps a rule's refusal apart from a workflow's outcome, and a workflow may name an outcome refused"}
+    - {requirement: EX-17, title: "routing comes from the snapshot alone", checked: execution, evidence: structural, gap: pending, reason: "A side effect's own outcome picks the next step today, such as sent or unknown, and no check judges the captured answer first. Group 5.3 settles it with the uncertain outcomes (R13)"}
+    - {requirement: EX-18, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an outcome its step does not route stops the run", reason: "Same as EX-5. Every step of the plan routes by its own declared outcomes, so an outcome with no continuation stops the run at any level"}
+    - {requirement: EX-19, title: "a store declares its entities, and an entity keeps its identity", checked: construction.declaration, refuses_when: stable_identity, evidence: observational, ahead: added_in_v2, change: 7, reason: "Each record type declares typed fields and the fields that identify it, and no mutable field can alter that identity (law S1)"}
+    - {requirement: EX-20, title: "a relation names its two ends and its cardinality", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "regression: S3: a link joins a record type the domain does not declare; regression: S3: a link states no cardinality", ahead: added_in_v2, change: 7, reason: "Each link type joins two declared record types and states its cardinality (law S3)"}
+    - {requirement: EX-21, title: "every state is reachable, and every non-final state has a way out", checked: construction.declaration, refuses_when: live_lifecycle, evidence: observational, ahead: added_in_v2, change: 8, reason: "The ledger checker and the record type contract refuse an unreachable state and a trapping one (law S4)"}
   conditions:
     - condition: step_input_unresolved
       over: candidates
-      kind: workflow
+      kind: atomic_workflow
       let:
         - name: steps
           value: 'as_list(get(x, "declaration.steps"))'

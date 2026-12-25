@@ -13,8 +13,8 @@ its kind. Construction settles the whole closure before it judges anything.
 
 ## What it holds
 
-**An authority exists only by a declared act.** Each `authority` artifact answers the five questions
-of `2e` §3.2. At genesis, the owner is the one root authority. It constitutes the platform authority.
+**An authority exists only by a declared act.** Each authority artifact, a platform's or a domain's,
+answers the five questions of `2e` §3.2. At genesis, the owner is the one root authority. It constitutes the platform authority.
 
 **Each authority has decisions of its own**, and governs only the kinds in its jurisdiction.
 
@@ -34,12 +34,14 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 | Condition | Refuses |
 |---|---|
+| `delegation_exceeds_its_source` | An authority hands on a decision it does not hold, or hands one to itself |
 | `authority_lacks_jurisdiction_over_subject` | An artifact names an authority whose jurisdiction leaves out its kind |
 | `authority_not_constituted` | An authority constitutes itself |
 | `authority_not_constituted` | There is not exactly one genesis authority |
 | `two_authorities_claim_one_decision` | Two authorities claim one decision |
 | `profile_authority_governs_its_own_subjects` | The claimed profile's authority also governs a candidate |
-| `principal_without_standing` | The claimed profile gives standing to read to a word that no platform actor declares |
+| `principal_without_standing` | The claimed profile gives standing to read to a word that no reader declares |
+| `principal_without_standing` | A domain artifact is accepted without its domain's owner |
 
 ## Machine block
 
@@ -58,48 +60,55 @@ declaration:
   standard_revision: "06749db"
   enforcement:
     - {requirement: CA-1, title: "authority, ownership, scope, concern and standing stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field. Standing has its own fields in the profile, `proposers` and `read_surface.readers`"}
-    - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "chose `authority_not_constituted` of `authority_lacks_jurisdiction_over_subject`, `authority_not_constituted"}
-    - {requirement: CA-3, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: two_authorities_claim_one_decision, evidence: observational, reason: "chose `two_authorities_claim_one_decision` of `authority_not_constituted`, `two_authorities_claim_one_decision"}
+    - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "An authority is constituted by another authority, or by the one genesis authority"}
+    - {requirement: CA-3, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: two_authorities_claim_one_decision, evidence: observational, reason: "Each decision belongs to one authority"}
     - {requirement: CA-4, title: "the profile's authority is not the platform's", checked: construction.composition, refuses_when: profile_authority_governs_its_own_subjects, evidence: observational}
-    - {requirement: CA-5, title: "no delegation exceeds its source", checked: construction.throughout, evidence: structural, gap: pending, reason: "No kind declares a delegation yet, so construction has none to check"}
-    - {requirement: CA-6, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, refuses_when: authority_not_constituted, evidence: observational, reason: "Check: an authority must be constituted. A concern classification never is"}
-    - {requirement: CA-7, title: "a scope is a stated set", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Refuse a scope that is empty or a wildcard"}
-    - {requirement: CA-8, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every case refiles", reason: "Construction ignores folders. Inheritance arrives in a later slice"}
-    - {requirement: CA-9, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: pending, reason: "No kind declares an import yet, so construction has none to check"}
+    - {requirement: CA-5, title: "no delegation exceeds its source", checked: construction.composition, refuses_when: delegation_exceeds_its_source, evidence: observational, reason: "An authority hands on only a decision it holds. The act sits in the delegating authority's own artifact, so that authority stays answerable"}
+    - {requirement: CA-6, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, refuses_when: authority_not_constituted, evidence: observational, reason: "Every authority is constituted by a declared act. A concern never is"}
+    - {requirement: CA-7, title: "a scope is a stated set", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: authority without jurisdiction", reason: "An authority lists the kinds it governs, and at least one. No value stands for everything"}
+    - {requirement: CA-8, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files give the same snapshot", reason: "Construction ignores folders, and takes each artifact's governance from its own envelope"}
+    - {requirement: CA-9, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "regression: F4: a manifest over release 1, which takes web_wallet's event, and no subscription; regression: F8: a member asks a service the manifest does not permit", reason: "A domain takes from another only an event or a service, by identity. The federation's manifest lists each one, and grants the other side no more authority"}
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
-    - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal", reason: "Check: the record must mark a closure failure apart from a rule violation"}
+    - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences", reason: "The record marks a closure failure apart from a rule violation"}
     - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, refuses_when: principal_without_standing, evidence: observational}
   conditions:
+    - condition: delegation_exceeds_its_source
+      over: block
+      when: 'get(x, "envelope.kind") in ["platform_authority", "domain_authority"]'
+      each: 'as_list(get(x, "declaration.delegates"))'
+      check: 'it.decision in as_list(get(x, "declaration.jurisdiction.decisions")) && it.to != x.envelope.identity'
+      at: declaration.delegates
+      says: 'x.envelope.identity + " hands " + it.decision + " to " + it.to + ", and an authority hands another one only a decision it holds"'
     - condition: authority_lacks_jurisdiction_over_subject
       over: block
       let:
         - name: a
           value: 'get(x, "envelope.governance.authority")'
-      when: 'a in admitted && admitted[a].envelope.kind == "authority"'
+      when: 'a in admitted && admitted[a].envelope.kind in ["platform_authority", "domain_authority"]'
       check: 'get(x, "envelope.kind") in admitted[a].declaration.jurisdiction.subjects'
       at: block.envelope.governance.authority
       says: 'a + " does not govern " + string(get(x, "envelope.kind"))'
     - condition: authority_not_constituted
       over: closure
-      kind: authority
+      kind: platform_authority
       check: 'x.declaration.constituted_by != x.envelope.identity'
       at: declaration.constituted_by
       says: 'x.envelope.identity + " constitutes itself"'
     - condition: authority_not_constituted
       over: closure
-      kind: authority
+      kind: platform_authority
       let:
         - name: roots
-          value: 'artifacts("authority").filter(r, r.declaration.constituted_by == "genesis").map(r, r.envelope.identity)'
+          value: 'artifacts("platform_authority").filter(r, r.declaration.constituted_by == "genesis").map(r, r.envelope.identity)'
       when: 'x.declaration.constituted_by == "genesis"'
       check: 'size(roots) == 1'
       at: declaration.constituted_by
       says: 'string(size(roots)) + " genesis roots: " + join(roots, ", ")'
     - condition: two_authorities_claim_one_decision
       over: closure
-      kind: authority
-      each: 'artifacts("authority").filter(r, r.envelope.identity != x.envelope.identity)'
+      kind: platform_authority
+      each: 'artifacts("platform_authority").filter(r, r.envelope.identity != x.envelope.identity)'
       check: '!x.declaration.jurisdiction.decisions.exists(d, d in it.declaration.jurisdiction.decisions)'
       at: declaration.jurisdiction.decisions
       says: 'join(sorted(distinct(x.declaration.jurisdiction.decisions.filter(d, d in it.declaration.jurisdiction.decisions))), ", ") + " also claimed by " + it.envelope.identity'
@@ -108,16 +117,16 @@ declaration:
       kind: platform_profile
       let:
         - name: actors
-          value: 'artifacts("platform_actor").map(a, a.declaration.actor)'
+          value: 'artifacts("reader").map(a, a.declaration.actor)'
         - name: missing
           value: 'x.declaration.read_surface.readers.filter(r, !(r in actors))'
         - name: pa
-          value: 'proposed.filter(c, get(c, "envelope.kind") == "platform_actor").map(c, get(c, "envelope.identity"))'
+          value: 'proposed.filter(c, get(c, "envelope.kind") == "reader").map(c, get(c, "envelope.identity"))'
       when: 'x.envelope.identity == profile_id'
       check: 'size(missing) == 0'
       blame: 'size(pa) > 0 ? pa : proposed.map(c, get(c, "envelope.identity"))'
       at: declaration.actor
-      says: 'x.envelope.identity + " gives standing to read to " + join(missing, ", ") + ", and no platform actor declares it"'
+      says: 'x.envelope.identity + " gives standing to read to " + join(missing, ", ") + ", and no reader declares it"'
     - condition: principal_without_standing
       over: candidates
       let:
@@ -127,7 +136,7 @@ declaration:
           value: 'identity_namespace(id) + "_domain_owner"'
         - name: acceptors
           value: 'as_list(get(x, "envelope.governance.accepted_by"))'
-      when: '!starts_with(id, "platform::") && !(get(x, "envelope.kind") in ["federation_profile", "federation_manifest", "federation_constitution"])'
+      when: '!starts_with(id, "platform::") && !(get(x, "envelope.kind") in ["federation_profile", "manifest", "federation_constitution"])'
       check: 'owner in acceptors'
       at: envelope.governance.accepted_by
       says: 'id + " is accepted by " + join(acceptors, ", ") + ", and only " + owner + " may accept a domain artifact"'

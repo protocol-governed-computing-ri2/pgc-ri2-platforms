@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "b2c122f3bcc13df179bb7f99cbec2d86f1d7708b6b20be163e13eaed23ccf962"
+  "ledger_sha256": "40aeb9b29f52ff0fd51aa9c959b12cb90802118ba252d4570d4729b60fa2ef57"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -21,7 +21,6 @@ seed:
       "type": "many"
       "class": "semantic"
       "seeds":
-        - "PBCT"
         - "PBCS"
       "decided": true
       "requires": []
@@ -86,7 +85,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBSC"
+        - "PBSH"
       "decided": true
       "requires":
         - "C1-1"
@@ -98,7 +97,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBSC"
+        - "PBST"
       "decided": true
       "requires":
         - "C2-1"
@@ -110,7 +109,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBSC"
+        - "PBSH"
       "decided": true
       "requires": []
       "answers":
@@ -182,7 +181,6 @@ seed:
       "type": "open"
       "class": "semantic"
       "seeds":
-        - "PBCT"
         - "PBCS"
       "decided": true
       "requires": []
@@ -213,18 +211,6 @@ seed:
       "answers":
         "not allowed": false
         "intent, receipt and reconcile": true
-    "C6-3":
-      "question": "Which outside systems may an effect reach?"
-      "type": "many"
-      "class": "semantic"
-      "seeds":
-        - "PBEF"
-      "decided": true
-      "requires":
-        - "C6-1"
-      "answers":
-        "local places": true
-        "mail servers": true
     "C6-4":
       "question": "Where does the platform keep the credentials an effect needs?"
       "type": "one"
@@ -278,7 +264,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBEV"
+        - "PBED"
       "decided": true
       "requires":
         - "B-4"
@@ -290,7 +276,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBEV"
+        - "PBED"
       "decided": true
       "requires":
         - "A-7"
@@ -315,7 +301,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBUP"
+        - "PBCV"
       "decided": true
       "requires":
         - "C1-2"
@@ -327,7 +313,7 @@ seed:
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBUP"
+        - "PBCV"
       "decided": true
       "requires":
         - "C3-1"
@@ -429,21 +415,21 @@ seed:
         "a local secrets file for each domain": true
         "not applicable": false
     "C15-1":
-      "question": "Into how many partitions does the listener divide each domain's events?"
+      "question": "Into how many partitions does the platform divide each domain's events?"
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBLS"
+        - "PBDY"
       "decided": true
       "requires": []
       "answers":
         "one": true
     "C15-2":
-      "question": "How many times does the listener attempt a delivery before it parks the event?"
+      "question": "How many times does the platform attempt a delivery before it parks it?"
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBLS"
+        - "PBDY"
       "decided": true
       "requires": []
       "answers":
@@ -451,11 +437,11 @@ seed:
         "three times": false
         "five times": false
     "C15-3":
-      "question": "Who releases a parked event?"
+      "question": "Who releases a parked delivery?"
       "type": "one"
       "class": "semantic"
       "seeds":
-        - "PBLS"
+        - "PBDY"
       "decided": true
       "requires": []
       "answers":

@@ -34,7 +34,7 @@ platform keeps each captured input in its own record, and the determination reco
 ## Sources that fill no role
 
 - **Evidence.** Evidence is output only. No decision reads it (EV-4).
-- **Observational content.** No decision reads it (EV-7). The record field classification,
+- **Observational content.** No decision reads it (EV-7). The evidence content rule,
   `platform::PPEC`, names the observational fields.
 
 ## Machine block

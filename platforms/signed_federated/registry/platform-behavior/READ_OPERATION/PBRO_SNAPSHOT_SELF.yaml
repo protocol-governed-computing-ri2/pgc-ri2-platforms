@@ -10,7 +10,7 @@ envelope:
 declaration:
   answers: what_it_is
   class: read
-  reads: [platform::PPPJ_STORE_INDEX, platform::PPPJ_IDENTITY_INDEX]
+  reads: [platform::PPDV_STORE_INDEX, platform::PPDV_IDENTITY_INDEX]
   evidence: false
   inputs: {}
   answer:

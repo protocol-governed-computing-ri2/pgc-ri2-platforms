@@ -68,20 +68,20 @@ declaration:
     - {requirement: SM-5a, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as SM-5"}
     - {requirement: SM-6, title: "evaluating a rule changes nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "The condition language has no way to change anything"}
     - {requirement: SM-7, title: "a refusal is total, final and never a warning", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as GC-6"}
-    - {requirement: SM-7a, title: "an admitted change never rests half applied", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
+    - {requirement: SM-7a, title: "an admitted change never rests half applied", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit is whole; runtime: a commit interrupted before the rename leaves the store as it was", reason: "A run commits everything or nothing. The effect note tells the platform how an outside change ended"}
     - {requirement: SM-7b, title: "the decision comes before the change", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction builds the closure against the baseline it changes"}
     - {requirement: SM-8, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: SM-9, title: "every change is a governed transition", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Same as GS-7"}
     - {requirement: SM-10, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: the same proposal twice", reason: "Same as GC-9"}
     - {requirement: SM-11, title: "genesis meets its own rules and its profile", checked: construction.composition, evidence: structural, gap: by_construction, proof: "parity: clean genesis", reason: "Construction judges genesis against its own closure and its claimed profile"}
-    - {requirement: SM-12, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: pending, reason: "Conformance checking arrives in slice 2"}
+    - {requirement: SM-12, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: pending, reason: "A record names its snapshot, the rules in force and each finding. No tool yet judges a decision again from its record alone"}
     - {requirement: SM-13, title: "a proposal names its principal, and admission needs standing", checked: construction.admission, refuses_when: proposer_without_standing, evidence: observational}
   conditions:
     - condition: proposer_without_standing
       over: candidates
       let:
         - name: side
-          value: 'proposed.all(b, starts_with(get(b, "envelope.identity"), "platform::")) ? "platform" : (proposed.all(b, get(b, "envelope.kind") in ["federation_profile", "federation_manifest", "federation_constitution"]) ? "federation" : "domain")'
+          value: 'proposed.all(b, starts_with(get(b, "envelope.identity"), "platform::")) ? "platform" : (proposed.all(b, get(b, "envelope.kind") in ["federation_profile", "manifest", "federation_constitution"]) ? "federation" : "domain")'
         - name: may
           value: 'as_list(get(admitted, profile_id + ".declaration.proposers." + side))'
       when: 'proposer != null'

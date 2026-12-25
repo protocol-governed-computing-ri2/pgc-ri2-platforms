@@ -4,8 +4,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -22,7 +22,7 @@
   "candidates": [
    {
     "do": "listed",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml"
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml"
    }
   ],
   "spoil": null,
@@ -33,7 +33,7 @@
   "candidates": [
    {
     "do": "edit",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
     "old": "  protection: hash_chain",
     "new": "  protection: none"
    }
@@ -46,34 +46,34 @@
   "candidates": [
    {
     "do": "edit",
-    "file": "platform-behavior/STATE_AND_STORAGE/PBST_LOCAL_UNSIGNED.yaml",
-    "old": "    - {store: domain_records, class: mutable_record}\n    - {store: request_log, class: append_only_log, commits_with: domain_records}",
-    "new": "    - {store: records, class: mutable_record}\n    - {store: request_log, class: append_only_log, commits_with: records}"
+    "file": "platform-behavior/STORAGE/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "{store: intents_and_receipts,",
+    "new": "{store: receipts,"
    }
   ],
   "spoil": null,
-  "expect": "refused platform::PBCS_STORE_RECORDS"
+  "expect": "refused platform::PBCS_MUTATE_EXTERNAL"
  },
  {
   "name": "an amendment that breaks a baseline artifact names the broken rule",
   "candidates": [
    {
     "do": "edit",
-    "file": "platform-behavior/STATE_AND_STORAGE/PBST_LOCAL_UNSIGNED.yaml",
-    "old": "    - {store: domain_records, class: mutable_record}\n    - {store: request_log, class: append_only_log, commits_with: domain_records}",
-    "new": "    - {store: records, class: mutable_record}\n    - {store: request_log, class: append_only_log, commits_with: records}"
+    "file": "platform-behavior/STORAGE/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "{store: intents_and_receipts,",
+    "new": "{store: receipts,"
    }
   ],
   "spoil": null,
-  "expect": "touched_store_is_declared: domain_records is not a store that platform::PBST_LOCAL_UNSIGNED declares"
+  "expect": "touched_store_is_declared: intents_and_receipts is not a store that platform::PBST_LOCAL_UNSIGNED declares"
  },
  {
   "name": "a candidate that still names the superseded artifact",
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -88,7 +88,7 @@
     "edits": [
      {
       "old": "Nobody edits this file.",
-      "new": "Nobody edits this file. It names platform::PBEV_LOCAL_UNSIGNED."
+      "new": "Nobody edits this file. It names platform::PBED_LOCAL_UNSIGNED."
      },
      {
       "old": "  budgets: deterministic_with_routable_exhaustion",
@@ -105,16 +105,16 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
       "new": "  protection: none"
      },
      {
-      "old": "supersedes: platform::PBEV_LOCAL_UNSIGNED",
-      "new": "supersedes: platform::PBEV_NOPE"
+      "old": "supersedes: platform::PBED_LOCAL_UNSIGNED",
+      "new": "supersedes: platform::PBED_NOPE"
      }
     ]
    }
@@ -158,8 +158,8 @@
     "name": "PPCN_EXECUTION_SUCCESSOR",
     "edits": [
      {
-      "old": "reason: \"waits for execution\"}",
-      "new": "reason: \"waits for the execution slice\"}"
+      "old": "The runtime reads the plan and never writes it",
+      "new": "The runtime reads the plan, and writes none of it"
      }
     ]
    }
@@ -172,8 +172,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -190,8 +190,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -208,8 +208,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -226,8 +226,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",
@@ -244,8 +244,8 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/PLATFORM_EVIDENCE/PBEV_LOCAL_UNSIGNED.yaml",
-    "name": "PBEV_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
+    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
       "old": "  protection: hash_chain",

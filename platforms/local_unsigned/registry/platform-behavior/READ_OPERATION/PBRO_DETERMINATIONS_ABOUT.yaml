@@ -10,7 +10,7 @@ envelope:
 declaration:
   answers: what_it_determined
   class: read
-  reads: [platform::PPPJ_IDENTITY_INDEX]
+  reads: [platform::PPDV_IDENTITY_INDEX]
   evidence: true
   inputs:
     identity: {holds: identity, required: true}

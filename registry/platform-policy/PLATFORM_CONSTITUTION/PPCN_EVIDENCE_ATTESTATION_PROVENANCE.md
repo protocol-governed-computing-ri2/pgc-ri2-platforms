@@ -21,7 +21,7 @@ the path.
 
 **The record's shape is fixed here, and the profile classifies its fields.** This constitution's
 `defines` holds the `determination_record`, split into determinative and observational fields. The
-record field classification, `platform::PPEC`, must list exactly these fields, and keep every
+evidence content rule, `platform::PPEC`, must list exactly these fields, and keep every
 determinative field determinative. A profile may treat an observational field as determinative. It
 may never do the reverse.
 
@@ -45,11 +45,11 @@ may never do the reverse.
 | `results` | Determinative | What each row found |
 | `resulting_state` | Determinative | What the consequence allowed |
 | `captured_inputs` | Determinative | Each captured input record the decision read, named by its digest (EV-18). An execution record names each request entry, and the caller, by the digest of its name and value, and never holds the value (C-5) |
-| `path` | Determinative | Execution only: each step by its identity, the contract or state workflow it called, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the platform effect component a side effect ran through, the fuel it used and the fuel it earned. A step the run stopped at says why (EV-1, EV-19) |
+| `path` | Determinative | Execution only: each step by its identity, the contract or state operation it called, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the component of the door a side effect used, the fuel it used and the fuel it earned. A step the run stopped at says why (EV-1, EV-19) |
 | `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
 | `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The standing policy that authorized the run is among `rules_supplied`, with its result |
-| `principal` | Determinative | For a read: the platform actor the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
+| `principal` | Determinative | For a read: the reader the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
 | `role` | Determinative | For a run a command started: the role the principal acted in, as the domain declares it. For a role change: the role assigned or revoked, and `principal` names who changed it |
 | `run` | Determinative | Execution only: the run's identity, from its interaction, the snapshot and the store's commit sequence, so a restart finds the record it owes |
 | `replay_of` | Determinative | Execution only, for a retry under a bound request identity: the run whose outcome it returns |
@@ -63,7 +63,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 | Condition | Refuses |
 |---|---|
-| `classification_misses_the_evidence_floor` | The record field classification misses the determination record's floor |
+| `classification_misses_the_evidence_floor` | The evidence content rule misses the determination record's floor |
 
 ## Machine block
 
@@ -126,14 +126,14 @@ declaration:
     - {requirement: EV-5, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-6, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: determinative field made observational", reason: "The record's time is observational. Its other fields are the same on every run"}
     - {requirement: EV-7, title: "only determinative content must repeat, and only it decides", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a record's observational part changes no answer", reason: "Same as EV-6, from the reading side"}
-    - {requirement: EV-8, title: "an attestation names who, what and which property", checked: acceptance, evidence: structural, gap: pending, reason: "No kind declares an attestation yet, so construction has none to check"}
-    - {requirement: EV-9, title: "an attestation is a claim, never a proof", checked: acceptance, evidence: structural, gap: pending, reason: "No kind declares an attestation yet, so construction has none to check"}
-    - {requirement: EV-10, title: "an attestation names who, what and which property", checked: acceptance, evidence: structural, gap: pending, reason: "No kind declares an attestation yet, so construction has none to check"}
-    - {requirement: EV-11, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: pending, reason: "No kind declares an attestation yet, so construction has none to check"}
-    - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: pending, reason: "A condition is still to write. Refuse a generated artifact without provenance. The contract states this only in prose today"}
-    - {requirement: EV-13, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
-    - {requirement: EV-14, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
-    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: four identities take different forms", reason: "Snapshot, record and principal identities take different forms"}
+    - {requirement: EV-8, title: "an attestation names who, what and which property", checked: acceptance, evidence: structural, gap: by_construction, proof: "format: signs and verifies and refuses another key", reason: "RI-2's one attestation is the operator's signature. It names the operator's key and the snapshot, and it asserts one property: the operator sealed these bytes"}
+    - {requirement: EV-9, title: "an attestation is a claim, never a proof", checked: acceptance, evidence: structural, gap: by_construction, proof: "construction: no input but a proposal and its declared flags", reason: "Construction reads no signature, so a signature never settles whether an artifact holds"}
+    - {requirement: EV-10, title: "an attestation names who, what and which property", checked: acceptance, evidence: structural, gap: by_construction, proof: "format: signs and verifies and refuses another key", reason: "The chain ends at the operator's key, which each node is given. The profile names it as the trust root"}
+    - {requirement: EV-11, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "construction: no input but a proposal and its declared flags", reason: "The operator signs a snapshot after construction admitted it. A signature adds no artifact and no authority"}
+    - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "parity: a required field left out; release: every artifact of the domain traces to its ledger", reason: "The definition of each derived kind requires provenance, which names the ledger and each answer the artifact came from. A run's record names its run"}
+    - {requirement: EV-13, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "Provenance is a trace field. Construction records it and never resolves it"}
+    - {requirement: EV-14, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Construction reads authority from normative artifacts alone. It reads neither evidence, nor a signature, nor provenance"}
+    - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: snapshot, record, artifact and actor identities take different forms", reason: "Snapshot, record and principal identities take different forms"}
     - {requirement: EV-16, title: "a stranger can check every record", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-16"}
     - {requirement: EV-17, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-18, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
@@ -141,7 +141,7 @@ declaration:
   conditions:
     - condition: classification_misses_the_evidence_floor
       over: closure
-      kind: record_field_classification
+      kind: evidence_content_rule
       let:
         - name: floors
           value: 'artifacts("platform_constitution").filter(c, "determination_record" in keys(get(c, "declaration.defines"))).map(c, c.declaration.defines.determination_record.fields)'

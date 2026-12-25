@@ -5,7 +5,8 @@ identity: `platform::PPCN_CAPABILITY`
 This constitution sets what a capability is: a unit of behavior reached only through its declared
 contract. The contract closes the capability's inputs, outputs and outcomes, and says whether it has
 effects and whether it is deterministic. A binding names the component that realizes it, by digest.
-On the platform side, `PBCT` declares a transform and `PBCS` a side effect.
+On the platform side, a door (`PBCS`) is a capability. A pure door computes, and the others observe or
+change an outside system.
 
 | | |
 |---|---|
@@ -28,6 +29,15 @@ contract's whole outcome set.
 
 **A capability grants no authority**, and being reachable is not permission.
 
+## Conditions it defines
+
+**This constitution states each rule below as a condition, in the condition language.**
+The checker evaluates the condition, and refuses where it finds a violation.
+
+| Condition | Refuses |
+|---|---|
+| `transform_reaches_an_effecting_capability` | A pure door calls a door that observes or changes an outside system |
+
 ## Machine block
 
 ```yaml
@@ -44,17 +54,26 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: CP-1, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: CP-2, title: "a capability contract closes its inputs, outputs and outcomes", checked: construction.declaration, evidence: structural, gap: pending, reason: "A condition is still to write. Check that the capability contract kind requires closed inputs, outputs, outcomes and an effect disposition. If it does, this is mechanical"}
-    - {requirement: CP-3, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: CP-4, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: pending, reason: "Routing happens at execution. It claimed `outcome_undeclared_or_unrouted`, which nothing evaluates"}
-    - {requirement: CP-5, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: CP-6, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
+    - {requirement: CP-1, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of a step holds no field for a component. A step names a component contract, and the binding alone names the component"}
+    - {requirement: CP-2, title: "a component contract closes its inputs, outputs and outcomes", checked: construction.structure, refuses_when: closed_contract, evidence: observational, reason: "The definition of the component contract requires its inputs, each outcome with its outputs, and its form. Construction holds each step to the operation it calls"}
+    - {requirement: CP-3, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an outcome its step does not route stops the run", reason: "The runtime takes a component's outcome and its declared outputs, and nothing else"}
+    - {requirement: CP-4, title: "an undeclared or unrouted outcome stops the run", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an outcome its step does not route stops the run", reason: "The runtime routes only an outcome the step declares. Any other outcome stops the run, and nothing is committed"}
+    - {requirement: CP-5, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a module with an unknown import is refused; component check: interface", reason: "A component gets all its inputs in one call, and the host links no other source of input"}
+    - {requirement: CP-6, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: by_construction, proof: "component check: interface; runtime: an outcome its step does not route stops the run", reason: "A component answers with one outcome and its outputs. The host gives each call a fresh instance, so nothing else passes"}
     - {requirement: CP-7, title: "a transform never reaches an effect", checked: construction.declaration, refuses_when: transform_reaches_an_effecting_capability, evidence: observational}
-    - {requirement: CP-8, title: "effects leave only through declared surfaces", checked: execution, evidence: structural, gap: pending, reason: "waits for execution"}
-    - {requirement: CP-9, title: "a binding is declared and changes nothing", checked: construction.resolution, evidence: structural, gap: pending, reason: "Bindings dispatch at execution"}
-    - {requirement: CP-10, title: "any realization of a contract gives the same consequences", checked: execution, evidence: comparative, gap: pending, reason: "waits for execution"}
+    - {requirement: CP-8, title: "effects leave only through declared surfaces", checked: construction.composition, refuses_when: declared_effects, evidence: observational, proof: "runtime: a module that reaches a record is refused; component check: imports", reason: "An effect leaves only through a door. A side effect names each door it uses, and a door each system it reaches"}
+    - {requirement: CP-9, title: "a binding is declared and changes nothing", checked: construction.resolution, evidence: structural, gap: by_construction, proof: "regression: B1: a binding gives its component no base fuel; parity: undeclared declaration field", reason: "Each door, transform and side effect has one realization binding. The binding says how its component is realized, and holds no field that could change what the contract says"}
+    - {requirement: CP-10, title: "any realization of a contract gives the same consequences", checked: execution, evidence: comparative, gap: pending, reason: "Each component contract has one component today, so no replacement exists to compare. The component check judges each component against the same declared cases"}
     - {requirement: CP-11, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
-    - {requirement: CP-12, title: "a capability contract closes its inputs, outputs and outcomes", checked: construction.declaration, evidence: structural, gap: pending, reason: "Captured inputs are recorded at execution. Declaring non-determinism becomes a contract field then"}
-    - {requirement: CP-13, title: "every reachable outcome has an answer", checked: construction.structure, evidence: structural, gap: pending, reason: "No kind declares composed steps yet. Construction refuses this once the kind exists. It claimed `reachable_outcome_has_no_answer`, which nothing evaluates"}
+    - {requirement: CP-12, title: "a component contract closes its inputs, outputs and outcomes", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: a required field left out", reason: "The definitions of the door and the side effect require determinism, which says what the operation captures. The runtime records each captured input by digest"}
+    - {requirement: CP-13, title: "every reachable outcome has an answer", checked: construction.structure, refuses_when: routed_outcome, evidence: observational, reason: "Construction compares the routes of each step with the outcomes its operation gives"}
+  conditions:
+    - condition: transform_reaches_an_effecting_capability
+      over: block
+      kind: door
+      when: 'get(x, "declaration.form") == "pure"'
+      each: 'as_list(get(x, "declaration.calls")).filter(c, c in admitted)'
+      check: 'get(admitted[it], "declaration.form") == "pure"'
+      at: declaration.calls
+      says: 'x.envelope.identity + " is pure and calls " + it + ", which " + string(get(admitted[it], "declaration.form")) + " an outside system"'
 ```

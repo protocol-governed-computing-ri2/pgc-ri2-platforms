@@ -23,7 +23,7 @@ carries what this artifact says, in the shape its kind sets.
 
 **The envelope holds a fixed list of fields.** No kind adds a field to it or gives a field a new
 meaning. This constitution's `defines` field spells out the whole machine block, envelope included,
-in the same field language that kind contracts use. Construction checks every block against it.
+in the same field language that kind definitions use. Construction checks every block against it.
 
 **The envelope names the kind once, and the kind vocabulary `platform::PPKV` must list it.** The
 platform refuses an unlisted kind. It never works out a kind from a name, a prefix, a folder or the
@@ -112,7 +112,7 @@ declaration:
               required: true
               holds: mapping
               fields:
-                authority: {position: 1, required: true, holds: reference, to_kind: [authority, domain_authority]}
+                authority: {position: 1, required: true, holds: reference, to_kind: [platform_authority, domain_authority]}
                 governed_by:
                   position: 2
                   required: true
@@ -132,7 +132,7 @@ declaration:
   enforcement:
     - {requirement: MB-1, title: "each artifact has one machine block, and only the block counts", checked: construction.reading, refuses_when: candidate_has_no_block_or_more_than_one, evidence: observational}
     - {requirement: MB-2, title: "each artifact has one machine block, and only the block counts", checked: construction.reading, refuses_when: candidate_has_no_block_or_more_than_one, evidence: observational}
-    - {requirement: MB-3, title: "identity and digests follow meaning, not form", checked: construction.normalization, evidence: structural, gap: by_construction, proof: "format tests", reason: "Same as ID-3"}
+    - {requirement: MB-3, title: "identity and digests follow meaning, not form", checked: construction.normalization, evidence: structural, gap: by_construction, proof: "format: key order never changes the bytes; format: sorts keys and writes one form", reason: "Same as ID-3"}
     - {requirement: MB-4, title: "every part of a block has one owner", checked: construction.reading, refuses_when: block_part_missing_or_unlisted, evidence: observational, reason: "A block holds its envelope and its declaration, and the standard owns each. A part outside both has no owner. MB-11 refuses a declaration field its kind does not define"}
     - {requirement: MB-5, title: "the envelope holds exactly its listed fields", checked: construction.reading, refuses_when: envelope_field_missing_or_unlisted, evidence: observational}
     - {requirement: MB-6, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Same as ID-7"}
@@ -140,8 +140,8 @@ declaration:
     - {requirement: MB-8, title: "the envelope names one listed kind", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: MB-9, title: "the envelope names one listed kind", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: MB-10, title: "a kind that must name its governance always does", checked: construction.classification, refuses_when: governance_assertion_missing_where_kind_requires, evidence: observational}
-    - {requirement: MB-11, title: "the declaration fits its kind contract", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "chose `declaration_field_not_defined_by_kind` of `declaration_field_not_defined_by_kind`, `declaration_value_misfits_contract`, `envelope_field_missing_or_unlisted"}
-    - {requirement: MB-12, title: "every declaration field has a role and a disposition", checked: construction.declaration, evidence: structural, gap: pending, reason: "A condition is still to write. Check whether the kind contracts give each declaration field a role and a disposition"}
+    - {requirement: MB-11, title: "the declaration fits its kind definition", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "A kind's definition lists every field its declaration may hold"}
+    - {requirement: MB-12, title: "every declaration field has a role and a disposition", checked: construction.declaration, evidence: structural, gap: pending, reason: "A field's definition says what construction does with it: check its type, resolve it, or only record it. It names no semantic role. The proposed revision has to say whether one is needed"}
     - {requirement: MB-13, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "Sealing writes only leaves that come from admitted machine blocks"}
     - {requirement: MB-14, title: "adding a kind leaves the machine block alone", checked: construction.throughout, evidence: structural, gap: not_platform, reason: "the text binds the standard"}
     - {requirement: MB-15, title: "only artifacts carry a kind", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "A kind field inside a declaration is refused unless its contract defines it"}

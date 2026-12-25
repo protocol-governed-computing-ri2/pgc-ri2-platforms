@@ -1,0 +1,157 @@
+# PPCN_MODEL_RULES — Constitution: the rules of the model
+
+identity: `platform::PPCN_MODEL_RULES`
+
+This constitution sets the rules that the model of RI-2 adds to the standard. The model says what a
+domain, a federation and their runs must keep. Most of its rules restate a requirement of the standard,
+and sit in the constitution that restates that part. The rules here restate none, so each row names the
+change that proposes it.
+
+| | |
+|---|---|
+| **Restates** | The model (design 1c), where the standard's published revision states no such rule |
+| **Rules** | 49 rules of the model, each `added_in_v2`, and one convention of RI-2 |
+
+## What it holds
+
+**A domain's behavior stays within its policy.** The constitution lists the business capabilities, and
+each one belongs to one atomic workflow. Every move of a record has a workflow that takes it.
+
+**A step resolves to one operation**, with inputs its decision uses, on records its workflow declares.
+
+**An event tells only what lasts.** It carries declared fields of the records its run changed, and none
+that anyone may erase.
+
+**A run starts along a declared path, under a grant that the domain's policy states.**
+
+**Each realization says why it is believed fit.** A check passed, or somebody named decided to trust it.
+
+**A federation pins its members' sealed releases**, and its duties can all hold at once.
+
+**A row that waits says what it waits for.** The reason names the work that will settle it.
+
+## Conditions it defines
+
+**These rules join artifacts of a whole release.** A rule that compares policy with behavior waits until
+the behavior arrives. A change that only drops a workflow, or adds a second realization, meets them too.
+
+| Condition | Refuses |
+|---|---|
+| `one_owner_per_transition` | K11: a record type lists a move that no workflow takes |
+| `behavior_within_policy` | K12: a constitution requires a capability that no workflow serves |
+| `behavior_within_policy` | K12: a workflow serves a capability its constitution leaves out |
+| `one_workflow_per_capability` | K13: two workflows serve one capability |
+| `one_effective_realization` | A component contract has no realization, has several, or has one of another form |
+| `one_effective_realization` | A door serves a host function and also realizes a form of component contract, or it does neither |
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PPCN_MODEL_RULES
+  kind: platform_constitution
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by: genesis
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  restates: model
+  applies_to: [platform_policy, platform_behavior, platform_binding, domain_policy, domain_behavior, domain_binding, federation_policy]
+  standard_revision: "06749db"
+  enforcement:
+    - {requirement: typed_value, title: "every field holds a value of its declared type", checked: construction.declaration, refuses_when: declaration_value_misfits_contract, evidence: observational, ahead: added_in_v2, change: 22, reason: "The field language checks each value, and a reference names the kind it points at"}
+    - {requirement: whole_aggregate, title: "every aggregate holds exactly its declared members", checked: construction.composition, refuses_when: relation_count_wrong, evidence: observational, ahead: added_in_v2, change: 22, reason: "The vocabulary lists each aggregate with its members and their counts. Construction counts them, and every relation a definition limits"}
+    - {requirement: one_meaning, title: "a term has one meaning within its subdomain", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "regression: M6: a subdomain lists one term twice", ahead: added_in_v2, change: 22, reason: "Construction refuses a term listed twice (M6). Whether two words share a meaning is for a person to judge"}
+    - {requirement: proof_premises_hold, title: "every premise of a proof the release relies on holds in that release", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Construction checks the premises of the uniqueness proof one by one (S11 and K2). Step 6 lists each premise beside the proof it serves"}
+    - {requirement: behavior_within_policy, title: "a domain specifies every capability its constitution requires, and no other", checked: construction.composition, refuses_when: behavior_within_policy, evidence: observational, ahead: added_in_v2, change: 22, reason: "The constitution lists the business capabilities by name, and construction compares the list with the workflows (K12)"}
+    - {requirement: complete_release, title: "a release runs only when it has all its parts", checked: construction.composition, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds; runtime: a component the snapshot lacks stops the run", ahead: added_in_v2, change: 22, reason: "The runtime runs only a snapshot whose every member holds its policy, its behavior and each binding it needs"}
+    - {requirement: one_workflow_per_capability, title: "each business capability belongs to one atomic workflow", checked: construction.composition, refuses_when: one_workflow_per_capability, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses two workflows that serve one capability (K13)"}
+    - {requirement: one_subdomain, title: "each record type, link type and workflow belongs to one subdomain of its own domain", checked: construction.declaration, refuses_when: one_subdomain, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a subdomain of another domain (M1)"}
+    - {requirement: one_owner_per_transition, title: "each transition belongs to one atomic workflow", checked: construction.declaration, refuses_when: one_owner_per_transition, evidence: observational, ahead: added_in_v2, change: 22, reason: "A workflow claims its own transitions, on record types of its own subdomain (K2 and M2). Construction refuses a move that no workflow takes (K11)"}
+    - {requirement: state_operations_only, title: "only the platform's state operations change records", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a module that reaches a record is refused", ahead: added_in_v2, change: 22, reason: "The host links no component to a record store"}
+    - {requirement: erasable_fields, title: "a workflow erases only a field no record needs", checked: construction.declaration, refuses_when: erasable_fields, evidence: observational, ahead: added_in_v2, change: 17, reason: "Construction refuses an erasure of a field that is required, or that is no attribute (P1)"}
+    - {requirement: invariants_hold, title: "every rule over records holds after each commit", checked: execution, refuses_when: invariants_hold, evidence: observational, proof: "runtime: the database refuses two records that share a unique value; runtime: two records with one identity never commit", ahead: added_in_v2, change: 22, reason: "A record holds its unique value in every state that needs it (S11), and the store refuses a commit that breaks the rule. RI-2's constitutions state no other rule over several records yet"}
+    - {requirement: resolved_step, title: "each step resolves to one operation, in a call form the profile admits", checked: construction.declaration, refuses_when: resolved_step, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a step of no form or of two, and a form the platform profile leaves out (S1)"}
+    - {requirement: check_has_rules, title: "each check step has a rule behind it", checked: construction.declaration, refuses_when: check_has_rules, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a check with no request rule for its operation (K9)"}
+    - {requirement: inputs_serve_decision, title: "a workflow takes only the inputs its decision uses", checked: construction.declaration, refuses_when: inputs_serve_decision, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses an input that no change, record or computation uses (K1), and an optional input without its value when empty (K4)"}
+    - {requirement: named_key, title: "a workflow that changes an existing record names it in its key", checked: construction.declaration, refuses_when: named_key, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a change of an existing record without its key (K10)"}
+    - {requirement: declared_reads, title: "a workflow reads only what it declares", checked: construction.declaration, refuses_when: declared_reads, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a read of another domain (M5), and the runtime refuses any read the workflow leaves out"}
+    - {requirement: retry_once, title: "a repeated request finds the first outcome, and an expired one is refused", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "A repeat finds its first outcome today. Group 5.3 gives each request an expiry (R6)"}
+    - {requirement: safe_outside_effect, title: "after an outside change may have happened, nobody repeats it blindly", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The platform notes each outside change before it makes it, and looks for it before it tries again. Group 5.3 adds the uncertain outcome that one workflow lacks (R13)"}
+    - {requirement: path_has_grant, title: "each start path pairs with one grant of the same name and source", checked: construction.declaration, refuses_when: path_has_grant, evidence: observational, ahead: added_in_v2, change: 21, reason: "Construction refuses a path without its grant, and a grant without its path (T3)"}
+    - {requirement: event_after_commit, title: "only a committed run announces its event", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a run that stops halfway leaves nothing (K6)", ahead: added_in_v2, change: 22, reason: "The event commits in one transaction with the changes it reports"}
+    - {requirement: lasting_event_fields, title: "an event carries only declared fields of records its run changed, and none that can be erased", checked: construction.declaration, refuses_when: lasting_event_fields, evidence: observational, ahead: added_in_v2, change: 17, reason: "Construction refuses an event that breaks V1 to V4"}
+    - {requirement: coherent_wait, title: "a join or a deadline waits in a state the record can reach and leave", checked: construction.declaration, refuses_when: coherent_wait, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a wait that breaks W1 or D1"}
+    - {requirement: interaction_decides_nothing, title: "guards and grants only test", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", ahead: added_in_v2, change: 21, reason: "The definitions of ingress and grant set hold no field that could change a record"}
+    - {requirement: grant_within_policy, title: "each grant stays within its domain's policy", checked: construction.declaration, refuses_when: grant_within_policy, evidence: observational, ahead: added_in_v2, change: 21, reason: "Construction refuses a grant whose condition the domain's constitution does not state (U3)"}
+    - {requirement: identification_within_boundary, title: "each identification is one the platform's boundary supports", checked: construction.declaration, evidence: structural, gap: pending, ahead: added_in_v2, change: 20, reason: "Group 5.2 gives each actor and reader its identification (R1)"}
+    - {requirement: roles_kept_apart, title: "no principal holds two roles the domain separates", checked: execution, evidence: structural, gap: by_construction, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper", ahead: added_in_v2, change: 22, reason: "The platform refuses the second role when the owner assigns it"}
+    - {requirement: one_effective_realization, title: "each required call has one effective realization", checked: construction.composition, refuses_when: one_effective_realization, evidence: observational, ahead: added_in_v2, change: 20, reason: "Construction refuses a component contract that nothing realizes, or that several do"}
+    - {requirement: stated_fitness, title: "each realization binding states its cost and why it is believed fit", checked: construction.declaration, refuses_when: stated_fitness, evidence: observational, ahead: added_in_v2, change: 20, reason: "Each realization binding states a basis: a passing check, or a trust decision. Construction refuses one that states no cost (B1)"}
+    - {requirement: claim_can_be_settled, title: "what a verifier sees tells apart the cases its claim needs", checked: construction.composition, refuses_when: claim_can_be_settled, evidence: observational, ahead: added_in_v2, change: 20, reason: "Construction refuses an obligation that needs an observation it does not list, or a field no record holds. No release holds an obligation yet. Its records wait until RI-2 is public (R35)"}
+    - {requirement: protected_input_hidden, title: "changing only a protected input changes nothing a verifier sees", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.4 marks each protected field and its disclosures (R4)"}
+    - {requirement: pinned_members, title: "each manifest pins one sealed release per member, and builds on the version before it", checked: construction.composition, refuses_when: pinned_members, evidence: observational, ahead: added_in_v2, change: 18, reason: "Construction looks each member up in the store it seals into, and holds each version to the one before it (F1, F2 and F5)"}
+    - {requirement: accepted_membership, title: "each member's profile accepts the federation", checked: construction.composition, refuses_when: accepted_membership, evidence: observational, ahead: added_in_v2, change: 14, reason: "Construction reads the acceptance from the member's own sealed profile (F6)"}
+    - {requirement: duties_hold_together, title: "the duties a member accepts can all hold at once", checked: construction.composition, refuses_when: duties_hold_together, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses two opposed duties of one federation (F10). No member belongs to two federations yet"}
+    - {requirement: duty_discharged, title: "each bound member reports what it owes in time, or the duty stays open with a named party", checked: execution, refuses_when: duty_discharged, evidence: observational, proof: "regression: SF-22: a wallet holder is forgotten; regression: SF-26: no member answers a forget request within a day", ahead: added_in_v2, change: 22, reason: "Construction refuses a duty that a member has no way to discharge (F9). At a run, the starting domain keeps one request for each bound member until that member answers"}
+    - {requirement: compatible_change, title: "a change keeps everything its dependents use", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.5 lets construction judge it (R14). Today the whole package is judged again after a change"}
+    - {requirement: governed_exit, title: "a member leaves only when the manifest answers for everything it held", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No member has left the federation. The freeze keeps this out until RI-2 is public"}
+    - {requirement: fresh_copy, title: "a decision uses a local copy only within its stated limit", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No domain keeps a local copy of another domain's facts"}
+    - {requirement: outside_change_accounted, title: "every outside change reaches an outcome that names it, or stays an open item with a named party", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 gives every request an identity, so a second attempt finds the first change (R7)"}
+    - {requirement: no_lost_arrival, title: "every trigger gets an answer in every state its record can be in", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 adds one check over each ingress and lifecycle (R5 and R10)"}
+    - {requirement: circles_pause, title: "every circle of automatic starts passes through a deadline or a person", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 adds the check, beside the one for late arrivals"}
+    - {requirement: delivery_settles, title: "each event takes effect once at every path that takes it, or is parked", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record; regression: SF-15: a request delivered twice binds once and sends once", ahead: added_in_v2, change: 22, reason: "A delivery commits with its cursor. The operator releases a parked one"}
+    - {requirement: order_per_record, title: "events about one record reach each receiver in commit order", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record", ahead: added_in_v2, change: 22, reason: "Each listening workflow keeps one cursor, and a parked event holds back the later ones about its record"}
+    - {requirement: acknowledged_is_durable, title: "the runtime tells a caller only what a restart cannot take back", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit interrupted before the rename leaves the store as it was", ahead: added_in_v2, change: 22, reason: "The runtime answers after the commit, never before it"}
+    - {requirement: known_well_enough, title: "the platform has proved every fact a grant needs about its caller", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 21, reason: "Group 5.2 names the facts in each grant (R1)"}
+    - {requirement: acts_kept_apart, title: "the constitution says whether people may act on their own record", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.2 asks each domain the question (R3)"}
+    - {requirement: consent_checked, title: "a use tied to consent goes ahead only while the consent holds", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No domain keeps a consent record. The consent domain comes later"}
+    - {requirement: disclosed_by_rule, title: "a protected value reaches a party only through a stated disclosure", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.4 states the disclosures, and the mechanism that enforces them comes later (R4)"}
+    - {requirement: stop_only_narrows, title: "an operator can stop a workflow at once, and a stop starts nothing", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The operator has no stop yet. It waits until RI-2 is public (R8)"}
+    - {requirement: name_mirrors_its_reference, title: "a name mirrors the reference it rests on", checked: construction.declaration, refuses_when: name_mirrors_its_reference, evidence: observational, reason: "RI-2's own convention (N1): a workflow's ingress, egress and check carry its name. Another implementation may choose otherwise"}
+  conditions:
+    - condition: one_owner_per_transition
+      over: candidates
+      kind: record_type
+      when: 'judged >= 1'
+      each: 'x.declaration.lifecycle.moves'
+      check: '(artifacts("atomic_workflow") + proposed).exists(w, as_list(get(w, "declaration.intent.affects")).exists(a, get(a, "target") == x.envelope.identity && get(it, "from") in (size(as_list(get(a, "from"))) > 0 ? as_list(get(a, "from")) : [get(a, "from")]) && get(a, "to") == it.to))'
+      at: declaration.lifecycle.moves
+      says: '"K11: no workflow takes the move of " + x.envelope.identity + " from " + (get(it, "from") == null ? "nothing" : string(it.from)) + " to " + it.to'
+    - condition: behavior_within_policy
+      over: candidates
+      kind: domain_constitution
+      when: 'judged >= 1'
+      each: 'x.declaration.capabilities.required'
+      check: '(artifacts("atomic_workflow") + proposed).exists(w, get(w, "declaration.intent.operation") == it)'
+      at: declaration.capabilities
+      says: '"K12: " + x.envelope.identity + " requires the capability " + it + ", and no workflow serves it"'
+    - condition: behavior_within_policy
+      over: candidates
+      kind: atomic_workflow
+      check: 'artifacts("domain_constitution").exists(c, get(x, "declaration.intent.operation") in c.declaration.capabilities.required + c.declaration.capabilities.permitted)'
+      at: declaration.intent
+      says: '"K12: " + x.envelope.identity + " serves the capability " + string(get(x, "declaration.intent.operation")) + ", which its constitution leaves out"'
+    - condition: one_effective_realization
+      over: block
+      kind: door
+      check: '(get(x, "declaration.serves") != null) != (get(x, "declaration.realizes") != null)'
+      at: declaration.serves
+      says: '"serves_or_realizes: " + x.envelope.identity + " serves a host function or realizes a form of component contract, and exactly one of the two"'
+    - condition: one_effective_realization
+      over: candidates
+      kind: component_contract
+      let:
+        - name: realized
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(r, get(r, "envelope.kind") in ["transform", "side_effect"] && get(r, "declaration.realizes") == x.envelope.identity)'
+      check: 'get(x, "declaration.form") == "check" ? size(realized) == 0 && artifacts("door").exists(d, get(d, "declaration.realizes.form") == "check") : size(realized) == 1 && get(realized[0], "envelope.kind") == get(x, "declaration.form")'
+      at: declaration.form
+      says: '"one_realization: " + x.envelope.identity + " has the form " + string(get(x, "declaration.form")) + ", and " + (size(realized) == 0 ? "nothing realizes it" : join(realized.map(r, string(get(r, "envelope.identity"))), " and ") + " realizes it")'
+    - condition: one_workflow_per_capability
+      over: candidates
+      kind: atomic_workflow
+      check: 'size(artifacts("atomic_workflow").filter(w, get(w, "declaration.intent.operation") == get(x, "declaration.intent.operation"))) == 1'
+      at: declaration.intent
+      says: '"K13: " + x.envelope.identity + " serves the capability " + string(get(x, "declaration.intent.operation")) + ", and so does another workflow"'
+```

@@ -11,7 +11,7 @@ declaration:
   answers: what_governs_what
   class:
     follows: [governed_by, constituted_by]
-  reads: [platform::PPPJ_IDENTITY_INDEX, platform::PPPJ_CANONICAL_FORM]
+  reads: [platform::PPDV_IDENTITY_INDEX, platform::PPDV_CANONICAL_FORM]
   evidence: false
   inputs:
     identity: {holds: identity, required: true}

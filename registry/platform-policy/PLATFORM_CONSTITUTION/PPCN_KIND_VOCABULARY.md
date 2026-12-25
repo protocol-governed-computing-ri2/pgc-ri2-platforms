@@ -3,7 +3,7 @@
 identity: `platform::PPCN_KIND_VOCABULARY`
 
 This constitution sets how the platform decides which kinds of artifact exist. The profile names one
-vocabulary. The vocabulary lists the kinds, and its registry names each kind's contract. Nothing
+vocabulary. The vocabulary lists the kinds, and its registry names each kind's definition. Nothing
 else admits a kind.
 
 | | |
@@ -17,7 +17,7 @@ else admits a kind.
 **The profile names the one vocabulary in force.** Construction finds the vocabulary through the
 profile, never by a fixed name.
 
-**Only the vocabulary admits a kind.** The registry binds each admitted kind to its contract, and
+**Only the vocabulary admits a kind.** The registry binds each admitted kind to its definition, and
 invents none. The vocabulary and its registry must agree.
 
 **A kind has one name**, and the envelope writes it in full. Construction never works one out from a
@@ -54,11 +54,13 @@ The checker evaluates the condition, and refuses where it finds a violation.
 |---|---|
 | `vocabulary_and_registry_disagree` | The vocabulary lists a kind twice |
 | `vocabulary_and_registry_disagree` | The vocabulary lists a code twice |
-| `vocabulary_and_registry_disagree` | An entry names no lane |
-| `vocabulary_and_registry_disagree` | A code lacks the prefix of its lane |
+| `vocabulary_and_registry_disagree` | An authored kind lacks a code, a track or a governance answer, or a kind that runs produce has one |
+| `vocabulary_and_registry_disagree` | A code lacks the prefix of its road and track |
+| `vocabulary_and_registry_disagree` | A binding kind names no facet, or another kind names one |
+| `vocabulary_and_registry_disagree` | A kind's name differs from its concept's, with its road in front when several roads have the concept |
 | `vocabulary_and_registry_disagree` | The registry names a kind the vocabulary lacks |
 | `vocabulary_and_registry_disagree` | The registry lists a kind other than once |
-| `vocabulary_and_registry_disagree` | The registry names a contract for another kind |
+| `vocabulary_and_registry_disagree` | The registry names a definition that defines another kind |
 
 ## Machine block
 
@@ -83,7 +85,7 @@ declaration:
     - {requirement: KV-5, title: "no kind read from a name or place", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: KV-6, title: "vocabulary revisions are governed", checked: construction.admission, refuses_when: proposal_carries_policy_artifact, evidence: observational}
     - {requirement: KV-7, title: "aliases never classify", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
-    - {requirement: KV-8, title: "canonical forms decide a change of meaning", checked: construction.admission, evidence: structural, gap: revised_in_v2, reason: "Proposed v2, Change 3. Construction compares canonical forms, never a counter. A rewritten artifact with the same canonical form keeps its meaning"}
+    - {requirement: KV-8, title: "canonical forms decide a change of meaning", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: a baseline artifact listed again", ahead: revised_in_v2, change: 3, reason: "Construction compares canonical forms, never a counter. A rewritten artifact with the same canonical form keeps its meaning"}
     - {requirement: KV-9, title: "no kind is required", checked: construction.throughout, evidence: structural, gap: not_platform}
     - {requirement: KV-10, title: "the vocabulary says which kinds need governance", checked: construction.classification, refuses_when: governance_assertion_missing_where_kind_requires, evidence: observational}
   conditions:
@@ -93,16 +95,24 @@ declaration:
       when: 'x.envelope.identity == vocabulary_id'
       each: 'duplicates(x.declaration.vocabulary.map(e, e.kind))'
       check: 'count(x.declaration.vocabulary.map(e, e.kind), it) < 2'
-      at: declaration.registry
+      at: declaration.vocabulary
       says: '"kind " + it + " listed twice"'
     - condition: vocabulary_and_registry_disagree
       over: closure
       kind: kind_vocabulary
       when: 'x.envelope.identity == vocabulary_id'
-      each: 'duplicates(x.declaration.vocabulary.map(e, e.code))'
-      check: 'count(x.declaration.vocabulary.map(e, e.code), it) < 2'
-      at: declaration.registry
+      each: 'duplicates(x.declaration.vocabulary.filter(e, has(e.code)).map(e, e.code))'
+      check: 'count(x.declaration.vocabulary.filter(e, has(e.code)).map(e, e.code), it) < 2'
+      at: declaration.vocabulary
       says: '"code " + it + " listed twice"'
+    - condition: vocabulary_and_registry_disagree
+      over: closure
+      kind: kind_vocabulary
+      when: 'x.envelope.identity == vocabulary_id'
+      each: 'x.declaration.vocabulary'
+      check: 'it.level == 0 ? !has(it.code) && !has(it.track) && !has(it.governance_assertion) : has(it.code) && has(it.track) && has(it.governance_assertion)'
+      at: declaration.vocabulary
+      says: '"kind " + it.kind + " of level " + string(it.level) + (it.level == 0 ? " is produced by runs, so it has no code, no track and no governance answer" : " needs a code, a track and a governance answer")'
     - condition: vocabulary_and_registry_disagree
       over: closure
       kind: kind_vocabulary
@@ -110,18 +120,26 @@ declaration:
         - name: prefix
           value: '{"platform_policy": "PP", "platform_behavior": "PB", "platform_binding": "PE", "domain_policy": "DP", "domain_behavior": "DB", "domain_binding": "DE", "federation_policy": "FP"}'
       when: 'x.envelope.identity == vocabulary_id'
-      each: 'x.declaration.vocabulary'
-      check: 'starts_with(it.code, prefix[it.lane])'
-      at: declaration.registry
-      says: '"code " + it.code + " lacks the " + prefix[it.lane] + " prefix of " + it.lane'
+      each: 'x.declaration.vocabulary.filter(e, has(e.code) && has(e.track))'
+      check: 'it.road + "_" + it.track in keys(prefix) && starts_with(it.code, prefix[it.road + "_" + it.track])'
+      at: declaration.vocabulary
+      says: '"code " + it.code + " lacks the prefix of " + it.road + " " + it.track'
     - condition: vocabulary_and_registry_disagree
       over: closure
       kind: kind_vocabulary
       when: 'x.envelope.identity == vocabulary_id'
       each: 'x.declaration.vocabulary'
-      check: 'has(it.lane)'
+      check: 'has(it.facet) == (get(it, "track") == "binding")'
       at: declaration.vocabulary
-      says: '"kind " + it.kind + " must name its lane"'
+      says: '"kind " + it.kind + (has(it.facet) ? " names a facet, and only a binding kind has one" : " is a binding kind, and names no facet")'
+    - condition: vocabulary_and_registry_disagree
+      over: closure
+      kind: kind_vocabulary
+      when: 'x.envelope.identity == vocabulary_id'
+      each: 'x.declaration.vocabulary'
+      check: 'it.kind == (size(distinct(x.declaration.vocabulary.filter(e, e.concept == it.concept).map(e, e.road))) > 1 ? it.road + "_" + it.concept : it.concept)'
+      at: declaration.vocabulary
+      says: '"kind " + it.kind + " takes the name of its concept, " + it.concept + ", with its road in front when several roads have one"'
     - condition: vocabulary_and_registry_disagree
       over: closure
       kind: kind_vocabulary
@@ -142,8 +160,8 @@ declaration:
       over: closure
       kind: kind_vocabulary
       when: 'x.envelope.identity == vocabulary_id'
-      each: 'x.declaration.registry.filter(e, e.contract in admitted)'
-      check: 'get(admitted[it.contract], "declaration.contract_for") == it.kind'
+      each: 'x.declaration.registry.filter(e, e.definition in admitted)'
+      check: 'it.kind in as_list(get(admitted[it.definition], "declaration.defines")).map(d, d.kind)'
       at: declaration.registry
-      says: 'it.contract + " is for " + string(get(admitted[it.contract], "declaration.contract_for")) + ", not " + it.kind'
+      says: 'it.definition + " defines " + join(as_list(get(admitted[it.definition], "declaration.defines")).map(d, d.kind), " and ") + ", not " + it.kind'
 ```

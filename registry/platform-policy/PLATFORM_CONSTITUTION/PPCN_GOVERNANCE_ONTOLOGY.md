@@ -3,7 +3,7 @@
 identity: `platform::PPCN_GOVERNANCE_ONTOLOGY`
 
 This constitution sets how the platform classifies what it governs. Every kind belongs to one of
-six semantic categories, and every element has one provenance. Each category carries a contract:
+seven semantic categories, and every element has one provenance. Each category carries a contract:
 what its members may refer to, and whether they can govern. Only normative elements govern.
 
 | | |
@@ -14,8 +14,9 @@ what its members may refer to, and whether they can govern. Only normative eleme
 ## What it holds
 
 **Every kind belongs to one category**: definitional, normative, contractual, operational,
-participatory or evidential. The vocabulary `platform::PPKV` states each kind's category, the
-provenance values it permits, and each category's contract.
+participatory, binding or evidential. The seventh, binding, runs ahead of the standard's `v1`, under
+Change 20. The vocabulary `platform::PPKV` states each kind's category and the provenance values it
+permits. The definition `platform::PPKD_KIND_DEFINITION` states each category's contract.
 
 **An artifact refers only where its category allows.**
 
@@ -33,6 +34,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 | Condition | Refuses |
 |---|---|
+| `category_outside_its_track` | The vocabulary places a kind on a track that does not admit its category, or a kind that runs produce outside the evidential category |
 | `reference_outside_category_contract` | A declaration refers to an artifact of a category its own category may not reference |
 | `governed_by_names_an_element_without_authority` | An artifact is governed by an element that grants no authority |
 
@@ -52,32 +54,45 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
   standard_revision: "06749db"
   enforcement:
-    - {requirement: GO-1, title: "every kind declares one category and its provenance", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Check that the vocabulary gives each kind exactly one category"}
-    - {requirement: GO-2, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as EV-12"}
-    - {requirement: GO-3, title: "every kind declares one category and its provenance", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GO-1, with the provenance constraint"}
+    - {requirement: GO-1, title: "every kind declares one category and its provenance", checked: construction.classification, refuses_when: category_outside_its_track, evidence: observational, reason: "The vocabulary gives each kind one category, and its track admits that category"}
+    - {requirement: GO-2, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "release: every artifact of the domain traces to its ledger", reason: "Each kind permits one provenance. People author the platform's artifacts, a machine derives a domain's, and runs produce the records"}
+    - {requirement: GO-3, title: "every kind declares one category and its provenance", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: a required field left out", reason: "The definition of the kind vocabulary requires a category and the permitted provenance for every kind"}
     - {requirement: GO-4, title: "relationships never change a category", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads the category only from the vocabulary"}
     - {requirement: GO-5, title: "an artifact refers only where its category allows", checked: construction.composition, refuses_when: reference_outside_category_contract, evidence: observational}
     - {requirement: GO-6, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: GO-7, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: GO-8, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
-    - {requirement: GO-9, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: pending, reason: "A condition is still to write. Same as GC-8"}
+    - {requirement: GO-9, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: pending, reason: "A machine derives a domain's policy from the ledger its owner approved, and that policy governs. Its authority rests on the approval. The proposed revision has to say so, and no change states it yet"}
     - {requirement: GO-10, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads jurisdiction from authorities, never from a category"}
     - {requirement: GO-11, title: "a namespace names, and grants nothing", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "Same as MB-7"}
-    - {requirement: GO-12, title: "adding a kind leaves the machine block alone", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "experiment B", reason: "A new kind needs a vocabulary entry and a contract, and nothing else"}
+    - {requirement: GO-12, title: "adding a kind leaves the machine block alone", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: lookalike: the first artifact of a registered kind", reason: "A new kind needs a vocabulary entry and a definition, and nothing else"}
   conditions:
+    - condition: category_outside_its_track
+      over: closure
+      kind: kind_vocabulary
+      let:
+        - name: language
+          value: 'lookup(vocab.registry, "kind", "kind_definition", "definition") in admitted ? admitted[lookup(vocab.registry, "kind", "kind_definition", "definition")].declaration : {}'
+      when: 'x.envelope.identity == vocabulary_id'
+      each: 'x.declaration.vocabulary'
+      check: 'it.level == 0 ? it.category == "evidential" : it.category in as_list(lookup(get(language, "tracks"), "track", get(it, "track"), "admits"))'
+      at: declaration.vocabulary
+      says: '"kind " + it.kind + " is " + it.category + ", which " + (it.level == 0 ? "no kind that runs produce may be" : "the " + string(get(it, "track")) + " track does not admit")'
     - condition: reference_outside_category_contract
       over: block
       let:
         - name: kind
           value: 'get(x, "envelope.kind")'
-        - name: contract
-          value: 'lookup(vocab.registry, "kind", kind, "contract")'
+        - name: definition
+          value: 'lookup(vocab.registry, "kind", kind, "definition")'
+        - name: language
+          value: 'lookup(vocab.registry, "kind", "kind_definition", "definition") in admitted ? admitted[lookup(vocab.registry, "kind", "kind_definition", "definition")].declaration : {}'
         - name: own
           value: 'lookup(vocab.vocabulary, "kind", kind, "category")'
         - name: may
-          value: 'lookup(vocab.categories, "category", own, "may_reference")'
-      when: 'kind in vocab.vocabulary.map(e, e.kind) && contract in admitted && has(x.declaration) && may != null'
-      each: 'references(x.declaration, admitted[contract].declaration.trace_fields).filter(r, r in admitted)'
+          value: 'lookup(get(language, "categories"), "category", own, "may_reference")'
+      when: 'kind in vocab.vocabulary.map(e, e.kind) && definition in admitted && has(x.declaration) && may != null'
+      each: 'references(x.declaration, admitted[definition].declaration.trace_fields).filter(r, r in admitted)'
       check: 'lookup(vocab.vocabulary, "kind", admitted[it].envelope.kind, "category") in may'
       at: declaration
       says: 'string(own) + " " + kind + " refers to " + it + ", which is " + string(lookup(vocab.vocabulary, "kind", admitted[it].envelope.kind, "category"))'
@@ -86,11 +101,13 @@ declaration:
       let:
         - name: kind
           value: 'get(x, "envelope.kind")'
-        - name: contract
-          value: 'lookup(vocab.registry, "kind", kind, "contract")'
-      when: 'kind in vocab.vocabulary.map(e, e.kind) && contract in admitted && has(x.declaration)'
+        - name: definition
+          value: 'lookup(vocab.registry, "kind", kind, "definition")'
+        - name: language
+          value: 'lookup(vocab.registry, "kind", "kind_definition", "definition") in admitted ? admitted[lookup(vocab.registry, "kind", "kind_definition", "definition")].declaration : {}'
+      when: 'kind in vocab.vocabulary.map(e, e.kind) && definition in admitted && has(x.declaration)'
       each: 'as_list(get(x, "envelope.governance.governed_by")).filter(g, g in admitted)'
-      check: 'lookup(vocab.categories, "category", lookup(vocab.vocabulary, "kind", admitted[it].envelope.kind, "category"), "grants_authority") == "grants_authority"'
+      check: 'lookup(get(language, "categories"), "category", lookup(vocab.vocabulary, "kind", admitted[it].envelope.kind, "category"), "grants_authority") == "grants_authority"'
       at: block.envelope.governance.governed_by
       says: 'it + " is " + string(lookup(vocab.vocabulary, "kind", admitted[it].envelope.kind, "category")) + ", and only normative elements govern"'
 ```

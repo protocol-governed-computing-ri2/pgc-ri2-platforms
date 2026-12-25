@@ -25,53 +25,57 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKC kind contract · PPEC record field classification · PPAD admissibility table · PPPJ projection contract · PPAU authority · PPCN constitution · PBPL placement · PBSC scheduling · PBST state and storage · PBRC recovery · PBCT platform capability transform · PBCS platform capability side effect · PBSW state workflow · PBEF external effects · PBDL debug log · PEIB interaction binding · PBRO read operation · PBAC platform actor · PBEV evidence · PBBG budget · PBLS listener · PBUP change and versioning · PERB platform execution runtime binding · DBAC actor · DBWF workflow · DBCC capability contract · DBCT capability transform · DBCS capability side effect · DBEV event · DBSC service contract · DBTI transport ingress · DBTE transport egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPOT object type · DPLT link type · DERB domain execution runtime binding · DESB domain security binding · FPNP federation profile · FPMF federation manifest · FPCN federation constitution
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKD kind definition · PPEC evidence content rule · PPAD admissibility table · PPDV disclosure view · PPAU platform authority · PPCN platform constitution · PPOS outside system · PBPL placement · PBSH scheduling · PBST storage · PBRC recovery · PBCS door · PBSW state operation · PBEF external effects · PBDL debug log · PBRO read operation · PBAC reader · PBED evidence store · PBBG budget · PBDY delivery · PBCV change and versioning · PEIB boundary · PERB platform realization binding · PEID platform identification · PEEO platform evidence obligation · DBAC actor · DBWF atomic workflow · DBCC component contract · DBCT transform · DBCS side effect · DBEV event · DBSC service contract · DBTI ingress · DBTE egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPRT record type · DPLT link type · DERB domain realization binding · DEGS grant set · DEID domain identification · DEEO domain evidence obligation · FPNP federation profile · FPMF manifest · FPCN federation constitution
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
 - PPKV kind vocabulary
-- PPKC kind contract
-- PPEC record field classification
+- PPKD kind definition
+- PPEC evidence content rule
 - PPAD admissibility table
-- PPPJ projection contract
-- PPAU authority
-- PPCN constitution
+- PPDV disclosure view
+- PPAU platform authority
+- PPCN platform constitution
+- PPOS outside system
 - PBPL placement
-- PBSC scheduling
-- PBST state and storage
+- PBSH scheduling
+- PBST storage
 - PBRC recovery
-- PBCT platform capability transform
-- PBCS platform capability side effect
-- PBSW state workflow
+- PBCS door
+- PBSW state operation
 - PBEF external effects
 - PBDL debug log
-- PEIB interaction binding
 - PBRO read operation
-- PBAC platform actor
-- PBEV evidence
+- PBAC reader
+- PBED evidence store
 - PBBG budget
-- PBLS listener
-- PBUP change and versioning
-- PERB platform execution runtime binding
+- PBDY delivery
+- PBCV change and versioning
+- PEIB boundary
+- PERB platform realization binding
+- PEID platform identification
+- PEEO platform evidence obligation
 - DBAC actor
-- DBWF workflow
-- DBCC capability contract
-- DBCT capability transform
-- DBCS capability side effect
+- DBWF atomic workflow
+- DBCC component contract
+- DBCT transform
+- DBCS side effect
 - DBEV event
 - DBSC service contract
-- DBTI transport ingress
-- DBTE transport egress
+- DBTI ingress
+- DBTE egress
 - DPNP domain profile
 - DPCN domain constitution
 - DPAU domain authority
 - DPSD subdomain
-- DPOT object type
+- DPRT record type
 - DPLT link type
-- DERB domain execution runtime binding
-- DESB domain security binding
+- DERB domain realization binding
+- DEGS grant set
+- DEID domain identification
+- DEEO domain evidence obligation
 - FPNP federation profile
-- FPMF federation manifest
+- FPMF manifest
 - FPCN federation constitution
 ```
 
@@ -258,6 +262,15 @@ options: operator · client · checker · every caller
 - checker
 ```
 
+### A-27 · Which forms may a workflow's step take?
+`many` · seeds `PPNP` · traces `3a` §3, CP-1
+options: state operation · component contract · service request
+```yaml
+- state operation
+- component contract
+- service request
+```
+
 ## B. Platform policy — the environment
 
 ### B-1 · Which environment does the profile describe?
@@ -330,7 +343,7 @@ options: replication · reachability · bounded staleness · agreement on curren
 ```
 
 ### B-10 · Which facts about the environment may affect a result?
-`many` · seeds `PBCT, PBCS` · traces `6b` §6, EE-5
+`many` · seeds `PBCS` · traces `6b` §6, EE-5
 options: none · region · tier
 ```yaml
 - none
@@ -360,6 +373,14 @@ options: boundary · coordinator · worker · evidence store · signer
 - worker
 - evidence store
 - signer
+```
+
+### B-14 · What does the platform take on trust about its environment?
+`many` · seeds `PPEP` · traces `6b` §3, `1b` §8
+options: the clock · whoever runs the machines
+```yaml
+- the clock
+- whoever runs the machines
 ```
 
 ## C. Platform behavior
@@ -417,27 +438,27 @@ worker: 2
 ### C2. Scheduling and concurrency
 
 #### C2-1 · How does the platform schedule executions?
-`one` · seeds `PBSC` · requires C1-1 · traces EX-4
+`one` · seeds `PBSH` · requires C1-1 · traces EX-4
 options: serial, one worker · parallel, several workers
 ```yaml
 parallel, several workers
 ```
 
 #### C2-2 · In what unit does the platform order writes to governed state?
-`one` · seeds `PBSC` · requires C2-1 · traces P18
+`one` · seeds `PBST` · requires C2-1 · traces P18
 options: whole store · conflict unit
 ```yaml
 whole store
 ```
 
 #### C2-3 · Does the platform run independent steps of one execution at the same time?
-`one` · seeds `PBSC` · traces `3a`
+`one` · seeds `PBSH` · traces `3a`
 options: never · where the workflow declares independence
 ```yaml
 never
 ```
 
-### C3. State and storage
+### C3. Storage
 
 #### C3-1 · Which store classes does the platform offer?
 `many` · seeds `PBST` · traces industry
@@ -481,7 +502,7 @@ options: resume · discard · not applicable
 ### C5. Capability hosting
 
 #### C5-3 · Does the platform need a capability that no answer implies?
-`open` · seeds `PBCT, PBCS` · traces `6a` §5
+`open` · seeds `PBCS` · traces `6a` §5
 fields: each need the template does not offer, in plain words
 ```yaml
 []
@@ -504,7 +525,7 @@ not allowed
 ```
 
 #### C6-3 · Which outside systems may an effect reach?
-`many` · seeds `PBEF` · requires C6-1 · traces D8, `industry`
+`many` · seeds `PPOS` · requires C6-1 · traces D8, `industry`
 options: local places · mail servers
 ```yaml
 []
@@ -529,6 +550,13 @@ identifiers and outcomes only
 options: the live system · a local stand-in · not applicable
 ```yaml
 not applicable
+```
+
+#### C6-7 · What does the platform trust an outside system's answer for?
+`one` · seeds `PPOS` · requires C6-3 · traces `3e` §8, EV-10
+options: its own word about what it did and what it holds · nothing
+```yaml
+nothing
 ```
 
 ### C7. Interaction boundary
@@ -566,14 +594,14 @@ read or query, declared per operation
 ### C9. Evidence mechanics
 
 #### C9-1 · Where does evidence live?
-`one` · seeds `PBEV` · requires B-4 · traces `6b` §3 placement
+`one` · seeds `PBED` · requires B-4 · traces `6b` §3 placement
 options: per node · a shared store that no executing node holds
 ```yaml
 a shared store that no executing node holds
 ```
 
 #### C9-2 · What protects the evidence log from changes?
-`one` · seeds `PBEV` · requires A-7 · traces P19
+`one` · seeds `PBED` · requires A-7 · traces P19
 options: none · hash chain · hash chain with signed checkpoints
 ```yaml
 none
@@ -591,14 +619,14 @@ yes, with a routable BUDGET_EXHAUSTED outcome
 ### C11. Change and versioning
 
 #### C11-1 · How does a platform move to a new snapshot?
-`one` · seeds `PBUP` · requires C1-2 · traces industry
+`one` · seeds `PBCV` · requires C1-2 · traces industry
 options: stop and switch · each node accepts and switches on its own
 ```yaml
 "stop and switch"
 ```
 
 #### C11-2 · What happens to stored state when a store's schema changes?
-`one` · seeds `PBUP` · requires C3-1 · traces industry
+`one` · seeds `PBCV` · requires C3-1 · traces industry
 options: no schema changes allowed · the transformation declares a migration
 ```yaml
 no schema changes allowed
@@ -668,28 +696,28 @@ a local secrets file for each domain
 
 ### C15. Event delivery
 
-When one operation's event starts another, the platform's listener delivers the event. It reads the
-domain's activity trail with one cursor per listening operation and partition. A run started by an
+When one operation's event starts another, the platform delivers the event. It reads the
+domain's activity trail with one cursor per listening workflow and partition. A run started by an
 event commits its records, its own event, its delivery record and its cursor together. A delivery
 that stops is tried again, up to a bound, and then parked: the events about the same record wait
 behind it, and the others flow on.
 
-#### C15-1 · Into how many partitions does the listener divide each domain's events?
-`one` · seeds `PBLS` · traces `3a` §8
+#### C15-1 · Into how many partitions does the platform divide each domain's events?
+`one` · seeds `PBDY` · traces `3a` §8
 options: one
 ```yaml
 one
 ```
 
-#### C15-2 · How many times does the listener attempt a delivery before it parks the event?
-`one` · seeds `PBLS` · traces `3a` §8
+#### C15-2 · How many times does the platform attempt a delivery before it parks it?
+`one` · seeds `PBDY` · traces `3a` §8
 options: once · three times · five times
 ```yaml
 once
 ```
 
-#### C15-3 · Who releases a parked event?
-`one` · seeds `PBLS` · traces `3a` §8
+#### C15-3 · Who releases a parked delivery?
+`one` · seeds `PBDY` · traces `3a` §8
 options: the operator
 ```yaml
 the operator
