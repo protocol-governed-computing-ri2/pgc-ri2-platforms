@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "a904263bc34dd6ecd7b384ffdf5795b61ff36c407cb860f49674383fd95f95e7"
+  "ledger_sha256": "b2c122f3bcc13df179bb7f99cbec2d86f1d7708b6b20be163e13eaed23ccf962"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -72,6 +72,7 @@ seed:
         "DESB domain security binding": true
         "FPNP federation profile": true
         "FPMF federation manifest": true
+        "FPCN federation constitution": true
     "A-3":
       "question": "Which outcomes may a contract declare?"
       "type": "many"

@@ -799,4 +799,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-5
+- question: A-2
+  cr: 0
+  answer_digest: 613c44997d60378447aee0e1073aa5ff3936328f6e17d5e8a4586033476ea8f1
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan", whose step 2 says the federation states the duty to forget in a constitution of its own, "which is a new kind": the platform admits the kind federation constitution, with the code FPCN.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

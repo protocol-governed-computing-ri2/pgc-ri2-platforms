@@ -52,6 +52,7 @@ declaration:
         numbered_within: {position: 8, required: false, holds: list, of: word, min_items: 1}
         erased_by: {position: 9, required: false, holds: word}
         normalize: {position: 10, required: false, holds: one_of, values: [lower_case_trimmed]}
+        held_in: {position: 11, required: false, holds: list, of: word, min_items: 1}
     object_owner: {position: 8, required: false, holds: word}
     lifecycle:
       position: 9
@@ -115,15 +116,45 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       when: 'has(x.declaration.key)'
-      check: 'x.declaration.fields.exists(f, f.name == x.declaration.key && has(f.unique_within) && f.unique_within == "service")'
+      check: 'x.declaration.fields.exists(f, f.name == x.declaration.key && has(f.unique_within) && f.unique_within == "service" && !has(f.held_in))'
       at: declaration.key
-      says: '"S9: key names " + x.declaration.key + ", which is not a field unique within the service"'
+      says: '"S9: key names " + x.declaration.key + ", which is not a field unique within the service in every state"'
     - condition: declaration_value_misfits_contract
       over: block
       when: 'has(x.declaration.reserves)'
       check: 'x.declaration.reserves.all(r, x.declaration.fields.exists(f, f.name == r && has(f.unique_within) && f.unique_within == "service"))'
       at: declaration.reserves
       says: '"S10: reserves names a field that is not unique within the service"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.held_in))'
+      check: 'has(it.unique_within) && it.held_in.all(s, s in x.declaration.lifecycle.states)'
+      at: declaration.fields
+      says: '"S11: " + it.name + " names in held_in a state the lifecycle does not declare, or is unique within nothing"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.held_in))'
+      check: 'x.declaration.lifecycle.initial.all(s, s in it.held_in)'
+      at: declaration.fields
+      says: '"S11: a new record starts in a state that does not hold its " + it.name'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.held_in))'
+      check: 'x.declaration.lifecycle.states.all(s, s in x.declaration.lifecycle.final || s in it.held_in)'
+      at: declaration.fields
+      says: '"S11: a live record, in a state that is not final, does not hold its " + it.name'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'x.declaration.fields.filter(f, has(f.held_in))'
+      check: 'x.declaration.lifecycle.transitions.all(t, !has(t.from) || !(t.to in it.held_in) || t.from in it.held_in)'
+      at: declaration.fields
+      says: '"S11: a transition leads from a state that freed " + it.name + " to one that holds it"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.reserves"))'
+      check: 'x.declaration.fields.all(f, f.name != it || !has(f.held_in))'
+      at: declaration.reserves
+      says: '"S10: " + it + " shares a reservation, so a record holds it in every state"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'x.declaration.fields.filter(f, has(f.numbered_within))'

@@ -82,6 +82,7 @@ names the artifacts that govern it.
 | `domain_security_binding` | `DESB` | Domain binding | Operational | The grants that let one workflow start: each trigger, and the authority behind it | Yes |
 | `federation_profile` | `FPNP` | Federation policy | Normative | What a federation is, who stewards it, and which platform's policy judges it | Yes |
 | `federation_manifest` | `FPMF` | Federation policy | Normative | Which domain releases a federation composes | Yes |
+| `federation_constitution` | `FPCN` | Federation policy | Normative | The duties a federation's members owe together | Yes |
 
 ## The categories
 
@@ -179,6 +180,7 @@ declaration:
     - {kind: domain_security_binding, code: DESB, lane: domain_binding, governance_assertion: required, category: operational, provenance_values: [derived]}
     - {kind: federation_profile, code: FPNP, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
     - {kind: federation_manifest, code: FPMF, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
+    - {kind: federation_constitution, code: FPCN, lane: federation_policy, governance_assertion: required, category: normative, provenance_values: [derived]}
   categories:
     - {category: definitional, may_reference: [definitional], grants_authority: no_authority, runs: not_executable}
     - {category: normative, may_reference: [definitional, normative], grants_authority: grants_authority, runs: not_executable}
@@ -232,6 +234,7 @@ declaration:
     - {kind: domain_security_binding, contract: platform::PPKC_DOMAIN_SECURITY_BINDING}
     - {kind: federation_profile, contract: platform::PPKC_FEDERATION_PROFILE}
     - {kind: federation_manifest, contract: platform::PPKC_FEDERATION_MANIFEST}
+    - {kind: federation_constitution, contract: platform::PPKC_FEDERATION_CONSTITUTION}
   pending_contract_admits: nothing
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED

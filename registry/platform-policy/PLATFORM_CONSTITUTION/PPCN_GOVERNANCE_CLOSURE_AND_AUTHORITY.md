@@ -127,7 +127,7 @@ declaration:
           value: 'identity_namespace(id) + "_domain_owner"'
         - name: acceptors
           value: 'as_list(get(x, "envelope.governance.accepted_by"))'
-      when: '!starts_with(id, "platform::") && !(get(x, "envelope.kind") in ["federation_profile", "federation_manifest"])'
+      when: '!starts_with(id, "platform::") && !(get(x, "envelope.kind") in ["federation_profile", "federation_manifest", "federation_constitution"])'
       check: 'owner in acceptors'
       at: envelope.governance.accepted_by
       says: 'id + " is accepted by " + join(acceptors, ", ") + ", and only " + owner + " may accept a domain artifact"'

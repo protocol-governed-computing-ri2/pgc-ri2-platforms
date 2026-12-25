@@ -2,7 +2,8 @@
 
 identity: `platform::PPAU_FEDERATIONS`
 
-The federations authority decides what each federation composes: its profile and its manifest. The
+The federations authority decides what each federation composes, and the duties its members owe
+together: its profile, its manifest and its constitution. The
 owner constitutes it at genesis. It stands beside the domains authority. It decides which domain
 releases compose, and it decides nothing inside a domain.
 
@@ -19,11 +20,12 @@ releases compose, and it decides nothing inside a domain.
 | **Who** | The federations authority |
 | **Constituted by** | The owner, `platform::PPAU_OWNER` |
 | **Subjects** | Every federation policy kind |
-| **Decisions only it may make** | Accepting a change to a federation's profile or manifest |
+| **Decisions only it may make** | Accepting a change to a federation's profile, manifest or constitution |
 | **Relations** | The owner above it |
 
 A federation's steward proposes each manifest version under this authority. Each member domain
-keeps its own authority, so the manifest grants nothing inside a member.
+keeps its own authority, so the manifest grants nothing inside a member, and a duty binds only a
+member that serves it.
 
 ## Machine block
 
@@ -43,6 +45,7 @@ declaration:
     subjects:
       - federation_profile
       - federation_manifest
+      - federation_constitution
     decisions: [accept_federation_change]
   relations:
     above: [platform::PPAU_OWNER]

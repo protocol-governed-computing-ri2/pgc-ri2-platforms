@@ -22,7 +22,7 @@ question that answers each field is in brackets.
 | `intent.operation` | Yes | The operation's name, as a word (O-1) |
 | `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (O-1, C-1) |
 | `intent.key` | No | The input that names the existing record the operation changes (O-1) |
-| `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `intent.affects` | No | Each object type or link type the operation changes. An object type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A change that says `every` moves each record that belongs to the one `key` names: `every` is the field that holds that owner (D158). A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
 | `intent.reads` | No | Each object type or link type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `ingress` | Yes | The transport ingress through which a request enters the workflow (O-1, B-5, B-6) |
@@ -30,7 +30,7 @@ question that answers each field is in brackets.
 | `outcomes` | Yes | The workflow's own outcomes (O-1) |
 | `steps` | Yes | Each step, its inputs, and for each of its outcomes, the next step or the workflow outcome it ends with (O-1). Each step names its own identity in `step`, a word unique within the workflow, and a route or an input names another step by that identity. A step names one of a capability `contract`, a `state` workflow (design 3b, D104), or another member's interactive service contract it `ask`s (design 2a §7.4). A state step also names its `record_type`, and may name a `guard` and the fields it `erases`. An ask step names the reply fields it uses in `gives`. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
 | `announces` | No | Each event the workflow announces when its run changes a record of every state the event carries (O-4) |
-| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. The request commits with the run (design 2a §7.4) |
+| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. An input that names a record also crosses as the provider's own reference for it. The request commits with the run (design 2a §7.4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -57,7 +57,11 @@ question that answers each field is in brackets.
   no record holds stays as given, so the run finds nothing (D141).
 - **K10: a workflow that changes an existing record names it in `key`.** Each object type the
   intent moves `from` a state is the `of` of the input that `key` names. That input holds a
-  `reference`. The runtime and its readers find the record by that one input.
+  `reference`. The runtime and its readers find the record by that one input. A change that says
+  `every` moves all the records of one owner, as closing every wallet of one user does. The key
+  then names the owner, and `every` names the required reference field that holds it. The run
+  calls the state workflow once for each such record in the `from` state, and commits them
+  together. No event carries such a record, and no request is about one (D158).
 - **T1: each path of its ingress fills its intent.** A command path normalizes, and an event path
   maps, every required input of the intent, and names no input the intent lacks.
 - **C1: an event finds the record a run advances through the key.** An event path into a workflow
@@ -128,7 +132,8 @@ at all: a check step and its state steps are enough.
 
 **Q1: a request rests on what the workflow does.** Each request names one of the workflow's own
 outcomes in `on`, names in `about` the object word of a record type its intent affects, and takes
-each field from an input of its intent or from `reference`.
+each field from an input of its intent or from `reference`. An input that names a record crosses
+as the provider's own reference for it, so no record's identity leaves its domain.
 
 **A1: a workflow owns its members.** No other workflow steps through a capability contract it steps
 through, so each contract serves one atom. The eight state workflows serve every workflow.
@@ -184,6 +189,7 @@ declaration:
             to: {position: 4, required: false, holds: word}
             link: {position: 5, required: false, holds: one_of, values: [adds, ends]}
             erases: {position: 6, required: false, holds: list, min_items: 1, of: word}
+            every: {position: 7, required: false, holds: word}
         works_out:
           position: 6
           required: false
@@ -496,15 +502,27 @@ declaration:
     - condition: declaration_value_misfits_contract
       over: block
       each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "by") != null)'
-      check: 'get(x.declaration.intent.inputs[it], "of") in admitted && as_list(get(admitted[x.declaration.intent.inputs[it].of], "declaration.fields")).exists(f, f.name == x.declaration.intent.inputs[it].by && get(f, "unique_within") == "service")'
+      check: 'get(x.declaration.intent.inputs[it], "of") in admitted && as_list(get(admitted[x.declaration.intent.inputs[it].of], "declaration.fields")).exists(f, f.name == x.declaration.intent.inputs[it].by && get(f, "unique_within") == "service" && get(f, "held_in") == null)'
       at: declaration.intent.inputs
-      says: '"I2: " + x.envelope.identity + " finds " + it + " by a field its object type keeps unique within no service"'
+      says: '"I2: " + x.envelope.identity + " finds " + it + " by a field its object type keeps unique within no service, or frees in some state"'
     - condition: declaration_value_misfits_contract
       over: block
-      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "from") != null).map(a, a.target)'
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "from") != null && get(a, "every") == null).map(a, a.target)'
       check: 'get(x, "declaration.intent.key") != null && get(x.declaration.intent.inputs, x.declaration.intent.key) != null && get(x.declaration.intent.inputs[x.declaration.intent.key], "holds") == "reference" && get(x.declaration.intent.inputs[x.declaration.intent.key], "of") == it'
       at: declaration.intent.key
       says: '"K10: " + x.envelope.identity + " changes an existing " + it + ", and its key names no input that references it"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "every") != null)'
+      check: 'get(it, "from") != null && it.target in admitted && get(x, "declaration.intent.key") != null && get(x.declaration.intent.inputs, x.declaration.intent.key) != null && get(x.declaration.intent.inputs[x.declaration.intent.key], "holds") == "reference" && as_list(get(admitted[it.target], "declaration.fields")).exists(f, f.name == it.every && get(f, "type") == "reference" && get(f, "required") == true && get(f, "of") == get(x.declaration.intent.inputs[x.declaration.intent.key], "of"))'
+      at: declaration.intent.key
+      says: '"K10: " + x.envelope.identity + " changes every " + it.target + " by " + it.every + ", which is no required field of it that holds the record its key names"'
+    - condition: declaration_value_misfits_contract
+      over: block
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "every") != null && a.target in admitted)'
+      check: '!as_list(get(x, "declaration.announces")).filter(e, e in admitted).exists(e, values(admitted[e].declaration.carries).exists(c, get(c, "of") == it.target)) && !as_list(get(x, "declaration.requests")).exists(r, r.about == get(admitted[it.target], "declaration.object"))'
+      at: declaration.intent.affects
+      says: '"K10: " + x.envelope.identity + " changes every " + it.target + " of one owner, so no event carries one of them and no request is about one"'
     - condition: declaration_value_misfits_contract
       over: block
       each: 'get(x, "declaration.ingress") in admitted ? as_list(get(admitted[x.declaration.ingress], "declaration.paths")) : []'
