@@ -61,6 +61,7 @@ and the platform keeps them.
 | `environment_readings` | What the environment measured at the time |
 | `recorder` | What the platform noted about writing the record |
 | `previous` | In an execution record: the digest of the domain's execution record before it, left out of the domain's first, so the records form a chain and a removed one shows |
+| `restored` | In an execution record: `true` when the platform wrote it at a later start, because the process stopped between the run's commit and its record |
 
 **A value that can change a consequence is a captured input, never an observational field.** If a
 time or a node identity must affect a result, the platform captures it as an input first (`3e`
@@ -123,6 +124,7 @@ declaration:
     - {field: environment_readings, class: observational, in: every_record}
     - {field: recorder, class: observational, in: every_record}
     - {field: previous, class: observational, in: [execution]}
+    - {field: restored, class: observational, in: [execution]}
   unlisted_field: never_written
   observational_read_by: nothing
   provenance:

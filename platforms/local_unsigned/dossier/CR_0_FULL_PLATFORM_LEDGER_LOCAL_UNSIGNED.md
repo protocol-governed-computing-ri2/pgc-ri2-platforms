@@ -616,9 +616,9 @@ stop and switch
 
 #### C11-2 · What happens to stored state when a store's schema changes?
 `one` · seeds `PBCV` · requires C3-1 · traces industry
-options: no schema changes allowed · the transformation declares a migration
+options: no schema changes allowed · the platform makes the safe changes, and refuses any other · the transformation declares a migration
 ```yaml
-no schema changes allowed
+the platform makes the safe changes, and refuses any other
 ```
 
 ### C12. Debug log

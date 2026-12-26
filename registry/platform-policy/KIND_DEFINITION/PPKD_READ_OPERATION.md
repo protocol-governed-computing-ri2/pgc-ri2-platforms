@@ -32,8 +32,8 @@ that answers a field, where one does, is in brackets.
 
 ## References
 
-**`reads` is the reference field.** Each entry must resolve exactly, to an admitted projection
-contract. `provenance` is a trace field. Construction records it without resolving it.
+**`reads` is the reference field.** Each entry must resolve exactly, to an admitted disclosure
+view. `provenance` is a trace field. Construction records it without resolving it.
 
 ## Machine block
 

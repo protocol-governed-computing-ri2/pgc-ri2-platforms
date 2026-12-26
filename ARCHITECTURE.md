@@ -43,13 +43,13 @@ arrives later, as a governed change against the platform's sealed snapshot.
 
 ## 3. The central idea: policy judges behavior
 
-A platform folder holds two lanes, and they are not peers.
+A platform has three lanes, and they are not peers.
 
 | Lane | States | Example kinds |
 |---|---|---|
-| **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind contracts, the record shape | `PPNP` profile · `PPCN` constitution · `PPKC` kind contract · `PPEC` record field classification |
-| **Platform behavior** (`PB`) | How this platform runs: placement, storage, evidence, read operations, its own capabilities | `PBEV` evidence · `PBRO` read operation · `PBCS` capability side effect |
-| **Platform binding** (`PE`) | What ties the platform to the outside: the components that realize its capabilities, and the protocols that reach its boundary | `PERB` platform execution runtime binding · `PEIB` interaction binding |
+| **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind definitions, the outside systems it trusts | `PPNP` profile · `PPCN` constitution · `PPKD` kind definition · `PPOS` outside system |
+| **Platform behavior** (`PB`) | How this platform runs: placement, storage, delivery, evidence, read operations, the state operations and the doors | `PBSW` state operation · `PBCS` door · `PBDY` delivery · `PBED` evidence store |
+| **Platform binding** (`PE`) | What ties the platform to the outside: the protocols that reach it, how it knows a reader, and the components that realize its doors | `PEIB` boundary · `PEID` identification · `PERB` realization binding |
 
 **Behavior claims policy, and policy judges behavior.** The platform's behavior claims exactly one
 profile, and the profile's constitutions judge every artifact construction admits.
@@ -66,14 +66,15 @@ requirement of that part. A row names the condition that refuses a violation, or
 
 | Gap | Means |
 |---|---|
-| `pending` | A later activity refuses it |
-| `by_construction` | Construction's own code makes it hold, and a test proves it |
+| `pending` | Nothing refuses it yet, and the row's reason names what it waits for |
+| `by_construction` | The machines' own code makes it hold. The row names the test that shows it, or says why nothing can break it |
 | `not_platform` | It binds the standard, not a platform |
 
 A refusal names its row as `<constitution>#<requirement>`, such as
 `platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. The profile names each part of the standard that no constitution
 restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
-`tools/lanes/check_census.py` proves it.
+`tools/lanes/check_census.py` proves it. One more constitution, `PPCN_MODEL_RULES`, holds the rules that
+only the model states.
 
 ## 5. What it owns, and what it never does
 
@@ -81,25 +82,24 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 
 - **its dossier:** the platform ledger, its decision log, its change requests, and the seeds a tool
   writes from it;
-- **its registry:** the platform's own lane artifacts. A tool generates 19 of them from the seeds,
-  by the rules of `catalogs/PLATFORM_LANE_MAP.md`: 12 named after the platform, and the seven read
-  operations, each governed by the platform's own profile. Only its capability side effects are
-  authored;
+- **its registry:** the platform's own lane artifacts. A tool generates most of them from the seeds,
+  by the rules of `catalogs/PLATFORM_LANE_MAP.md`. People write only its doors and their realization
+  bindings;
 - **the shared registry,** `registry/`: the policy artifacts every platform shares. They are the
-  kind contracts, projection contracts, constitutions, authorities, kind vocabulary, record field
-  classification and admissibility table. A platform's answers select them, and
+  kind definitions, disclosure views, constitutions, authorities, kind vocabulary, evidence content rule and
+  admissibility table, with the eight state operations beside them. A platform's answers select them, and
   nothing generates them. Their authors write only what each block cannot say, and each reading
   view adds the parts its kind shares (D59). `check_lane_map.py` proves the lane map
-  writes only what these contracts admit (D58);
-- **its components:** the Rust source of its own capabilities, such as the effect component every
-  domain side effect reaches the world through;
+  writes only what these definitions admit (D58);
+- **its components:** the Rust source behind its doors, such as the one through which a domain's side
+  effect changes an outside system;
 - **its proposals:** the genesis and each platform change;
 - **its planted defects:** the parity, baseline and acceptance cases that prove each rule refuses.
 
 **It never:**
 
-- **lends a capability to a domain.** The platform owns its capabilities, and each domain owns its
-  own. A fix to a platform capability changes no domain.
+- **shares a domain's component.** The platform owns its doors, and each domain owns its own
+  components.
 - **edits a seed.** A tool writes the seeds from the ledger. Change the ledger, and write them again.
 - **names a file by its path.** Each artifact declares its identity inside itself.
 - **holds a snapshot.** Construction writes snapshots to the workspace, outside every repository.
@@ -111,13 +111,13 @@ sealed genesis, and ask it one declared question:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-S=$(dirname $(grep -l '"proposal":"GENESIS_LOCAL_UNSIGNED","proposed_by":"platform_architect","seals":\["platform.binding"\]' $W/snapshots/*/root.json))
+S=$W/snapshots/local_unsigned.0/genesis/releases/0/binding
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/state/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
 ```
 
 ```
-accepted snapshot 5c4d097b…: 96 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
+accepted snapshot 800cbb31…: 139 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
 {"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 
@@ -138,18 +138,19 @@ prints, which carries the token once.
 
 ```
 registry/                       shared by every platform
-    platform-policy/<KIND>/     constitutions, kind vocabulary and contracts, record field
-                                classification, admissibility, projections, authorities
+    platform-policy/<KIND>/     constitutions, kind vocabulary and definitions, evidence content rule, admissibility, disclosure views, authorities
+    platform-behavior/<KIND>/   the eight state operations
 platforms/
     local_unsigned/                 one machine, no signing key, evidence kept on the machine
         dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
-            platform-policy/<KIND>/     platform profile and environment profile: generated .yaml
-            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, evidence, budget,
-                                        interaction binding, external effects, change, debug log,
-                                        read operations:
-                                        generated .yaml; the two capability side effects: authored .md
-        implementation/             the effect module and the store module, in Rust, built to WebAssembly
+            platform-policy/<KIND>/     profiles and outside systems: generated .yaml
+            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, delivery, evidence store,
+                                        budget, external effects, change, debug log, reader,
+                                        read operations: generated .yaml; the doors: authored .md
+            platform-binding/<KIND>/    boundary and identification: generated .yaml;
+                                        the doors' realization bindings: authored .md
+        implementation/             the source behind the doors, in Rust, built to WebAssembly
         construction_proposals/     GENESIS_LOCAL_UNSIGNED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
     signed_federated/               several node roles, no external effects, every snapshot signed
@@ -168,7 +169,7 @@ block. A tool writes `.yaml`, the machine block alone, and nobody edits it. Each
 2. **Two parties accept every profile change**, and the change travels alone.
 3. **Each requirement of the standard sits in exactly one place.**
 4. **A refusal names its constitution row.**
-5. **The platform owns its capabilities.** No domain uses one.
+5. **A domain reaches the outside only through the platform's doors.**
 6. **Every platform ledger asks the same questions with the same options.**
 7. **Seeds are generated.** Nobody edits one.
 8. **The genesis holds no business content.**

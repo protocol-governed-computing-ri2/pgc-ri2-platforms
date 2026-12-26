@@ -9,7 +9,7 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   switch: stop_and_switch
-  schema_change: not_allowed
+  schema_change: safe_changes_only
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [C11-1, C11-2]

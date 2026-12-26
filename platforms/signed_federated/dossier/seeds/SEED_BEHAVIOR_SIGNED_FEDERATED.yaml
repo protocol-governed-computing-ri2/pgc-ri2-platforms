@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "e68d266308351b93b9a86ed96aba5a02c762df01af57595c3e133aa145a0fd10"
+  "ledger_sha256": "0c9384b15e689ab7ad7c315a10f94587694e8bba21a4184a3a342dbd1cb0fe6a"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -318,7 +318,8 @@ seed:
       "requires":
         - "C3-1"
       "answers":
-        "no schema changes allowed": true
+        "no schema changes allowed": false
+        "the platform makes the safe changes, and refuses any other": true
         "the transformation declares a migration": false
     "C12-1":
       "question": "Does the platform keep a debug log?"

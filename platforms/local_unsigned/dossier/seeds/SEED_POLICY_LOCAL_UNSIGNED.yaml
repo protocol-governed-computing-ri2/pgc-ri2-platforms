@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "d4093a6ee269952fff69d5d651808a7857578609abef05b404521e593a94c85d"
+  "ledger_sha256": "79b81c7265e276de748e9a32566121bc305b4b7e196d0fe1a2d80f2932dc41f5"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"

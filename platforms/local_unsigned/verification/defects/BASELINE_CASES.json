@@ -256,5 +256,22 @@
   ],
   "spoil": "no_snapshots",
   "expect": "give --snapshots"
+ },
+ {
+  "name": "a domain's policy that also edits a declaration of the platform",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "edit",
+    "file": "platform-behavior/DELIVERY/PBDY_LOCAL_UNSIGNED.yaml",
+    "old": "identity_lasts: 2592000",
+    "new": "identity_lasts: 60"
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_MODEL_RULES#platform_left_unchanged"
  }
 ]

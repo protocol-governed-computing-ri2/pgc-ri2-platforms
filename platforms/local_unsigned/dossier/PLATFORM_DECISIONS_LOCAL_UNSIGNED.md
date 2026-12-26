@@ -898,4 +898,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: C11-2
+  cr: 0
+  answer_digest: 3a99b10152cc5816b042cd8271afbb82f1a8b4fa556cf72136091426c147b0f6
+  designer_said: >-
+    "I accept all recommendation in rebaseline plan", whose change R14 corrects the earlier answer, "no schema changes allowed". The design and the runtime already allowed the safe changes.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C11-2
+  cr: 0
+  answer_digest: 3a99b10152cc5816b042cd8271afbb82f1a8b4fa556cf72136091426c147b0f6
+  designer_said: >-
+    "C11-2 confirmed for both platforms"
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

@@ -48,13 +48,14 @@ may never do the reverse.
 | `path` | Determinative | Execution only: each step by its identity, the contract or state operation it called, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the component of the door a side effect used, the fuel it used and the fuel it earned. A step the run stopped at says why (EV-1, EV-19) |
 | `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
-| `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The standing policy that authorized the run is among `rules_supplied`, with its result |
+| `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The grant that let the run start is among `rules_supplied`, with its result |
 | `principal` | Determinative | For a read: the reader the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
 | `role` | Determinative | For a run a command started: the role the principal acted in, as the domain declares it. For a role change: the role assigned or revoked, and `principal` names who changed it |
 | `run` | Determinative | Execution only: the run's identity, from its interaction, the snapshot and the store's commit sequence, so a restart finds the record it owes |
 | `replay_of` | Determinative | Execution only, for a retry under a bound request identity: the run whose outcome it returns |
 | `occurred_at`, `duration`, `node`, `environment_readings`, `recorder` | Observational | When, how long, where, what the environment measured, and notes on the writing |
 | `previous` | Observational | Execution only: the digest of the domain's execution record before it, left out of the domain's first. The records form a chain, so a removed one shows (D52) |
+| `restored` | Observational | Execution only: `true` when the platform wrote the record at a later start, for a run that had committed (SF-19) |
 
 ## Conditions it defines
 
@@ -117,6 +118,7 @@ declaration:
             environment_readings: {required: false, holds: list, of: word}
             recorder: {required: true, holds: word}
             previous: {required: false, holds: word}
+            restored: {required: false, holds: yes_no}
   standard_revision: "06749db"
   enforcement:
     - {requirement: EV-1, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
