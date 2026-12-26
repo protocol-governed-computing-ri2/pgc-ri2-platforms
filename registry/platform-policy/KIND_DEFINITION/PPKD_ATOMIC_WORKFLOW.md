@@ -129,8 +129,10 @@ at all: a check step and its state steps are enough.
   step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
   earlier step, by its identity. The platform supplies the record type, the record's identity from
   `intent.key`, and the caller.
-- **S10: a guard with no record tests only the caller.** A guard on a create, or on a read that
-  selects records, names only `caller_is` alternatives.
+- **S10: a guard with no record tests only the caller, or a value the step stores.** A guard on a
+  create may compare the caller with a field that the step fills. The check comes before the search for a
+  value in use, so a stranger learns nothing about a value that is not theirs. A guard on a read that
+  selects records names only `caller_is` alternatives.
 - **S9: a read names what it shows.** A step that calls a read state operation names `visible`, the
   fields of its record type it shows, and may name `at_most`, the most records a selection shows. No
   other step names either. A read may also name `states`: a selection lists only the records in
@@ -409,9 +411,9 @@ declaration:
     - condition: closed_contract
       over: block
       each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && get(s, "guard") != null && (admitted[s.state].declaration.verb == "create" || get(s, "at_most") != null))'
-      check: 'as_list(it.guard).all(g, get(g, "field") == null && get(g, "in_state") == null)'
+      check: 'as_list(it.guard).all(g, get(g, "in_state") == null && (get(g, "field") == null || (admitted[it.state].declaration.verb == "create" && as_list(get(it, "inputs")).exists(i, i.input == g.field))))'
       at: declaration.steps
-      says: '"S10: " + x.envelope.identity + " guards " + it.state + " with a record test, and only the caller may be tested where there is no record"'
+      says: '"S10: " + x.envelope.identity + " guards " + it.state + " with a test on a record or a value it does not have, and with no record it may test only the caller, or a value the step stores"'
     - condition: one_subdomain
       over: block
       when: 'get(x, "declaration.subdomain") in admitted'

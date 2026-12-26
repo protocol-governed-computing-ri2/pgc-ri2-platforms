@@ -37,6 +37,7 @@ belongs to that road alone.
 | `capabilities` | Yes | Domain | The business capabilities the domain's workflows serve, each by name: those it requires, and those it permits without requiring |
 | `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (B-5) |
 | `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (B-9) |
+| `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (B-10) |
 | `provenance` | Yes | Domain | The ledger and the confirmed answers it came from. A trace field |
 
 ## A row
@@ -72,7 +73,23 @@ person, needs one separation that names it. `platform::PPKD_GRANT_SET` checks it
 **A separation holds between principals.** One person with two addresses is two principals, as each
 identification says.
 
+## A disclosure
+
+**A disclosure opens a protected value to one actor.** It takes one of two shapes:
+
+| Shape | Entry | What it says |
+|---|---|---|
+| **By class** | `classes` | The actor may see each field a record type protects with one of these classes |
+| **By outcome** | `operation` and `outcome` | The actor may read this outcome, which reveals that a protected value is already in use |
+
+`to` names the actor. `about` says about whom the actor may learn it: `themselves`, or `anyone`. The row
+gives the owner's reason.
+
+**Without a disclosure, construction refuses the workflow.** `platform::PPCN_MODEL_RULES` compares each
+disclosure with what the workflows show (laws P3, P4 and P5). It also holds each disclosure to one shape.
+
 ## Rules within the declaration
+
 
 **G7: a separation has one shape,** and names a row of its own constitution. It names only capabilities the
 constitution lists.
@@ -240,8 +257,23 @@ declaration:
         operations: {position: 3, required: false, holds: list, of: word, min_items: 1}
         own_record: {position: 4, required: false, holds: one_of, values: [refused, allowed]}
         says: {position: 5, required: false, holds: text}
-    provenance:
+    disclosures:
       position: 10
+      roads: [domain]
+      required: false
+      holds: list
+      min_items: 1
+      unique: requirement
+      of: mapping
+      fields:
+        requirement: {position: 1, required: true, holds: requirement_id}
+        classes: {position: 2, required: false, holds: list, of: word, min_items: 1}
+        operation: {position: 3, required: false, holds: word}
+        outcome: {position: 4, required: false, holds: word}
+        to: {position: 5, required: true, holds: word}
+        about: {position: 6, required: true, holds: one_of, values: [themselves, anyone]}
+    provenance:
+      position: 11
       roads: [domain]
       required: true
       holds: mapping

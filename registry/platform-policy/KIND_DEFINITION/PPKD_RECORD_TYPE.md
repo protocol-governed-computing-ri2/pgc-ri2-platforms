@@ -33,6 +33,7 @@ question that answers each field is in brackets.
 | `fields[].numbered_within` | No | The fields within which the platform numbers this one |
 | `fields[].normalize` | No | How the platform writes a value before it compares or stores it |
 | `fields[].names_principal` | No | `true` when the field holds the name or the reference the domain knows a person by (C-1) |
+| `fields[].protected` | No | The classes that protect the field, in the domain's own words, such as `contact_details` (C-1) |
 | `object_owner` | No | The field that holds the record's owner (C-1) |
 | `lifecycle` | Yes | The states a record passes through: all of them, those it may start in, those it ends in, and each move between them (C-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -58,6 +59,12 @@ constitution says about a holder's own record (law G7).
 
 **A guard and an account compare a caller only with a field that names a person** (law S13). So a type
 that people reach by name always says which field that is.
+
+## Protected fields
+
+**A field with `protected` reaches a person or a member only by a stated disclosure.** The record type
+marks the field with one or more classes. The domain's constitution says who may learn each class, about
+whom, and why. `platform::PPCN_MODEL_RULES` holds every workflow to those statements (laws P2 to P5).
 
 ## Rules within the declaration
 
@@ -120,6 +127,7 @@ declaration:
         normalize: {position: 9, required: false, holds: one_of, values: [lower_case_trimmed]}
         held_in: {position: 10, required: false, holds: list, of: word, min_items: 1}
         names_principal: {position: 11, required: false, holds: yes_no}
+        protected: {position: 12, required: false, holds: list, of: word, min_items: 1}
     object_owner: {position: 8, required: false, holds: word}
     lifecycle:
       position: 9

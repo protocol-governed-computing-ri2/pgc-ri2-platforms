@@ -115,10 +115,87 @@ declaration:
     - {requirement: known_well_enough, title: "the platform has proved every fact a grant needs about its caller", checked: execution, refuses_when: known_well_enough, evidence: observational, proof: "runtime: a caller who only states a name starts nothing", ahead: added_in_v2, change: 21, reason: "Construction refuses a grant whose actors no identification proves well enough (G5), and the runtime refuses a caller about whom a fact is missing (G6)"}
     - {requirement: acts_kept_apart, title: "the constitution says whether people may act on their own record", checked: execution, refuses_when: acts_kept_apart, evidence: observational, proof: "runtime: a role never acts on its holder's own record where the constitution refuses it", ahead: added_in_v2, change: 22, reason: "Construction asks for an answer for each workflow that a role may start and that changes a record about a person (G7). The runtime refuses what the answer rules out (G8). No domain separates two steps on one record yet"}
     - {requirement: consent_checked, title: "a use tied to consent goes ahead only while the consent holds", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No domain keeps a consent record. The consent domain comes later"}
-    - {requirement: disclosed_by_rule, title: "a protected value reaches a party only through a stated disclosure", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.4 states the disclosures, and the mechanism that enforces them comes later (R4)"}
+    - {requirement: disclosed_by_rule, title: "a protected value reaches a party only through a stated disclosure", checked: construction.composition, evidence: observational, refuses_when: disclosed_by_rule, ahead: added_in_v2, change: 22, reason: "Construction follows each protected field to every party a step shows it to, and each outcome that reveals a value in use. Following a value into logs, queues and kept answers comes later (R4)"}
     - {requirement: stop_only_narrows, title: "an operator can stop a workflow at once, and a stop starts nothing", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The operator has no stop yet. It waits until RI-2 is public (R8)"}
     - {requirement: name_mirrors_its_reference, title: "a name mirrors the reference it rests on", checked: construction.declaration, refuses_when: name_mirrors_its_reference, evidence: observational, reason: "RI-2's own convention (N1): a workflow's ingress, egress and check carry its name. Another implementation may choose otherwise"}
   conditions:
+    - condition: disclosed_by_rule
+      over: candidates
+      kind: record_type
+      when: 'judged >= 1'
+      let:
+        - name: all
+          value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
+        - name: flows
+          value: 'all.filter(w, get(w, "envelope.kind") == "atomic_workflow")'
+      each: 'x.declaration.fields.filter(f, get(f, "names_principal") == true || flows.exists(w, as_list(get(w, "declaration.intent.affects")).exists(a, get(a, "target") == x.envelope.identity && f.name in as_list(get(a, "erases")))))'
+      check: 'get(it, "protected") != null'
+      at: declaration.fields
+      says: '"P2: " + it.name + " of " + x.envelope.identity + " names a person or can be erased, and the record type marks no class that protects it"'
+    - condition: disclosed_by_rule
+      over: candidates
+      kind: grant_set
+      let:
+        - name: all
+          value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
+        - name: roles
+          value: 'all.filter(a, get(a, "envelope.kind") == "actor" && get(a, "declaration.kind") == "role")'
+        - name: said
+          value: 'flatten(all.filter(c, get(c, "envelope.kind") == "domain_constitution").map(c, as_list(get(c, "declaration.disclosures"))))'
+        - name: parties
+          value: 'flatten(as_list(get(x, "declaration.grants")).map(g, (as_list(get(g, "command.actors")) + (get(g, "service") == null ? [] : [g.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(g, "command.account")})))'
+        - name: steps
+          value: 'flatten(all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, as_list(get(w, "declaration.steps")))).filter(s, get(s, "record_type") in admitted)'
+        - name: shown
+          value: 'flatten(steps.map(s, admitted[s.record_type].declaration.fields.filter(f, f.name in as_list(get(s, "visible")) && get(f, "protected") != null).map(f, {"field": f.name, "marks": f.protected, "guard": as_list(get(s, "guard"))})))'
+      each: 'flatten(flatten(parties.map(p, shown.map(w, w.marks.map(m, {"to": p.to, "field": w.field, "mark": m, "own": size(w.guard) > 0 && w.guard.all(g, get(g, "field") != null || roles.exists(r, r.declaration.declared_as == get(g, "caller_is") && r.envelope.identity != p.actor))})))))'
+      check: 'said.exists(d, d.to == it.to && it.mark in as_list(get(d, "classes")) && (d.about == "anyone" || it.own))'
+      at: declaration.grants
+      says: '"P3: " + x.declaration.workflow + " shows " + it.field + " to " + it.to + ", and no disclosure lets " + it.to + " learn " + it.mark + " about " + (it.own ? "themselves" : "anyone")'
+    - condition: disclosed_by_rule
+      over: candidates
+      kind: grant_set
+      let:
+        - name: all
+          value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
+        - name: roles
+          value: 'all.filter(a, get(a, "envelope.kind") == "actor" && get(a, "declaration.kind") == "role")'
+        - name: said
+          value: 'flatten(all.filter(c, get(c, "envelope.kind") == "domain_constitution").map(c, as_list(get(c, "declaration.disclosures"))))'
+        - name: parties
+          value: 'flatten(as_list(get(x, "declaration.grants")).map(g, (as_list(get(g, "command.actors")) + (get(g, "service") == null ? [] : [g.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(g, "command.account")})))'
+        - name: steps
+          value: 'flatten(all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, as_list(get(w, "declaration.steps")))).filter(s, get(s, "record_type") in admitted)'
+        - name: operation
+          value: 'all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, get(w, "declaration.intent.operation"))'
+        - name: told
+          value: 'flatten(flatten(steps.map(s, as_list(get(s, "on")).filter(o, o.outcome == "duplicate").map(o, admitted[s.record_type].declaration.fields.filter(f, get(f, "protected") != null && get(f, "unique_within") != null).map(f, {"type": s.record_type, "field": f.name, "outcome": string(get(o, "next.end")), "guard": as_list(get(s, "guard")), "inputs": as_list(get(s, "inputs")), "creates": admitted[s.state].declaration.verb == "create"})))))'
+      each: 'flatten(parties.map(p, told.filter(w, w.inputs.exists(i, i.input == w.field) || (get(p, "account.record_type") == w.type && get(p, "account.field") == w.field)).map(w, {"to": p.to, "field": w.field, "outcome": w.outcome, "own": w.creates && ((get(p, "account.record_type") == w.type && get(p, "account.field") == w.field) || w.inputs.exists(i, i.input == w.field && size(w.guard) > 0 && w.guard.all(g, roles.exists(r, r.declaration.declared_as == get(g, "caller_is") && r.envelope.identity != p.actor) || w.inputs.exists(j, j.input == get(g, "field") && get(j, "from") == get(i, "from") && get(j, "field") == get(i, "field")))))})))'
+      check: 'said.exists(d, d.to == it.to && get(d, "operation") in operation && get(d, "outcome") == it.outcome && (d.about == "anyone" || it.own))'
+      at: declaration.grants
+      says: '"P4: " + x.declaration.workflow + " tells " + it.to + " by " + it.outcome + " that " + it.field + " is in use, and no disclosure lets " + it.to + " learn that about " + (it.own ? "themselves" : "anyone")'
+    - condition: disclosed_by_rule
+      over: candidates
+      kind: domain_constitution
+      when: 'judged >= 2'
+      let:
+        - name: all
+          value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
+        - name: flows
+          value: 'all.filter(w, get(w, "envelope.kind") == "atomic_workflow")'
+        - name: sets
+          value: 'all.filter(g, get(g, "envelope.kind") == "grant_set")'
+      each: 'flatten(as_list(get(x, "declaration.disclosures")).map(d, get(d, "classes") == null ? [{"row": d.requirement, "to": d.to, "mark": null, "operation": get(d, "operation"), "outcome": get(d, "outcome")}] : d.classes.map(m, {"row": d.requirement, "to": d.to, "mark": m})))'
+      check: 'sets.exists(g, as_list(get(g, "declaration.grants")).exists(h, (as_list(get(h, "command.actors")) + (get(h, "service") == null ? [] : [h.service.from])).exists(a, a in admitted && admitted[a].declaration.actor == it.to)) && flows.exists(w, w.envelope.identity == g.declaration.workflow && (it.mark != null || w.declaration.intent.operation == it.operation) && as_list(w.declaration.steps).exists(s, it.mark != null ? get(s, "record_type") in admitted && admitted[s.record_type].declaration.fields.exists(f, f.name in as_list(get(s, "visible")) && it.mark in as_list(get(f, "protected"))) : as_list(get(s, "on")).exists(o, o.outcome == "duplicate" && get(o, "next.end") == it.outcome))))'
+      at: declaration.disclosures
+      says: '"P5: the disclosure " + it.row + " of " + x.envelope.identity + " lets " + it.to + " learn " + (it.mark == null ? string(it.outcome) + " of " + string(it.operation) : it.mark) + ", and no workflow shows " + it.to + " any such thing"'
+    - condition: disclosed_by_rule
+      over: candidates
+      kind: domain_constitution
+      each: 'as_list(get(x, "declaration.disclosures"))'
+      check: '(get(it, "classes") != null) != (get(it, "outcome") != null) && (get(it, "outcome") != null) == (get(it, "operation") != null) && x.declaration.enforcement.exists(r, r.requirement == it.requirement)'
+      at: declaration.disclosures
+      says: '"P5: the disclosure " + it.requirement + " of " + x.envelope.identity + " names neither protected classes nor one outcome of one operation, or it names no row of its constitution"'
     - condition: no_lost_arrival
       over: candidates
       kind: ingress
