@@ -12,8 +12,8 @@ envelope:
     accepted_by: [collatz_conjecture_domain_owner]
 declaration:
   actor: collatz_user
-  identified_by: declared_name
   declared_as: "collatz user"
+  kind: role
   provenance:
     ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
     answers:

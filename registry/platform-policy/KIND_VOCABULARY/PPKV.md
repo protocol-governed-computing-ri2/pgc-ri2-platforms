@@ -76,7 +76,7 @@ operations may too. Every other kind names the artifacts that govern it.
 | `budget` | `PBBG` | Platform behavior | Operational | How the platform enforces the fuel, memory and output limits of each execution |
 | `delivery` | `PBDY` | Platform behavior | Operational | How the platform delivers events and queued requests to the workflows they start |
 | `change_and_versioning` | `PBCV` | Platform behavior | Operational | How the platform moves to a new snapshot |
-| `boundary` | `PEIB` | Platform binding | Binding | The protocols that reach the platform, and who can reach it |
+| `boundary` | `PEIB` | Platform binding | Binding | The protocols that reach the platform, the methods by which it knows a caller, and who can reach it |
 | `platform_identification` | `PEID` | Platform binding | Binding | How the platform establishes who a reader is, and which facts that proves |
 | `platform_realization_binding` | `PERB` | Platform binding | Binding | Which component realizes a door, and why it is believed fit |
 | `platform_evidence_obligation` | `PEEO` | Platform binding | Binding | A claim about the platform, and the observations that settle it |

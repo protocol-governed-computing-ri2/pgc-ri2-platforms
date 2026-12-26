@@ -9,7 +9,6 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   actor: checker
-  identified_by: verified_credential
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
     items: [A-24, A-26]

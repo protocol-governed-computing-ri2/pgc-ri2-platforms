@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BINDING_LOCAL_UNSIGNED"
   "lane": "platform_binding"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "40aeb9b29f52ff0fd51aa9c959b12cb90802118ba252d4570d4729b60fa2ef57"
+  "ledger_sha256": "248f0dfc83d22ea392172b9c660bb035cbb210feef33ef66219cbf358638b859"
   "items":
     "C7-1":
       "question": "Which protocols connect to the boundary?"
@@ -19,8 +19,8 @@ seed:
         "CLI": false
         "MCP": false
     "C7-2":
-      "question": "How does the platform establish who an actor is?"
-      "type": "one"
+      "question": "By which methods does the boundary establish who a caller is?"
+      "type": "many"
       "class": "semantic"
       "seeds":
         - "PEIB"
@@ -28,9 +28,10 @@ seed:
       "requires":
         - "A-1"
       "answers":
-        "declared by caller": true
-        "verified credential at the adapter": false
-        "not applicable": false
+        "a link mailed to the caller's address": true
+        "a key each member holds": true
+        "a sign-in through a member": true
+        "a name the caller gives": false
     "C7-3":
       "question": "Who can reach the boundary?"
       "type": "one"

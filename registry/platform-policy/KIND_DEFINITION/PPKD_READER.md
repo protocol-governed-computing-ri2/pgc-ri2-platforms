@@ -3,9 +3,9 @@
 identity: `platform::PPKD_READER`
 
 This definition sets the full rules for every reader: one principal that may read
-the platform, and how the platform identifies it. The machine generates one for each reader class
-the platform ledger chose (A-26), and nobody edits it. Construction checks every such artifact
-against this definition, and refuses anything it does not allow.
+the platform. Its identification says how the platform knows it. The machine generates one for each
+reader class the platform ledger chose (A-26), and nobody edits it. Construction checks every such
+artifact against this definition, and refuses anything it does not allow.
 
 | | |
 |---|---|
@@ -25,22 +25,16 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `actor` | Yes | The actor's name, as a word. The profile's `read_surface.readers` names actors by this word (A-26) |
-| `identified_by` | Yes | How the inspector identifies the actor: `operator_token`, `declared_name`, `verified_credential` or `not_identified` (A-24) |
 | `provenance` | Yes | The seed and checklist items the actor came from. A trace field |
 
-**`identified_by` says what a reader must show.**
-
-| Value | The reader shows |
-|---|---|
-| `operator_token` | The operator token, a file only the account that owns the snapshot can read |
-| `declared_name` | Its name, which the inspector takes as given |
-| `verified_credential` | A credential the inspector verifies. This inspector verifies none yet, so it identifies no such reader |
-| `not_identified` | Nothing. The actor stands for every caller |
+**The reader's identification says what it must show** (`platform::PPKD_IDENTIFICATION`): the operator
+token, or its name where the platform takes one as given. The platform identifies no reader without an
+identification. The reader `every_caller` stands for everybody, and shows nothing.
 
 ## Standing
 
-**An actor holds no standing of its own.** It says who a principal is and how the inspector knows
-it. The profile gives standing: `read_surface.readers` names the actors that may read. The row
+**A reader holds no standing of its own.** It says who a principal is. The profile gives standing:
+`read_surface.readers` names the readers that may read. The row
 `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a profile whose readers name a word
 that no reader declares.
 
@@ -66,9 +60,8 @@ declaration:
     - {kind: reader, namespace: platform, pattern: PBAC_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}
   fields:
     actor: {position: 1, required: true, holds: word}
-    identified_by: {position: 2, required: true, holds: one_of, values: [operator_token, declared_name, verified_credential, not_identified]}
     provenance:
-      position: 3
+      position: 2
       required: true
       holds: mapping
       fields:

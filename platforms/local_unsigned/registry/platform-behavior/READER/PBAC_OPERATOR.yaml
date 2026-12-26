@@ -9,7 +9,6 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   actor: operator
-  identified_by: operator_token
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
     items: [A-24, A-26]

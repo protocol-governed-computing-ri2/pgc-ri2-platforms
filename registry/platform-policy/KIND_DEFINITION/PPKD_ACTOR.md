@@ -2,8 +2,9 @@
 
 identity: `platform::PPKD_ACTOR`
 
-This definition sets the full rules for every actor: who may call one of the domain's workflows, and how
-the platform knows them. The machine generates each one from a domain's ledger, and nobody edits it.
+This definition sets the full rules for every actor: one kind of caller of the domain's workflows. An
+actor says who may call. Its identification says how the platform knows them, and the constitution says
+which roles stay apart. The machine generates each one from a domain's ledger, and nobody edits it.
 Construction checks every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
@@ -18,11 +19,8 @@ question that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `actor` | Yes | The actor's name, as a word (B-4) |
-| `identified_by` | Yes | `declared_name` or `verified_credential` (B-4) |
-| `declared_as` | No | The exact name a caller declares, for `declared_name` (B-4) |
-| `signs_in_through` | No | Another member's service contract, by identity, through which the platform signs this actor in: the actor reaches the domain only under the reference that service gives for them (B-4, D138) |
-| `kind` | No | `person`, any signed-in principal acting as themselves; `role`, which a principal acts in only while they hold it; or `member`, a federation member the manifest proves (B-4). An actor without a kind is matched by its declared name alone |
-| `apart_from` | No | For a `role`: the other roles of the domain that one principal never holds together with it (B-4) |
+| `declared_as` | Yes | The name people use for it: a role's name, or a member's own name (B-4) |
+| `kind` | Yes | `person`, any signed-in principal acting as themselves; `role`, which a principal acts in only while they hold it; or `member`, another member of the federation (B-4) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Machine block
@@ -41,13 +39,10 @@ declaration:
     - {kind: actor, namespace: domain, pattern: DBAC_<NAME>, governance_assertion: required, after_genesis_governed_by: domain_profile}
   fields:
     actor: {position: 1, required: true, holds: word}
-    identified_by: {position: 2, required: true, holds: one_of, values: [declared_name, verified_credential]}
-    declared_as: {position: 3, required: false, holds: text}
-    signs_in_through: {position: 4, required: false, holds: reference, to_kind: service_contract, reached_by: any, crosses: true}
-    kind: {position: 5, required: false, holds: one_of, values: [person, role, member]}
-    apart_from: {position: 6, required: false, holds: list, of: word}
+    declared_as: {position: 2, required: true, holds: text}
+    kind: {position: 3, required: true, holds: one_of, values: [person, role, member]}
     provenance:
-      position: 7
+      position: 4
       required: true
       holds: mapping
       fields:

@@ -123,6 +123,8 @@ at all: a check step and its state steps are enough.
   one holds. An alternative tests the caller's name (`caller_is`), a field of the record against the
   caller (`field` and `equals`), or the record's lifecycle state (`in_state`). Each field it names is
   a field of the step's record type. The definition admits no other test.
+- **S13: a guard compares the caller only with a field that names a person.** The record type marks that
+  field with `names_principal`.
 - **S7: a state step's inputs are fields of its record type.** Each input names a field of the
   step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
   earlier step, by its identity. The platform supplies the record type, the record's identity from
@@ -357,6 +359,12 @@ declaration:
       check: 'it.guard.all(g, (get(g, "field") == null) == (get(g, "equals") == null) && (get(g, "field") == null || admitted[it.record_type].declaration.fields.exists(f, f.name == g.field)) && (get(g, "caller_is") != null || get(g, "field") != null || get(g, "in_state") != null))'
       at: declaration.steps
       says: '"S5: a guard of " + x.envelope.identity + " tests something other than the caller, a field of " + string(get(it, "record_type")) + " against the caller, or its state"'
+    - condition: owner_checked
+      over: block
+      each: 'flatten(as_list(get(x, "declaration.steps")).filter(s, get(s, "guard") != null && get(s, "record_type") in admitted).map(s, s.guard.filter(g, get(g, "field") != null).map(g, {"type": s.record_type, "field": g.field})))'
+      check: 'as_list(get(admitted[it.type], "declaration.fields")).exists(f, f.name == it.field && get(f, "names_principal") == true)'
+      at: declaration.steps
+      says: '"S13: a guard of " + x.envelope.identity + " compares the caller with " + it.field + ", which " + it.type + " does not say names a person"'
     - condition: resolved_step
       over: block
       check: 'size(distinct(as_list(get(x, "declaration.steps")).map(s, get(s, "step")))) == size(as_list(get(x, "declaration.steps"))) && !as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == "request")'

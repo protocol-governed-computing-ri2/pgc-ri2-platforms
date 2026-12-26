@@ -1131,13 +1131,18 @@
   "expect": null
  },
  {
-  "name": "lookalike: the first artifact of a registered kind",
+  "name": "lookalike: a new reader with its identification",
   "near": "kind_absent_or_unregistered",
   "steps": [
    {
     "do": "write",
-    "file": "platform-binding/PEID_OPERATOR.yaml",
-    "text": "# platform::PEID_OPERATOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_OPERATOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: verified_credential\n  proves: [holds_the_key]\n  lasts: until the operator writes a new token\n  trusts:\n    covers: only the operator can read the token file\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+    "file": "platform-behavior/PBAC_AUDITOR.yaml",
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   },
+   {
+    "do": "write",
+    "file": "platform-binding/PEID_AUDITOR.yaml",
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_AUDITOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
    }
   ],
   "expect": null
@@ -1440,14 +1445,93 @@
   "name": "a declared name claims to prove a fact",
   "steps": [
    {
-    "do": "write",
+    "do": "replace",
     "file": "platform-binding/PEID_OPERATOR.yaml",
-    "text": "# platform::PEID_OPERATOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_OPERATOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: declared_name\n  proves: [holds_the_key]\n  lasts: until the operator writes a new token\n  trusts:\n    covers: only the operator can read the token file\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+    "old": "  method: verified_credential\n  credential: operator_token\n",
+    "new": "  method: declared_name\n"
    }
   ],
   "expect": {
    "file": "PEID_OPERATOR.yaml",
    "requirement": "typed_value"
+  }
+ },
+ {
+  "name": "a verified credential leaves out which credential it verifies",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  credential: operator_token\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "typed_value"
+  }
+ },
+ {
+  "name": "a reader is identified by a method the boundary does not support",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n",
+    "new": "  method: declared_name\n  proves: []\n"
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "identification_within_boundary"
+  }
+ },
+ {
+  "name": "a credential claims a fact it does not prove",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  proves: [holds_the_key]\n",
+    "new": "  proves: [holds_the_key, one_principal_per_person]\n"
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "identification_within_boundary"
+  }
+ },
+ {
+  "name": "lookalike: a reader is known by the name it gives, on a boundary that takes names",
+  "near": "identification_within_boundary",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n",
+    "new": "  method: declared_name\n  proves: []\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-binding/PEIB_LOCAL_UNSIGNED.yaml",
+    "old": "  reach: this_host_only\n",
+    "new": "    - {method: declared_name, proves: []}\n  reach: this_host_only\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "two identifications of one reader",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEID_AUDITOR.yaml",
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBAC_OPERATOR.yaml",
+   "requirement": "whole_aggregate"
   }
  },
  {
@@ -1463,7 +1547,7 @@
    {
     "do": "write",
     "file": "platform-behavior/PBAC_AUDITOR.yaml",
-    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  identified_by: declared_name\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
    }
   ],
   "expect": null
@@ -1474,8 +1558,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPKD_ACTOR.md",
-    "old": "    identified_by: {position: 2, required: true,",
-    "new": "    identified_by: {position: 1, required: true,"
+    "old": "    declared_as: {position: 2, required: true,",
+    "new": "    declared_as: {position: 1, required: true,"
    }
   ],
   "expect": {
@@ -1506,6 +1590,18 @@
     "do": "write",
     "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
     "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the first artifact of a registered kind",
+  "near": "kind_absent_or_unregistered",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEEO_ROLE_CHANGE.yaml",
+    "text": "# platform::PEEO_ROLE_CHANGE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_ROLE_CHANGE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: operator_act\n    applies: each start of the platform\n  claim: the operator started the platform\n  alternatives:\n    - verifier: operator_or_auditor\n      needs: [start]\n  observations:\n    - observation: start\n      record: operator_record\n      fields: [at]\n      seen_through: platform::PPDV_IDENTITY_INDEX\n      support: vouched_for\n  availability:\n    where: the delivery log\n    by_when: when the platform starts\n    how_long: as long as the log\n  missing_proof:\n    answers: operator\n    follows: the operator starts the platform again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BINDING_LOCAL_UNSIGNED\n    items: [C5-3]\n"
    }
   ],
   "expect": null

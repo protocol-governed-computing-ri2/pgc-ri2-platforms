@@ -22,13 +22,14 @@ question that answers each field is in brackets.
 | `workflow` | Yes | The workflow it grants (O-1) |
 | `grants` | Yes | One grant per start path of the workflow. A grant holds one trigger |
 | `grants[].grant` | Yes | The name of the path it grants. A refusal names the grant as `<grant set>#<grant>` |
-| `grants[].command` | No | A caller's command. `actors` names each actor it admits (B-5). `authorization` holds the condition over the actor and the request, the refusal note, and when it is checked. Its `account` names the record type and field that find the caller's account by the caller's identity, and `if_none` says whether a caller with no account is refused or admitted. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
+| `grants[].command` | No | A caller's command. `actors` names each person and role it admits, and `needs` the facts about the caller the platform must have proved. Its `account` names the record type and field that find the caller's account by the caller's name, and `if_none` says whether a caller with no account is refused or admitted. When it names `on_record`, it also names the `account`. Each record the request names must belong to that account (B-5) |
 | `grants[].event` | No | An event, by its identity: one the domain announces, or one another member publishes (O-6) |
-| `grants[].service` | No | A request under the domain's own service contract, with the member that asks in `from` (O-6) |
+| `grants[].service` | No | A request under the domain's own service contract. `from` names the member that may ask, an actor of the domain (O-6) |
 | `grants[].reply` | No | A reply under another member's contract, with its `outcome` (O-6) |
 | `grants[].deadline` | No | A deadline: the record type and the state a record waits in (O-7) |
 | `grants[].refuses_when` | No | A condition over the event, in the domain's constitution, that each delivery must meet (O-6) |
 | `grants[].reason` | Yes | Why the owner grants it (B-5, O-6, O-7) |
+| `refuses_with` | Yes | What a caller reads when no grant lets them start the workflow (B-5) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
 ## Rules within the declaration
@@ -47,14 +48,30 @@ A grant therefore stays inside every limit the ingress and the workflow definiti
 event the domain hears, a deadline on a record the workflow changes, in a state of that record's
 lifecycle.
 
-**U2: a command grant names actors of its own domain.** The field's type checks it, because a domain's
-snapshot holds only its own actors.
+**U2: a command admits people and roles, and a service request a member.** Another member never calls by
+command. It starts a workflow by a service request, a reply or a published event, so the federation's
+manifest judges every start that crosses members. Each actor belongs to the domain, because a domain's
+snapshot holds only its own.
+
+**G5: a command needs the facts the constitution sets,** and the identification of each actor it admits
+proves them all. The constitution sets the facts, because they depend on the harm a wrong caller could
+do.
+
+**G7: the constitution says whether a role may act on its holder's own record.** Construction finds each
+workflow that a role may start and that changes a record about a person. It refuses the grant set until
+exactly one separation of the constitution answers for that workflow.
+
+**S13: an account is found by a field that names a person.**
 
 **U3: a grant's condition is its own domain's.** The constitution `refuses_when` names belongs to the
 domain, and states the condition over an event for the workflow's operation.
 
 **A trigger with no grant starts nothing.** The runtime admits a run only through a grant, and the
 execution record names the grant that admitted or refused it.
+
+**The runtime settles who asks before anything else.** It checks the facts first, then the role, then the
+caller's account and the records it owns, then the constitution's separations. The workflow's rules and
+guards come after. So a caller who only states a name never learns who holds a role.
 
 ## Machine block
 
@@ -86,31 +103,24 @@ declaration:
           holds: mapping
           fields:
             actors: {position: 1, required: true, holds: list, min_items: 1, of: reference, to_kind: actor, reached_by: any}
-            authorization:
-              position: 2
-              required: true
+            needs: {position: 2, required: true, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
+            account:
+              position: 3
+              required: false
               holds: mapping
               fields:
-                when: {position: 1, required: true, holds: text}
-                refuses_with: {position: 2, required: true, holds: text}
-                checked: {position: 3, required: true, holds: fixed, value: before_the_entries}
-                account:
-                  position: 4
-                  required: false
-                  holds: mapping
-                  fields:
-                    record_type: {position: 1, required: true, holds: reference, to_kind: record_type, reached_by: any}
-                    field: {position: 2, required: true, holds: word}
-                    if_none: {position: 3, required: true, holds: one_of, values: [refuse, admit]}
-                on_record:
-                  position: 5
-                  required: false
-                  holds: list
-                  min_items: 1
-                  of: mapping
-                  fields:
-                    input: {position: 1, required: true, holds: word}
-                    record_type: {position: 2, required: true, holds: reference, to_kind: record_type, reached_by: any}
+                record_type: {position: 1, required: true, holds: reference, to_kind: record_type, reached_by: any}
+                field: {position: 2, required: true, holds: word}
+                if_none: {position: 3, required: true, holds: one_of, values: [refuse, admit]}
+            on_record:
+              position: 4
+              required: false
+              holds: list
+              min_items: 1
+              of: mapping
+              fields:
+                input: {position: 1, required: true, holds: word}
+                record_type: {position: 2, required: true, holds: reference, to_kind: record_type, reached_by: any}
         event:
           position: 3
           required: false
@@ -123,7 +133,7 @@ declaration:
           holds: mapping
           fields:
             contract: {position: 1, required: true, holds: reference, to_kind: service_contract, reached_by: any}
-            from: {position: 2, required: true, holds: word}
+            from: {position: 2, required: true, holds: reference, to_kind: actor, reached_by: any}
         reply:
           position: 5
           required: false
@@ -146,8 +156,9 @@ declaration:
             constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution, reached_by: any}
             condition: {position: 2, required: true, holds: word}
         reason: {position: 8, required: true, holds: text}
+    refuses_with: {position: 3, required: true, holds: text}
     provenance:
-      position: 3
+      position: 4
       required: true
       holds: mapping
       fields:
@@ -193,6 +204,51 @@ declaration:
       check: 'identity_namespace(it.refuses_when.constitution) == identity_namespace(x.envelope.identity) && it.refuses_when.constitution in admitted && get(x, "declaration.workflow") in admitted && as_list(get(admitted[it.refuses_when.constitution], "declaration.conditions")).exists(c, c.condition == it.refuses_when.condition && c.over == "event" && c.operation == get(admitted[x.declaration.workflow], "declaration.intent.operation"))'
       at: declaration.grants
       says: '"U3: " + x.envelope.identity + "#" + it.grant + " names a condition its own constitution does not state over the event for its operation"'
+    - condition: declared_interaction
+      over: block
+      each: 'flatten(as_list(x.declaration.grants).map(g, as_list(get(g, "command.actors")).map(a, {"grant": g.grant, "actor": a, "by": "command"}) + (get(g, "service") == null ? [] : [{"grant": g.grant, "actor": g.service.from, "by": "service"}])))'
+      check: '!(it.actor in admitted) || (admitted[it.actor].declaration.kind == "member") == (it.by == "service")'
+      at: declaration.grants
+      says: '"U2: " + x.envelope.identity + "#" + it.grant + (it.by == "command" ? " lets the member " + it.actor + " start the workflow by command, and a member starts one by a request, a reply or an event" : " takes a service request from " + it.actor + ", which is no member")'
+    - condition: known_well_enough
+      over: block
+      let:
+        - name: operation
+          value: 'get(x, "declaration.workflow") in admitted ? get(admitted[x.declaration.workflow], "declaration.intent.operation") : null'
+        - name: sets
+          value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.facts_needed")))).filter(f, f.operation == operation)'
+      when: 'operation != null && as_list(x.declaration.grants).exists(g, get(g, "command") != null)'
+      each: 'as_list(x.declaration.grants).filter(g, get(g, "command") != null)'
+      check: 'size(sets) == 1 && sets[0].facts.all(f, f in it.command.needs) && it.command.needs.all(f, f in sets[0].facts)'
+      at: declaration.grants
+      says: '"G5: " + x.envelope.identity + "#" + it.grant + " needs " + (size(it.command.needs) == 0 ? "no fact" : join(it.command.needs, " and ")) + " about its caller, and the constitution sets " + (size(sets) == 0 ? "nothing for " + operation : size(sets[0].facts) == 0 ? "no fact" : join(sets[0].facts, " and "))'
+    - condition: known_well_enough
+      over: block
+      each: 'flatten(as_list(x.declaration.grants).filter(g, get(g, "command") != null).map(g, as_list(g.command.actors).map(a, {"grant": g.grant, "actor": a, "needs": g.command.needs})))'
+      check: 'artifacts("domain_identification").exists(i, get(i, "declaration.identifies") == it.actor && it.needs.all(f, f in as_list(get(i, "declaration.proves"))))'
+      at: declaration.grants
+      says: '"G5: " + x.envelope.identity + "#" + it.grant + " admits " + it.actor + ", and no identification of it proves " + (size(it.needs) == 0 ? "who it is" : join(it.needs, " and "))'
+    - condition: acts_kept_apart
+      over: block
+      let:
+        - name: operation
+          value: 'get(x, "declaration.workflow") in admitted ? get(admitted[x.declaration.workflow], "declaration.intent.operation") : null'
+        - name: naming
+          value: 'artifacts("record_type").filter(r, as_list(get(r, "declaration.fields")).exists(f, get(f, "names_principal") == true)).map(r, r.envelope.identity)'
+        - name: about_people
+          value: 'naming + artifacts("record_type").filter(r, get(r, "declaration.object_owner") != null && as_list(get(r, "declaration.fields")).exists(f, f.name == r.declaration.object_owner && get(f, "of") in naming)).map(r, r.envelope.identity)'
+        - name: answers
+          value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.separations")))).filter(s, operation in as_list(get(s, "operations")))'
+      when: 'operation != null && as_list(get(admitted[x.declaration.workflow], "declaration.intent.affects")).exists(a, a.target in about_people) && as_list(x.declaration.grants).exists(g, as_list(get(g, "command.actors")).exists(a, a in admitted && admitted[a].declaration.kind == "role"))'
+      check: 'size(answers) == 1'
+      at: declaration.grants
+      says: '"G7: a role may start " + x.declaration.workflow + ", which changes a record about a person, and " + (size(answers) == 0 ? "no separation" : "more than one separation") + " of the constitution says whether its holder may act on their own"'
+    - condition: owner_checked
+      over: block
+      each: 'as_list(x.declaration.grants).filter(g, get(g, "command.account.record_type") in admitted)'
+      check: 'as_list(get(admitted[it.command.account.record_type], "declaration.fields")).exists(f, f.name == it.command.account.field && get(f, "names_principal") == true)'
+      at: declaration.grants
+      says: '"S13: " + x.envelope.identity + "#" + it.grant + " finds the caller account by " + it.command.account.field + ", which its record type does not say names a person"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

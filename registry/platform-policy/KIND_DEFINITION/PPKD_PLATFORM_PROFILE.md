@@ -90,10 +90,10 @@ set of constitutions follows from the standard and the profile, and nobody choos
 
 **The profile gives every principal its standing (SM-13, CA-13).** Two fields name stated sets:
 
-- `read_surface.readers` names the readers that may read, each by its `actor` word. Each
-  actor says how the inspector identifies it (`platform::PPKD_READER`). The inspector
-  answers only a reader it identifies as an actor the list names. An actor identified by
-  `not_identified` stands for every caller. The row
+- `read_surface.readers` names the readers that may read, each by its `actor` word. Each reader's
+  identification says how the inspector knows it (`platform::PPKD_IDENTIFICATION`). The inspector
+  answers only a reader it identifies as one the list names. The reader `every_caller` stands for
+  everybody. The row
   `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a reader that no reader
   declares.
 - `proposers` lists who may propose a platform change, a domain change and a federation change. The row

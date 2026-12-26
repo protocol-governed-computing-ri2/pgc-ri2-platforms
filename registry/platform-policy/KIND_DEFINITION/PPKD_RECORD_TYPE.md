@@ -32,6 +32,7 @@ question that answers each field is in brackets.
 | `fields[].refuses_with` | No | What a caller reads when the value is taken |
 | `fields[].numbered_within` | No | The fields within which the platform numbers this one |
 | `fields[].normalize` | No | How the platform writes a value before it compares or stores it |
+| `fields[].names_principal` | No | `true` when the field holds the name or the reference the domain knows a person by (C-1) |
 | `object_owner` | No | The field that holds the record's owner (C-1) |
 | `lifecycle` | Yes | The states a record passes through: all of them, those it may start in, those it ends in, and each move between them (C-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -48,6 +49,16 @@ move, and two transitions. The record type names no workflow, so a new decision 
 **A workflow claims each erasure too.** The inspector works out from the workflows who may take each
 move and who may erase each field.
 
+## Records about a person
+
+**A record is about a person when one of its fields names them, or when its owner's record does.** A
+wallet names its user, and the user's record holds the reference to the person. So the wallet is about
+that person too. Construction finds each workflow that lets a role change such a record, and asks what the
+constitution says about a holder's own record (law G7).
+
+**A guard and an account compare a caller only with a field that names a person** (law S13). So a type
+that people reach by name always says which field that is.
+
 ## Rules within the declaration
 
 - **S1: each identity field has the role identity.** No later change may alter such a field.
@@ -57,6 +68,7 @@ move and who may erase each field.
 - **S8: a reference names its record type,** and only a reference names one.
 - **S9: a key is unique within the service in every state.**
 - **S10: fields share a reservation only when each is unique within the service in every state.**
+- **S13: a field that names a person holds text.**
 - **S11: a live record holds its unique value.** The value is held from the first state on, in each
   state that is not final. No move leads from a state that freed the value to one that holds it.
 - **G1: the owner field is one of the type's own fields.**
@@ -107,6 +119,7 @@ declaration:
         numbered_within: {position: 8, required: false, holds: list, of: word, min_items: 1}
         normalize: {position: 9, required: false, holds: one_of, values: [lower_case_trimmed]}
         held_in: {position: 10, required: false, holds: list, of: word, min_items: 1}
+        names_principal: {position: 11, required: false, holds: yes_no}
     object_owner: {position: 8, required: false, holds: word}
     lifecycle:
       position: 9
@@ -159,6 +172,12 @@ declaration:
       check: '(it.type == "reference") == has(it.of)'
       at: declaration.fields
       says: '"S8: field " + it.name + (it.type == "reference" ? " is a reference, and names no record type in of" : " names a record type in of, and only a reference does")'
+    - condition: owner_checked
+      over: block
+      each: 'x.declaration.fields.filter(f, get(f, "names_principal") == true)'
+      check: 'it.type == "text"'
+      at: declaration.fields
+      says: '"S13: field " + it.name + " names a person, so it holds text, and it holds " + it.type'
     - condition: stable_identity
       over: block
       when: 'x.declaration.identified_by != "assigned" && x.declaration.identified_by != "keyed_address"'

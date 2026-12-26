@@ -3,8 +3,8 @@
 identity: `platform::PPKD_BOUNDARY`
 
 This definition sets the full rules for every boundary: which external
-protocols connect to the platform's interaction boundary, how the platform establishes who an actor
-is, and who can reach the boundary. Construction checks every such artifact against this
+protocols connect to the platform's interaction boundary, by which methods the platform establishes who
+asks, and who can reach the boundary. Construction checks every such artifact against this
 definition, and refuses anything it does not allow.
 
 | | |
@@ -24,13 +24,16 @@ that answers each field is in brackets.
 | Field | Required | What it holds |
 |---|---|---|
 | `protocols` | Yes | The external protocols that connect to the boundary: one or more of `http`, `cli` and `mcp` (C7-1) |
-| `actor_identity` | Yes | How the platform establishes who an actor is: `declared_by_caller` or `verified_credential_at_adapter` (C7-2) |
+| `identifies_by` | Yes | Each method by which the platform establishes who asks: its `method`, its `credential` when it verifies one, and the facts it `proves` (C7-2, A-24) |
 | `reach` | Yes | Who can reach the boundary: `this_host_only`, `local_network` or `anyone` (C7-3) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules within the declaration
 
-**A binding names protocol mechanics only.** It carries no governed or domain meaning. Each
+**An identification uses only a method the boundary lists.** So a platform never claims to know a caller
+in a way none of its adapters supports.
+
+**A boundary names protocol mechanics only.** It carries no governed or domain meaning. Each
 protocol's adapter translates between the protocol and the canonical interaction form, and decides
 nothing about what a request means (`5a` §10).
 
@@ -56,11 +59,16 @@ declaration:
       min_items: 1
       of: one_of
       values: [http, cli, mcp]
-    actor_identity:
+    identifies_by:
       position: 2
       required: true
-      holds: one_of
-      values: [declared_by_caller, verified_credential_at_adapter]
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        method: {position: 1, required: true, holds: one_of, values: [declared_name, verified_credential, sign_in_through_member]}
+        credential: {position: 2, required: false, holds: one_of, values: [mailed_link, member_key, operator_token]}
+        proves: {position: 3, required: true, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
     reach:
       position: 3
       required: true

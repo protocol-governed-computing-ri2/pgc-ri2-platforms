@@ -10,7 +10,7 @@ change that proposes it.
 | | |
 |---|---|
 | **Restates** | The model (design 1c), where the standard's published revision states no such rule |
-| **Rules** | 49 rules of the model, each `added_in_v2`, and one convention of RI-2 |
+| **Rules** | 50 rules of the model, each `added_in_v2`, and one convention of RI-2 |
 
 ## What it holds
 
@@ -22,7 +22,12 @@ each one belongs to one atomic workflow. Every move of a record has a workflow t
 **An event tells only what lasts.** It carries declared fields of the records its run changed, and none
 that anyone may erase.
 
-**A run starts along a declared path, under a grant that the domain's policy states.**
+**A run starts along a declared path, under a grant that the domain's policy states.** The grant names the
+facts about the caller that the platform must have proved, and the identification of each actor says
+which facts it proves.
+
+**A constitution keeps acts apart.** It says which roles nobody holds together, and whether a role's
+holder may act on their own record.
 
 **Each realization says why it is believed fit.** A check passed, or somebody named decided to trust it.
 
@@ -41,6 +46,8 @@ the behavior arrives. A change that only drops a workflow, or adds a second real
 | `behavior_within_policy` | K12: a constitution requires a capability that no workflow serves |
 | `behavior_within_policy` | K12: a workflow serves a capability its constitution leaves out |
 | `one_workflow_per_capability` | K13: two workflows serve one capability |
+| `identification_within_boundary` | G4: an actor or a reader is identified by a method the platform's boundary does not support, or by one that does not prove a fact it claims |
+| `roles_kept_apart` | G9: a separation names a role the domain does not declare, or the same role twice |
 | `one_effective_realization` | A component contract has no realization, has several, or has one of another form |
 | `one_effective_realization` | A door serves a host function and also realizes a form of component contract, or it does neither |
 
@@ -85,8 +92,9 @@ declaration:
     - {requirement: coherent_wait, title: "a join or a deadline waits in a state the record can reach and leave", checked: construction.declaration, refuses_when: coherent_wait, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a wait that breaks W1 or D1"}
     - {requirement: interaction_decides_nothing, title: "guards and grants only test", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", ahead: added_in_v2, change: 21, reason: "The definitions of ingress and grant set hold no field that could change a record"}
     - {requirement: grant_within_policy, title: "each grant stays within its domain's policy", checked: construction.declaration, refuses_when: grant_within_policy, evidence: observational, ahead: added_in_v2, change: 21, reason: "Construction refuses a grant whose condition the domain's constitution does not state (U3)"}
-    - {requirement: identification_within_boundary, title: "each identification is one the platform's boundary supports", checked: construction.declaration, evidence: structural, gap: pending, ahead: added_in_v2, change: 20, reason: "Group 5.2 gives each actor and reader its identification (R1)"}
-    - {requirement: roles_kept_apart, title: "no principal holds two roles the domain separates", checked: execution, evidence: structural, gap: by_construction, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper", ahead: added_in_v2, change: 22, reason: "The platform refuses the second role when the owner assigns it"}
+    - {requirement: identification_within_boundary, title: "each identification is one the platform's boundary supports", checked: construction.declaration, refuses_when: identification_within_boundary, evidence: observational, ahead: added_in_v2, change: 20, reason: "The boundary lists each method it supports and the facts it proves, and construction holds every identification to it (G4)"}
+    - {requirement: declared_interaction, title: "one member reaches another only by a service request, a reply or a published event", checked: construction.declaration, refuses_when: declared_interaction, evidence: observational, ahead: added_in_v2, change: 21, reason: "Construction refuses a command grant that admits a member (U2). The manifest judges every crossing"}
+    - {requirement: roles_kept_apart, title: "no principal holds two roles the constitution separates", checked: execution, refuses_when: roles_kept_apart, evidence: observational, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper; runtime: a role kept apart from another starts nothing while its holder holds both", ahead: added_in_v2, change: 22, reason: "The platform refuses the second role when the owner assigns it, and again when a run starts. Construction refuses a separation of a role the domain does not declare (G9)"}
     - {requirement: one_effective_realization, title: "each required call has one effective realization", checked: construction.composition, refuses_when: one_effective_realization, evidence: observational, ahead: added_in_v2, change: 20, reason: "Construction refuses a component contract that nothing realizes, or that several do"}
     - {requirement: stated_fitness, title: "each realization binding states its cost and why it is believed fit", checked: construction.declaration, refuses_when: stated_fitness, evidence: observational, ahead: added_in_v2, change: 20, reason: "Each realization binding states a basis: a passing check, or a trust decision. Construction refuses one that states no cost (B1)"}
     - {requirement: claim_can_be_settled, title: "what a verifier sees tells apart the cases its claim needs", checked: construction.composition, refuses_when: claim_can_be_settled, evidence: observational, ahead: added_in_v2, change: 20, reason: "Construction refuses an obligation that needs an observation it does not list, or a field no record holds. No release holds an obligation yet. Its records wait until RI-2 is public (R35)"}
@@ -104,8 +112,8 @@ declaration:
     - {requirement: delivery_settles, title: "each event takes effect once at every path that takes it, or is parked", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record; regression: SF-15: a request delivered twice binds once and sends once", ahead: added_in_v2, change: 22, reason: "A delivery commits with its cursor. The operator releases a parked one"}
     - {requirement: order_per_record, title: "events about one record reach each receiver in commit order", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record", ahead: added_in_v2, change: 22, reason: "Each listening workflow keeps one cursor, and a parked event holds back the later ones about its record"}
     - {requirement: acknowledged_is_durable, title: "the runtime tells a caller only what a restart cannot take back", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit interrupted before the rename leaves the store as it was", ahead: added_in_v2, change: 22, reason: "The runtime answers after the commit, never before it"}
-    - {requirement: known_well_enough, title: "the platform has proved every fact a grant needs about its caller", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 21, reason: "Group 5.2 names the facts in each grant (R1)"}
-    - {requirement: acts_kept_apart, title: "the constitution says whether people may act on their own record", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.2 asks each domain the question (R3)"}
+    - {requirement: known_well_enough, title: "the platform has proved every fact a grant needs about its caller", checked: execution, refuses_when: known_well_enough, evidence: observational, proof: "runtime: a caller who only states a name starts nothing", ahead: added_in_v2, change: 21, reason: "Construction refuses a grant whose actors no identification proves well enough (G5), and the runtime refuses a caller about whom a fact is missing (G6)"}
+    - {requirement: acts_kept_apart, title: "the constitution says whether people may act on their own record", checked: execution, refuses_when: acts_kept_apart, evidence: observational, proof: "runtime: a role never acts on its holder's own record where the constitution refuses it", ahead: added_in_v2, change: 22, reason: "Construction asks for an answer for each workflow that a role may start and that changes a record about a person (G7). The runtime refuses what the answer rules out (G8). No domain separates two steps on one record yet"}
     - {requirement: consent_checked, title: "a use tied to consent goes ahead only while the consent holds", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No domain keeps a consent record. The consent domain comes later"}
     - {requirement: disclosed_by_rule, title: "a protected value reaches a party only through a stated disclosure", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.4 states the disclosures, and the mechanism that enforces them comes later (R4)"}
     - {requirement: stop_only_narrows, title: "an operator can stop a workflow at once, and a stop starts nothing", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The operator has no stop yet. It waits until RI-2 is public (R8)"}
@@ -148,6 +156,26 @@ declaration:
       check: 'get(x, "declaration.form") == "check" ? size(realized) == 0 && artifacts("door").exists(d, get(d, "declaration.realizes.form") == "check") : size(realized) == 1 && get(realized[0], "envelope.kind") == get(x, "declaration.form")'
       at: declaration.form
       says: '"one_realization: " + x.envelope.identity + " has the form " + string(get(x, "declaration.form")) + ", and " + (size(realized) == 0 ? "nothing realizes it" : join(realized.map(r, string(get(r, "envelope.identity"))), " and ") + " realizes it")'
+    - condition: identification_within_boundary
+      over: candidates
+      kind: domain_identification
+      check: 'artifacts("boundary").exists(b, as_list(get(b, "declaration.identifies_by")).exists(m, m.method == x.declaration.method && get(m, "credential") == get(x, "declaration.credential") && as_list(get(x, "declaration.proves")).all(p, p in m.proves)))'
+      at: declaration.method
+      says: '"G4: " + x.envelope.identity + " identifies " + string(get(x, "declaration.identifies")) + " by " + string(get(x, "declaration.credential") == null ? get(x, "declaration.method") : get(x, "declaration.credential")) + ", and the platform boundary supports no such method that proves " + (size(as_list(get(x, "declaration.proves"))) == 0 ? "nothing" : join(x.declaration.proves, " and "))'
+    - condition: identification_within_boundary
+      over: candidates
+      kind: platform_identification
+      check: 'artifacts("boundary").exists(b, as_list(get(b, "declaration.identifies_by")).exists(m, m.method == x.declaration.method && get(m, "credential") == get(x, "declaration.credential") && as_list(get(x, "declaration.proves")).all(p, p in m.proves)))'
+      at: declaration.method
+      says: '"G4: " + x.envelope.identity + " identifies " + string(get(x, "declaration.identifies")) + " by " + string(get(x, "declaration.credential") == null ? get(x, "declaration.method") : get(x, "declaration.credential")) + ", and the platform boundary supports no such method that proves " + (size(as_list(get(x, "declaration.proves"))) == 0 ? "nothing" : join(x.declaration.proves, " and "))'
+    - condition: roles_kept_apart
+      over: candidates
+      kind: domain_constitution
+      when: 'judged >= 1'
+      each: 'as_list(get(x, "declaration.separations")).filter(s, get(s, "roles") != null)'
+      check: 'size(duplicates(it.roles)) == 0 && it.roles.all(r, (artifacts("actor") + proposed).exists(a, get(a, "envelope.kind") == "actor" && get(a, "declaration.actor") == r && get(a, "declaration.kind") == "role"))'
+      at: declaration.separations
+      says: '"G9: the separation " + it.requirement + " of " + x.envelope.identity + " names " + join(it.roles, " and ") + ", and each must be a role the domain declares, named once"'
     - condition: one_workflow_per_capability
       over: candidates
       kind: atomic_workflow

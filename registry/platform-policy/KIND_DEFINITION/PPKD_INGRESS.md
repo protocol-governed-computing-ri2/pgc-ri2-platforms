@@ -20,7 +20,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `paths` | Yes | Each way a run of the workflow starts. A path holds its name and one trigger: a `command`, an `event`, a `deadline`, a `service` request or a `reply`. An ingress holds at most one command path |
 | `paths[].path` | Yes | The path's name, a word unique within the ingress. The grant of the same name grants this path |
-| `paths[].command.operation_identity` | Yes | The public name the boundary resolves (B-6) |
+| `paths[].command.operation_identity` | Yes | The public name the boundary resolves (B-6). A workflow that no person and no role may start has no command path, and the egress alone keeps its public name |
 | `paths[].command.normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `paths[].event.event` | Yes | The event whose announcement starts a run: one of the domain's own, or one another member publishes |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent is filled: from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity |

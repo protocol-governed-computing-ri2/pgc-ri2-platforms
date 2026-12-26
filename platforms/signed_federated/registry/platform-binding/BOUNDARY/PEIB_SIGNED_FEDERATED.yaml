@@ -9,8 +9,12 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   protocols: [http]
-  actor_identity: declared_by_caller
+  identifies_by:
+    - {method: verified_credential, credential: operator_token, proves: [holds_the_key]}
+    - {method: verified_credential, credential: mailed_link, proves: [controls_the_address]}
+    - {method: verified_credential, credential: member_key, proves: [holds_the_key]}
+    - {method: sign_in_through_member, proves: [controls_the_address]}
   reach: local_network
   provenance:
     seed: platform::SEED_BINDING_SIGNED_FEDERATED
-    items: [C7-1, C7-2, C7-3]
+    items: [A-24, C7-1, C7-2, C7-3]

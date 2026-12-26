@@ -862,4 +862,31 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: C7-2
+  cr: 0
+  answer_digest: c97b60f3ca4f9bd807cc754f7a831aca0ba6a4ae956da52ff186c26cb2993ada
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan". Its group 5.2 asks each identification to state its real method (R1), and the boundary said that a caller declares who they are. This answer names the three methods the platform's own interfaces use: a link mailed to the caller's address, a key each member holds, and a sign-in through a member.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C7-2
+  cr: 0
+  answer_digest: c97b60f3ca4f9bd807cc754f7a831aca0ba6a4ae956da52ff186c26cb2993ada
+  designer_said: >-
+    Approved with "approved, inspector stopped, proceed with final regression", in answer to the question whether callers are known by a mailed link, a member's key, or a sign-in through a member. The entry before this one rests on the acceptance of the rebaseline plan, and this one on the designer's own answer to this question.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-24
+  cr: 0
+  answer_digest: 26ace4e48321c9f084a82a621ec3e698a93e2de0a988f752f7072773b44565fc
+  designer_said: >-
+    Approved with "approved, inspector stopped, proceed with final regression", in answer to the question whether whoever reads the token file acts as the operator, with another look when a second person operates the platform. The answer stays as it was, and the operator's identification now states this trust.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

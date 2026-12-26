@@ -880,4 +880,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: C7-2
+  cr: 0
+  answer_digest: c97b60f3ca4f9bd807cc754f7a831aca0ba6a4ae956da52ff186c26cb2993ada
+  designer_said: >-
+    Approved with "I accept all recommendation in rebaseline plan". Its group 5.2 asks each identification to state its real method (R1), and the boundary said that a caller declares who they are. This answer names the three methods the platform's own interfaces use: a link mailed to the caller's address, a key each member holds, and a sign-in through a member.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```
