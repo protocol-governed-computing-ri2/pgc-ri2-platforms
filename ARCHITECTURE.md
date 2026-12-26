@@ -117,7 +117,7 @@ $W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/
 ```
 
 ```
-accepted snapshot 800cbb31…: 139 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
+accepted snapshot 9b684d5d…: 139 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
 {"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 

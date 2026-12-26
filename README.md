@@ -49,3 +49,7 @@ The runbook, `pgc-ri2-transformation/doc/RUNBOOK.md`, holds every command:
 A tool writes the seeds and the proposals here. Everything else is authored. Construction writes each sealed
 snapshot to the workspace's `snapshots/`, and each record to `evidence/`. Anyone can rebuild both
 from the proposals here and get the same identities.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
