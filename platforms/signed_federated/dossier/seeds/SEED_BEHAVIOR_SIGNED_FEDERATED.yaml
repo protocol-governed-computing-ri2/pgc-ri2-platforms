@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "4d432eee6dcda2c4e66bf1d84c67ea409a0cb1084c4a17c6656287d476d6d564"
+  "ledger_sha256": "e68d266308351b93b9a86ed96aba5a02c762df01af57595c3e133aa145a0fd10"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -446,3 +446,15 @@ seed:
       "requires": []
       "answers":
         "the operator": true
+    "C15-4":
+      "question": "How long does a request identity stay good?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBDY"
+      "decided": true
+      "requires": []
+      "answers":
+        "one day": false
+        "seven days": false
+        "thirty days": true

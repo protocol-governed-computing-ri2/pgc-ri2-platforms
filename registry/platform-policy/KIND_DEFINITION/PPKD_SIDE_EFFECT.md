@@ -19,7 +19,7 @@ question that answers each field is in brackets.
 | `realizes` | Yes | The component contract it realizes (C-3). A side effect names its contract, never the reverse |
 | `inputs` | Yes | Each input (C-1, C-3) |
 | `outcomes` | Yes | Its closed set of outcomes (C-3) |
-| `effect` | Yes | The store it reads or writes (C-1); or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it uses declares (C-3, C-6); or `reads: domain_secret`, for a computation that hashes values with the domain's secret through the platform's keyed-hash door (C-2) |
+| `effect` | Yes | The store it reads or writes (C-1); or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it uses declares (C-3, C-6), and `unknown`, the outcome it gives when nobody can say whether the change happened; or `reads: domain_secret`, for a computation that hashes values with the domain's secret through the platform's keyed-hash door (C-2) |
 | `determinism` | Yes | `deterministic`, or what it captures: `clock`, `random`, or `outside` for what an outside system answers |
 | `idempotent` | Yes | Whether a repeated call changes nothing more (C-3) |
 | `uses` | Yes | The doors its component calls. May be empty |
@@ -31,6 +31,10 @@ question that answers each field is in brackets.
 
 **The target permits the effect.** An outside system says whether a domain may observe it, change it or
 both. Construction refuses a side effect that does more, and one that uses no door reaching its target.
+
+**An outside change can end uncertain.** A side effect that changes an outside system, and is unsafe to
+repeat, names one of its failing outcomes in `unknown`. The run then ends in an outcome that says so,
+and nobody repeats the change blindly.
 
 **A side effect that reads the domain's secret uses exactly the `keyed_hash` door, and is deterministic.**
 It works out values with the domain's secret, which only the platform's keyed-hash door holds, so a
@@ -83,6 +87,7 @@ declaration:
             mode: {position: 3, required: false, holds: one_of, values: [append_only, replace]}
             asks: {position: 4, required: false, holds: word}
             removed_by: {position: 5, required: false, holds: text}
+            unknown: {position: 6, required: false, holds: word}
         - holds: mapping
           fields:
             reads: {position: 1, required: true, holds: one_of, values: [domain_secret]}
@@ -133,6 +138,12 @@ declaration:
       check: 'as_list(get(x, "declaration.uses")).exists(u, u in admitted && get(admitted[u], "declaration.form") == (x.declaration.effect.external == "observing" ? "observes" : "changes") && get(x, "declaration.effect.reaches") in as_list(get(admitted[u], "declaration.reaches")))'
       at: declaration.uses
       says: '"a_door_reaches_it: " + x.envelope.identity + " is " + x.declaration.effect.external + " " + string(get(x, "declaration.effect.reaches")) + ", and uses no door that reaches it that way"'
+    - condition: safe_outside_effect
+      over: block
+      when: 'get(x, "declaration.effect.external") == "mutating" && (get(x, "declaration.idempotent") == false || get(x, "declaration.effect.unknown") != null)'
+      check: 'x.declaration.outcomes.exists(o, o.outcome == get(x, "declaration.effect.unknown") && o.failure == true)'
+      at: declaration.effect.unknown
+      says: '"X1: " + x.envelope.identity + " changes an outside system and is unsafe to repeat, and names no failing outcome for a change nobody can confirm"'
     - condition: declared_effects
       over: block
       when: 'get(x, "declaration.effect.reads") != null'

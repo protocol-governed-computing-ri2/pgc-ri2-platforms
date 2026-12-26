@@ -84,8 +84,8 @@ declaration:
     - {requirement: inputs_serve_decision, title: "a workflow takes only the inputs its decision uses", checked: construction.declaration, refuses_when: inputs_serve_decision, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses an input that no change, record or computation uses (K1), and an optional input without its value when empty (K4)"}
     - {requirement: named_key, title: "a workflow that changes an existing record names it in its key", checked: construction.declaration, refuses_when: named_key, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a change of an existing record without its key (K10)"}
     - {requirement: declared_reads, title: "a workflow reads only what it declares", checked: construction.declaration, refuses_when: declared_reads, evidence: observational, ahead: added_in_v2, change: 22, reason: "Construction refuses a read of another domain (M5), and the runtime refuses any read the workflow leaves out"}
-    - {requirement: retry_once, title: "a repeated request finds the first outcome, and an expired one is refused", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "A repeat finds its first outcome today. Group 5.3 gives each request an expiry (R6)"}
-    - {requirement: safe_outside_effect, title: "after an outside change may have happened, nobody repeats it blindly", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The platform notes each outside change before it makes it, and looks for it before it tries again. Group 5.3 adds the uncertain outcome that one workflow lacks (R13)"}
+    - {requirement: retry_once, title: "a repeated request finds the first outcome, and an expired one is refused", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a request identity expires and its repeat is refused", ahead: added_in_v2, change: 22, reason: "The platform binds each request identity to its first outcome, and keeps it. The delivery declaration says how long a repeat is safe"}
+    - {requirement: safe_outside_effect, title: "after an outside change may have happened, nobody repeats it blindly", checked: construction.declaration, evidence: observational, refuses_when: safe_outside_effect, ahead: added_in_v2, change: 22, reason: "The platform notes each outside change before it makes it, and looks for it before it tries again. A change that is unsafe to repeat names the outcome for the case that nobody can confirm it"}
     - {requirement: path_has_grant, title: "each start path pairs with one grant of the same name and source", checked: construction.declaration, refuses_when: path_has_grant, evidence: observational, ahead: added_in_v2, change: 21, reason: "Construction refuses a path without its grant, and a grant without its path (T3)"}
     - {requirement: event_after_commit, title: "only a committed run announces its event", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a run that stops halfway leaves nothing (K6)", ahead: added_in_v2, change: 22, reason: "The event commits in one transaction with the changes it reports"}
     - {requirement: lasting_event_fields, title: "an event carries only declared fields of records its run changed, and none that can be erased", checked: construction.declaration, refuses_when: lasting_event_fields, evidence: observational, ahead: added_in_v2, change: 17, reason: "Construction refuses an event that breaks V1 to V4"}
@@ -106,9 +106,9 @@ declaration:
     - {requirement: compatible_change, title: "a change keeps everything its dependents use", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.5 lets construction judge it (R14). Today the whole package is judged again after a change"}
     - {requirement: governed_exit, title: "a member leaves only when the manifest answers for everything it held", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No member has left the federation. The freeze keeps this out until RI-2 is public"}
     - {requirement: fresh_copy, title: "a decision uses a local copy only within its stated limit", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "No domain keeps a local copy of another domain's facts"}
-    - {requirement: outside_change_accounted, title: "every outside change reaches an outcome that names it, or stays an open item with a named party", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 gives every request an identity, so a second attempt finds the first change (R7)"}
-    - {requirement: no_lost_arrival, title: "every trigger gets an answer in every state its record can be in", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 adds one check over each ingress and lifecycle (R5 and R10)"}
-    - {requirement: circles_pause, title: "every circle of automatic starts passes through a deadline or a person", checked: construction.composition, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "Group 5.3 adds the check, beside the one for late arrivals"}
+    - {requirement: outside_change_accounted, title: "every outside change reaches an outcome that names it, or stays an open item with a named party", checked: construction.composition, evidence: observational, refuses_when: outside_change_accounted, proof: "runtime: every attempt of a run shares one effect key", ahead: added_in_v2, change: 22, reason: "A run that changes the outside world decides on no record, so no lost commit changes its decision. RI-2 commits a decision first and acts on it in a second run"}
+    - {requirement: no_lost_arrival, title: "every trigger gets an answer in every state its record can be in", checked: construction.composition, evidence: observational, refuses_when: no_lost_arrival, ahead: added_in_v2, change: 22, reason: "Construction follows each lifecycle from the state in which the domain asked or announced, and holds each waiting path to an answer for every state it finds"}
+    - {requirement: circles_pause, title: "every circle of automatic starts passes through a deadline or a person", checked: construction.composition, evidence: observational, refuses_when: circles_pause, ahead: added_in_v2, change: 22, reason: "Construction follows each event, request and reply from workflow to workflow, inside one release and across a manifest"}
     - {requirement: delivery_settles, title: "each event takes effect once at every path that takes it, or is parked", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record; regression: SF-15: a request delivered twice binds once and sends once", ahead: added_in_v2, change: 22, reason: "A delivery commits with its cursor. The operator releases a parked one"}
     - {requirement: order_per_record, title: "events about one record reach each receiver in commit order", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a parked event holds only its own record", ahead: added_in_v2, change: 22, reason: "Each listening workflow keeps one cursor, and a parked event holds back the later ones about its record"}
     - {requirement: acknowledged_is_durable, title: "the runtime tells a caller only what a restart cannot take back", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit interrupted before the rename leaves the store as it was", ahead: added_in_v2, change: 22, reason: "The runtime answers after the commit, never before it"}
@@ -119,6 +119,53 @@ declaration:
     - {requirement: stop_only_narrows, title: "an operator can stop a workflow at once, and a stop starts nothing", checked: execution, evidence: structural, gap: pending, ahead: added_in_v2, change: 22, reason: "The operator has no stop yet. It waits until RI-2 is public (R8)"}
     - {requirement: name_mirrors_its_reference, title: "a name mirrors the reference it rests on", checked: construction.declaration, refuses_when: name_mirrors_its_reference, evidence: observational, reason: "RI-2's own convention (N1): a workflow's ingress, egress and check carry its name. Another implementation may choose otherwise"}
   conditions:
+    - condition: no_lost_arrival
+      over: candidates
+      kind: ingress
+      let:
+        - name: flows
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "atomic_workflow")'
+        - name: ways
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "ingress")'
+        - name: waits
+          value: 'x.declaration.paths.filter(p, get(p, "event.when") != null || get(p, "reply.when") != null).map(p, {"path": p.path, "when": get(p, "event.when") != null ? p.event.when : p.reply.when, "event": get(p, "event.event"), "contract": get(p, "reply.contract"), "outcome": get(p, "reply.outcome")})'
+        - name: records
+          value: 'waits.map(v, {"path": v.path, "types": v.event != null ? [get(admitted, v.event) == null ? "" : get(admitted[v.event], "declaration.carries." + v.when.carried + ".of")] : artifacts("record_type").filter(r, flows.exists(w, as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract && q.about == get(r, "declaration.object")))).map(r, r.envelope.identity)})'
+        - name: found
+          value: 'waits.map(v, {"path": v.path, "states": reachable(flatten(flatten(flows.filter(w, v.event != null || !(as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract) || ways.exists(i, i.envelope.identity == w.declaration.ingress && i.declaration.paths.all(q, get(q, "reply.contract") == v.contract)))).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "from") != null && get(a, "to") != null).map(a, (size(as_list(a.from)) > 0 ? a.from : [a.from]).map(f, [f, a.to]))))), distinct(flatten(flows.filter(w, v.event != null ? v.event in as_list(get(w, "declaration.announces")) : as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract)).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "to") != null).map(a, a.to)))))})'
+        - name: taken
+          value: 'waits.map(v, {"path": v.path, "all": ways.exists(i, i.declaration.paths.exists(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && get(q, "event.when") == null && get(q, "reply.when") == null)), "states": flatten(flatten(ways.map(i, i.declaration.paths.filter(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && (get(q, "event.when") != null || get(q, "reply.when") != null)).map(q, get(q, "event.when") != null ? q.event.when.in : q.reply.when.in))))})'
+        - name: answers
+          value: 'waits.map(v, {"path": v.path, "left": lookup(taken, "path", v.path, "all") ? [] : sorted(lookup(found, "path", v.path, "states").filter(z, !(z in lookup(taken, "path", v.path, "states")))), "said": sorted(flatten(as_list(get(v.when, "otherwise")).map(o, o.in))), "later": as_list(get(v.when, "otherwise")).exists(o, o.answer == "later_path")})'
+      each: 'answers'
+      check: 'it.left == it.said && (!it.later || x.declaration.paths.exists(p, p.path != it.path && get(p, "command") == null))'
+      at: declaration.paths
+      says: '"W2: " + it.path + " of " + x.envelope.identity + " can find its record in " + (size(it.left) == 0 ? "no state it leaves out" : join(it.left, ", ")) + ", and answers for " + (size(it.said) == 0 ? "none" : join(it.said, ", ")) + (it.later && it.left == it.said ? ", and no other path starts the workflow later" : "")'
+    - condition: circles_pause
+      over: candidates
+      kind: domain_constitution
+      when: 'judged >= 1'
+      let:
+        - name: flows
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "atomic_workflow")'
+        - name: ways
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "ingress")'
+        - name: edges
+          value: 'flatten(flows.map(w, flows.filter(g, ways.exists(i, i.envelope.identity == g.declaration.ingress && i.declaration.paths.exists(p, get(p, "event.event") in as_list(get(w, "declaration.announces")) || (get(p, "reply.contract") != null && as_list(get(w, "declaration.requests")).exists(q, q.contract == p.reply.contract))))).map(g, [w.envelope.identity, g.envelope.identity])))'
+      each: 'distinct(edges.map(e, e[0]))'
+      check: '!(it in reachable(edges, edges.filter(e, e[0] == it).map(e, e[1])))'
+      at: declaration.capabilities
+      says: '"W3: " + it + " starts itself again through events and replies alone, and every circle passes through a deadline or a person"'
+    - condition: outside_change_accounted
+      over: candidates
+      kind: atomic_workflow
+      let:
+        - name: changes
+          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(s, get(s, "envelope.kind") == "side_effect" && get(s, "declaration.effect.external") == "mutating").map(s, s.declaration.realizes)'
+      when: 'as_list(get(x, "declaration.steps")).exists(s, get(s, "contract") in changes)'
+      check: 'size(as_list(get(x, "declaration.intent.affects"))) == 0 && size(as_list(get(x, "declaration.intent.reads"))) == 0'
+      at: declaration.steps
+      says: '"X2: " + x.envelope.identity + " changes an outside system and rests on records, so a second attempt could decide otherwise after the change. One run commits the decision, and its event starts the run that acts"'
     - condition: one_owner_per_transition
       over: candidates
       kind: record_type

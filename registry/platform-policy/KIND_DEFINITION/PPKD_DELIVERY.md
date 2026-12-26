@@ -25,12 +25,16 @@ that answers each field is in brackets.
 | `partitions` | Yes | The number of partitions the platform divides each domain's events into, by the subject of each event. It keeps one cursor per listening workflow and partition (C15-1) |
 | `attempts` | Yes | How many times the platform attempts a delivery that stops, before it parks it. The limit covers events, queued requests and their replies (C15-2) |
 | `released_by` | Yes | Who releases a parked delivery, and with it the deliveries about the same record that wait behind it (C15-3) |
+| `identity_lasts` | Yes | How many seconds a request identity stays good after the platform first binds it. Within them a repeat gets the first outcome. After them the platform refuses it (C15-4) |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules within the declaration
 
 **A declared outcome completes a delivery.** A refusal is a declared outcome, so the platform moves
 on. Only a run that stops, such as a closure failure or a spent budget, counts as a failed attempt.
+
+**An expired identity never runs again.** The platform keeps every identity it binds, so a very late repeat
+is refused and never runs as a new request.
 
 **A parked delivery holds only its own record.** The deliveries with the same partition key wait behind
 it on that cursor, and the others flow on.
@@ -53,8 +57,9 @@ declaration:
     partitions: {position: 1, required: true, holds: number}
     attempts: {position: 2, required: true, holds: number}
     released_by: {position: 3, required: true, holds: one_of, values: [operator]}
+    identity_lasts: {position: 4, required: true, holds: number}
     provenance:
-      position: 4
+      position: 5
       required: true
       holds: mapping
       fields:

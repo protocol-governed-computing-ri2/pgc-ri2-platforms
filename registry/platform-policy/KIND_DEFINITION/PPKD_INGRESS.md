@@ -25,6 +25,8 @@ question that answers each field is in brackets.
 | `paths[].event.event` | Yes | The event whose announcement starts a run: one of the domain's own, or one another member publishes |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent is filled: from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity |
 | `paths[].event.when` | No | The join (design 3d §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
+| `paths[].reply.when` | No | The same for a reply: the path takes it only while the record its request is about stands in one of the states `in` lists (O-6) |
+| `paths[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path of this ingress starts the workflow later, or `no_longer_matters`; and the reason (O-6) |
 | `paths[].deadline.record` | Yes | The record type whose records wait (O-7) |
 | `paths[].deadline.state` | Yes | The lifecycle state a record waits in (O-7) |
 | `paths[].deadline.after` | Yes | How many seconds a record may stay in that state before the platform raises a time event (O-7) |
@@ -44,6 +46,11 @@ input from a field of the request, or from a fixed value the serving domain choo
 **T4: an operation has a name of its own.** A command path offers its operation under a word such as
 `shop.cancel_order`. The word is no artifact's identity, and no other ingress of the domain offers it. So
 each name a caller gives leads to one workflow.
+
+**W2: every arrival has an answer.** A path with a `when` leaves some states out. Construction works out
+each state in which the event or the reply can find its record. Some path takes it there, or this path
+says why it does not. A reply counts only for the latest request, so construction leaves out the states a
+record reaches only after the domain asks again.
 
 **A path may take another member's published event.** The domain's snapshot holds no other member's
 artifact, so construction leaves the reference to the federation. The manifest lists the subscription,
@@ -120,6 +127,16 @@ declaration:
               fields:
                 carried: {position: 1, required: true, holds: word}
                 in: {position: 2, required: true, holds: list, min_items: 1, of: word}
+                otherwise:
+                  position: 3
+                  required: false
+                  holds: list
+                  min_items: 1
+                  of: mapping
+                  fields:
+                    in: {position: 1, required: true, holds: list, min_items: 1, of: word}
+                    answer: {position: 2, required: true, holds: one_of, values: [later_path, no_longer_matters]}
+                    reason: {position: 3, required: true, holds: text}
         deadline:
           position: 4
           required: false
@@ -175,6 +192,16 @@ declaration:
               holds: mapping
               fields:
                 in: {position: 1, required: true, holds: list, min_items: 1, of: word}
+                otherwise:
+                  position: 2
+                  required: false
+                  holds: list
+                  min_items: 1
+                  of: mapping
+                  fields:
+                    in: {position: 1, required: true, holds: list, min_items: 1, of: word}
+                    answer: {position: 2, required: true, holds: one_of, values: [later_path, no_longer_matters]}
+                    reason: {position: 3, required: true, holds: text}
     provenance:
       position: 2
       required: true

@@ -889,4 +889,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: C15-4
+  cr: 0
+  answer_digest: c33e98c5dfb8425ac1af598bb91a13ad6e40bd10aefe84af317f23a1011ad391
+  designer_said: >-
+    "continue with group 5.3, 30 days ok", in answer to the proposal that a request identity stays good for 30 days. After that the platform refuses a repeat, and never runs it as a new request.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

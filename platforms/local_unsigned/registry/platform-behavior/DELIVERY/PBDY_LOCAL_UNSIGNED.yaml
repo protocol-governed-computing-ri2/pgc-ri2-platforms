@@ -11,6 +11,7 @@ declaration:
   partitions: 1
   attempts: 1
   released_by: operator
+  identity_lasts: 2592000
   provenance:
     seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED
-    items: [C15-1, C15-2, C15-3]
+    items: [C15-1, C15-2, C15-3, C15-4]
