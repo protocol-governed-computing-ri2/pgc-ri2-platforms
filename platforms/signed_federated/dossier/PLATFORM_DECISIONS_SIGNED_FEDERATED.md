@@ -1096,4 +1096,49 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-15
+  cr: 0
+  answer_digest: 495c350a734c0d97fe01d89ad72bdf56fdc2c98c930bf9dc8bcf2f9e93ba9b75
+  designer_said: >-
+    "confirmed, all five ledger answers stand", in answer to the worker's list of the five answers it worked out for part 1 of the final baseline: A-15, C9-2, B-3, C2-1 and C9-1.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-3
+  cr: 0
+  answer_digest: 035f42dc38b6a8dfab8735288d2f7830f8fd7894148302cfa4db9ce8aec023c3
+  designer_said: >-
+    "confirmed, all five ledger answers stand", in answer to the worker's list of the five answers it worked out for part 1 of the final baseline: A-15, C9-2, B-3, C2-1 and C9-1.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C2-1
+  cr: 0
+  answer_digest: ed0908175a48e72ae18d0077c3c6e185c662d20ce50addca202b61984e8c068c
+  designer_said: >-
+    "confirmed, all five ledger answers stand", in answer to the worker's list of the five answers it worked out for part 1 of the final baseline: A-15, C9-2, B-3, C2-1 and C9-1.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C9-1
+  cr: 0
+  answer_digest: 8ebe95b622c2bd2103009aaafa7f56a4f22c23462e58f6c5112dc1bba5a0aaf0
+  designer_said: >-
+    "confirmed, all five ledger answers stand", in answer to the worker's list of the five answers it worked out for part 1 of the final baseline: A-15, C9-2, B-3, C2-1 and C9-1.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C9-2
+  cr: 0
+  answer_digest: 3ef90cd3cb21bf495a15e2dd850cced17d43d28477e03ed166428d825e2e2321
+  designer_said: >-
+    "confirmed, all five ledger answers stand", in answer to the worker's list of the five answers it worked out for part 1 of the final baseline: A-15, C9-2, B-3, C2-1 and C9-1.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```
