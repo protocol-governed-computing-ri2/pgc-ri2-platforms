@@ -10,7 +10,7 @@ mechanics only, and decides nothing about what a request means.
 | | |
 |---|---|
 | **Restates** | Governed Interaction Boundary (`5a`) |
-| **Obligations** | IB-1 to IB-16, every requirement of `5a` with IB-16 from the `v2` draft |
+| **Obligations** | IB-1 to IB-18, every requirement of `5a` |
 
 ## What it holds
 
@@ -45,7 +45,7 @@ envelope:
 declaration:
   restates: 5a
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: IB-1, title: "no boundary contract depends on a protocol", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definitions of ingress and egress hold no field for a protocol. The boundary artifact alone names one"}
     - {requirement: IB-2, title: "an operation identity resolves, and names no executable target", checked: construction.composition, refuses_when: one_operation_name, evidence: observational, reason: "Each command path names its operation by a word of its own, and never by an artifact's identity"}
@@ -62,5 +62,7 @@ declaration:
     - {requirement: IB-13, title: "a request with no ingress contract is refused", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: an operation the snapshot does not declare is refused", reason: "The runtime serves only an operation the sealed plan holds"}
     - {requirement: IB-14, title: "evidence leaving the boundary is declared", checked: construction.composition, refuses_when: listed_evidence_fields, evidence: observational, reason: "The evidence content rule lists each field a record may hold, and each kind of evidence once. An execution record can still hold restored, which no rule lists. Group 5.5 settles it (R15)"}
     - {requirement: IB-15, title: "no system builds itself through its own boundary", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: construction's code opens no network connection", reason: "Construction admits a proposal from a file it is given, and opens no port"}
-    - {requirement: IB-16, title: "authority reaches the record an interaction names", checked: construction.declaration, refuses_when: owner_checked, evidence: observational, proof: "regression: the runtime refuses a caller who names another person's record", ahead: added_in_v2, change: 9, reason: "The runtime checks that the caller owns the record an operation names before the operation proceeds (law G3)"}
+    - {requirement: IB-16, title: "authority reaches the record an interaction names", checked: construction.declaration, refuses_when: owner_checked, evidence: observational, proof: "regression: the runtime refuses a caller who names another person's record", reason: "The runtime checks that the caller owns the record an operation names before the operation proceeds (law G3)"}
+    - {requirement: IB-17, title: "each identification is one the platform's boundary supports", checked: construction.declaration, refuses_when: identification_within_boundary, evidence: observational, reason: "The boundary lists each method it supports and the facts it proves, and construction holds every identification to it (G4)"}
+    - {requirement: IB-18, title: "every outcome maps to one result class, and every caller gets an answer", checked: construction.structure, refuses_when: routed_outcome, evidence: observational, proof: "runtime: an outcome its step does not route stops the run", reason: "Each outcome a step can reach leads to a declared result, and a run that stops still answers its caller"}
 ```

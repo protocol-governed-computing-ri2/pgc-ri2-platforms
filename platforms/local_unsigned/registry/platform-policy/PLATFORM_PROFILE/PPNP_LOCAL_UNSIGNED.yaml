@@ -47,7 +47,7 @@ declaration:
     admissibility_table: platform::PPAD
     constitutions: derived_from_facilities
   standard_coverage:
-    revision: 06749db
+    revision: v2
     not_restated:
       - {part: 1a, reason: specification_subject}
       - {part: 7a, reason: conformance_subject}

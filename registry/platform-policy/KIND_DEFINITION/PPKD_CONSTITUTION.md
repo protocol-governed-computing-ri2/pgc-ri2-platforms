@@ -15,8 +15,8 @@ every such artifact against this definition, and refuses anything it does not al
 ## Identity
 
 **A platform constitution's identity takes the form `platform::PPCN_<NAME>`.** `<NAME>` names the part of
-the standard it restates, such as `SNAPSHOT`, or `MODEL_RULES` for the rules of the model that the
-standard does not state yet. **A domain constitution's takes the form `<domain>::DPCN_<NAME>`.**
+the standard it restates, such as `SNAPSHOT`, or `MODEL_RULES` for the rules that RI-2 adds to
+the standard. **A domain constitution's takes the form `<domain>::DPCN_<NAME>`.**
 
 A federation's constitution states duties, and shares no field with these two. It has its own
 definition, `platform::PPKD_FEDERATION_CONSTITUTION`.
@@ -85,7 +85,7 @@ identification says.
 `to` names the actor. `about` says about whom the actor may learn it: `themselves`, or `anyone`. The row
 gives the owner's reason.
 
-**Without a disclosure, construction refuses the workflow.** `platform::PPCN_MODEL_RULES` compares each
+**Without a disclosure, construction refuses the workflow.** `platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE#EV-22` compares each
 disclosure with what the workflows show (laws P3, P4 and P5). It also holds each disclosure to one shape.
 
 ## Rules within the declaration
@@ -106,7 +106,7 @@ constitution lists.
 4. **Every condition a row names has one home:** construction itself, one constitution, or the kind
    definitions. Every condition has a row, so each refusal names the rule it rests on.
 
-`platform::PPCN_MODEL_RULES` compares the capabilities with the domain's workflows, and the separated
+The conditions of `platform::PPCN_MODEL_RULES` compare the capabilities with the domain's workflows, and the separated
 roles with its actors, once the behavior arrives.
 
 ## Machine block

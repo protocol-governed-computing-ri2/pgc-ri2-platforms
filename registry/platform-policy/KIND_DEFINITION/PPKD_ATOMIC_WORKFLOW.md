@@ -23,8 +23,8 @@ question that answers each field is in brackets.
 | `intent.operation` | Yes | The operation's name, as a word (O-1) |
 | `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (O-1, C-1) |
 | `intent.key` | No | The input that names the existing record the operation changes (O-1) |
-| `intent.affects` | No | Each record type or link type the operation changes. A record type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A change that says `every` moves each record that belongs to the one `key` names: `every` is the field that holds that owner (D158). A link type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
-| `intent.reads` | No | Each record type or link type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
+| `intent.affects` | No | Each record type or relation type the operation changes. A record type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A change that says `every` moves each record that belongs to the one `key` names: `every` is the field that holds that owner (D158). A relation type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
+| `intent.reads` | No | Each record type or relation type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `ingress` | Yes | The ingress through which a request enters the workflow (O-1, B-5, B-6) |
 | `egress` | Yes | The egress that carries the workflow's outcomes to the caller (O-1, B-6) |
@@ -188,7 +188,7 @@ declaration:
         operation: {position: 1, required: true, holds: word}
         inputs: {position: 2, required: true, holds: field_definitions}
         key: {position: 3, required: false, holds: word}
-        reads: {position: 4, required: false, holds: list, min_items: 1, of: reference, to_kind: [record_type, link_type], reached_by: any}
+        reads: {position: 4, required: false, holds: list, min_items: 1, of: reference, to_kind: [record_type, relation_type], reached_by: any}
         affects:
           position: 5
           required: false
@@ -196,7 +196,7 @@ declaration:
           min_items: 1
           of: mapping
           fields:
-            target: {position: 1, required: true, holds: reference, to_kind: [record_type, link_type], reached_by: any}
+            target: {position: 1, required: true, holds: reference, to_kind: [record_type, relation_type], reached_by: any}
             change: {position: 2, required: true, holds: text}
             from:
               position: 3
@@ -470,7 +470,7 @@ declaration:
       says: '"K9: " + x.envelope.identity + " checks its request with " + it + ", and its domain constitution states no request rule for " + string(get(x, "declaration.intent.operation"))'
     - condition: declared_transition
       over: block
-      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "link_type")'
+      each: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target in admitted && admitted[a.target].envelope.kind == "relation_type")'
       check: '!has(it.from) && !has(it.to) && has(it.link)'
       at: declaration.intent.affects
       says: '"K2: " + it.target + " is a link, so it has no state, and says whether the operation adds or ends it"'
@@ -498,7 +498,7 @@ declaration:
         - name: targets
           value: 'as_list(get(x, "declaration.intent.affects")).map(a, a.target).filter(t, t in admitted)'
         - name: objects
-          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "relation_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
         - name: allowed
           value: 'flatten(objects.map(o, [admitted[o].declaration.object] + admitted[o].declaration.fields.map(f, f.name)))'
       each: 'size(targets) == 0 ? [] : keys(x.declaration.intent.inputs)'
@@ -511,7 +511,7 @@ declaration:
         - name: targets
           value: 'as_list(get(x, "declaration.intent.affects")).map(a, a.target).filter(t, t in admitted)'
         - name: objects
-          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "link_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
+          value: 'flatten(targets.map(t, admitted[t].envelope.kind == "relation_type" ? [admitted[t].declaration.from, admitted[t].declaration.to] : [t])).filter(o, o in admitted)'
         - name: allowed
           value: 'flatten(objects.map(o, admitted[o].declaration.fields.map(f, f.name)))'
       each: 'as_list(get(x, "declaration.intent.works_out.gives"))'

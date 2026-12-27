@@ -10,7 +10,7 @@ transformation.
 | | |
 |---|---|
 | **Restates** | Domain Profiles (`6c`) |
-| **Obligations** | DP-1 to DP-11, every requirement of `6c` |
+| **Obligations** | DP-1 to DP-15, every requirement of `6c` |
 
 ## What it holds
 
@@ -42,7 +42,7 @@ envelope:
 declaration:
   restates: 6c
   applies_to: [domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: DP-1, title: "a domain never weakens the governance that reaches it", checked: construction.admission, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "A domain's change never carries platform policy, and every platform rule judges the domain beside its own"}
     - {requirement: DP-2, title: "a domain's rules compose by dominance", checked: construction.composition, evidence: structural, gap: by_construction, proof: "parity: every refusal case; construction: shuffled candidates", reason: "Any finding refuses, whichever constitution states the rule, so a domain's rules only add refusals"}
@@ -55,4 +55,8 @@ declaration:
     - {requirement: DP-9, title: "a domain has no private vocabulary", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational, reason: "Construction admits only kinds the platform's vocabulary lists"}
     - {requirement: DP-10, title: "governance as subject matter grants no power over the platform", checked: construction.composition, refuses_when: authority_on_its_road, evidence: observational, reason: "A domain answers to its own authority, whatever it is about. Its owner holds a role of the domain, and none of the platform's"}
     - {requirement: DP-11, title: "a domain never claims genesis", checked: construction.classification, refuses_when: governance_assertion_missing_where_kind_requires, evidence: observational, reason: "Every domain kind requires a governance assertion, so a domain artifact that writes genesis is refused"}
+    - {requirement: DP-12, title: "a domain states the capabilities it requires and permits", checked: construction.composition, refuses_when: behavior_within_policy, evidence: observational, reason: "The definition of the domain constitution requires its capabilities, and construction holds the workflows to them (K12)"}
+    - {requirement: DP-13, title: "each workflow and record type names a declared subdomain", checked: construction.declaration, refuses_when: one_subdomain, evidence: observational, reason: "Same as SM-21"}
+    - {requirement: DP-14, title: "a relation joins record types of one subdomain", checked: construction.declaration, refuses_when: changes_stay_home, evidence: observational, reason: "Construction refuses a relation type that reaches another subdomain (M3). A record names one there by reference"}
+    - {requirement: DP-15, title: "no snapshot claims a domain profile in place of a platform profile", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: a proposal that claims another profile", reason: "Construction seals only what claims an admitted platform profile"}
 ```

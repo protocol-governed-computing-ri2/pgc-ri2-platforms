@@ -16,7 +16,7 @@
   ],
   "expect": {
    "file": "PPAD.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -31,7 +31,7 @@
   ],
   "expect": {
    "file": "PPAD.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -46,7 +46,7 @@
   ],
   "expect": {
    "file": "PPEC.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -61,7 +61,7 @@
   ],
   "expect": {
    "file": "PPEC.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -91,7 +91,7 @@
   ],
   "expect": {
    "file": "PPKD_PLACEMENT.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -302,7 +302,7 @@
   ],
   "expect": {
    "file": "PBRC_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -317,7 +317,7 @@
   ],
   "expect": {
    "file": "PBEF_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -332,7 +332,7 @@
   ],
   "expect": {
    "file": "PBEF_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -587,7 +587,7 @@
   ],
   "expect": {
    "file": "PBDL_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -602,7 +602,7 @@
   ],
   "expect": {
    "file": "PBDL_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -617,7 +617,7 @@
   ],
   "expect": {
    "file": "PBST_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1202,7 +1202,7 @@
   ],
   "expect": {
    "file": "PBCS_KEYED_HASH.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1217,7 +1217,7 @@
   ],
   "expect": {
    "file": "PPNP_LOCAL_UNSIGNED.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1232,7 +1232,7 @@
   ],
   "expect": {
    "file": "PERB_KEYED_HASH.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1286,8 +1286,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
-    "old": "ahead: revised_in_v2, change: 19, ",
-    "new": "ahead: revised_in_v2, "
+    "old": "title: \"an event by itself starts nothing\", ",
+    "new": "title: \"an event by itself starts nothing\", ahead: revised_in_v2, "
    }
   ],
   "expect": {
@@ -1367,7 +1367,7 @@
   ],
   "expect": {
    "file": "PBCS_CONDITION_EVALUATOR.md",
-   "requirement": "one_effective_realization"
+   "requirement": "CP-14"
   }
  },
  {
@@ -1395,7 +1395,7 @@
   ],
   "expect": {
    "file": "PBCS_KEYED_HASH.md",
-   "requirement": "whole_aggregate"
+   "requirement": "MB-18"
   }
  },
  {
@@ -1424,7 +1424,7 @@
   ],
   "expect": {
    "file": "PEEO_RULES_IN_FORCE.yaml",
-   "requirement": "claim_can_be_settled"
+   "requirement": "EV-21"
   }
  },
  {
@@ -1438,7 +1438,7 @@
   ],
   "expect": {
    "file": "PEEO_RULES_IN_FORCE.yaml",
-   "requirement": "claim_can_be_settled"
+   "requirement": "EV-21"
   }
  },
  {
@@ -1453,7 +1453,7 @@
   ],
   "expect": {
    "file": "PEID_OPERATOR.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1468,7 +1468,7 @@
   ],
   "expect": {
    "file": "PEID_OPERATOR.yaml",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1483,7 +1483,7 @@
   ],
   "expect": {
    "file": "PEID_OPERATOR.yaml",
-   "requirement": "identification_within_boundary"
+   "requirement": "IB-17"
   }
  },
  {
@@ -1498,7 +1498,7 @@
   ],
   "expect": {
    "file": "PEID_OPERATOR.yaml",
-   "requirement": "identification_within_boundary"
+   "requirement": "IB-17"
   }
  },
  {
@@ -1531,7 +1531,7 @@
   ],
   "expect": {
    "file": "PBAC_OPERATOR.yaml",
-   "requirement": "whole_aggregate"
+   "requirement": "MB-18"
   }
  },
  {
@@ -1564,7 +1564,7 @@
   ],
   "expect": {
    "file": "PPKD_ACTOR.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {
@@ -1579,7 +1579,7 @@
   ],
   "expect": {
    "file": "PPKD_ATOMIC_WORKFLOW.md",
-   "requirement": "typed_value"
+   "requirement": "MB-16"
   }
  },
  {

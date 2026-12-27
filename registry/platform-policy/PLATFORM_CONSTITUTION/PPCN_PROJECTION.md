@@ -49,7 +49,7 @@ envelope:
 declaration:
   restates: 4b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: PJ-1, title: "every selected projection has a contract", checked: construction.projection, refuses_when: selected_projection_has_no_contract, evidence: observational}
     - {requirement: PJ-2, title: "a derivation reads only its source", checked: construction.projection, evidence: structural, gap: by_construction, proof: "acceptance: a projection the profile selects is gone", reason: "Sealing derives projections in code from the leaves alone"}

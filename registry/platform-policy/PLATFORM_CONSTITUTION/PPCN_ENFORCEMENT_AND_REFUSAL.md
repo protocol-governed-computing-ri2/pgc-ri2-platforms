@@ -10,7 +10,7 @@ step has its own rule.
 | | |
 |---|---|
 | **Restates** | Enforcement & Refusal (`2f`) |
-| **Obligations** | EN-1 to EN-14, every requirement of `2f` |
+| **Obligations** | EN-1 to EN-17, every requirement of `2f` |
 
 ## What it holds
 
@@ -65,7 +65,7 @@ envelope:
 declaration:
   restates: 2f
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: EN-1, title: "every obligation in force has an assertion", checked: construction.composition, refuses_when: obligation_without_assertion, evidence: observational}
     - {requirement: EN-2, title: "every assertion names the obligation it enforces", checked: construction.composition, refuses_when: condition_no_row_names, evidence: observational, reason: "A row names each condition, and a row belongs to one requirement. Construction refuses a condition no row names"}
@@ -74,13 +74,16 @@ declaration:
     - {requirement: EN-5, title: "every refusal row can actually refuse", checked: construction.composition, refuses_when: row_form_and_evidence_disagree, evidence: observational}
     - {requirement: EN-6, title: "every supplied rule runs, before its effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Construction applies every condition of the closure to every proposal"}
     - {requirement: EN-7, title: "every supplied rule runs, before its effect", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-4"}
-    - {requirement: EN-8, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "The record names the proposal, the closure, the authority, and each rule that failed"}
+    - {requirement: EN-8, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: pending, reason: "A rule refusal is complete: its record names the proposal, the closure, the authority and each rule that failed. A closure failure prints the missing prerequisite, and its record does not hold it yet"}
     - {requirement: EN-9, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences; runtime: an outcome its step does not route stops the run", reason: "Same as CA-12. Construction and the runtime record a closure failure as `refused_closure_failure` and a rule refusal as `refused_by_rule`"}
     - {requirement: EN-10, title: "a refusal is total, final and never a warning", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "Same as AI-7 and GC-6"}
     - {requirement: EN-11, title: "a refusal is total, final and never a warning", checked: construction.composition, refuses_when: condition_has_no_home, evidence: observational, reason: "Construction refuses a row whose condition nothing evaluates. Its violation would produce not even a report"}
     - {requirement: EN-12, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Same as AI-14"}
     - {requirement: EN-13, title: "refusals leave full evidence, and evidence decides nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Same as AI-15"}
     - {requirement: EN-14, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "A refusal exits with failure and writes no snapshot"}
+    - {requirement: EN-15, title: "every evaluation ends within a declared bound", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "regression: the checker evaluates the shared condition cases as construction does", reason: "Same as SM-16. An evaluation that reaches the bound refuses"}
+    - {requirement: EN-16, title: "each obligation has one source and a record of every check", checked: construction.throughout, evidence: structural, gap: pending, reason: "Each row has one source, its stage and its gap. No field states what a check assumes yet"}
+    - {requirement: EN-17, title: "each check step has a rule behind it", checked: construction.declaration, refuses_when: check_has_rules, evidence: observational, reason: "Construction refuses a check with no request rule for its operation (K9)"}
   conditions:
     - condition: condition_has_no_home
       over: closure

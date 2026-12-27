@@ -45,10 +45,10 @@ amendment changes.
 door that observes or changes names at least one outside system it reaches, or one store it touches.
 
 **A pure door calls only pure doors,** so nothing a pure door does can reach an effect.
-`platform::PPCN_CAPABILITY#CP-7` refuses any other call.
+`platform::PPCN_COMPONENT#CP-7` refuses any other call.
 
 **A component reaches a door through its host function, and the evaluator has none.** Each door serves a
-host function or realizes a form of component contract, and never both. `platform::PPCN_MODEL_RULES`
+host function or realizes a form of component contract, and never both. `platform::PPCN_COMPONENT#CP-14`
 states the rule, under `one_effective_realization`. The evaluator realizes every check contract of every
 domain. It names the form, because the platform seals before any domain exists.
 

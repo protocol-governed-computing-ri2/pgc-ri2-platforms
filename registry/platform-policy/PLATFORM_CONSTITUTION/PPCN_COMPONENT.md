@@ -1,6 +1,6 @@
-# PPCN_CAPABILITY — Constitution: capabilities
+# PPCN_COMPONENT — Constitution: capabilities
 
-identity: `platform::PPCN_CAPABILITY`
+identity: `platform::PPCN_COMPONENT`
 
 This constitution sets what a capability is: a unit of behavior reached only through its declared
 contract. The contract closes the capability's inputs, outputs and outcomes, and says whether it has
@@ -10,8 +10,8 @@ change an outside system.
 
 | | |
 |---|---|
-| **Restates** | Capability (`3d`) |
-| **Obligations** | CP-1 to CP-13, every requirement of `3d` |
+| **Restates** | Component (`3d`) |
+| **Obligations** | CP-1 to CP-15, every requirement of `3d` |
 
 ## What it holds
 
@@ -42,7 +42,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 
 ```yaml
 envelope:
-  identity: platform::PPCN_CAPABILITY
+  identity: platform::PPCN_COMPONENT
   kind: platform_constitution
   governance:
     authority: platform::PPAU_PLATFORM
@@ -52,7 +52,7 @@ envelope:
 declaration:
   restates: 3d
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: CP-1, title: "a capability is reached only through its contract", checked: execution, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of a step holds no field for a component. A step names a component contract, and the binding alone names the component"}
     - {requirement: CP-2, title: "a component contract closes its inputs, outputs and outcomes", checked: construction.structure, refuses_when: closed_contract, evidence: observational, reason: "The definition of the component contract requires its inputs, each outcome with its outputs, and its form. Construction holds each step to the operation it calls"}
@@ -67,6 +67,8 @@ declaration:
     - {requirement: CP-11, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: CP-12, title: "a component contract closes its inputs, outputs and outcomes", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: a required field left out", reason: "The definitions of the door and the side effect require determinism, which says what the operation captures. The runtime records each captured input by digest"}
     - {requirement: CP-13, title: "every reachable outcome has an answer", checked: construction.structure, refuses_when: routed_outcome, evidence: observational, reason: "Construction compares the routes of each step with the outcomes its operation gives"}
+    - {requirement: CP-14, title: "each call has exactly one component in effect", checked: construction.composition, refuses_when: one_effective_realization, evidence: observational, reason: "Construction refuses a component contract that nothing realizes, or that several do"}
+    - {requirement: CP-15, title: "each realization binding states its cost and why it is believed fit", checked: construction.declaration, refuses_when: stated_fitness, evidence: observational, reason: "Each realization binding states a basis: a passing check, or a trust decision. Construction refuses one that states no cost (B1)"}
   conditions:
     - condition: transform_reaches_an_effecting_capability
       over: block

@@ -124,8 +124,7 @@ with them.
 
 **Each kind belongs to exactly one of seven categories** (`2b` §3). The category says what the kind's
 artifacts are. The table says what they may refer to, whether they carry authority, and how they
-stand toward execution. The seventh, binding, runs ahead of the standard's `v1`, and Change 20 of the
-proposed revision adds it.
+stand toward execution. The seventh, binding, ties a name to a real thing (`GO-13`).
 
 | Category | What it is | May refer to | Carries authority | At run time |
 |---|---|---|---|---|

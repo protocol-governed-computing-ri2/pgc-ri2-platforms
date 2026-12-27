@@ -73,8 +73,8 @@ requirement of that part. A row names the condition that refuses a violation, or
 A refusal names its row as `<constitution>#<requirement>`, such as
 `platform::PPCN_IDENTITY_AND_ADDRESSING#ID-1`. The profile names each part of the standard that no constitution
 restates, with a reason. **So every requirement of the standard sits in exactly one place**, and
-`tools/lanes/check_census.py` proves it. One more constitution, `PPCN_MODEL_RULES`, holds the rules that
-only the model states.
+`tools/lanes/check_census.py` proves it. One more constitution, `PPCN_MODEL_RULES`, holds the two
+rules RI-2 adds, and the conditions that join the artifacts of a whole release.
 
 ## 5. What it owns, and what it never does
 
@@ -117,7 +117,7 @@ $W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/
 ```
 
 ```
-accepted snapshot f17216c6…: 141 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
+accepted snapshot 6d0f83c1…: 144 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
 {"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 

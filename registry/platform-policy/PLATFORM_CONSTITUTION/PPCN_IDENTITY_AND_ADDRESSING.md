@@ -9,7 +9,7 @@ moving the thing would turn it into something else.
 | | |
 |---|---|
 | **Restates** | Identity and Addressing (`4c`) |
-| **Obligations** | ID-1 to ID-16, every requirement of `4c` with ID-16 from the `v2` draft |
+| **Obligations** | ID-1 to ID-16, every requirement of `4c` |
 
 ## What it holds
 
@@ -45,13 +45,13 @@ envelope:
 declaration:
   restates: 4c
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: ID-1, title: "each artifact declares its own identity", checked: construction.admission, refuses_when: candidate_declares_no_identity, evidence: observational}
     - {requirement: ID-2, title: "each artifact declares its own identity", checked: construction.admission, refuses_when: candidate_declares_no_identity, evidence: observational}
     - {requirement: ID-3, title: "identity and digests follow meaning, not form", checked: construction.normalization, evidence: structural, gap: by_construction, proof: "format: key order never changes the bytes; format: sorts keys and writes one form", reason: "The canonical form decides identity, not the file's bytes"}
     - {requirement: ID-4, title: "each identity belongs to one artifact", checked: construction.composition, refuses_when: two_candidates_declare_one_identity, evidence: observational}
-    - {requirement: ID-5, title: "a change of meaning arrives in a new snapshot", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: an amendment that changes meaning keeps its identity", ahead: revised_in_v2, change: 1, reason: "An artifact keeps its identity when its meaning changes. Construction seals the change in a new snapshot, whose root names the baseline it replaces"}
+    - {requirement: ID-5, title: "a change of meaning arrives in a new snapshot", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: an amendment that changes meaning keeps its identity", reason: "An artifact keeps its identity when its meaning changes. Construction seals the change in a new snapshot, whose root names the baseline it replaces"}
     - {requirement: ID-6, title: "identities carry no order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "An identity carries no version and no order. A successor declares supersession, and construction never reads order from a name"}
     - {requirement: ID-7, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Construction ignores paths, so a moved file keeps its identity"}
     - {requirement: ID-8, title: "moving an artifact changes nothing about it", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files", reason: "Same as ID-7"}
@@ -62,5 +62,5 @@ declaration:
     - {requirement: ID-13, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-14, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-15, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The snapshot's identity covers every leaf's identity"}
-    - {requirement: ID-16, title: "a reference from outside a snapshot names the snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", ahead: added_in_v2, change: 4, reason: "Each evidence record names the snapshot it judged or ran, and a release names its head, beside each artifact's identity"}
+    - {requirement: ID-16, title: "a reference from outside a snapshot names the snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Each evidence record names the snapshot it judged or ran, and a release names its head, beside each artifact's identity"}
 ```

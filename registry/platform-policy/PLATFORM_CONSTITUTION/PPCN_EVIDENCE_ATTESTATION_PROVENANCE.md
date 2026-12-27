@@ -10,7 +10,7 @@ authority.
 | | |
 |---|---|
 | **Restates** | Evidence, Attestation & Provenance (`3e`) |
-| **Obligations** | EV-1 to EV-19, every requirement of `3e` |
+| **Obligations** | EV-1 to EV-24, every requirement of `3e` |
 
 ## What it holds
 
@@ -119,7 +119,7 @@ declaration:
             recorder: {required: true, holds: word}
             previous: {required: false, holds: word}
             restored: {required: false, holds: yes_no}
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: EV-1, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-2, title: "evidence is written as the decision is made", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Construction writes the record in the same run that decides"}
@@ -140,6 +140,11 @@ declaration:
     - {requirement: EV-17, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-18, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
     - {requirement: EV-19, title: "the record classification meets the evidence floor", checked: construction.composition, refuses_when: classification_misses_the_evidence_floor, evidence: observational}
+    - {requirement: EV-20, title: "an evidence obligation states its claim, its verifier and what settles it", checked: construction.structure, evidence: structural, gap: by_construction, proof: "parity: a required field left out", reason: "The definition of the evidence obligation requires each of them. No release holds one yet (R35)"}
+    - {requirement: EV-21, title: "what a verifier sees tells apart the cases its claim needs", checked: construction.composition, refuses_when: claim_can_be_settled, evidence: observational, reason: "Construction refuses an obligation that needs an observation it does not list, or a field no record holds. No release holds an obligation yet. Its records wait until RI-2 is public (R35)"}
+    - {requirement: EV-22, title: "a protected value reaches a party only through a stated disclosure", checked: construction.composition, refuses_when: disclosed_by_rule, evidence: observational, reason: "Construction follows each protected field to every party a step shows it to, and each outcome that reveals a value in use. Following a value into logs, queues and kept answers comes later (R4)"}
+    - {requirement: EV-23, title: "changing only a protected input changes nothing a verifier sees", checked: construction.composition, evidence: structural, gap: pending, reason: "Each protected field carries its mark, and construction holds every workflow to the stated disclosures (R4). Comparing two histories that differ only in a protected value comes with the mechanism"}
+    - {requirement: EV-24, title: "a review counts only from a role that policy names, and never from the author", checked: construction.admission, evidence: structural, gap: pending, reason: "No binding of RI-2 rests on a review yet. RI-2 records no reviewer and ends no review when a declaration changes"}
   conditions:
     - condition: classification_misses_the_evidence_floor
       over: closure

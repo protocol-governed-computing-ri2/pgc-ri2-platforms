@@ -10,7 +10,7 @@ governed consequence.
 | | |
 |---|---|
 | **Restates** | Runtime (`3c`) |
-| **Obligations** | RT-1 to RT-13, every requirement of `3c` |
+| **Obligations** | RT-1 to RT-16, every requirement of `3c` |
 
 ## What it holds
 
@@ -40,7 +40,7 @@ envelope:
 declaration:
   restates: 3c
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: RT-1, title: "the runtime holds no domain meaning", checked: execution, evidence: structural, gap: by_construction, proof: "regression: one server runs the four members", reason: "The runtime holds no domain's name and no business rule. Every step comes from the sealed plan"}
     - {requirement: RT-2, title: "execution uses only what the snapshot holds", checked: execution, evidence: structural, gap: by_construction, proof: "regression: release 1 refuses the store until activation migrates it", reason: "The runtime opens a snapshot only after acceptance, and a store only when its record types match"}
@@ -55,4 +55,7 @@ declaration:
     - {requirement: RT-11, title: "the runtime holds no domain meaning", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a module with an unknown import is refused", reason: "The runtime loads a component only by the digest its binding names, and offers no other way in"}
     - {requirement: RT-12, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "RI-2 has one runtime, so nothing compares two"}
     - {requirement: RT-13, title: "the runtime never works out what governs", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds", reason: "Construction settles which rules, grants and routes apply, and the runtime reads them from the plan"}
+    - {requirement: RT-14, title: "the runtime serves nothing until everything it rests on is ready", checked: execution, evidence: structural, gap: by_construction, proof: "regression: release 1 refuses the store until activation migrates it; runtime: a handler with a bad module is refused", reason: "At each start the runtime checks the snapshot, its components, its stores and what the platform promises, before it takes a request"}
+    - {requirement: RT-15, title: "an operator can stop a workflow at once, and a stop starts nothing", checked: execution, evidence: structural, gap: pending, reason: "The operator has no stop yet. It waits until RI-2 is public (R8)"}
+    - {requirement: RT-16, title: "the runtime tells a caller only what a restart cannot take back", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit interrupted before the rename leaves the store as it was", reason: "The runtime answers after the commit, never before it"}
 ```

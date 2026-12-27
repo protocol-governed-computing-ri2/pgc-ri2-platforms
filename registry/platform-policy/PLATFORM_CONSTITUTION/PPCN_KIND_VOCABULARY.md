@@ -9,7 +9,7 @@ else admits a kind.
 | | |
 |---|---|
 | **Restates** | Kind Vocabulary (`2d`) |
-| **Obligations** | KV-1 to KV-10, every requirement of `2d` |
+| **Obligations** | KV-1 to KV-11, every requirement of `2d` |
 | **Applies to** | Artifacts in every lane |
 
 ## What it holds
@@ -76,7 +76,7 @@ envelope:
 declaration:
   restates: 2d
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: KV-1, title: "the profile names the vocabulary", checked: construction.composition, refuses_when: vocabulary_not_named_by_profile, evidence: observational}
     - {requirement: KV-2, title: "the vocabulary is closed", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
@@ -85,9 +85,10 @@ declaration:
     - {requirement: KV-5, title: "no kind read from a name or place", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: KV-6, title: "vocabulary revisions are governed", checked: construction.admission, refuses_when: proposal_carries_policy_artifact, evidence: observational}
     - {requirement: KV-7, title: "aliases never classify", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
-    - {requirement: KV-8, title: "canonical forms decide a change of meaning", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: a baseline artifact listed again", ahead: revised_in_v2, change: 3, reason: "Construction compares canonical forms, never a counter. A rewritten artifact with the same canonical form keeps its meaning"}
+    - {requirement: KV-8, title: "canonical forms decide a change of meaning", checked: construction.admission, evidence: structural, gap: by_construction, proof: "baseline: a baseline artifact listed again", reason: "Construction compares canonical forms, never a counter. A rewritten artifact with the same canonical form keeps its meaning"}
     - {requirement: KV-9, title: "no kind is required", checked: construction.throughout, evidence: structural, gap: not_platform}
     - {requirement: KV-10, title: "the vocabulary says which kinds need governance", checked: construction.classification, refuses_when: governance_assertion_missing_where_kind_requires, evidence: observational}
+    - {requirement: KV-11, title: "the vocabulary gives each kind its level, road, category and track", checked: construction.structure, evidence: structural, gap: by_construction, proof: "parity: a required field left out", reason: "The definition of the vocabulary requires each of them"}
   conditions:
     - condition: vocabulary_and_registry_disagree
       over: closure

@@ -47,7 +47,7 @@ envelope:
 declaration:
   restates: 6b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: EE-1, title: "a snapshot means the same on every agent", checked: execution, evidence: comparative, gap: pending, reason: "Only one platform seals domain releases, so no second environment runs one. The test on a second platform waits until RI-2 is public (R36)"}
     - {requirement: EE-2, title: "an environment constrains execution and governs nothing", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of the environment profile holds no field for a kind, an authority or a determination point"}

@@ -49,7 +49,7 @@ envelope:
 declaration:
   restates: 2a
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: GS-1, title: "a governing relation exists only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: governed by an operational artifact", reason: "Construction reads governance only from the governance fields"}
     - {requirement: GS-2, title: "both ends of a governing relation agree", checked: construction.composition, refuses_when: governing_relation_ends_disagree, evidence: observational}

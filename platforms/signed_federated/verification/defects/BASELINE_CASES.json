@@ -272,6 +272,6 @@
    }
   ],
   "spoil": null,
-  "expect": "platform::PPCN_MODEL_RULES#platform_left_unchanged"
+  "expect": "platform::PPCN_PGC_MODEL#SM-15"
  }
 ]

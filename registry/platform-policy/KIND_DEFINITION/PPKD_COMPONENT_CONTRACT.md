@@ -35,7 +35,7 @@ question that answers each field is in brackets.
 | `side_effect` | One side effect of the same domain |
 
 Construction refuses a contract that nothing realizes, one that several things realize, and a check
-that a transform or a side effect claims to realize. `platform::PPCN_MODEL_RULES` states the rule, under
+that a transform or a side effect claims to realize. `platform::PPCN_COMPONENT#CP-14` states the rule, under
 `one_effective_realization`.
 
 ## Machine block

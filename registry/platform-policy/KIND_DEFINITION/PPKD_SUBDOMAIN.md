@@ -3,7 +3,7 @@
 identity: `platform::PPKD_SUBDOMAIN`
 
 This definition sets the full rules for every subdomain. A subdomain is a bounded part of a
-domain, and it owns record types. Each record type, link type and workflow names its one subdomain,
+domain, and it owns record types. Each record type, relation type and workflow names its one subdomain,
 so the subdomain lists no members. The machine generates each subdomain from a domain's ledger, and
 nobody edits it. Construction checks every such artifact against this definition, and refuses anything
 it does not allow.
@@ -29,7 +29,7 @@ question that answers each field is in brackets.
 **M6: a term has one meaning in its subdomain.** Construction refuses a subdomain that lists one
 term twice.
 
-**A subdomain is definitional.** Record types, link types and workflows refer to it. It refers to
+**A subdomain is definitional.** Record types, relation types and workflows refer to it. It refers to
 nothing, so it never depends on its members.
 
 ## Machine block

@@ -2,7 +2,7 @@
 
 identity: `platform::PPKD_RECORD`
 
-A record is one stored instance of a record type or of a link type. It is business state, and a later run
+A record is one stored instance of a record type or of a relation type. It is business state, and a later run
 may change it.
 
 | | |

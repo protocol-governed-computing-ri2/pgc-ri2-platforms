@@ -60,7 +60,7 @@ declaration:
       - egress
       - subdomain
       - record_type
-      - link_type
+      - relation_type
     decisions: [accept_domain_policy_change, accept_domain_behavior_change]
   relations:
     above: [platform::PPAU_OWNER]

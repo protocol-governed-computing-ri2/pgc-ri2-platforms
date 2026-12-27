@@ -1141,4 +1141,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: 1124ebbefe4d22b14ae245b1f48e2548abce02a319a448197654abe9ffabce25
+  designer_said: >-
+    "like to rename Link -> Relation", "So DPLT -> DPRL since DPRT is takn by Record Type". The designer left it to do with other changes, and it comes with the change that makes RI-2 follow the standard's `v2`. The list of kinds is the same, under the new name and code.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

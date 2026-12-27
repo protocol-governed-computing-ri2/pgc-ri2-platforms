@@ -8,7 +8,7 @@ checks every such artifact against this definition, and refuses anything it does
 
 | | |
 |---|---|
-| **Restates** | Semantic Model §7, partial application (SM-7a) |
+| **Restates** | PGC Model §7, partial application (SM-7a) |
 
 ## Identity
 

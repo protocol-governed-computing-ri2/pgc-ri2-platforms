@@ -94,7 +94,7 @@ operations may too. Every other kind names the artifacts that govern it.
 | `domain_authority` | `DPAU` | Domain policy | Normative | A domain's own authority, when it claims one |
 | `subdomain` | `DPSD` | Domain policy | Definitional | A bounded part of a domain that owns record types, and bounds a transaction |
 | `record_type` | `DPRT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle |
-| `link_type` | `DPLT` | Domain policy | Definitional | How records of two record types connect, and what happens when one goes |
+| `relation_type` | `DPRL` | Domain policy | Definitional | How records of two record types connect, and what happens when one goes |
 | `domain_realization_binding` | `DERB` | Domain binding | Binding | Which component realizes a transform or a side effect, its cost, and why it is believed fit |
 | `grant_set` | `DEGS` | Domain binding | Binding | The grants that let one workflow start, one per start path |
 | `domain_identification` | `DEID` | Domain binding | Binding | How the platform establishes who an actor is, and which facts that proves |
@@ -133,7 +133,7 @@ other members belong to the same governed unit.
 |---|---|---|
 | Atomic workflow | One business decision with its ports and components | Ingress: one. Egress: one. Event: one. Service contract: any number. Component contract: any number. Transform: any number. Side effect: any number |
 | Interaction atom | One way a trigger reaches a workflow. The receiver owns it | Ingress: one. Grant set: one. Manifest: at most one |
-| Subdomain | The boundary of a local transaction | Record type: any number. Link type: any number. Atomic workflow: one or more |
+| Subdomain | The boundary of a local transaction | Record type: any number. Relation type: any number. Atomic workflow: one or more |
 | Domain release | One approved state of a domain | Domain constitution: one. Domain authority: at most one. Subdomain: one or more. Actor: one or more. Atomic workflow: one or more. Grant set: one or more. Domain realization binding: any number. Domain identification: any number. Domain evidence obligation: any number |
 | Platform release | One approved state of a platform | Environment profile: one. Kind vocabulary: one. Evidence content rule: one. Admissibility table: one. Platform authority: one or more. Platform constitution: one or more. State operation: one or more. Door: one or more. Boundary: at most one. Platform realization binding: one or more |
 | Federation composition | Domains that act together, each under its own authority | Manifest: one. Federation constitution: at most one |
@@ -212,7 +212,7 @@ declaration:
     - {kind: domain_authority, code: DPAU, concept: authority, level: 1, road: domain, track: policy, category: normative, governance_assertion: required, provenance_values: [derived]}
     - {kind: subdomain, code: DPSD, concept: subdomain, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
     - {kind: record_type, code: DPRT, concept: record_type, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
-    - {kind: link_type, code: DPLT, concept: link_type, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
+    - {kind: relation_type, code: DPRL, concept: relation_type, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_realization_binding, code: DERB, concept: realization_binding, level: 1, road: domain, track: binding, facet: runtime, category: binding, governance_assertion: required, provenance_values: [derived]}
     - {kind: grant_set, code: DEGS, concept: grant_set, level: 1, road: domain, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_identification, code: DEID, concept: identification, level: 1, road: domain, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [derived]}
@@ -270,7 +270,7 @@ declaration:
     - {kind: domain_authority, definition: platform::PPKD_AUTHORITY}
     - {kind: subdomain, definition: platform::PPKD_SUBDOMAIN}
     - {kind: record_type, definition: platform::PPKD_RECORD_TYPE}
-    - {kind: link_type, definition: platform::PPKD_LINK_TYPE}
+    - {kind: relation_type, definition: platform::PPKD_RELATION_TYPE}
     - {kind: domain_realization_binding, definition: platform::PPKD_REALIZATION_BINDING}
     - {kind: grant_set, definition: platform::PPKD_GRANT_SET}
     - {kind: domain_identification, definition: platform::PPKD_IDENTIFICATION}
@@ -306,7 +306,7 @@ declaration:
       root: subdomain
       members:
         - {kind: record_type, count: any, through: record_type.subdomain}
-        - {kind: link_type, count: any, through: link_type.subdomain}
+        - {kind: relation_type, count: any, through: relation_type.subdomain}
         - {kind: atomic_workflow, count: one_or_more, through: atomic_workflow.subdomain}
     - aggregate: domain_release
       root: domain_profile

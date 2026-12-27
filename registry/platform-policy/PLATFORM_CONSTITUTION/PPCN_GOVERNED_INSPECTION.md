@@ -9,7 +9,7 @@ answers from the sealed system, changes nothing, runs nothing, and refuses what 
 | | |
 |---|---|
 | **Restates** | Governed Inspection (`5b`) |
-| **Obligations** | IN-1 to IN-16, every requirement of `5b` |
+| **Obligations** | IN-1 to IN-17, every requirement of `5b` |
 
 ## What it holds
 
@@ -52,7 +52,7 @@ envelope:
 declaration:
   restates: 5b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: IN-1, title: "answering a question changes nothing and runs nothing", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: every declared read leaves the snapshot as it was", reason: "The inspector opens the snapshot to read, and writes one record of the read beside it"}
     - {requirement: IN-2, title: "answering a question changes nothing and runs nothing", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: the inspector links no component host", reason: "The inspector holds nothing that could run a component"}
@@ -70,6 +70,7 @@ declaration:
     - {requirement: IN-14, title: "inspection reads the sealed system, never its machinery", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: a folder nobody sealed is refused", reason: "The inspector opens a snapshot only after acceptance checks 1 to 5 pass"}
     - {requirement: IN-15, title: "inspection is its own boundary", checked: construction.declaration, refuses_when: read_surface_reach_unstated, evidence: observational}
     - {requirement: IN-16, title: "every read proceeds by a determination", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: every read and every refusal writes a record", reason: "The inspector determines each read against the profile's readers, under every openness, and writes a record of the read or the refusal"}
+    - {requirement: IN-17, title: "standing to read declarations opens no business record", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a person registers through the pages, only the administrator reads the contacts database", reason: "The inspector reads snapshots and evidence. Reading a business record is a workflow, with a grant of its own"}
   conditions:
     - condition: read_surface_reach_unstated
       over: closure

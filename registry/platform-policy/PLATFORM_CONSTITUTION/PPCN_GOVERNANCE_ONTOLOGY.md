@@ -9,13 +9,12 @@ what its members may refer to, and whether they can govern. Only normative eleme
 | | |
 |---|---|
 | **Restates** | Governance Semantic Ontology (`2b`) |
-| **Obligations** | GO-1 to GO-12, every requirement of `2b` |
+| **Obligations** | GO-1 to GO-14, every requirement of `2b` |
 
 ## What it holds
 
 **Every kind belongs to one category**: definitional, normative, contractual, operational,
-participatory, binding or evidential. The seventh, binding, runs ahead of the standard's `v1`, under
-Change 20. The vocabulary `platform::PPKV` states each kind's category and the provenance values it
+participatory, binding or evidential. The vocabulary `platform::PPKV` states each kind's category and the provenance values it
 permits. The definition `platform::PPKD_KIND_DEFINITION` states each category's contract.
 
 **An artifact refers only where its category allows.**
@@ -52,7 +51,7 @@ envelope:
 declaration:
   restates: 2b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: GO-1, title: "every kind declares one category and its provenance", checked: construction.classification, refuses_when: category_outside_its_track, evidence: observational, reason: "The vocabulary gives each kind one category, and its track admits that category"}
     - {requirement: GO-2, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "release: every artifact of the domain traces to its ledger", reason: "Each kind permits one provenance. People author the platform's artifacts, a machine derives a domain's, and runs produce the records"}
@@ -62,10 +61,12 @@ declaration:
     - {requirement: GO-6, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: GO-7, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
     - {requirement: GO-8, title: "only normative elements govern", checked: construction.composition, refuses_when: governed_by_names_an_element_without_authority, evidence: observational}
-    - {requirement: GO-9, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: pending, reason: "A machine derives a domain's policy from the ledger its owner approved, and that policy governs. Its authority rests on the approval. The proposed revision has to say so, and no change states it yet"}
+    - {requirement: GO-9, title: "an element's provenance is fixed when it comes to exist", checked: construction.throughout, evidence: structural, gap: pending, reason: "A machine derives a domain's policy from the ledger its owner approved, and that policy governs. Its authority rests on the approval. The standard does not say so yet"}
     - {requirement: GO-10, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads jurisdiction from authorities, never from a category"}
     - {requirement: GO-11, title: "a namespace names, and grants nothing", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "Same as MB-7"}
     - {requirement: GO-12, title: "adding a kind leaves the machine block alone", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: lookalike: the first artifact of a registered kind", reason: "A new kind needs a vocabulary entry and a definition, and nothing else"}
+    - {requirement: GO-13, title: "a binding stays within policy", checked: construction.declaration, refuses_when: grant_within_policy, evidence: observational, reason: "Construction refuses a grant whose condition the constitution does not state (U3). A binding names what it ties, and its definition holds no field that could change that thing"}
+    - {requirement: GO-14, title: "an authored element belongs to the one track that admits its category", checked: construction.structure, refuses_when: category_outside_its_track, evidence: observational, reason: "The vocabulary gives each kind its track and category"}
   conditions:
     - condition: category_outside_its_track
       over: closure

@@ -10,7 +10,7 @@ domain's ledger, and nobody edits it. Construction checks every such artifact ag
 | | |
 |---|---|
 | **Defines** | `record_type`, code `DPRT` |
-| **Restates** | Semantic Model (`1b`) and Execution Model (`3a`), governed state |
+| **Restates** | PGC Model (`1b`) and Execution Model (`3a`), governed state |
 
 ## The declaration
 
@@ -64,7 +64,7 @@ that people reach by name always says which field that is.
 
 **A field with `protected` reaches a person or a member only by a stated disclosure.** The record type
 marks the field with one or more classes. The domain's constitution says who may learn each class, about
-whom, and why. `platform::PPCN_MODEL_RULES` holds every workflow to those statements (laws P2 to P5).
+whom, and why. `platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE#EV-22` holds every workflow to those statements (laws P2 to P5).
 
 ## Rules within the declaration
 

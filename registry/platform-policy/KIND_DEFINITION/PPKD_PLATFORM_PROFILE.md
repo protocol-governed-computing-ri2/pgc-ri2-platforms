@@ -97,7 +97,7 @@ set of constitutions follows from the standard and the profile, and nobody choos
   `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a reader that no reader
   declares.
 - `proposers` lists who may propose a platform change, a domain change and a federation change. The row
-  `platform::PPCN_SEMANTIC_MODEL#SM-13` refuses a proposal whose `proposed_by` the list leaves out.
+  `platform::PPCN_PGC_MODEL#SM-13` refuses a proposal whose `proposed_by` the list leaves out.
 
 A domain declares no standing on the platform's surfaces. No domain kind has a field that could.
 

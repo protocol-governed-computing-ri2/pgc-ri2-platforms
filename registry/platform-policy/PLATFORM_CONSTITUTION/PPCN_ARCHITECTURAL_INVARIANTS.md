@@ -9,7 +9,7 @@ another part also states, and a row's reason names that part where it matters.
 | | |
 |---|---|
 | **Restates** | Architectural Invariants (`1c`) |
-| **Obligations** | AI-1 to AI-18, every requirement of `1c` with AI-18 from the `v2` draft |
+| **Obligations** | AI-1 to AI-25, every requirement of `1c` |
 
 ## Machine block
 
@@ -25,7 +25,7 @@ envelope:
 declaration:
   restates: 1c
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: AI-1, title: "Behavior originates in declaration", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds; runtime: a step no route reaches is refused; runtime: an unknown word is refused", reason: "The runtime runs only the steps of the sealed plan, and construction works the plan out from the declarations"}
     - {requirement: AI-2, title: "No ambient authority", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field; runtime: an operation with no grant set starts no run", reason: "Construction reads authority from one field. The runtime starts a run only through a grant, and never looks at who calls from where"}
@@ -45,4 +45,11 @@ declaration:
     - {requirement: AI-16, title: "Evidence is checkable without its producer", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "The Python reader checks every record that the Rust construction writes"}
     - {requirement: AI-17, title: "Change occurs only by governed transformation", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "baseline: a successor that changes something", reason: "Construction admits a change only through a proposal against a sealed baseline, and seals it in a new snapshot"}
     - {requirement: AI-18, title: "standing is declared, never reached", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: a read without the operator token is refused", reason: "The inspector answers a reader only when it identifies the reader as a declared reader, by the way that actor names, and the profile's readers name that actor. Reaching 127.0.0.1 gives no standing"}
+    - {requirement: AI-19, title: "policy encloses behavior", checked: construction.composition, refuses_when: behavior_within_policy, evidence: observational, reason: "Same as SM-20"}
+    - {requirement: AI-20, title: "authority only narrows on the way down", checked: construction.composition, refuses_when: platform_left_unchanged, evidence: observational, reason: "Construction judges a domain by every platform rule beside its own, and refuses a domain release that changes a platform declaration (P6)"}
+    - {requirement: AI-21, title: "each binding supplies its own fact", checked: construction.composition, evidence: structural, gap: pending, reason: "An identification, a grant and a realization each state their own fact and basis. No release holds an evidence obligation yet, so no binding says what settles a claim. Those records wait until RI-2 is public (R35)"}
+    - {requirement: AI-22, title: "every decision has one owner", checked: construction.composition, refuses_when: one_workflow_per_capability, evidence: observational, reason: "Same as SM-19 and SM-21. A path and its grant belong to the workflow that receives the trigger"}
+    - {requirement: AI-23, title: "only an atomic workflow decides a business change", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field; runtime: a module that reaches a record is refused", reason: "The definitions of ingress and grant set hold no field that could change a record, and the host links no component to a record store"}
+    - {requirement: AI-24, title: "every rule about runs has a declared enforcement", checked: construction.structure, refuses_when: row_form_and_evidence_disagree, evidence: observational, reason: "Same as SM-17"}
+    - {requirement: AI-25, title: "an admitted change lands whole, on the state the system judged", checked: execution, evidence: structural, gap: by_construction, proof: "runtime: a commit is whole; runtime: a commit after another runs commit writes nothing", reason: "A run commits everything or nothing, and only on the state it judged. Construction judges a change against the baseline it names"}
 ```

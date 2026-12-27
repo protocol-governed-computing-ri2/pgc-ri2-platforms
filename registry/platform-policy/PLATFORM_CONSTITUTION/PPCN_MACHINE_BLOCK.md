@@ -9,7 +9,7 @@ block, so the block must be complete, clear and closed.
 | | |
 |---|---|
 | **Restates** | Machine Block (`2c`) |
-| **Obligations** | MB-1 to MB-15, every requirement of `2c` |
+| **Obligations** | MB-1 to MB-19, every requirement of `2c` |
 
 ## What it holds
 
@@ -128,7 +128,7 @@ declaration:
           position: 2
           required: true
           holds: kind_declaration
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: MB-1, title: "each artifact has one machine block, and only the block counts", checked: construction.reading, refuses_when: candidate_has_no_block_or_more_than_one, evidence: observational}
     - {requirement: MB-2, title: "each artifact has one machine block, and only the block counts", checked: construction.reading, refuses_when: candidate_has_no_block_or_more_than_one, evidence: observational}
@@ -141,10 +141,14 @@ declaration:
     - {requirement: MB-9, title: "the envelope names one listed kind", checked: construction.classification, refuses_when: kind_absent_or_unregistered, evidence: observational}
     - {requirement: MB-10, title: "a kind that must name its governance always does", checked: construction.classification, refuses_when: governance_assertion_missing_where_kind_requires, evidence: observational}
     - {requirement: MB-11, title: "the declaration fits its kind definition", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "A kind's definition lists every field its declaration may hold"}
-    - {requirement: MB-12, title: "every declaration field has a role and a disposition", checked: construction.declaration, evidence: structural, gap: pending, reason: "A field's definition says what construction does with it: check its type, resolve it, or only record it. It names no semantic role. The proposed revision has to say whether one is needed"}
+    - {requirement: MB-12, title: "every declaration field has a role and a disposition", checked: construction.declaration, evidence: structural, gap: pending, reason: "A field's definition says what construction does with it: check its type, resolve it, or only record it. It names no semantic role. No kind definition gives a field its role yet"}
     - {requirement: MB-13, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "Sealing writes only leaves that come from admitted machine blocks"}
     - {requirement: MB-14, title: "adding a kind leaves the machine block alone", checked: construction.throughout, evidence: structural, gap: not_platform, reason: "the text binds the standard"}
     - {requirement: MB-15, title: "only artifacts carry a kind", checked: construction.declaration, refuses_when: declaration_field_not_defined_by_kind, evidence: observational, reason: "A kind field inside a declaration is refused unless its contract defines it"}
+    - {requirement: MB-16, title: "every field holds a value of its declared type", checked: construction.declaration, refuses_when: declaration_value_misfits_contract, evidence: observational, reason: "The field language checks each value, and a reference names the kind it points at"}
+    - {requirement: MB-17, title: "a relation takes its declared number of targets", checked: construction.composition, refuses_when: relation_count_wrong, evidence: observational, reason: "Construction counts every relation a definition limits, and its inverse where the far end must know of it"}
+    - {requirement: MB-18, title: "every aggregate holds exactly its declared members", checked: construction.composition, refuses_when: relation_count_wrong, evidence: observational, reason: "The vocabulary lists each aggregate with its members and their counts. Construction counts them, and every relation a definition limits"}
+    - {requirement: MB-19, title: "a term has one meaning within its subdomain", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "regression: M6: a subdomain lists one term twice", reason: "Construction refuses a term listed twice (M6). Whether two words share a meaning is for a person to judge"}
   conditions:
     - condition: governance_assertion_missing_where_kind_requires
       over: block

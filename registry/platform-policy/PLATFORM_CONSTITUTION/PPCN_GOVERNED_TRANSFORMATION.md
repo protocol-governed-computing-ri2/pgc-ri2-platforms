@@ -10,7 +10,7 @@ real state before the transformation is complete.
 | | |
 |---|---|
 | **Restates** | Governed Transformation (`4d`) |
-| **Obligations** | TR-1 to TR-25, with TR-3a, TR-5a and TR-15a, every requirement of `4d` |
+| **Obligations** | TR-1 to TR-26, with TR-3a, TR-5a and TR-15a, every requirement of `4d` |
 
 ## What it holds
 
@@ -43,7 +43,7 @@ envelope:
 declaration:
   restates: 4d
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: TR-1, title: "a dossier records a change and never joins the system", checked: transformation, evidence: structural, gap: by_construction, proof: "construction: no input but a proposal and its declared flags", reason: "A change reaches construction as a proposal against a sealed baseline. No snapshot holds a dossier, and an artifact names its ledger only as a trace"}
     - {requirement: TR-2, title: "governed content lives in declared registers", checked: transformation, evidence: structural, gap: by_construction, proof: "contract: a clause that feeds no element is refused", reason: "Each numbered clause of a contract feeds an answer in the ledger, and the generators read the answers alone"}
@@ -73,4 +73,5 @@ declaration:
     - {requirement: TR-23, title: "a transformation is complete only when its result runs", checked: transformation, evidence: structural, gap: by_construction, proof: "regression: every case runs as its rules say", reason: "Each refusal a contract declares has a case, and the case must end in that refusal"}
     - {requirement: TR-24, title: "two readers of a rule set read one declaration", checked: transformation, evidence: structural, gap: by_construction, proof: "parity: every case; regression: the checker evaluates the shared condition cases as construction does", reason: "Construction and the Python checker read the same artifacts, and the parity check compares their reports byte for byte"}
     - {requirement: TR-25, title: "governed content lives in declared registers", checked: transformation, evidence: structural, gap: by_construction, proof: "regression: CR_0's contracts read clean", reason: "Each answer sits in the ledger under its question, and the decision log names the answer by digest"}
+    - {requirement: TR-26, title: "each phase records its decisions, their reasons and what stays open", checked: transformation, evidence: structural, gap: by_construction, proof: "ledger: an answer nobody has decided; contract: a clause that feeds no element is refused", reason: "The decision log holds each answer with who decided it, and the ledger refuses an open question at completion"}
 ```

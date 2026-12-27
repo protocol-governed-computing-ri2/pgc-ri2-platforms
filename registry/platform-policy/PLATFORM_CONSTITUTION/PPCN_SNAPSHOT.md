@@ -9,7 +9,7 @@ runs, and execution uses nothing else.
 | | |
 |---|---|
 | **Restates** | Snapshot (`3b`) |
-| **Obligations** | SN-1 to SN-14, every requirement of `3b` |
+| **Obligations** | SN-1 to SN-16, every requirement of `3b` |
 
 ## What it holds
 
@@ -44,7 +44,7 @@ envelope:
 declaration:
   restates: 3b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: SN-1, title: "a sealed snapshot never changes", checked: sealing, evidence: structural, gap: by_construction, proof: "baseline: a tampered baseline", reason: "Snapshots are named by their digest, so any change gives a different one"}
     - {requirement: SN-2, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "Acceptance computes the identity from every leaf"}
@@ -60,4 +60,6 @@ declaration:
     - {requirement: SN-12, title: "a sealed snapshot never changes", checked: sealing, evidence: structural, gap: by_construction, proof: "baseline: a tampered baseline", reason: "Change goes through a successor snapshot"}
     - {requirement: SN-13, title: "the first snapshot meets every snapshot rule", checked: acceptance, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "Genesis passes the same acceptance as any snapshot"}
     - {requirement: SN-14, title: "a snapshot says what it holds and what it claims", checked: sealing, evidence: derivational, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The specification states what the snapshot's digest covers"}
+    - {requirement: SN-15, title: "each part names the parts it rests on, and a missing part refuses", checked: construction.composition, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds; runtime: a component the snapshot lacks stops the run", reason: "The runtime runs only a snapshot whose every member holds its policy, its behavior and each binding it needs"}
+    - {requirement: SN-16, title: "a stranger can check a snapshot without its producer", checked: sealing, evidence: structural, gap: by_construction, proof: "release: the package verifies and runs from an empty folder", reason: "A package carries the snapshot, its signature and the tools that check it"}
 ```

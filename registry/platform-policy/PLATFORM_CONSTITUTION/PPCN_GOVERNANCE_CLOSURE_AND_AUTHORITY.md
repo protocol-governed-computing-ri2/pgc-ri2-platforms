@@ -9,7 +9,7 @@ its kind. Construction settles the whole closure before it judges anything.
 | | |
 |---|---|
 | **Restates** | Governance Closure & Authority (`2e`) |
-| **Obligations** | CA-1 to CA-13, every requirement of `2e` with CA-13 from the `v2` draft |
+| **Obligations** | CA-1 to CA-18, every requirement of `2e` |
 
 ## What it holds
 
@@ -57,7 +57,7 @@ envelope:
 declaration:
   restates: 2e
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: CA-1, title: "authority, ownership, scope, concern and standing stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "The envelope keeps authority, scope and the rest in separate fields. Construction reads each only from its own field. Standing has its own fields in the profile, `proposers` and `read_surface.readers`"}
     - {requirement: CA-2, title: "every authority comes from a declared act", checked: construction.composition, refuses_when: authority_not_constituted, evidence: observational, reason: "An authority is constituted by another authority, or by the one genesis authority"}
@@ -72,6 +72,11 @@ declaration:
     - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
     - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences", reason: "The record marks a closure failure apart from a rule violation"}
     - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, refuses_when: principal_without_standing, evidence: observational}
+    - {requirement: CA-14, title: "an authority names the role that accepts for it", checked: construction.admission, evidence: structural, gap: pending, reason: "Each artifact names who accepted it. No authority declares the role that must accept, and construction does not compare the two yet"}
+    - {requirement: CA-15, title: "a role begins and ends by a declared act, and policy keeps some roles apart", checked: execution, refuses_when: roles_kept_apart, evidence: observational, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper; runtime: a role kept apart from another starts nothing while its holder holds both", reason: "The platform refuses the second role when the owner assigns it, and again when a run starts. Construction refuses a separation of a role the domain does not declare (G9)"}
+    - {requirement: CA-16, title: "policy says who may act on their own record, and which acts need two principals", checked: execution, refuses_when: acts_kept_apart, evidence: observational, proof: "runtime: a role never acts on its holder's own record where the constitution refuses it", reason: "Construction asks for an answer for each workflow that a role may start and that changes a record about a person (G7). The runtime refuses what the answer rules out (G8). No domain separates two steps on one record yet"}
+    - {requirement: CA-17, title: "a use tied to consent goes ahead only while that consent holds", checked: execution, evidence: structural, gap: pending, reason: "No domain keeps a consent record. The consent domain comes later"}
+    - {requirement: CA-18, title: "a new owner of a domain takes over by a declared, signed act", checked: construction.admission, evidence: structural, gap: pending, reason: "No domain has changed its owner. RI-2 has no act that replaces one yet"}
   conditions:
     - condition: delegation_exceeds_its_source
       over: block

@@ -49,7 +49,7 @@ envelope:
 declaration:
   restates: 4a
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
-  standard_revision: "06749db"
+  standard_revision: "v2"
   enforcement:
     - {requirement: GC-1, title: "construction decides without running anything", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction never runs a realization, so it cannot judge adequacy"}
     - {requirement: GC-2, title: "construction decides without running anything", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads only declarations and governance"}
