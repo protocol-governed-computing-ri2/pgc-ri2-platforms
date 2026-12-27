@@ -3,7 +3,7 @@
 identity: `platform::PBSW_READ_RECORD_TYPE`
 
 `READ_RECORD_TYPE` returns a record type as the store holds it, at a revision. Only the release process calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

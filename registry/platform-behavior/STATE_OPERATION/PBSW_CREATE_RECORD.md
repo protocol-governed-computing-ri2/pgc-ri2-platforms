@@ -3,7 +3,7 @@
 identity: `platform::PBSW_CREATE_RECORD`
 
 `CREATE_RECORD` stages a new record of a sealed record type, and returns its identity. The record commits with the run, or not at all. Only a run calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

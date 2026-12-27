@@ -3,7 +3,7 @@
 identity: `platform::PBSW_UPDATE_RECORD_TYPE`
 
 `UPDATE_RECORD_TYPE` establishes the sealed successor of a record type, after its compatibility check and its approved migration. Only the release process calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

@@ -76,6 +76,20 @@ restates, with a reason. **So every requirement of the standard sits in exactly 
 `tools/lanes/check_census.py` proves it. One more constitution, `PPCN_MODEL_RULES`, holds the two
 rules RI-2 adds, and the conditions that join the artifacts of a whole release.
 
+**Each rule names how anyone knows it holds** (D4). Observation proves a refusal: a planted defect shows the row refusing.
+A rule that says something *cannot* happen needs a proof of another class, structural, comparative or derivational, because
+watching one refusal never shows what cannot happen (`7a` §7.5).
+
+**Four rules keep the rows exact:**
+
+- **One condition per row.** A condition may serve several rows, and a refusal then names every row on it.
+- **Every condition has one home:** construction's own steps, one constitution or the kind definitions.
+- **The condition language is a subset of CEL** (`pgc-ri2-snapshot/SPECIFICATION.md` §6), with a small evaluator in each reader.
+- **A snapshot is judged by its own policy.**
+
+A platform code is closed. **A concept earns a kind of its own only through a separate owner, a separate rhythm of change, or
+reuse across artifacts.**
+
 ## 5. What it owns, and what it never does
 
 **It owns, for each platform:**
@@ -188,7 +202,6 @@ same identity.
 
 ## 10. Where the architecture is explained
 
-- `pgc-ri2-transformation/design/DESIGN.md`: the platform policy lane (Part VI)
-  and the lane families (Part IV).
-- `pgc-ri2-transformation/design/DESIGN.md` §19a: how a constitution row decides a requirement.
-- `pgc-ri2-transformation/design/4a_design_dossier_process.md`: how the designer answers the platform ledger.
+- `platform::PPKD_CONSTITUTION`, in `registry/`: what a constitution row holds.
+- `pgc-ri2-transformation/doc/TERMS.md`: every kind code.
+- `pgc-ri2-transformation/doc/DOSSIER_PROCESS.md`: how the designer answers the platform ledger.

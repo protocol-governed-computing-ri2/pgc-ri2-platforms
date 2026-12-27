@@ -3,7 +3,7 @@
 identity: `platform::PBSW_UPDATE_RECORD`
 
 `UPDATE_RECORD` stages a declared transition of one record at the revision the run read, with its new values and the fields it erases. Only a run calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

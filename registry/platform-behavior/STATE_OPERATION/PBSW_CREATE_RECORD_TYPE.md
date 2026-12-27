@@ -3,7 +3,7 @@
 identity: `platform::PBSW_CREATE_RECORD_TYPE`
 
 `CREATE_RECORD_TYPE` establishes a record type that a sealed snapshot declares, at its first revision, before the first request. Only the release process calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

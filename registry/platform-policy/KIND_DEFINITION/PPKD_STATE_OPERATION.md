@@ -3,7 +3,7 @@
 identity: `platform::PPKD_STATE_OPERATION`
 
 This definition sets the full rules for every state operation. The platform defines exactly
-eight state operations, and they alone read and change records and record types (design 3b, D104).
+eight state operations, and they alone read and change records and record types (D104).
 Four act on records during a run: create, read, update and delete. Four act on record types during
 a release, under explicit administrative authority. Every platform admits the same eight, from the
 shared registry. A domain calls them as steps of its atomic workflows, and holds no storage code of

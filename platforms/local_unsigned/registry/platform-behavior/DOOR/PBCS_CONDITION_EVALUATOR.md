@@ -17,7 +17,7 @@ platform profile judges it.
 
 **The evaluator realizes every component contract of the form `check`.** A workflow's check step runs the
 request rules that the domain's constitution states for the workflow's operation. Each rule is a
-condition in the condition language (design 4c). The evaluator reads the request's inputs, and nothing
+condition in the condition language (`pgc-ri2-snapshot/SPECIFICATION.md` §6). The evaluator reads the request's inputs, and nothing
 else.
 
 **It gives one of two outcomes.** `passed` hands the inputs on to the next step. `refused` ends the check,

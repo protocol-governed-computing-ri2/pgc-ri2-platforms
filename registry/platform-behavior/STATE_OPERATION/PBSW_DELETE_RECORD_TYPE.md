@@ -3,7 +3,7 @@
 identity: `platform::PBSW_DELETE_RECORD_TYPE`
 
 `DELETE_RECORD_TYPE` retires a record type once no dependency and no retention rule holds it. Only the release process calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

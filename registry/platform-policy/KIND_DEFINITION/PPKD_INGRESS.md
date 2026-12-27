@@ -24,7 +24,7 @@ question that answers each field is in brackets.
 | `paths[].command.normalization` | Yes | How each entry the caller sent becomes an input of the workflow's intent (P-3, O-1). An operation that takes no entries gives an empty list |
 | `paths[].event.event` | Yes | The event whose announcement starts a run: one of the domain's own, or one another member publishes |
 | `paths[].event.inputs` | Yes | How each input of the workflow's intent is filled: from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity |
-| `paths[].event.when` | No | The join (design 3d §3.3): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
+| `paths[].event.when` | No | The join (`3g` §8.1): the path takes the event only when the record it names in `carried` stands in one of the lifecycle states `in` lists (O-6) |
 | `paths[].reply.when` | No | The same for a reply: the path takes it only while the record its request is about stands in one of the states `in` lists (O-6) |
 | `paths[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path of this ingress starts the workflow later, or `no_longer_matters`; and the reason (O-6) |
 | `paths[].deadline.record` | Yes | The record type whose records wait (O-7) |

@@ -3,7 +3,7 @@
 identity: `platform::PBSW_READ_RECORD`
 
 `READ_RECORD` returns the permitted view of one record, or of a bounded selection of records, and records what the run read. Only a run calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 

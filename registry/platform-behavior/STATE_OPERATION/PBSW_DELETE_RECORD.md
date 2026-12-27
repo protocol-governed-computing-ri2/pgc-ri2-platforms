@@ -3,7 +3,7 @@
 identity: `platform::PBSW_DELETE_RECORD`
 
 `DELETE_RECORD` stages the removal of one record from active use, under its lifecycle, at the revision the run read. Only a run calls it. It is one of the platform's eight state operations
-(design 3b §3), defined once and shared by every platform.
+(`pgc-ri2-execution/ARCHITECTURE.md` §4), defined once and shared by every platform.
 
 ## Machine block
 
