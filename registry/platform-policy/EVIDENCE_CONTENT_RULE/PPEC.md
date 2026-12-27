@@ -37,6 +37,7 @@ These fields must be identical whenever the same state, proposal and closure mee
 | `rules_supplied` | Each rule the closure supplied | Every record |
 | `results` | What each rule found, and any violations | Every record |
 | `resulting_state` | What the consequence allowed, and that nothing else went ahead | Every record |
+| `missing` | The prerequisite a closure failure lacked, and the basis for finding it missing (EN-8) | Every record of a closure failure |
 | `captured_inputs` | Each captured input the decision used. Each one lives in its own record (EV-18) | Every record |
 | `principal` | For a read: the reader the inspector identified the reader as, by identity, or `unidentified` (SM-13). For a run a command started: the domain's own reference for who acted | Read records, and execution records of runs a command started |
 | `standing_ref` | The profile field that gave the reader standing, as `<identity>#<field>`, or `none` when nothing did | Read records only |
@@ -109,6 +110,7 @@ declaration:
     - {field: results, class: determinative, in: every_record}
     - {field: resulting_state, class: determinative, in: every_record}
     - {field: captured_inputs, class: determinative, in: every_record}
+    - {field: missing, class: determinative, in: [construction, execution, read]}
     - {field: principal, class: determinative, in: [read, execution, role_change]}
     - {field: standing_ref, class: determinative, in: [read]}
     - {field: path, class: determinative, in: [execution]}
