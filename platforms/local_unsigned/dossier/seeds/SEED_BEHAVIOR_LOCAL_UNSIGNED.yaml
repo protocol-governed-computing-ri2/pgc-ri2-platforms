@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "79b81c7265e276de748e9a32566121bc305b4b7e196d0fe1a2d80f2932dc41f5"
+  "ledger_sha256": "c083487054d2825c4b501ea1f5f1dced87b8e07b44c667e49877bfbcedef6a93"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -91,6 +91,7 @@ seed:
         - "C1-1"
       "answers":
         "serial, one worker": true
+        "serial in each domain, one worker for each domain": false
         "parallel, several workers": false
     "C2-2":
       "question": "In what unit does the platform order writes to governed state?"

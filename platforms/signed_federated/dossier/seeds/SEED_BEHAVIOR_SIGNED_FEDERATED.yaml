@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_SIGNED_FEDERATED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "0c9384b15e689ab7ad7c315a10f94587694e8bba21a4184a3a342dbd1cb0fe6a"
+  "ledger_sha256": "be62f30530030d8836da79e63ac5d4f99a3c050a866d1ad4a3de7c907cff47f4"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -39,7 +39,7 @@ seed:
         - "B-13"
       "answers":
         "boundary": true
-        "coordinator": true
+        "coordinator": false
         "worker": true
         "evidence store": true
         "signer": true
@@ -65,8 +65,8 @@ seed:
       "requires":
         - "C1-1"
       "answers":
-        "any worker": true
-        "pinned by domain": false
+        "any worker": false
+        "pinned by domain": true
         "pinned by conflict unit": false
     "C1-4":
       "question": "What isolates one execution from another?"
@@ -91,7 +91,8 @@ seed:
         - "C1-1"
       "answers":
         "serial, one worker": false
-        "parallel, several workers": true
+        "serial in each domain, one worker for each domain": true
+        "parallel, several workers": false
     "C2-2":
       "question": "In what unit does the platform order writes to governed state?"
       "type": "one"
@@ -195,9 +196,9 @@ seed:
       "requires":
         - "A-1"
       "answers":
-        "none": true
-        "observing": false
-        "mutating": false
+        "none": false
+        "observing": true
+        "mutating": true
     "C6-2":
       "question": "How does the platform govern an effect that changes the outside world?"
       "type": "one"
@@ -209,8 +210,8 @@ seed:
         - "C6-1"
         - "C3-1"
       "answers":
-        "not allowed": true
-        "intent, receipt and reconcile": false
+        "not allowed": false
+        "intent, receipt and reconcile": true
     "C6-4":
       "question": "Where does the platform keep the credentials an effect needs?"
       "type": "one"
@@ -221,8 +222,8 @@ seed:
       "requires":
         - "C6-3"
       "answers":
-        "no credentials": true
-        "a local secrets file": false
+        "no credentials": false
+        "a local secrets file": true
     "C6-5":
       "question": "What may evidence hold about an outside system's answer?"
       "type": "one"
@@ -246,8 +247,8 @@ seed:
         - "C6-3"
       "answers":
         "the live system": false
-        "a local stand-in": false
-        "not applicable": true
+        "a local stand-in": true
+        "not applicable": false
     "C8-2":
       "question": "Does each read declare its class?"
       "type": "one"
@@ -269,8 +270,8 @@ seed:
       "requires":
         - "B-4"
       "answers":
-        "per node": false
-        "a shared store that no executing node holds": true
+        "per node": true
+        "a shared store that no executing node holds": false
     "C9-2":
       "question": "What protects the evidence log from changes?"
       "type": "one"
@@ -281,8 +282,8 @@ seed:
       "requires":
         - "A-7"
       "answers":
-        "none": true
-        "hash chain": false
+        "none": false
+        "hash chain": true
         "hash chain with signed checkpoints": false
     "C10-1":
       "question": "Does each capability carry a deterministic budget?"

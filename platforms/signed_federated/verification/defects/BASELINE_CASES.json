@@ -1,0 +1,277 @@
+[
+ {
+  "name": "a successor that changes something",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": null,
+  "expect": "admitted"
+ },
+ {
+  "name": "a baseline artifact listed again",
+  "candidates": [
+   {
+    "do": "listed",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml"
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_IDENTITY_AND_ADDRESSING#ID-4"
+ },
+ {
+  "name": "an amendment that changes meaning keeps its identity",
+  "candidates": [
+   {
+    "do": "edit",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "old": "  protection: hash_chain",
+    "new": "  protection: none"
+   }
+  ],
+  "spoil": null,
+  "expect": "admitted"
+ },
+ {
+  "name": "an amendment that breaks a baseline artifact",
+  "candidates": [
+   {
+    "do": "edit",
+    "file": "platform-behavior/STORAGE/PBST_SIGNED_FEDERATED.yaml",
+    "old": "{store: intents_and_receipts,",
+    "new": "{store: receipts,"
+   }
+  ],
+  "spoil": null,
+  "expect": "refused platform::PBCS_MUTATE_EXTERNAL"
+ },
+ {
+  "name": "an amendment that breaks a baseline artifact names the broken rule",
+  "candidates": [
+   {
+    "do": "edit",
+    "file": "platform-behavior/STORAGE/PBST_SIGNED_FEDERATED.yaml",
+    "old": "{store: intents_and_receipts,",
+    "new": "{store: receipts,"
+   }
+  ],
+  "spoil": null,
+  "expect": "touched_store_is_declared: intents_and_receipts is not a store that platform::PBST_SIGNED_FEDERATED declares"
+ },
+ {
+  "name": "a candidate that still names the superseded artifact",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   },
+   {
+    "do": "successor",
+    "file": "platform-behavior/BUDGET/PBBG_SIGNED_FEDERATED.yaml",
+    "name": "PBBG_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "Nobody edits this file.",
+      "new": "Nobody edits this file. It names platform::PBED_SIGNED_FEDERATED."
+     },
+     {
+      "old": "  budgets: deterministic_with_routable_exhaustion",
+      "new": "  budgets: none"
+     }
+    ]
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_SUPERSESSION#SU-1"
+ },
+ {
+  "name": "a supersession of an identity the baseline lacks",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     },
+     {
+      "old": "supersedes: platform::PBED_SIGNED_FEDERATED",
+      "new": "supersedes: platform::PBED_NOPE"
+     }
+    ]
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_IDENTITY_AND_ADDRESSING#ID-14"
+ },
+ {
+  "name": "a domain's policy alone, after genesis",
+  "near": "proposal_carries_policy_artifact",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   }
+  ],
+  "spoil": null,
+  "expect": "admitted"
+ },
+ {
+  "name": "a domain's policy with the behavior it judges",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-behavior"
+   }
+  ],
+  "spoil": null,
+  "expect": "which judges the domain behavior this proposal also carries"
+ },
+ {
+  "name": "a policy artifact after genesis",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-policy/PLATFORM_CONSTITUTION/PPCN_EXECUTION_MODEL.md",
+    "name": "PPCN_EXECUTION_SUCCESSOR",
+    "edits": [
+     {
+      "old": "The runtime reads the plan and never writes it",
+      "new": "The runtime reads the plan, and writes none of it"
+     }
+    ]
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_SNAPSHOT#SN-7"
+ },
+ {
+  "name": "a baseline nobody sealed",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": "baseline",
+  "expect": "refused: baseline"
+ },
+ {
+  "name": "a tampered baseline",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": "tamper",
+  "expect": "refused: baseline"
+ },
+ {
+  "name": "a proposal that also lists policy",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": "policy",
+  "expect": "lists no policy"
+ },
+ {
+  "name": "a proposal that claims another profile",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": "profile",
+  "expect": "and its baseline claims"
+ },
+ {
+  "name": "a proposal with no snapshot folder",
+  "candidates": [
+   {
+    "do": "successor",
+    "file": "platform-behavior/EVIDENCE_STORE/PBED_SIGNED_FEDERATED.yaml",
+    "name": "PBED_SIGNED_FEDERATED_SUCCESSOR",
+    "edits": [
+     {
+      "old": "  protection: hash_chain",
+      "new": "  protection: none"
+     }
+    ]
+   }
+  ],
+  "spoil": "no_snapshots",
+  "expect": "give --snapshots"
+ },
+ {
+  "name": "a domain's policy that also edits a declaration of the platform",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "edit",
+    "file": "platform-behavior/DELIVERY/PBDY_SIGNED_FEDERATED.yaml",
+    "old": "identity_lasts: 2592000",
+    "new": "identity_lasts: 60"
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_MODEL_RULES#platform_left_unchanged"
+ }
+]

@@ -38,7 +38,7 @@ declaration:
     federation: [federation_steward]
   claims: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
   genesis_discharge:
-    discharged_by: [signed_manifest_verified_by_every_node]
+    discharged_by: [signed_manifest_verified_by_every_node, integrity_recomputed_from_constituent_bytes, composition_conformance_rules_pass]
     pending: [externality]
   refers_to:
     environment_profile: platform::PPEP_SIGNED_FEDERATED

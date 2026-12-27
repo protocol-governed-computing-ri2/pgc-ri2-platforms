@@ -8,7 +8,7 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  schedule: parallel_several_workers
+  schedule: serial_in_each_domain
   independent_steps: never
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED

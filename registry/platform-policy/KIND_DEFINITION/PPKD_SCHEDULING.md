@@ -41,7 +41,7 @@ declaration:
   defines:
     - {kind: scheduling, namespace: platform, pattern: PBSH_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile_and_environment_profile}
   fields:
-    schedule: {position: 1, required: true, holds: one_of, values: [serial_one_worker, parallel_several_workers]}
+    schedule: {position: 1, required: true, holds: one_of, values: [serial_one_worker, serial_in_each_domain, parallel_several_workers]}
     independent_steps: {position: 2, required: true, holds: one_of, values: [never, where_the_workflow_declares_independence]}
     provenance:
       position: 3

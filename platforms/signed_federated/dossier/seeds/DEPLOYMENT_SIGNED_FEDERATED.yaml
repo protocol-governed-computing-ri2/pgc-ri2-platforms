@@ -3,7 +3,7 @@ deployment:
   "identity": "platform::DEPLOYMENT_SIGNED_FEDERATED"
   "lane": "deployment"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "0c9384b15e689ab7ad7c315a10f94587694e8bba21a4184a3a342dbd1cb0fe6a"
+  "ledger_sha256": "be62f30530030d8836da79e63ac5d4f99a3c050a866d1ad4a3de7c907cff47f4"
   "items":
     "C1-5":
       "question": "Which substrate runs the nodes?"
@@ -13,8 +13,8 @@ deployment:
       "decided": true
       "requires": []
       "answers":
-        "none": false
-        "containers": true
+        "none": true
+        "containers": false
         "orchestrated cluster": false
     "C1-6":
       "question": "How many nodes run each role?"
@@ -25,5 +25,5 @@ deployment:
       "requires": []
       "answers":
         "boundary": 1
-        "coordinator": 1
-        "worker": 2
+        "coordinator": 0
+        "worker": 1

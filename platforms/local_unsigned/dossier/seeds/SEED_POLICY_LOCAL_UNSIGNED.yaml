@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "79b81c7265e276de748e9a32566121bc305b4b7e196d0fe1a2d80f2932dc41f5"
+  "ledger_sha256": "c083487054d2825c4b501ea1f5f1dced87b8e07b44c667e49877bfbcedef6a93"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -411,9 +411,9 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "no executing node holds the signing key": false
-        "only the boundary node is reachable from outside": false
-        "no executing node holds the evidence store": false
+        "the worker role never reads the signing key": false
+        "only the boundary role accepts connections from outside": false
+        "the worker role adds evidence, and never changes or removes it": false
     "B-5":
       "question": "Which resource limits apply?"
       "type": "value"
@@ -443,8 +443,7 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "network segmentation": false
-        "encryption at rest": false
+        "roles on different nodes talk only over an encrypted link": false
         "isolation between tenants": false
     "B-8":
       "question": "Which failures must the platform survive?"

@@ -8,8 +8,8 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  location: shared_store_held_by_no_executing_node
-  protection: none
+  location: per_node
+  protection: hash_chain
   event_envelope:
     causation_id: {holds: digest, required: true}
     content_digest: {holds: digest, required: true}

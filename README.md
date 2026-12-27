@@ -17,8 +17,8 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 
 | Platform | Is |
 |---|---|
-| `platforms/local_unsigned/` | One machine, no signing key, evidence kept on the machine. Its genesis is sealed, and every RI-2 domain runs on it |
-| `platforms/signed_federated/` | A second platform: several node roles, no external effects, and every snapshot signed by the operator's key. Its genesis seals from its ledger, and web_wallet's first release builds on it unchanged |
+| `platforms/signed_federated/` | The platform every RI-2 domain runs on. The operator signs every snapshot, and each node verifies the signature. Each domain runs in one worker. Its promises name roles, such as the worker and the signer, so one machine or many can keep them |
+| `platforms/local_unsigned/` | An example of a smaller platform: one machine, no signing key. No regression, release or test drive uses it |
 | `registry/` | What every platform shares: kind definitions, constitutions, disclosure views, authorities and the eight state operations |
 
 ## Each platform's folder

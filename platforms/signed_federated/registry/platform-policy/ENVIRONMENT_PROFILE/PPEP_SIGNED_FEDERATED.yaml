@@ -11,13 +11,13 @@ envelope:
 declaration:
   environment: multi_node_federated
   availability:
-    reachable_before_execution: [snapshot, evidence_store, coordinator]
-    on_worker_lost: redispatch_work_not_yet_begun
-  placement: [no_executing_node_holds_signing_key, only_boundary_node_reachable_from_outside, no_executing_node_holds_evidence_store]
-  allows_roles: [boundary, coordinator, worker, evidence_store, signer]
+    reachable_before_execution: [snapshot, evidence_store]
+    on_worker_lost: refuse_the_run
+  placement: [worker_role_never_reads_signing_key, only_boundary_role_accepts_connections_from_outside, worker_role_adds_evidence_and_never_changes_or_removes_it]
+  allows_roles: [boundary, worker, evidence_store, signer]
   resource: none
-  timing: none
-  isolation: [network_segmentation, encryption_at_rest]
+  timing: outside_calls_end_after_30_seconds
+  isolation: [roles_on_different_nodes_talk_only_over_encrypted_link]
   failure_model: crash_stop
   distribution: [reachability, agreement_on_current_snapshot]
   excludes: []

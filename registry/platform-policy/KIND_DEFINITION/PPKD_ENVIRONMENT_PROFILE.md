@@ -30,7 +30,7 @@ that answers each field is in brackets.
 |---|---|---|
 | `environment` | Yes | The environment it describes (B-1) |
 | `availability` | Yes | What the platform must reach before a run, and what it does when it loses a worker (B-2, B-3) |
-| `placement` | Yes | The placement rules. May be empty (B-4) |
+| `placement` | Yes | What the platform promises about each node role: which keys it reads, what it does to evidence, and who may connect to it. One machine or many can keep a role's promise. The runtime checks each promise when a process starts. May be empty (B-4) |
 | `allows_roles` | Yes | The node roles the environment may host. A placement uses only these (B-13) |
 | `resource` | Yes | The resource limits, or `none` (B-5) |
 | `timing` | Yes | The deadlines, or `none` (B-6) |
@@ -86,7 +86,7 @@ declaration:
       required: true
       holds: list
       of: one_of
-      values: [no_executing_node_holds_signing_key, only_boundary_node_reachable_from_outside, no_executing_node_holds_evidence_store]
+      values: [worker_role_never_reads_signing_key, only_boundary_role_accepts_connections_from_outside, worker_role_adds_evidence_and_never_changes_or_removes_it]
     allows_roles:
       position: 4
       required: true
@@ -107,7 +107,7 @@ declaration:
       required: true
       holds: list
       of: one_of
-      values: [network_segmentation, encryption_at_rest, isolation_between_tenants]
+      values: [roles_on_different_nodes_talk_only_over_encrypted_link, isolation_between_tenants]
     failure_model:
       position: 8
       required: true

@@ -8,9 +8,9 @@ envelope:
     proposed_by: platform_architect
     accepted_by: [platform_architect]
 declaration:
-  roles: [boundary, coordinator, worker, evidence_store, signer]
+  roles: [boundary, worker, evidence_store, signer]
   acceptance_location: every_node
-  assignment: any_worker
+  assignment: pinned_by_domain
   isolation: wasm_instance_per_execution
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED

@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "0c9384b15e689ab7ad7c315a10f94587694e8bba21a4184a3a342dbd1cb0fe6a"
+  "ledger_sha256": "be62f30530030d8836da79e63ac5d4f99a3c050a866d1ad4a3de7c907cff47f4"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -243,8 +243,8 @@ seed:
         "every node verifies a signed manifest": true
         "independent rebuild reproduces the identity": false
         "checker re-derives the closure": false
-        "acceptance recomputes integrity from every artifact's bytes": false
-        "composition conformance rules pass": false
+        "acceptance recomputes integrity from every artifact's bytes": true
+        "composition conformance rules pass": true
     "A-16":
       "question": "Which conformance claims does the profile make?"
       "type": "many"
@@ -390,7 +390,7 @@ seed:
       "answers":
         "the snapshot": true
         "the evidence store": true
-        "the coordinator": true
+        "the coordinator": false
     "B-3":
       "question": "What does the platform do when it loses a worker?"
       "type": "one"
@@ -400,8 +400,8 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "refuse the run": false
-        "re-dispatch work not yet begun": true
+        "refuse the run": true
+        "re-dispatch work not yet begun": false
     "B-4":
       "question": "Which placement rules apply?"
       "type": "many"
@@ -411,9 +411,9 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "no executing node holds the signing key": true
-        "only the boundary node is reachable from outside": true
-        "no executing node holds the evidence store": true
+        "the worker role never reads the signing key": true
+        "only the boundary role accepts connections from outside": true
+        "the worker role adds evidence, and never changes or removes it": true
     "B-5":
       "question": "Which resource limits apply?"
       "type": "value"
@@ -433,7 +433,7 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "deadlines": "none"
+        "deadlines": "outside_calls_end_after_30_seconds"
     "B-7":
       "question": "Which kinds of isolation does the environment require?"
       "type": "many"
@@ -443,8 +443,7 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "network segmentation": true
-        "encryption at rest": true
+        "roles on different nodes talk only over an encrypted link": true
         "isolation between tenants": false
     "B-8":
       "question": "Which failures must the platform survive?"
@@ -501,7 +500,7 @@ seed:
       "requires": []
       "answers":
         "boundary": true
-        "coordinator": true
+        "coordinator": false
         "worker": true
         "evidence store": true
         "signer": true
@@ -526,8 +525,8 @@ seed:
       "requires":
         - "C6-1"
       "answers":
-        "local places": false
-        "mail servers": false
+        "local places": true
+        "mail servers": true
     "C6-7":
       "question": "What does the platform trust an outside system's answer for?"
       "type": "one"
@@ -538,5 +537,5 @@ seed:
       "requires":
         - "C6-3"
       "answers":
-        "its own word about what it did and what it holds": false
-        "nothing": true
+        "its own word about what it did and what it holds": true
+        "nothing": false

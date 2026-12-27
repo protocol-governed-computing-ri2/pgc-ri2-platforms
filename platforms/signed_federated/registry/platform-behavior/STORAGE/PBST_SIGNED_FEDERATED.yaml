@@ -10,6 +10,7 @@ envelope:
 declaration:
   store_classes: [mutable_record, append_only_log, registry]
   stores:
+    - {store: intents_and_receipts, class: append_only_log}
     - {store: domain_records, class: mutable_record}
     - {store: request_log, class: append_only_log, commits_with: domain_records}
   writers: one_writer

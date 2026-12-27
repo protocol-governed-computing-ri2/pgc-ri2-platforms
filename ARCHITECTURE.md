@@ -111,24 +111,24 @@ sealed genesis, and ask it one declared question:
 
 ```sh
 W=~/protocol-governed-computing-ri2
-S=$W/snapshots/local_unsigned.0/genesis/releases/0/binding
+S=$W/snapshots/signed_federated.0/genesis/releases/0/binding
 $W/pgc-ri2-construction/target/release/construct --accept $S
 $W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
 ```
 
 ```
-accepted snapshot 9b684d5d…: 139 leaves, claims platform::PPNP_LOCAL_UNSIGNED; pending: externality
+accepted snapshot f17216c6…: 141 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
 {"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 
 ### What just happened
 
-Acceptance recomputed every digest from the bytes and ran the composition rules again, then named
-the one requirement still pending. The inspector answered only because the platform itself declares
+Acceptance recomputed every digest from the bytes, ran the composition rules again and verified the
+operator's signature, then named the one requirement still pending. The inspector answered only because the platform itself declares
 that read, `PBRO_ARTIFACTS_BY_KIND`, and because the operator's token identified the reader. **A
 question no read operation declares gets a refusal**, and so does a reader the profile gives no
-standing. The profile names the readers in `read_surface.readers`, and the operator alone may read
-`local_unsigned`. Reaching the inspector on the same machine gives no standing (AI-18). The read left
+standing. The profile names the readers in `read_surface.readers`: the operator, a client and a checker
+on `signed_federated`. Reaching the inspector on the same machine gives no standing (AI-18). The read left
 a record in `evidence/`.
 
 Add `--serve` in place of the read to browse the same answers as a web page. Open the address it
@@ -141,8 +141,8 @@ registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and definitions, evidence content rule, admissibility, disclosure views, authorities
     platform-behavior/<KIND>/   the eight state operations
 platforms/
-    local_unsigned/                 one machine, no signing key, evidence kept on the machine
-        dossier/                    CR_0_FULL_PLATFORM_LEDGER_LOCAL_UNSIGNED.md · PLATFORM_DECISIONS_… · seeds/
+    signed_federated/               the platform every domain runs on: every snapshot signed, one worker per domain
+        dossier/                    CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
             platform-policy/<KIND>/     profiles and outside systems: generated .yaml
             platform-behavior/<KIND>/   placement, scheduling, storage, recovery, delivery, evidence store,
@@ -151,10 +151,9 @@ platforms/
             platform-binding/<KIND>/    boundary and identification: generated .yaml;
                                         the doors' realization bindings: authored .md
         implementation/             the source behind the doors, in Rust, built to WebAssembly
-        construction_proposals/     GENESIS_LOCAL_UNSIGNED
+        construction_proposals/     GENESIS_SIGNED_FEDERATED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
-    signed_federated/               several node roles, no external effects, every snapshot signed
-        dossier/                    its platform ledger, decision log and seeds
+    local_unsigned/                 an example: one machine, no signing key. Nothing runs on it
 ```
 
 Every platform folder takes the same five folders, and a folder appears when the platform first needs
@@ -181,7 +180,7 @@ cd ~/protocol-governed-computing-ri2
 bash pgc-ri2-conformance/conform.sh --clean
 ```
 
-For the platform, the regression regenerates the seeds from each ledger and compares them, checks
+For `signed_federated`, the regression regenerates the seeds from its ledger and compares them, checks
 every constitution's rows against the standard, checks that every requirement sits in one place,
 compares the genesis with what the capability map implies, seals the genesis and the platform
 change, and runs every planted defect through both readers. The genesis must come back with the

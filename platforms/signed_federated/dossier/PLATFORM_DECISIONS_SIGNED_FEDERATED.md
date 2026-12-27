@@ -916,4 +916,184 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-15
+  cr: 0
+  answer_digest: 495c350a734c0d97fe01d89ad72bdf56fdc2c98c930bf9dc8bcf2f9e93ba9b75
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its part 1 moves the platform's planted defects here. They need acceptance to run the composition rules again, so this answer keeps the signature and adds the two checks the regression relies on. The worker worked out these two.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-2
+  cr: 0
+  answer_digest: b57592e2402dd49052e5bd715203496bd848fc8997031c0eec8f1b265c4723a5
+  designer_said: >-
+    "reword those promises as roles in the roadmap". The promise about a coordinator goes, because one worker per domain needs none.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-3
+  cr: 0
+  answer_digest: 035f42dc38b6a8dfab8735288d2f7830f8fd7894148302cfa4db9ce8aec023c3
+  designer_said: >-
+    "reword those promises as roles in the roadmap". One worker serves each domain, so no other worker can take its work. The platform refuses the run.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-4
+  cr: 0
+  answer_digest: de9d27efcb0b86777f8c2e86ae1b39f83f8d6a9c91be0c86f8bce0f315f44e42
+  designer_said: >-
+    "reword those promises as roles in the roadmap". Each promise now names a role, so one machine or many can keep it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-6
+  cr: 0
+  answer_digest: 6a91a0641b5538c49ce44669a3b13dad0f91191a278711fdec1cc1f9961eb273
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, with the deadline each outside call gets.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-7
+  cr: 0
+  answer_digest: 0c59555b5ce36436fd5522b6e5c66d273dd52e3d6937a710da22dcf0f37d6904
+  designer_said: >-
+    "reword those promises as roles in the roadmap". Network segmentation becomes one promise about the link. Encryption at rest goes, because nothing checks it.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: B-13
+  cr: 0
+  answer_digest: 09fa6e9e48a282b35d1d85db73af406642e5d0f2e780b3d9927aae955e46b817
+  designer_said: >-
+    "reword those promises as roles in the roadmap". The coordinator role goes.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C1-1
+  cr: 0
+  answer_digest: 09fa6e9e48a282b35d1d85db73af406642e5d0f2e780b3d9927aae955e46b817
+  designer_said: >-
+    "reword those promises as roles in the roadmap". The coordinator role goes.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C1-3
+  cr: 0
+  answer_digest: 6efa1988cdf9e39e94121396bfe234bf5473082e9fb98564aa1bd45366907638
+  designer_said: >-
+    "which is more flexible (meaning handle both cases single or multiple node platfrom) one worker, on one node… I want to do that." Each domain runs in one worker, and the deployment places it on a node.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C1-5
+  cr: 0
+  answer_digest: 30a0924a3360be687d1df9fcbbfdff62c01bc0fd14036ab9076cf7f451568666
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". The default deployment puts every role on one machine, as processes.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C1-6
+  cr: 0
+  answer_digest: b845820bc7feb5a56a65242ce0841ae4f868cd6fc04201f9e3d4f0fafdfa3a62
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". The default deployment runs one boundary and one worker.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C2-1
+  cr: 0
+  answer_digest: ed0908175a48e72ae18d0077c3c6e185c662d20ce50addca202b61984e8c068c
+  designer_said: >-
+    "only single worker per node or defer runtime scaling ambition", then one worker for each domain. A domain's runs go one after another, and two domains may run at once.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-1
+  cr: 0
+  answer_digest: c86f44ef1c4da704391e9facfb69e05f4719bbf1e44edb73a5fe7045af11d445
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-2
+  cr: 0
+  answer_digest: 2b989a6417d0eb8e1ebe12d0226b9dec8764c64707232bac3a3409a4d34af10b
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-3
+  cr: 0
+  answer_digest: fce5e238002fdc3b237a96d6cc95f7d5b24dafb927cfed3c522964675e6b8a18
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-4
+  cr: 0
+  answer_digest: 8b55a1b185bdb32c0cfdce3de216f9f029b40772a70994aa2abe04e5a3431331
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-6
+  cr: 0
+  answer_digest: d7d1e9ef2165eb80d68775050a161705c99b10ae395f4f49d7182e76b324fbdb
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C6-7
+  cr: 0
+  answer_digest: c62049a28aacae9a366a9c5d6058fc0dc388859db79f8d332a8873e85ff9cceb
+  designer_said: >-
+    The owner approved the roadmap's section "The final baseline" and said "start part 1 of the final baseline finish in one sweep". Its first item allows outside effects, on the terms the platform beside it already uses.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C9-1
+  cr: 0
+  answer_digest: 8ebe95b622c2bd2103009aaafa7f56a4f22c23462e58f6c5112dc1bba5a0aaf0
+  designer_said: >-
+    "reword those promises as roles in the roadmap". A worker adds to the evidence on its own node, so the store sits there.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C9-2
+  cr: 0
+  answer_digest: 3ef90cd3cb21bf495a15e2dd850cced17d43d28477e03ed166428d825e2e2321
+  designer_said: >-
+    "reword those promises as roles in the roadmap". A start checks that nobody changed or removed evidence. The check follows the chain the runtime already writes, so this answer names that chain. The worker worked out this answer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

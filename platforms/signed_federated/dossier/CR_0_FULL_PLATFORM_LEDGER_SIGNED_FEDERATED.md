@@ -183,6 +183,8 @@ yes
 options: every node verifies a signed manifest · independent rebuild reproduces the identity · checker re-derives the closure · acceptance recomputes integrity from every artifact's bytes · composition conformance rules pass
 ```yaml
 - every node verifies a signed manifest
+- acceptance recomputes integrity from every artifact's bytes
+- composition conformance rules pass
 ```
 
 ### A-16 · Which conformance claims does the profile make?
@@ -286,23 +288,22 @@ options: the snapshot · the evidence store · the coordinator
 ```yaml
 - the snapshot
 - the evidence store
-- the coordinator
 ```
 
 ### B-3 · What does the platform do when it loses a worker?
 `one` · seeds `PPEP` · traces `6b` §3 availability, SM-7a
 options: refuse the run · re-dispatch work not yet begun
 ```yaml
-re-dispatch work not yet begun
+refuse the run
 ```
 
 ### B-4 · Which placement rules apply?
 `many` · seeds `PPEP` · traces `6b` §3 placement
-options: no executing node holds the signing key · only the boundary node is reachable from outside · no executing node holds the evidence store
+options: the worker role never reads the signing key · only the boundary role accepts connections from outside · the worker role adds evidence, and never changes or removes it
 ```yaml
-- no executing node holds the signing key
-- only the boundary node is reachable from outside
-- no executing node holds the evidence store
+- the worker role never reads the signing key
+- only the boundary role accepts connections from outside
+- the worker role adds evidence, and never changes or removes it
 ```
 
 ### B-5 · Which resource limits apply?
@@ -316,15 +317,14 @@ bounds: none
 `value` · seeds `PPEP` · traces `6b` §3 timing
 fields: `deadlines`
 ```yaml
-deadlines: none
+deadlines: outside_calls_end_after_30_seconds
 ```
 
 ### B-7 · Which kinds of isolation does the environment require?
 `many` · seeds `PPEP` · traces `6b` §3 isolation
-options: network segmentation · encryption at rest · isolation between tenants
+options: roles on different nodes talk only over an encrypted link · isolation between tenants
 ```yaml
-- network segmentation
-- encryption at rest
+- roles on different nodes talk only over an encrypted link
 ```
 
 ### B-8 · Which failures must the platform survive?
@@ -369,7 +369,6 @@ options: relocation changes no determination · equivalence across environments
 options: boundary · coordinator · worker · evidence store · signer
 ```yaml
 - boundary
-- coordinator
 - worker
 - evidence store
 - signer
@@ -392,7 +391,6 @@ options: the clock · whoever runs the machines
 options: boundary · coordinator · worker · evidence store · signer
 ```yaml
 - boundary
-- coordinator
 - worker
 - evidence store
 - signer
@@ -409,7 +407,7 @@ every node accepts
 `one` · seeds `PBPL` · requires C1-1 · traces industry
 options: any worker · pinned by domain · pinned by conflict unit
 ```yaml
-any worker
+pinned by domain
 ```
 
 #### C1-4 · What isolates one execution from another?
@@ -423,7 +421,7 @@ Wasm instance per execution
 `one` · configuration · traces `6b` §10
 options: none · containers · orchestrated cluster
 ```yaml
-containers
+none
 ```
 
 #### C1-6 · How many nodes run each role?
@@ -431,17 +429,17 @@ containers
 fields: `boundary`, `coordinator`, `worker`
 ```yaml
 boundary: 1
-coordinator: 1
-worker: 2
+coordinator: 0
+worker: 1
 ```
 
 ### C2. Scheduling and concurrency
 
 #### C2-1 · How does the platform schedule executions?
 `one` · seeds `PBSH` · requires C1-1 · traces EX-4
-options: serial, one worker · parallel, several workers
+options: serial, one worker · serial in each domain, one worker for each domain · parallel, several workers
 ```yaml
-parallel, several workers
+serial in each domain, one worker for each domain
 ```
 
 #### C2-2 · In what unit does the platform order writes to governed state?
@@ -514,28 +512,30 @@ fields: each need the template does not offer, in plain words
 `many` · seeds `PBEF` · requires A-1 · when `size(answer["C6-1"]) == 1 && answer["C6-1"][0] == "none" || size(answer["C6-1"]) > 0 && !("none" in answer["C6-1"])` · traces D8
 options: none · observing · mutating
 ```yaml
-- none
+- observing
+- mutating
 ```
 
 #### C6-2 · How does the platform govern an effect that changes the outside world?
 `one` · seeds `PBEF` · requires C6-1, C3-1 · when `("mutating" in as_list(answer["C6-1"])) == (answer["C6-2"] == "intent, receipt and reconcile") && (answer["C6-2"] != "intent, receipt and reconcile" || "append only log" in as_list(answer["C3-1"]))` · traces P11
 options: not allowed · intent, receipt and reconcile
 ```yaml
-not allowed
+intent, receipt and reconcile
 ```
 
 #### C6-3 · Which outside systems may an effect reach?
 `many` · seeds `PPOS` · requires C6-1 · traces D8, `industry`
 options: local places · mail servers
 ```yaml
-[]
+- local places
+- mail servers
 ```
 
 #### C6-4 · Where does the platform keep the credentials an effect needs?
 `one` · seeds `PBEF` · requires C6-3 · traces `industry`
 options: no credentials · a local secrets file
 ```yaml
-no credentials
+a local secrets file
 ```
 
 #### C6-5 · What may evidence hold about an outside system's answer?
@@ -549,14 +549,14 @@ identifiers and outcomes only
 `one` · seeds `PBEF` · requires C6-3 · traces `industry`
 options: the live system · a local stand-in · not applicable
 ```yaml
-not applicable
+a local stand-in
 ```
 
 #### C6-7 · What does the platform trust an outside system's answer for?
 `one` · seeds `PPOS` · requires C6-3 · traces `3e` §8, EV-10
 options: its own word about what it did and what it holds · nothing
 ```yaml
-nothing
+its own word about what it did and what it holds
 ```
 
 ### C7. Interaction boundary
@@ -599,14 +599,14 @@ read or query, declared per operation
 `one` · seeds `PBED` · requires B-4 · traces `6b` §3 placement
 options: per node · a shared store that no executing node holds
 ```yaml
-a shared store that no executing node holds
+per node
 ```
 
 #### C9-2 · What protects the evidence log from changes?
 `one` · seeds `PBED` · requires A-7 · traces P19
 options: none · hash chain · hash chain with signed checkpoints
 ```yaml
-none
+hash chain
 ```
 
 ### C10. Budgets
