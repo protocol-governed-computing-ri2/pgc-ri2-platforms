@@ -1,0 +1,76 @@
+# PPKD_READER — Kind definition: reader
+
+identity: `platform::PPKD_READER`
+
+This definition sets the full rules for every reader: one principal that may read
+the platform. Its identification says how the platform knows it. The machine generates one for each
+reader class the platform ledger chose (A-26), and nobody edits it. Construction checks every such
+artifact against this definition, and refuses anything it does not allow.
+
+| | |
+|---|---|
+| **Defines** | `reader`, code `PBAC` |
+| **Restates** | Governed Inspection (`5b`) §11 and Platform Profiles (`6a`) §7, who may read |
+
+## Identity
+
+**Each artifact's identity takes the form `platform::PBAC_<NAME>`.** `<NAME>` is the actor's name in
+capitals, such as `OPERATOR`.
+
+## The declaration
+
+The declaration holds exactly these fields. Construction refuses any other field. The ledger
+question that answers each field is in brackets.
+
+| Field | Required | What it holds |
+|---|---|---|
+| `actor` | Yes | The actor's name, as a word. The profile's `read_surface.readers` names actors by this word (A-26) |
+| `provenance` | Yes | The seed and checklist items the actor came from. A trace field |
+
+**The reader's identification says what it must show** (`platform::PPKD_IDENTIFICATION`): the operator
+token, or its name where the platform takes one as given. The platform identifies no reader without an
+identification. The reader `every_caller` stands for everybody, and shows nothing.
+
+## Standing
+
+**A reader holds no standing of its own.** It says who a principal is. The profile gives standing:
+`read_surface.readers` names the readers that may read. The row
+`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-13` refuses a profile whose readers name a word
+that no reader declares.
+
+## References
+
+**`provenance` is a trace field.** Construction records it without resolving it. The actor refers
+to nothing else. A participatory artifact never refers to an interface, and the profile names an actor
+by its word, never by reference.
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PPKD_READER
+  kind: kind_definition
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by: genesis
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  defines:
+    - {kind: reader, namespace: platform, pattern: PBAC_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}
+  fields:
+    actor: {position: 1, required: true, holds: word}
+    provenance:
+      position: 2
+      required: true
+      holds: mapping
+      fields:
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
+  closed: true
+  trace_fields: [provenance]
+  changes:
+    meaning_changes_when: [any_declaration_field]
+    meaning_kept_when: [prose]
+  projection: none
+```

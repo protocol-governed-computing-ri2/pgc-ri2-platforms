@@ -1,0 +1,1609 @@
+[
+ {
+  "name": "clean genesis",
+  "steps": [],
+  "expect": null
+ },
+ {
+  "name": "requester supplies a rule",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAD.md",
+    "old": "{role: rule, sources: [policy]}",
+    "new": "{role: rule, sources: [policy, requester]}"
+   }
+  ],
+  "expect": {
+   "file": "PPAD.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "role listed twice",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAD.md",
+    "old": "{role: proposal_content, sources: [requester]}",
+    "new": "{role: rule, sources: [policy]}"
+   }
+  ],
+  "expect": {
+   "file": "PPAD.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "record field listed twice",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "    - {field: consequence, class: determinative, in: every_record}",
+    "new": "    - {field: record_type, class: determinative, in: every_record}"
+   }
+  ],
+  "expect": {
+   "file": "PPEC.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "record type not listed",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]",
+    "new": "record_types: [construction]"
+   }
+  ],
+  "expect": {
+   "file": "PPEC.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "determinative field made observational",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "{field: consequence, class: determinative",
+    "new": "{field: consequence, class: observational"
+   }
+  ],
+  "expect": {
+   "file": "PPEC.md",
+   "requirement": "EV-5"
+  }
+ },
+ {
+  "name": "trace field not defined",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_PLACEMENT.md",
+    "old": "  trace_fields: [provenance]",
+    "new": "  trace_fields: [provenance, origin]"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_PLACEMENT.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "refusal row without observation",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "refuses_when: vocabulary_and_registry_disagree, evidence: observational",
+    "new": "refuses_when: vocabulary_and_registry_disagree, evidence: structural"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_KIND_VOCABULARY.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "property with observation only",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, evidence: structural, gap: by_construction,",
+    "new": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, evidence: observational, gap: by_construction,"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_EXECUTION_MODEL.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "property names a condition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, evidence: structural, gap: by_construction,",
+    "new": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, refuses_when: step_input_unresolved, evidence: structural, gap: by_construction,"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_EXECUTION_MODEL.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "obligation without assertion",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, evidence: structural, gap: by_construction,",
+    "new": "- {requirement: EX-3, title: \"routing comes from the snapshot alone\", checked: execution, evidence: structural,"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_EXECUTION_MODEL.md",
+   "requirement": "EN-1"
+  }
+ },
+ {
+  "name": "read surface reach unstated",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "reach: local_read_tool_on_same_host",
+    "new": "reach: not_applicable"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "facilities: [interaction_boundary, inspection_read_surface, transformation]",
+    "new": "facilities: [inspection_read_surface, transformation]"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "IN-15"
+  }
+ },
+ {
+  "name": "disclosure view misnamed",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPDV_KIND_INDEX.md",
+    "old": "projection: kind_index",
+    "new": "projection: identity_index"
+   }
+  ],
+  "expect": {
+   "file": "PPDV_KIND_INDEX.md",
+   "requirement": "PJ-3"
+  }
+ },
+ {
+  "name": "vocabulary names a missing definition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "{kind: placement, definition: platform::PPKD_PLACEMENT}",
+    "new": "{kind: placement, definition: platform::PPKD_NOPE}"
+   }
+  ],
+  "expect": {
+   "file": "PPKV.md",
+   "requirement": "ID-14"
+  }
+ },
+ {
+  "name": "authority constitutes itself",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_PLATFORM.md",
+    "old": "  constituted_by: platform::PPAU_OWNER",
+    "new": "  constituted_by: platform::PPAU_PLATFORM"
+   }
+  ],
+  "expect": {
+   "file": "PPAU_PLATFORM.md",
+   "requirement": "CA-2"
+  }
+ },
+ {
+  "name": "superseded identity still named",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "    accepted_by: [platform_architect]",
+    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_AUTHORITY.md",
+   "requirement": "SU-1"
+  }
+ },
+ {
+  "name": "placement adds a coordinator",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "old": "  roles: [worker, evidence_store]",
+    "new": "  roles: [coordinator, worker, evidence_store]"
+   }
+  ],
+  "expect": {
+   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-6"
+  }
+ },
+ {
+  "name": "every read about what governs what removed",
+  "steps": [
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_GOVERNANCE_OF.yaml"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_WRITERS_OF.yaml"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_TRANSITIONS_OF.yaml"
+   },
+   {
+    "do": "delete",
+    "file": "platform-behavior/PBRO_OPERATIONS.yaml"
+   }
+  ],
+  "expect": {
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
+   "requirement": "IN-6"
+  }
+ },
+ {
+  "name": "no read about a named artifact",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACT_BY_IDENTITY.yaml",
+    "old": "    identity: {holds: identity, required: true}",
+    "new": "    kind: {holds: kind, required: true}"
+   }
+  ],
+  "expect": {
+   "file": "PBRO_ARTIFACT_BY_IDENTITY.yaml",
+   "requirement": "IN-6"
+  }
+ },
+ {
+  "name": "restart rule without attempts",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRC_LOCAL_UNSIGNED.yaml",
+    "old": "  attempts: not_recorded",
+    "new": "  attempts: resume"
+   }
+  ],
+  "expect": {
+   "file": "PBRC_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an effect that does nothing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
+    "old": "    mutating: intent_receipt_and_reconcile\n    observing: true\n",
+    "new": "    observing: false\n"
+   }
+  ],
+  "expect": {
+   "file": "PBEF_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an ungoverned outside change",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
+    "old": "    mutating: intent_receipt_and_reconcile",
+    "new": "    mutating: allowed"
+   }
+  ],
+  "expect": {
+   "file": "PBEF_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "behavior claims genesis",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED]\n",
+    "new": "    governed_by: genesis\n"
+   }
+  ],
+  "expect": {
+   "file": "PBST_LOCAL_UNSIGNED.yaml",
+   "requirement": "KV-10"
+  }
+ },
+ {
+  "name": "unknown kind",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "  kind: storage",
+    "new": "  kind: storage_plan"
+   }
+  ],
+  "expect": {
+   "file": "PBST_LOCAL_UNSIGNED.yaml",
+   "requirement": "KV-2"
+  }
+ },
+ {
+  "name": "unresolved reference",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
+    "old": "reads: [platform::PPDV_KIND_INDEX]",
+    "new": "reads: [platform::PPDV_MISSING]"
+   }
+  ],
+  "expect": {
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
+   "requirement": "ID-14"
+  }
+ },
+ {
+  "name": "read of a behavior artifact",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
+    "old": "reads: [platform::PPDV_KIND_INDEX]",
+    "new": "reads: [platform::PBST_LOCAL_UNSIGNED]"
+   }
+  ],
+  "expect": {
+   "file": "PBRO_ARTIFACTS_BY_KIND.yaml",
+   "requirement": "GO-5"
+  }
+ },
+ {
+  "name": "undeclared declaration field",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBBG_LOCAL_UNSIGNED.yaml",
+    "old": "  budgets: deterministic_with_routable_exhaustion\n",
+    "new": "  budgets: deterministic_with_routable_exhaustion\n  limit: 5\n"
+   }
+  ],
+  "expect": {
+   "file": "PBBG_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-11"
+  }
+ },
+ {
+  "name": "bytes differ from the proposal",
+  "steps": [
+   {
+    "do": "after_draft",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "old": "  switch: stop_and_switch",
+    "new": "  switch: each_node_accepts_and_switches"
+   }
+  ],
+  "expect": {
+   "file": "PBCV_LOCAL_UNSIGNED.yaml",
+   "requirement": "GC-4"
+  }
+ },
+ {
+  "name": "two files declare one identity",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBCV_COPY.yaml",
+    "old": "# platform::PBCV",
+    "new": "# a copy of platform::PBCV"
+   }
+  ],
+  "expect": {
+   "file": "PBCV_COPY.yaml",
+   "requirement": "ID-4"
+  }
+ },
+ {
+  "name": "policy artifact among candidates",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-policy/PPDV_KIND_INDEX.md",
+    "to": "platform-behavior/PPDV_EXTRA.md",
+    "old": "PPDV_KIND_INDEX",
+    "new": "PPDV_EXTRA"
+   }
+  ],
+  "expect": {
+   "file": "PPDV_EXTRA.md",
+   "requirement": "SN-7"
+  }
+ },
+ {
+  "name": "authority without jurisdiction",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_PLATFORM.md",
+    "old": "      - placement\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "requirement": "CA-11"
+  }
+ },
+ {
+  "name": "governed by an operational artifact",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]",
+    "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PBST_LOCAL_UNSIGNED]"
+   }
+  ],
+  "expect": {
+   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "requirement": "GO-6"
+  }
+ },
+ {
+  "name": "selected projection without a contract",
+  "steps": [
+   {
+    "do": "delete",
+    "file": "platform-policy/PPDV_STORE_INDEX.md"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "PJ-1"
+  }
+ },
+ {
+  "name": "two authorities claim one decision",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_OWNER.md",
+    "old": "decisions: [accept_profile_change, constitute_authority]",
+    "new": "decisions: [accept_profile_change, constitute_authority, accept_platform_policy_change]"
+   }
+  ],
+  "expect": {
+   "file": "PPAU_OWNER.md",
+   "requirement": "CA-3"
+  }
+ },
+ {
+  "name": "profile authority governs a candidate",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "old": "    authority: platform::PPAU_PLATFORM",
+    "new": "    authority: platform::PPAU_OWNER"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "CA-4"
+  }
+ },
+ {
+  "name": "vocabulary lists a kind twice",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
+    "new": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}\n    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}"
+   }
+  ],
+  "expect": {
+   "file": "PPKV.md",
+   "requirement": "KV-3"
+  }
+ },
+ {
+  "name": "row names a condition nothing evaluates",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "refuses_when: vocabulary_and_registry_disagree, evidence: observational",
+    "new": "refuses_when: vocabulary_and_registry_quietly, evidence: observational"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_KIND_VOCABULARY.md",
+   "requirement": "EN-11"
+  }
+ },
+ {
+  "name": "constitution redefines a built-in condition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "    - condition: vocabulary_and_registry_disagree\n      over: closure",
+    "new": "    - condition: kind_absent_or_unregistered\n      over: closure"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_KIND_VOCABULARY.md",
+   "requirement": "EN-11"
+  }
+ },
+ {
+  "name": "a debug log that counts as evidence",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED.yaml",
+    "old": "    evidence: never",
+    "new": "    evidence: sometimes"
+   }
+  ],
+  "expect": {
+   "file": "PBDL_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a debug log that keeps the caller's name",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED.yaml",
+    "old": "    line_holds: [time, public_operation, outcome, result_class, error]",
+    "new": "    line_holds: [time, public_operation, outcome, result_class, error, caller_name]"
+   }
+  ],
+  "expect": {
+   "file": "PBDL_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an intent store of a class the platform does not offer",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "  store_classes: [mutable_record, append_only_log, registry]",
+    "new": "  store_classes: [mutable_record, registry]"
+   }
+  ],
+  "expect": {
+   "file": "PBST_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a candidate declares no identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "old": "  identity: platform::PBCV_LOCAL_UNSIGNED\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PBCV_LOCAL_UNSIGNED.yaml",
+   "requirement": "ID-1"
+  }
+ },
+ {
+  "name": "a candidate holds two machine blocks",
+  "steps": [
+   {
+    "do": "after_draft",
+    "file": "platform-behavior/PBCS_KEYED_HASH.md",
+    "old": "    items: [C14-1, C14-2]\n```\n",
+    "new": "    items: [C14-1, C14-2]\n```\n\n```yaml\nextra: true\n```\n",
+    "rehash": true
+   }
+  ],
+  "expect": {
+   "file": "PBCS_KEYED_HASH.md",
+   "requirement": "MB-1"
+  }
+ },
+ {
+  "name": "an envelope field the machine block does not list",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "  kind: scheduling\n",
+    "new": "  kind: scheduling\n  colour: blue\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-5"
+  }
+ },
+ {
+  "name": "an environment profile names the platform it serves",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEP_LOCAL_UNSIGNED.yaml",
+    "old": "declaration:\n",
+    "new": "declaration:\n  serves: [platform::PPNP_LOCAL_UNSIGNED]\n"
+   }
+  ],
+  "expect": {
+   "file": "PPEP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-11"
+  }
+ },
+ {
+  "name": "a pure door calls one that has an effect",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBCS_REACHES_AN_EFFECT.yaml",
+    "text": "# platform::PBCS_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_REACHES_AN_EFFECT\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: [platform::PBCS_MUTATE_EXTERNAL]\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   },
+   {
+    "do": "write",
+    "file": "platform-binding/PERB_REACHES_AN_EFFECT.yaml",
+    "text": "# platform::PERB_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PERB_REACHES_AN_EFFECT\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  capability: platform::PBCS_REACHES_AN_EFFECT\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBCS_REACHES_AN_EFFECT.yaml",
+   "requirement": "CP-7"
+  }
+ },
+ {
+  "name": "a second kind vocabulary the profile does not name",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-policy/PPKV.md",
+    "to": "platform-policy/PPKV_SECOND.md",
+    "old": "platform::PPKV\n",
+    "new": "platform::PPKV_SECOND\n"
+   }
+  ],
+  "expect": {
+   "file": "PPKV_SECOND.md",
+   "requirement": "KV-1"
+  }
+ },
+ {
+  "name": "an authority field names a profile",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "    authority: platform::PPAU_PLATFORM\n",
+    "new": "    authority: platform::PPNP_LOCAL_UNSIGNED\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-7"
+  }
+ },
+ {
+  "name": "a block part outside the envelope and the declaration",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "\ndeclaration:\n",
+    "new": "\ncolour: blue\ndeclaration:\n"
+   }
+  ],
+  "expect": {
+   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-4"
+  }
+ },
+ {
+  "name": "lookalike: a read of a second policy projection",
+  "near": "reference_outside_category_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
+    "old": "reads: [platform::PPDV_KIND_INDEX]",
+    "new": "reads: [platform::PPDV_KIND_INDEX, platform::PPDV_STORE_INDEX]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a reference to another artifact that exists",
+  "near": "reference_has_no_exact_match_in_index",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBRO_ARTIFACTS_BY_KIND.yaml",
+    "old": "reads: [platform::PPDV_KIND_INDEX]",
+    "new": "reads: [platform::PPDV_STORE_INDEX]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an observational field made determinative",
+  "near": "classification_misses_the_evidence_floor",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "{field: duration, class: observational",
+    "new": "{field: duration, class: determinative"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a placement with fewer roles",
+  "near": "placement_role_outside_environment",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "old": "  roles: [worker, evidence_store]",
+    "new": "  roles: [worker]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: no stated reach beside an interaction boundary",
+  "near": "read_surface_reach_unstated",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "reach: local_read_tool_on_same_host",
+    "new": "reach: not_applicable"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a second update policy under its own identity",
+  "near": "two_candidates_declare_one_identity",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBCV_SECOND.yaml",
+    "old": "identity: platform::PBCV_LOCAL_UNSIGNED",
+    "new": "identity: platform::PBCV_SECOND"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: changed bytes the proposal lists",
+  "near": "candidate_differs_from_proposal",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "old": "  switch: stop_and_switch",
+    "new": "  switch: each_node_accepts_and_switches"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: record types in another order",
+  "near": "declaration_value_misfits_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "record_types: [transformation, construction,",
+    "new": "record_types: [construction, transformation,"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the vocabulary lists its kinds in another order",
+  "near": "vocabulary_and_registry_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "    - {kind: platform_profile, code: PPNP, concept: profile, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}\n    - {kind: environment_profile, code: PPEP, concept: environment_profile, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}",
+    "new": "    - {kind: environment_profile, code: PPEP, concept: environment_profile, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}\n    - {kind: platform_profile, code: PPNP, concept: profile, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a comment line between the envelope and the declaration",
+  "near": "block_part_missing_or_unlisted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "\ndeclaration:\n",
+    "new": "\n# the declaration follows\ndeclaration:\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a header comment that says more, beside the declared identity",
+  "near": "candidate_declares_no_identity",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "old": "# platform::PBCV_LOCAL_UNSIGNED: generated",
+    "new": "# platform::PBCV_LOCAL_UNSIGNED, the update policy: generated"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an example block in prose beside the one machine block",
+  "near": "candidate_has_no_block_or_more_than_one",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_KEYED_HASH.md",
+    "old": "## Machine block",
+    "new": "```text\nan example, not a machine block\n```\n\n## Machine block"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: envelope fields in another order",
+  "near": "envelope_field_missing_or_unlisted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "    proposed_by: platform_architect\n    accepted_by: [platform_architect]\n",
+    "new": "    accepted_by: [platform_architect]\n    proposed_by: platform_architect\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a pure door that calls nothing",
+  "near": "transform_reaches_an_effecting_capability",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBCS_CALLS_NOTHING.yaml",
+    "text": "# platform::PBCS_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_CALLS_NOTHING\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: []\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   },
+   {
+    "do": "write",
+    "file": "platform-binding/PERB_CALLS_NOTHING.yaml",
+    "text": "# platform::PERB_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PERB_CALLS_NOTHING\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  capability: platform::PBCS_CALLS_NOTHING\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a row's reason in other words",
+  "near": "row_form_and_evidence_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "The runtime reads the plan and never writes it",
+    "new": "The plan is there to read, and the runtime writes none of it"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a row's title in other words",
+  "near": "obligation_without_assertion",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "title: \"only the vocabulary admits a kind\"",
+    "new": "title: \"the vocabulary alone admits a kind\""
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a condition renamed in its row and its constitution alike",
+  "near": "condition_has_no_home",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_KIND_VOCABULARY.md",
+    "old": "vocabulary_and_registry_disagree",
+    "new": "vocabulary_and_registry_differ",
+    "all": true
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the profile selects its projections in another order",
+  "near": "selected_projection_has_no_contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "projections: [canonical_form, kind_index, identity_index,",
+    "new": "projections: [canonical_form, identity_index, kind_index,"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a behavior artifact governed by the profile alone",
+  "near": "governed_by_names_an_element_without_authority",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
+    "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an authority's subjects in another order",
+  "near": "authority_lacks_jurisdiction_over_subject",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_PLATFORM.md",
+    "old": "      - placement\n      - scheduling\n",
+    "new": "      - scheduling\n      - placement\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an authority constituted by another authority than before",
+  "near": "authority_not_constituted",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_DOMAINS.md",
+    "old": "  constituted_by: platform::PPAU_OWNER",
+    "new": "  constituted_by: platform::PPAU_PLATFORM"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an artifact of a required kind names its governing profiles in another order",
+  "near": "governance_assertion_missing_where_kind_requires",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
+    "new": "    governed_by: [platform::PPEP_LOCAL_UNSIGNED, platform::PPNP_LOCAL_UNSIGNED]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a kind's assertion changed in the vocabulary and its definition alike",
+  "near": "governing_relation_ends_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
+    "new": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: genesis_may_omit, provenance_values: [authored]}"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_BUDGET.md",
+    "old": "governance_assertion: required",
+    "new": "governance_assertion: genesis_may_omit"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an authority's decisions in another order",
+  "near": "two_authorities_claim_one_decision",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_OWNER.md",
+    "old": "decisions: [accept_profile_change, constitute_authority]",
+    "new": "decisions: [constitute_authority, accept_profile_change]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a second read that answers a question already answered",
+  "near": "read_surface_leaves_a_question_unanswered",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBRO_SNAPSHOT_SELF.yaml",
+    "to": "platform-behavior/PBRO_SNAPSHOT_SELF_AGAIN.yaml",
+    "old": "PBRO_SNAPSHOT_SELF",
+    "new": "PBRO_SNAPSHOT_SELF_AGAIN"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an artifact supersedes one that nothing else names",
+  "near": "reference_to_superseded_identity",
+  "steps": [
+   {
+    "do": "copy",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBCV_EARLIER.yaml",
+    "old": "PBCV_LOCAL_UNSIGNED",
+    "new": "PBCV_EARLIER"
+   },
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "old": "    accepted_by: [platform_architect]\ndeclaration:",
+    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PBCV_EARLIER\ndeclaration:"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: an optional field the kind defines, added",
+  "near": "declaration_field_not_defined_by_kind",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_KEYED_HASH.md",
+    "old": "  calls: []\n  provenance:",
+    "new": "  calls: []\n  asks:\n    - ask: lookup\n      blocks: read\n      repeats_safely: true\n      request: {}\n      outputs: {}\n  provenance:"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: two actors accept an artifact",
+  "near": "envelope_value_misfits_definition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "old": "    accepted_by: [platform_architect]\n",
+    "new": "    accepted_by: [platform_architect, domain_side_party]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: a new reader with its identification",
+  "near": "kind_absent_or_unregistered",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-behavior/PBAC_AUDITOR.yaml",
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   },
+   {
+    "do": "write",
+    "file": "platform-binding/PEID_AUDITOR.yaml",
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_AUDITOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "a profile gives the proposer no standing to propose",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    platform: [platform_architect]",
+    "new": "    platform: [owner]"
+   }
+  ],
+  "expect": {
+   "file": "PBDL_LOCAL_UNSIGNED.yaml",
+   "requirement": "SM-13"
+  }
+ },
+ {
+  "name": "lookalike: the owner may propose platform changes too",
+  "near": "proposer_without_standing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    platform: [platform_architect]",
+    "new": "    platform: [platform_architect, owner]"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "a profile gives standing to read to an actor nobody declares",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    readers: [operator]",
+    "new": "    readers: [operator, auditor]"
+   }
+  ],
+  "expect": {
+   "file": "PBAC_OPERATOR.yaml",
+   "requirement": "CA-13"
+  }
+ },
+ {
+  "name": "a required field left out",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_KEYED_HASH.md",
+    "old": "  determinism: deterministic\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PBCS_KEYED_HASH.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a value outside its closed list",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "facilities: [interaction_boundary,",
+    "new": "facilities: [private_agreement, interaction_boundary,"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a platform binding gives no basis of fitness",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PERB_KEYED_HASH.md",
+    "old": "  basis:\n    trust:\n      covers: the component hands each value to the hash the host works out, and returns that hash and nothing else\n      looked_at: its source, and two published test cases of the hash (RFC 4231) that the host passes\n      look_again: when its crate builds another digest, or the host works the hash out in another way\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PERB_KEYED_HASH.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a kind sits in a category its track leaves out",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKV.md",
+    "old": "{kind: placement, code: PBPL, concept: placement, level: 1, road: platform, track: behavior, category: operational,",
+    "new": "{kind: placement, code: PBPL, concept: placement, level: 1, road: platform, track: behavior, category: definitional,"
+   }
+  ],
+  "expect": {
+   "file": "PPKV.md",
+   "requirement": "GO-1"
+  }
+ },
+ {
+  "name": "a pending row gives no reason",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_RUNTIME.md",
+    "old": "gap: pending, reason: \"RI-2 has one runtime, so nothing compares two\"}",
+    "new": "gap: pending}"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_RUNTIME.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "a row holds by construction and names no proof",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_RUNTIME.md",
+    "old": "gap: by_construction, proof: \"runtime: a run makes only the changes its operation declares\", ",
+    "new": "gap: by_construction, "
+   }
+  ],
+  "expect": {
+   "file": "PPCN_RUNTIME.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "a row runs ahead of the standard and names no change",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
+    "old": "title: \"an event by itself starts nothing\", ",
+    "new": "title: \"an event by itself starts nothing\", ahead: revised_in_v2, "
+   }
+  ],
+  "expect": {
+   "file": "PPCN_EXECUTION_MODEL.md",
+   "requirement": "EN-5"
+  }
+ },
+ {
+  "name": "a constitution states a condition that no row names",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_NORMATIVE_PLATFORM_PROFILE.md",
+    "old": "refuses_when: placement_role_outside_environment, evidence: observational",
+    "new": "evidence: structural, gap: by_construction, proof: \"none needed\""
+   }
+  ],
+  "expect": {
+   "file": "PPCN_EXECUTION_ENVIRONMENT_PROFILES.md",
+   "requirement": "EN-2"
+  }
+ },
+ {
+  "name": "a kind definition states a law that no row names",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_DOOR.md",
+    "old": "    - condition: declared_effects",
+    "new": "    - condition: one_quiet_rule"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_DOOR.md",
+   "requirement": "EN-2"
+  }
+ },
+ {
+  "name": "an authority hands on a decision it does not hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_FEDERATIONS.md",
+    "old": "\n  relations:\n",
+    "new": "\n  delegates:\n    - {decision: accept_profile, to: platform::PPAU_DOMAINS}\n  relations:\n"
+   }
+  ],
+  "expect": {
+   "file": "PPAU_FEDERATIONS.md",
+   "requirement": "CA-5"
+  }
+ },
+ {
+  "name": "a pure door reaches an outside system",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_KEYED_HASH.md",
+    "old": "  reaches: []",
+    "new": "  reaches: [platform::PPOS_MAIL_SERVER]"
+   }
+  ],
+  "expect": {
+   "file": "PBCS_KEYED_HASH.md",
+   "requirement": "CP-8"
+  }
+ },
+ {
+  "name": "a door serves the host and realizes a form of contract",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBCS_CONDITION_EVALUATOR.md",
+    "old": "  form: pure\n",
+    "new": "  form: pure\n  serves: evaluate\n"
+   }
+  ],
+  "expect": {
+   "file": "PBCS_CONDITION_EVALUATOR.md",
+   "requirement": "CP-14"
+  }
+ },
+ {
+  "name": "a binding bears another door's name",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PERB_KEYED_HASH.md",
+    "old": "  capability: platform::PBCS_KEYED_HASH",
+    "new": "  capability: platform::PBCS_MUTATE_EXTERNAL"
+   }
+  ],
+  "expect": {
+   "file": "PERB_KEYED_HASH.md",
+   "requirement": "name_mirrors_its_reference"
+  }
+ },
+ {
+  "name": "a door that nothing realizes",
+  "steps": [
+   {
+    "do": "delete",
+    "file": "platform-binding/PERB_KEYED_HASH.md"
+   }
+  ],
+  "expect": {
+   "file": "PBCS_KEYED_HASH.md",
+   "requirement": "MB-18"
+  }
+ },
+ {
+  "name": "an activity leaves two kinds of evidence record",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPEC.md",
+    "old": "{kind: read_record, written_by: [read]}",
+    "new": "{kind: read_record, written_by: [read, execution]}"
+   }
+  ],
+  "expect": {
+   "file": "PPEC.md",
+   "requirement": "IB-14"
+  }
+ },
+ {
+  "name": "an evidence obligation needs what it does not observe",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force, the_clock]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": {
+   "file": "PEEO_RULES_IN_FORCE.yaml",
+   "requirement": "EV-21"
+  }
+ },
+ {
+  "name": "an evidence obligation reads a field no record holds",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [private_notes]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": {
+   "file": "PEEO_RULES_IN_FORCE.yaml",
+   "requirement": "EV-21"
+  }
+ },
+ {
+  "name": "a declared name claims to prove a fact",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  method: verified_credential\n  credential: operator_token\n",
+    "new": "  method: declared_name\n"
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a verified credential leaves out which credential it verifies",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  credential: operator_token\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a reader is identified by a method the boundary does not support",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n",
+    "new": "  method: declared_name\n  proves: []\n"
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "IB-17"
+  }
+ },
+ {
+  "name": "a credential claims a fact it does not prove",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  proves: [holds_the_key]\n",
+    "new": "  proves: [holds_the_key, one_principal_per_person]\n"
+   }
+  ],
+  "expect": {
+   "file": "PEID_OPERATOR.yaml",
+   "requirement": "IB-17"
+  }
+ },
+ {
+  "name": "lookalike: a reader is known by the name it gives, on a boundary that takes names",
+  "near": "identification_within_boundary",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-binding/PEID_OPERATOR.yaml",
+    "old": "  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n",
+    "new": "  method: declared_name\n  proves: []\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-binding/PEIB_LOCAL_UNSIGNED.yaml",
+    "old": "  reach: this_host_only\n",
+    "new": "    - {method: declared_name, proves: []}\n  reach: this_host_only\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "two identifications of one reader",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEID_AUDITOR.yaml",
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBAC_OPERATOR.yaml",
+   "requirement": "MB-18"
+  }
+ },
+ {
+  "name": "lookalike: a profile gives standing to a second declared actor",
+  "near": "principal_without_standing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    readers: [operator]",
+    "new": "    readers: [operator, auditor]"
+   },
+   {
+    "do": "write",
+    "file": "platform-behavior/PBAC_AUDITOR.yaml",
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "O1: two fields share a position",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ACTOR.md",
+    "old": "    declared_as: {position: 2, required: true,",
+    "new": "    declared_as: {position: 1, required: true,"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ACTOR.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "O1: two fields of a workflow step share a position",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ATOMIC_WORKFLOW.md",
+    "old": "        contract: {position: 2,",
+    "new": "        contract: {position: 1,"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ATOMIC_WORKFLOW.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "lookalike: an evidence obligation that observes what it needs",
+  "near": "claim_can_be_settled",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "lookalike: the first artifact of a registered kind",
+  "near": "kind_absent_or_unregistered",
+  "steps": [
+   {
+    "do": "write",
+    "file": "platform-binding/PEEO_ROLE_CHANGE.yaml",
+    "text": "# platform::PEEO_ROLE_CHANGE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_ROLE_CHANGE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: operator_act\n    applies: each start of the platform\n  claim: the operator started the platform\n  alternatives:\n    - verifier: operator_or_auditor\n      needs: [start]\n  observations:\n    - observation: start\n      record: operator_record\n      fields: [at]\n      seen_through: platform::PPDV_IDENTITY_INDEX\n      support: vouched_for\n  availability:\n    where: the delivery log\n    by_when: when the platform starts\n    how_long: as long as the log\n  missing_proof:\n    answers: operator\n    follows: the operator starts the platform again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BINDING_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ }
+]

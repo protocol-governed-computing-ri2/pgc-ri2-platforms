@@ -1,0 +1,541 @@
+# Generated from the platform ledger. Do not edit.
+seed:
+  "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
+  "lane": "platform_policy"
+  "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
+  "ledger_sha256": "3ad4dd60a62e059baa260f0bd38d7be403c6b8d22dfc58d4dc590ee5cb40d1b7"
+  "items":
+    "A-1":
+      "question": "Which facilities does the platform use?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "interaction boundary": true
+        "inspection read surface": true
+        "transformation": true
+        "federation": false
+    "A-2":
+      "question": "Which artifact kinds does the platform admit?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPKV"
+      "decided": true
+      "requires": []
+      "answers":
+        "PPNP platform profile": true
+        "PPEP environment profile": true
+        "PPKV kind vocabulary": true
+        "PPKD kind definition": true
+        "PPEC evidence content rule": true
+        "PPAD admissibility table": true
+        "PPDV disclosure view": true
+        "PPAU platform authority": true
+        "PPCN platform constitution": true
+        "PPOS outside system": true
+        "PBPL placement": true
+        "PBSH scheduling": true
+        "PBST storage": true
+        "PBRC recovery": true
+        "PBCS door": true
+        "PBSW state operation": true
+        "PBEF external effects": true
+        "PBDL debug log": true
+        "PBRO read operation": true
+        "PBAC reader": true
+        "PBED evidence store": true
+        "PBBG budget": true
+        "PBDY delivery": true
+        "PBCV change and versioning": true
+        "PEIB boundary": true
+        "PERB platform realization binding": true
+        "PEID platform identification": true
+        "PEEO platform evidence obligation": true
+        "DBAC actor": true
+        "DBWF atomic workflow": true
+        "DBCC component contract": true
+        "DBCT transform": true
+        "DBCS side effect": true
+        "DBEV event": true
+        "DBSC service contract": true
+        "DBTI ingress": true
+        "DBTE egress": true
+        "DPNP domain profile": true
+        "DPCN domain constitution": true
+        "DPAU domain authority": true
+        "DPSD subdomain": true
+        "DPRT record type": true
+        "DPRL relation type": true
+        "DERB domain realization binding": true
+        "DEGS grant set": true
+        "DEID domain identification": true
+        "DEEO domain evidence obligation": true
+        "FPNP federation profile": true
+        "FPMF manifest": true
+        "FPCN federation constitution": true
+    "A-3":
+      "question": "Which outcomes may a contract declare?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "succeeded": true
+        "refused": true
+        "not applicable": true
+        "failed": true
+    "A-4":
+      "question": "Which result classes does the interaction boundary return?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "accepted": true
+        "refused": true
+        "invalid": false
+        "unavailable": true
+    "A-5":
+      "question": "Which projections does a snapshot carry?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "canonical form": true
+        "kind index": true
+        "identity index": true
+        "store index": true
+        "addresses": true
+        "execution plan": true
+        "boundary table": false
+        "read surface": false
+        "closure table": false
+    "A-6":
+      "question": "What form do names take, and does the profile list every namespace?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "<namespace>::<IDENTITY>, closed set": true
+        "<namespace>::<IDENTITY>, open set": false
+    "A-7":
+      "question": "What does a checker trust when it verifies the platform's evidence?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "none: the platform vouches for its own evidence": true
+        "one operator key": false
+        "separate builder and operator keys": false
+        "quorum of keys": false
+        "hardware-backed key": false
+    "A-8":
+      "question": "How long does the platform keep evidence?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "days": "indefinite"
+    "A-9":
+      "question": "Who may read the platform?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "operator only": true
+        "named caller classes": false
+        "all callers": false
+    "A-10":
+      "question": "Does the platform record who made each read?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "yes": false
+        "no": true
+    "A-11":
+      "question": "Without an interaction boundary, how does a reader reach the platform?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "not applicable": false
+        "declared local port": false
+        "declared inspection binding": false
+        "a local read tool on the same host": true
+    "A-12":
+      "question": "Which conditions must hold before construction builds the platform?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "every outcome routed": true
+        "every workflow reaches a terminal state": true
+        "every reference closed": true
+        "every side effect names its state": true
+        "every effect ordering declared": true
+    "A-13":
+      "question": "Does the platform govern each interaction form as an artifact?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "yes": true
+        "no": false
+        "not applicable": false
+    "A-14":
+      "question": "Does the platform govern each protocol binding as an artifact?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "yes": true
+        "no": false
+        "not applicable": false
+    "A-15":
+      "question": "What proves the genesis claim?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "every node verifies a signed manifest": false
+        "independent rebuild reproduces the identity": false
+        "checker re-derives the closure": false
+        "acceptance recomputes integrity from every artifact's bytes": true
+        "composition conformance rules pass": true
+    "A-16":
+      "question": "Which conformance claims does the profile make?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "SNAPSHOT_IMMUTABILITY": true
+        "DETERMINISTIC_EXECUTION": true
+        "COMPILED_INVOCATION_RESOLUTION": true
+    "A-17":
+      "question": "Which profile does this profile derive from?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "profile": "none"
+    "A-18":
+      "question": "Which domains does the platform require, and which does it rule out?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "required":
+          "platform": true
+          "inspection": true
+          "transformation": false
+          "conformance": false
+        "excluded":
+          "platform": false
+          "inspection": false
+          "transformation": false
+          "conformance": false
+    "A-19":
+      "question": "How does the platform classify record fields?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPEC"
+      "decided": true
+      "requires": []
+      "answers":
+        "the determination contract's default classification": true
+        "extension": false
+    "A-20":
+      "question": "Which sources may supply a value in each role?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPAD"
+      "decided": true
+      "requires": []
+      "answers":
+        "the default admissibility table": true
+        "extension": false
+    "A-21":
+      "question": "What does the platform do when a change fails partway?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "refuse the run, never resume": true
+        "resume from a declared state": false
+    "A-23":
+      "question": "Does the platform need a rule beyond the standard?"
+      "type": "open"
+      "class": "semantic"
+      "seeds":
+        - "PPCN"
+      "decided": true
+      "requires": []
+      "answers": []
+    "A-25":
+      "question": "Who may propose a change to construction?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations": true
+        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a federation steward for federations": false
+    "A-26":
+      "question": "Which caller classes may read the platform?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+        - "PBAC"
+      "decided": true
+      "requires":
+        - "A-9"
+      "answers":
+        "operator": true
+        "client": false
+        "checker": false
+        "every caller": false
+    "A-27":
+      "question": "Which forms may a workflow's step take?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPNP"
+      "decided": true
+      "requires": []
+      "answers":
+        "state operation": true
+        "component contract": true
+        "service request": true
+    "B-1":
+      "question": "Which environment does the profile describe?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "single node": true
+        "single node, multi-worker": false
+        "multi-node federated": false
+        "edge": false
+    "B-2":
+      "question": "What must the platform reach before it starts a run?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the snapshot": true
+        "the evidence store": true
+        "the coordinator": false
+    "B-3":
+      "question": "What does the platform do when it loses a worker?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "refuse the run": true
+        "re-dispatch work not yet begun": false
+    "B-4":
+      "question": "Which placement rules apply?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the worker role never reads the signing key": false
+        "only the boundary role accepts connections from outside": false
+        "the worker role adds evidence, and never changes or removes it": false
+    "B-5":
+      "question": "Which resource limits apply?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "bounds": "none"
+    "B-6":
+      "question": "Which deadlines apply?"
+      "type": "value"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "deadlines": "outside_calls_end_after_30_seconds"
+    "B-7":
+      "question": "Which kinds of isolation does the environment require?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "roles on different nodes talk only over an encrypted link": false
+        "isolation between tenants": false
+    "B-8":
+      "question": "Which failures must the platform survive?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "crash-stop": true
+        "crash-recovery": false
+        "crash-recovery with partitions": false
+    "B-9":
+      "question": "Which distribution rules apply?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "replication": false
+        "reachability": false
+        "bounded staleness": false
+        "agreement on current snapshot": false
+    "B-11":
+      "question": "Which systems does the environment rule out?"
+      "type": "open"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers": []
+    "B-12":
+      "question": "Which conformance claims does the environment profile make?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "relocation changes no determination": true
+        "equivalence across environments": false
+    "B-13":
+      "question": "Which node roles may the environment host?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "boundary": false
+        "coordinator": false
+        "worker": true
+        "evidence store": true
+        "signer": false
+    "B-14":
+      "question": "What does the platform take on trust about its environment?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPEP"
+      "decided": true
+      "requires": []
+      "answers":
+        "the clock": true
+        "whoever runs the machines": true
+    "C6-3":
+      "question": "Which outside systems may an effect reach?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PPOS"
+      "decided": true
+      "requires":
+        - "C6-1"
+      "answers":
+        "local places": true
+        "mail servers": true
+    "C6-7":
+      "question": "What does the platform trust an outside system's answer for?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PPOS"
+      "decided": true
+      "requires":
+        - "C6-3"
+      "answers":
+        "its own word about what it did and what it holds": true
+        "nothing": false

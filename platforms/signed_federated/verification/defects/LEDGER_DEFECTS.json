@@ -1,0 +1,80 @@
+[
+ {
+  "name": "IN-15: a read surface with no stated reach, and no interaction boundary",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "```yaml\n- interaction boundary\n- inspection read surface",
+    "new": "```yaml\n- inspection read surface"
+   }
+  ],
+  "finding": "requires",
+  "says": "A-11  the answers break the rule"
+ },
+ {
+  "name": "NP-6: a node role the environment does not host",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBPL` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- boundary\n- worker",
+    "new": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBPL` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- boundary\n- coordinator\n- worker"
+   }
+  ],
+  "finding": "requires",
+  "says": "C1-1  the answers break the rule"
+ },
+ {
+  "name": "EN-2: an effect that is none and observing at once",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "```yaml\n- observing\n- mutating\n```",
+    "new": "```yaml\n- none\n- observing\n```"
+   }
+  ],
+  "finding": "requires",
+  "says": "C6-1  the answers break the rule"
+ },
+ {
+  "name": "EN-2: an outside change with no intent, receipt and reconcile",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "```yaml\nintent, receipt and reconcile\n```",
+    "new": "```yaml\nnot allowed\n```"
+   }
+  ],
+  "finding": "requires",
+  "says": "C6-2  the answers break the rule"
+ },
+ {
+  "name": "EN-2: an intent store of a class the platform does not offer",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "- mutable record\n- append only log\n- registry",
+    "new": "- mutable record\n- registry"
+   }
+  ],
+  "finding": "requires",
+  "says": "C6-2  the answers break the rule"
+ },
+ {
+  "name": "TR-17: an answer nobody has decided",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "ledger",
+    "old": "options: the default admissibility table · extension\n```yaml\nthe default admissibility table\n```",
+    "new": "options: the default admissibility table · extension\n```yaml\n~\n```"
+   }
+  ],
+  "finding": "undecided",
+  "says": "A-20  nobody has answered it"
+ }
+]

@@ -1,0 +1,29 @@
+# Generated from the platform ledger. Do not edit.
+deployment:
+  "identity": "platform::DEPLOYMENT_LOCAL_UNSIGNED"
+  "lane": "deployment"
+  "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
+  "ledger_sha256": "3ad4dd60a62e059baa260f0bd38d7be403c6b8d22dfc58d4dc590ee5cb40d1b7"
+  "items":
+    "C1-5":
+      "question": "Which substrate runs the nodes?"
+      "type": "one"
+      "class": "configuration"
+      "seeds": []
+      "decided": true
+      "requires": []
+      "answers":
+        "none": true
+        "containers": false
+        "orchestrated cluster": false
+    "C1-6":
+      "question": "How many nodes run each role?"
+      "type": "value"
+      "class": "configuration"
+      "seeds": []
+      "decided": true
+      "requires": []
+      "answers":
+        "boundary": 0
+        "coordinator": 0
+        "worker": 1

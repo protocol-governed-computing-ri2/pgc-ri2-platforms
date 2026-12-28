@@ -1,0 +1,81 @@
+# PPKD_DEBUG_LOG — Kind definition: debug log
+
+identity: `platform::PPKD_DEBUG_LOG`
+
+This definition sets the full rules for every debug log: whether the platform keeps a log
+for support staff, what each line holds, how many lines it keeps, and who may read it. Construction
+checks every such artifact against this definition, and refuses anything it does not allow.
+
+| | |
+|---|---|
+| **Restates** | Evidence, Attestation and Provenance §2, which keeps what merely occurred apart from evidence |
+
+## Identity
+
+**Each artifact's identity takes the form `platform::PBDL_<NAME>`.** `<NAME>` names the platform it
+serves, such as `LOCAL_UNSIGNED`.
+
+## The declaration
+
+The declaration holds exactly these fields. Construction refuses any other field. The checklist item
+that answers each field is in brackets.
+
+| Field | Required | What it holds |
+|---|---|---|
+| `kept` | Yes | `not_kept`, or a mapping that says how the platform keeps the log (C12-1). See below |
+| `provenance` | Yes | The seed and checklist items it came from. A trace field |
+
+When the platform keeps a log, `kept` holds:
+
+| Field | What it holds |
+|---|---|
+| `lines_at` | When the platform writes a line: `run_start` and `run_end` (C12-1) |
+| `line_holds` | What each line holds: `time`, `public_operation`, `outcome`, `result_class` and `error`. A line never holds a run's inputs, its results or the caller's name (C12-1) |
+| `keeps_lines` | How many of the newest lines the log keeps. It drops the oldest (C12-2) |
+| `time` | How each line shows its time: `utc_iso8601_milliseconds` (C12-3) |
+| `readers` | Who may read it: `operator_only`, or `platform_readers`, the callers the profile admits (C12-4) |
+| `evidence` | Always `never`. The log's times differ on every run, so it stays outside snapshots, determination records and run cases |
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PPKD_DEBUG_LOG
+  kind: kind_definition
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by: genesis
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  defines:
+    - {kind: debug_log, namespace: platform, pattern: PBDL_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}
+  fields:
+    kept:
+      position: 1
+      required: true
+      holds: either
+      options:
+        - {holds: fixed, value: not_kept}
+        - holds: mapping
+          fields:
+            lines_at: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [run_start, run_end]}
+            line_holds: {position: 2, required: true, holds: list, min_items: 1, of: one_of, values: [time, public_operation, outcome, result_class, error]}
+            keeps_lines: {position: 3, required: true, holds: number}
+            time: {position: 4, required: true, holds: one_of, values: [utc_iso8601_milliseconds]}
+            readers: {position: 5, required: true, holds: one_of, values: [operator_only, platform_readers]}
+            evidence: {position: 6, required: true, holds: fixed, value: never}
+    provenance:
+      position: 2
+      required: true
+      holds: mapping
+      fields:
+        seed: {position: 1, required: true, holds: identity}
+        items: {position: 2, required: true, holds: list, min_items: 1, of: word}
+  closed: true
+  trace_fields: [provenance]
+  changes:
+    meaning_changes_when: [any_declaration_field]
+    meaning_kept_when: [prose]
+  projection: none
+```

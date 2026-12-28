@@ -1,0 +1,81 @@
+[
+ {
+  "name": "the sealed genesis",
+  "forge": null,
+  "expect": "pending: externality"
+ },
+ {
+  "name": "a projection the profile selects is gone",
+  "forge": {
+   "do": "drop_projection",
+   "name": "kind_index"
+  },
+  "expect": "selects projections the snapshot lacks: kind_index"
+ },
+ {
+  "name": "a placement leaf adds a coordinator",
+  "forge": {
+   "do": "insert",
+   "leaf": "artifacts/platform/PLACEMENT/PBPL_SIGNED_FEDERATED/0.json",
+   "at": [
+    "declaration",
+    "roles"
+   ],
+   "index": 0,
+   "value": "coordinator"
+  },
+  "expect": "platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-6"
+ },
+ {
+  "name": "a constitution leaf leaves an obligation without an assertion",
+  "forge": {
+   "do": "remove",
+   "leaf": "artifacts/platform/PLATFORM_CONSTITUTION/PPCN_EXECUTION_MODEL/0.json",
+   "at": [
+    "declaration",
+    "enforcement",
+    {
+     "requirement": "EX-11"
+    }
+   ],
+   "key": "gap"
+  },
+  "expect": "platform::PPCN_ENFORCEMENT_AND_REFUSAL#EN-1"
+ },
+ {
+  "name": "the profile names a discharge acceptance cannot perform",
+  "forge": {
+   "do": "append",
+   "leaf": "artifacts/platform/PLATFORM_PROFILE/PPNP_SIGNED_FEDERATED/0.json",
+   "at": [
+    "declaration",
+    "genesis_discharge",
+    "discharged_by"
+   ],
+   "value": "checker_rederives_closure"
+  },
+  "expect": "checker_rederives_closure, which this acceptance cannot perform"
+ },
+ {
+  "name": "a projection edited after sealing, with every digest recomputed",
+  "forge": {
+   "do": "append",
+   "leaf": "projections/kind_index.json",
+   "at": [
+    {
+     "kind": "placement"
+    },
+    "identities"
+   ],
+   "value": "platform::PBPL_FORGED"
+  },
+  "expect": "projections: the kind_index leaf differs from the projection its artifact leaves give"
+ },
+ {
+  "name": "the genesis in a store that holds no signature over it",
+  "forge": {
+   "do": "leave_unsigned"
+  },
+  "expect": "carries no signature, and its profile asks for one"
+ }
+]

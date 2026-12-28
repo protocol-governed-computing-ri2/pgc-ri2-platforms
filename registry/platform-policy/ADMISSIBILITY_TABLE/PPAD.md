@@ -1,0 +1,63 @@
+# PPAD — Admissibility table
+
+identity: `platform::PPAD`
+
+A decision uses values in four roles. This table names, for each role, the sources that may supply
+a value. The platform refuses a value from any other source. Policy supplies every rule. A
+requester supplies only what it asks for.
+
+| | |
+|---|---|
+| **Requirement** | AI-2, SM-3, EV-4, EV-7 |
+| **Checklist answer** | A-20: the default admissibility table |
+
+## Why
+
+A rule decides the outcome. If a requester could supply a rule, or a number a rule uses, the
+requester would decide its own outcome. Authority comes only from what someone declared and
+accepted (AI-2). So rules and their parameters come from policy, or from state that a governed
+change wrote.
+
+## The table
+
+| Role | What it is | Allowed sources |
+|---|---|---|
+| **Rule** | A condition the decision checks, and what follows from each result | Policy |
+| **Rule parameter** | A value a rule uses, such as a limit or a threshold | Policy, or governed state |
+| **Proposal content** | What the requester asks for | The requester |
+| **Captured input** | A fact about the environment that may change a result | A capture a non-deterministic capability declares |
+
+**Governed state** here means state that an admitted transition wrote (SM-1). **A declared
+capture** is one a non-deterministic capability lists in `determinism.captures` (EE-5). The
+platform keeps each captured input in its own record, and the determination record names it.
+
+## Sources that fill no role
+
+- **Evidence.** Evidence is output only. No decision reads it (EV-4).
+- **Observational content.** No decision reads it (EV-7). The evidence content rule,
+  `platform::PPEC`, names the observational fields.
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PPAD
+  kind: admissibility_table
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by: genesis
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  requirement: [AI-2, SM-3, EV-4, EV-7]
+  roles:
+    - {role: rule, sources: [policy]}
+    - {role: rule_parameter, sources: [policy, governed_state]}
+    - {role: proposal_content, sources: [requester]}
+    - {role: captured_input, sources: [declared_capture]}
+  fills_no_role: [evidence, observational_content]
+  unlisted_source: refused
+  provenance:
+    seed: platform::SEED_POLICY_LOCAL_UNSIGNED
+    items: [A-20]
+```

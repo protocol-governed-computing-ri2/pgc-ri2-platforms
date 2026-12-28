@@ -1,0 +1,48 @@
+# Generated from the platform ledger. Do not edit.
+seed:
+  "identity": "platform::SEED_BINDING_LOCAL_UNSIGNED"
+  "lane": "platform_binding"
+  "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
+  "ledger_sha256": "3ad4dd60a62e059baa260f0bd38d7be403c6b8d22dfc58d4dc590ee5cb40d1b7"
+  "items":
+    "C7-1":
+      "question": "Which protocols connect to the boundary?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "HTTP": true
+        "CLI": false
+        "MCP": false
+    "C7-2":
+      "question": "By which methods does the boundary establish who a caller is?"
+      "type": "many"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "a link mailed to the caller's address": true
+        "a key each member holds": true
+        "a sign-in through a member": true
+        "a name the caller gives": false
+    "C7-3":
+      "question": "Who can reach the boundary?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PEIB"
+      "decided": true
+      "requires":
+        - "A-1"
+      "answers":
+        "this host only": true
+        "the local network": false
+        "anyone": false
+        "not applicable": false

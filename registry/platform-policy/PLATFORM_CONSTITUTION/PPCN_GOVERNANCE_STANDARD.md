@@ -1,0 +1,82 @@
+# PPCN_GOVERNANCE_STANDARD — Constitution: governance
+
+identity: `platform::PPCN_GOVERNANCE_STANDARD`
+
+This constitution sets what governance is on this platform. Governance is a declared relation
+between a governing element and a subject. Both ends must agree. Only what is authorized exists, and
+the rules are ordinary artifacts, governed like everything else.
+
+| | |
+|---|---|
+| **Restates** | Governance Standard (`2a`) |
+| **Obligations** | GS-1 to GS-9, every requirement of `2a` |
+
+## What it holds
+
+**A governing relation exists only by declaration**, and both of its ends must agree.
+
+**Nothing exists that was not authorized.** Construction settles what may exist. Later
+determinations settle what may happen now.
+
+**Every rule is an ordinary artifact**: admitted, identified, superseded and governed like any other.
+
+**Rules compose by dominance, in any order.** Refuse dominates constrain, and constrain dominates
+admit.
+
+## Conditions it defines
+
+**This constitution states each rule below as a condition, in the condition language.**
+The checker evaluates the condition, and refuses where it finds a violation.
+
+| Condition | Refuses |
+|---|---|
+| `governing_relation_ends_disagree` | An environment profile serves a profile that refers to another |
+| `governing_relation_ends_disagree` | A profile refers to an environment profile that serves another |
+| `governing_relation_ends_disagree` | A kind definition is for a kind the registry binds to another definition |
+| `governing_relation_ends_disagree` | A kind definition and the vocabulary disagree on the governance assertion |
+
+## Machine block
+
+```yaml
+envelope:
+  identity: platform::PPCN_GOVERNANCE_STANDARD
+  kind: platform_constitution
+  governance:
+    authority: platform::PPAU_PLATFORM
+    governed_by: genesis
+    proposed_by: platform_architect
+    accepted_by: [platform_architect]
+declaration:
+  restates: 2a
+  applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
+  standard_revision: "v2"
+  enforcement:
+    - {requirement: GS-1, title: "a governing relation exists only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: governed by an operational artifact", reason: "Construction reads governance only from the governance fields"}
+    - {requirement: GS-2, title: "both ends of a governing relation agree", checked: construction.composition, refuses_when: governing_relation_ends_disagree, evidence: observational}
+    - {requirement: GS-3, title: "nothing exists that was not authorized", checked: construction.throughout, refuses_when: kind_absent_or_unregistered, evidence: observational, reason: "Same as AI-6"}
+    - {requirement: GS-4, title: "authorization decides existence, prohibition decides occurrence", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "A grant lets a run start, and a constitution's condition refuses one. They are separate kinds, and no field joins them"}
+    - {requirement: GS-5, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: reference_has_no_exact_match_in_index, evidence: observational, reason: "A governance reference must resolve to an admitted artifact"}
+    - {requirement: GS-6, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: envelope_field_missing_or_unlisted, evidence: observational, reason: "Every governing artifact carries its own governance envelope"}
+    - {requirement: GS-7, title: "every governing element is an ordinary, governed artifact", checked: construction.throughout, refuses_when: proposal_carries_policy_artifact, evidence: observational, reason: "Baseline case: a policy artifact after genesis"}
+    - {requirement: GS-8, title: "rules compose by dominance, in any order", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: shuffled candidates", reason: "Construction sorts its findings, and any finding refuses, so the order of the candidates changes nothing"}
+    - {requirement: GS-9, title: "authority, ownership, scope and concern stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "Same as GO-10"}
+  conditions:
+    - condition: governing_relation_ends_disagree
+      over: closure
+      kind: kind_definition
+      when: 'vocabulary_id in admitted'
+      each: 'as_list(get(x, "declaration.defines"))'
+      check: 'lookup(vocab.registry, "kind", it.kind, "definition") == x.envelope.identity'
+      blame: '[x.envelope.identity, vocabulary_id]'
+      at: declaration.defines
+      says: 'x.envelope.identity + " defines " + it.kind + ", but the registry names " + string(lookup(vocab.registry, "kind", it.kind, "definition"))'
+    - condition: governing_relation_ends_disagree
+      over: closure
+      kind: kind_definition
+      when: 'vocabulary_id in admitted'
+      each: 'as_list(get(x, "declaration.defines"))'
+      check: 'lookup(vocab.vocabulary, "kind", it.kind, "governance_assertion") == get(it, "governance_assertion")'
+      blame: '[x.envelope.identity, vocabulary_id]'
+      at: declaration.defines
+      says: 'x.envelope.identity + " says " + string(get(it, "governance_assertion")) + " for " + it.kind + ", the vocabulary says " + string(lookup(vocab.vocabulary, "kind", it.kind, "governance_assertion"))'
+```
