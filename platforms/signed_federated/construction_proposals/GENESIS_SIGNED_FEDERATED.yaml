@@ -26,8 +26,8 @@ closure:
     - {identity: platform::PPCN_GOVERNED_INSPECTION, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNED_INSPECTION.md, sha256: a4da1f23ef6e3476dc348fe928f7e2ad5304d856058b305a906dd53ed86bae2a}
     - {identity: platform::PPCN_GOVERNED_INTERACTION_BOUNDARY, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNED_INTERACTION_BOUNDARY.md, sha256: 51db712733436c67d37534e5e576dad0027817cc0a4944ce1fa631d6d3219a92}
     - {identity: platform::PPCN_GOVERNED_TRANSFORMATION, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_GOVERNED_TRANSFORMATION.md, sha256: 85a1a127639181814f86f3befa0eb048a2d90c88405071074ac3ab0789af278c}
-    - {identity: platform::PPCN_IDENTITY_AND_ADDRESSING, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_IDENTITY_AND_ADDRESSING.md, sha256: 3ae37499fd8ebac7ab0044152d7d685cf1583574672839d9d6515224d7036774}
-    - {identity: platform::PPCN_INTERACTION, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_INTERACTION.md, sha256: 59bbed4fd4d058b2fe84f2c64c84468a1ffa0d5a853514236e67f97644e71d26}
+    - {identity: platform::PPCN_IDENTITY_AND_ADDRESSING, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_IDENTITY_AND_ADDRESSING.md, sha256: 80288372532ee859dc0f20676b0b1bfb9496ae5e3f2b9aed1a2aa2b2d60b51de}
+    - {identity: platform::PPCN_INTERACTION, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_INTERACTION.md, sha256: c369fe3f4cd4b7b730344b5a4fbd26cac460fc0a52d81152ba6b8c6f9fedb18d}
     - {identity: platform::PPCN_KIND_VOCABULARY, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_KIND_VOCABULARY.md, sha256: 00dc0d51d824cbc697819a33e077f326987aab6cbe50bc25a44efa10b351e579}
     - {identity: platform::PPCN_MACHINE_BLOCK, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_MACHINE_BLOCK.md, sha256: f2e00a49c230b9b6edfa040fce586bb815124012c9423a3a1b7c6f0399f85653}
     - {identity: platform::PPCN_MODEL_RULES, file: ../../../registry/platform-policy/PLATFORM_CONSTITUTION/PPCN_MODEL_RULES.md, sha256: 1ba543a8f6981792adf8654fa86ea906b55cbc12b73e4cc29bffa549fc82e09c}
@@ -74,7 +74,7 @@ closure:
     - {identity: platform::PPKD_FEDERATION_PROFILE, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_FEDERATION_PROFILE.md, sha256: 9cf1bf94b9d543b0d31735edd2150cae79aa9d60c9cf346d583e1b18a4e4a67f}
     - {identity: platform::PPKD_GRANT_SET, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_GRANT_SET.md, sha256: 4d4d917cd893c55f2d5d61b64c8aefe671ee175ee50e091f5ae46221a40bf8b8}
     - {identity: platform::PPKD_IDENTIFICATION, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_IDENTIFICATION.md, sha256: 9cd58de93b3439b8df929a28509d4e8f93270ef924caf6c77152094572890cdd}
-    - {identity: platform::PPKD_INGRESS, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_INGRESS.md, sha256: 019d51f5a7267d5ac14460aaaa9bfa132980dda7321d351ac58e7c17c7eacca5}
+    - {identity: platform::PPKD_INGRESS, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_INGRESS.md, sha256: 8ba17b15e48980e3a6c900224bd97789b21f52c7117bb8c69bbcb8923e7fb33b}
     - {identity: platform::PPKD_KIND_DEFINITION, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_KIND_DEFINITION.md, sha256: 52ffd5efa6bc10aebbbc6e5a9c75c103efa47ae2e06c98fc0897525438431072}
     - {identity: platform::PPKD_KIND_VOCABULARY, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_KIND_VOCABULARY.md, sha256: 8c78bd55d9a3d87f31a766422a4b3f9e901650fba9381fcd39512cf92a349b72}
     - {identity: platform::PPKD_MANIFEST, file: ../../../registry/platform-policy/KIND_DEFINITION/PPKD_MANIFEST.md, sha256: 2e34c931b49ef223dd2301e24f0779d42a323479db7232593ea2610f47188ef1}

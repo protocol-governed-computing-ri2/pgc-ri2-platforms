@@ -61,6 +61,6 @@ declaration:
     - {requirement: ID-12, title: "a namespace names, and grants nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "none needed", reason: "Construction reads authority only from the governance field, never from the platform:: prefix"}
     - {requirement: ID-13, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
     - {requirement: ID-14, title: "each reference matches one identity exactly", checked: construction.resolution, refuses_when: reference_has_no_exact_match_in_index, evidence: observational}
-    - {requirement: ID-15, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The snapshot's identity covers every leaf's identity"}
+    - {requirement: ID-15, title: "a snapshot's identity comes from its content", checked: sealing, evidence: structural, gap: by_construction, proof: "acceptance: the sealed genesis", reason: "The snapshot's identity covers every leaf's name and digest, so a change of content under one name changes it"}
     - {requirement: ID-16, title: "a reference from outside a snapshot names the snapshot", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: record checks", reason: "Each evidence record names the snapshot it judged or ran, and a release names its head, beside each artifact's identity"}
 ```

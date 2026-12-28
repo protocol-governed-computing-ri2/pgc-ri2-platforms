@@ -35,8 +35,11 @@ question that answers each field is in brackets.
 
 ## Rules within the declaration
 
-**T1: each path has a name of its own and exactly one trigger.** Construction refuses a path that holds
-none or more than one, a second command path, and two paths of one name. The workflow definition also
+**T1: each path has a name and a trigger of its own.** Construction refuses a path that holds no
+trigger or more than one, a second command path, and two paths of one name. It also refuses two paths that take
+the same event, request, reply or deadline. The listener gives each arrival to one path of a workflow, so the
+second path would never hear it (IA-8). Two replies of one contract with different outcomes are different
+triggers. The workflow definition also
 holds each path to its intent: the path fills every required input, and names no input the intent lacks.
 
 **T2: a path fills each input from one place.** An event path takes an input from a record the event
@@ -225,6 +228,14 @@ declaration:
       check: 'x.declaration.paths.all(p, size(["command", "event", "deadline", "service", "reply"].filter(k, get(p, k) != null)) == 1) && size(x.declaration.paths.filter(p, get(p, "command") != null)) <= 1 && size(duplicates(x.declaration.paths.map(p, get(p, "path")))) == 0'
       at: declaration.paths
       says: '"T1: " + x.envelope.identity + " holds a path that is not exactly one command, event, deadline, service or reply, a second command path, or two paths of one name"'
+    - condition: path_fills_inputs
+      over: block
+      let:
+        - name: takes
+          value: 'x.declaration.paths.filter(p, get(p, "command") == null).map(p, join(["event.event", "service.contract", "reply.contract", "reply.outcome", "deadline.record", "deadline.state", "deadline.after"].map(k, string(get(p, k))), " "))'
+      check: 'size(duplicates(takes)) == 0'
+      at: declaration.paths
+      says: '"T1: " + x.envelope.identity + " holds two paths that take the same event, request, reply or deadline, and only one of them would hear it"'
     - condition: path_fills_inputs
       over: block
       each: 'x.declaration.paths.filter(p, get(p, "event") != null)'
