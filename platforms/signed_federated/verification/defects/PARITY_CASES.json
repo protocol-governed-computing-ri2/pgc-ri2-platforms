@@ -1320,6 +1320,21 @@
   }
  },
  {
+  "name": "a kind definition names its fragments by a field it does not declare",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ATOMIC_WORKFLOW.md",
+    "old": "{fragment: grant, named_by: starts.path,",
+    "new": "{fragment: grant, named_by: starts.name,"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ATOMIC_WORKFLOW.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
   "name": "an authority hands on a decision it does not hold",
   "steps": [
    {

@@ -51,6 +51,7 @@ A definition's declaration holds exactly these fields. Construction refuses any 
 | `categories` | No | What each of the seven categories may refer to, whether it carries authority and how it runs. Only this definition declares them |
 | `tracks` | No | The categories each track admits. Only this definition declares them |
 | `trust_decision` | No | The one shape of a trust decision. Only this definition declares it |
+| `fragments` | No | Each type of fragment an artifact of the kind holds: the field that names one, and the fields that belong to it |
 
 ## How a field is defined
 
@@ -68,6 +69,8 @@ Each entry under `fields` names one field and says what it may hold. Every defin
 | `kind` | The full name of a kind the vocabulary lists | — |
 | `requirement_id` | A requirement of the standard, such as `ID-14`, or a rule of the model, such as `one_owner_per_transition` | — |
 | `reference` | The identity of an admitted artifact | `to_kind` and `reached_by`, as below |
+| `fragment` | The address of a fragment of an admitted artifact: the artifact's identity, `#`, the fragment's type, `/` and its name, such as `web_shop::DBWF_PAY_ORDER#event/order_paid` | `to_kind`, the kind of that artifact, and `fragment`, the type |
+| `field_path` | The path of a field the same definition declares, such as `starts.path` | — |
 | `digest` | A SHA-256 digest of some bytes, written as 64 lowercase hex characters | — |
 | `either` | A value that matches exactly one of several definitions | `options`: those definitions |
 | `kind_declaration` | A declaration, as the artifact's own kind definition defines it | — |
@@ -109,13 +112,22 @@ name says its role. The definition says the rest:
 | `to_kind` | The kind it points at, a list of kinds it may point at, or `any` |
 | `required`, `list` and `min_items` | How many targets one source takes |
 | `reached_by` | How many sources may reach one target: `any`, `at_most_one`, `exactly_one` or `one_or_more` |
-| `crosses` | `true` when another member may hold the target. The federation's manifest then resolves it |
+| `crosses` | `true` when another member may hold the target. The federation's manifest then resolves it. A `fragment` may say so too |
 
 **Construction counts the sources of each target,** and refuses a composition that breaks a count, under
 `relation_count_wrong`. It works out the inverse, and nobody writes it down.
 
 **A count waits for its source's part.** Policy seals first, then behavior, then binding. Construction
-asks for a workflow's grant set when the binding part arrives.
+asks who realizes a component contract when the binding part arrives.
+
+**A fragment has an address, and no life of its own.** Something that serves one artifact alone is a field of that
+artifact. When others name it, as they name a workflow's event, they use its address. The address states the
+fragment's type, so a start path, its grant and an event may share a name. `fragments` lists each type a kind
+holds. Construction resolves an address to the artifact and to the field `named_by` gives, and refuses one that
+leads to nothing.
+
+**A field belongs to the type of fragment that lists it most closely in `fields`.** So a reader can say in which
+fragments two releases of one artifact differ, and a changed grant never hides behind a changed step.
 
 The field definitions name every relation, so a definition keeps no separate list that could disagree
 with them.
@@ -131,7 +143,7 @@ stand toward execution. The seventh, binding, ties a name to a real thing (`GO-1
 | Definitional | What things are | Definitional | No | Never runs |
 | Normative | What must hold, and who may decide | Definitional, normative, contractual, participatory | Yes, the only category that does | Never runs |
 | Contractual | What is exposed | Definitional, normative, contractual | No | Never runs alone |
-| Operational | What the platform does | Definitional, normative, contractual, operational | No | Runs |
+| Operational | What the platform does | Definitional, normative, contractual, operational, participatory | No | Runs |
 | Participatory | Who acts | Definitional, normative | No | Takes part through an operational element |
 | Binding | What connects a name to a real thing | Definitional, normative, contractual, operational, participatory | No. A grant confers permission to start, within policy | Gives meaning to what runs |
 | Evidential | What occurred | Definitional, operational, participatory, evidential | No | Produced by a run |
@@ -228,7 +240,7 @@ declaration:
       holds: mapping
       fields:
         by: {position: 1, required: true, holds: list, min_items: 1, of: one_of, values: [state_operation, run, construction, acceptance, component_check, inspector, platform]}
-        fields_from: {position: 2, required: true, holds: one_of, values: [record_type, event, evidence_content_rule, delivery_log]}
+        fields_from: {position: 2, required: true, holds: one_of, values: [record_type, atomic_workflow, evidence_content_rule, delivery_log]}
     changes:
       position: 7
       required: true
@@ -300,6 +312,17 @@ declaration:
         blame: {position: 7, required: false, holds: text}
         at: {position: 8, required: true, holds: word}
         says: {position: 9, required: true, holds: text}
+    fragments:
+      position: 14
+      required: false
+      holds: list
+      min_items: 1
+      unique: fragment
+      of: mapping
+      fields:
+        fragment: {position: 1, required: true, holds: word}
+        named_by: {position: 2, required: true, holds: field_path}
+        fields: {position: 3, required: true, holds: list, min_items: 1, of: field_path}
   field_language:
     - {holds: word, needs: []}
     - {holds: text, needs: []}
@@ -309,6 +332,8 @@ declaration:
     - {holds: kind, needs: []}
     - {holds: requirement_id, needs: []}
     - {holds: reference, needs: [to_kind, reached_by]}
+    - {holds: fragment, needs: [to_kind, fragment]}
+    - {holds: field_path, needs: []}
     - {holds: digest, needs: []}
     - {holds: either, needs: [options]}
     - {holds: kind_declaration, needs: []}
@@ -322,7 +347,7 @@ declaration:
     - {category: definitional, may_reference: [definitional], grants_authority: no_authority, runs: not_executable}
     - {category: normative, may_reference: [definitional, normative, contractual, participatory], grants_authority: grants_authority, runs: not_executable}
     - {category: contractual, may_reference: [definitional, normative, contractual], grants_authority: no_authority, runs: not_independently_executable}
-    - {category: operational, may_reference: [definitional, normative, contractual, operational], grants_authority: no_authority, runs: executable}
+    - {category: operational, may_reference: [definitional, normative, contractual, operational, participatory], grants_authority: no_authority, runs: executable}
     - {category: participatory, may_reference: [definitional, normative], grants_authority: no_authority, runs: through_an_operational_element}
     - {category: binding, may_reference: [definitional, normative, contractual, operational, participatory], grants_authority: no_authority, runs: gives_meaning_to_what_runs}
     - {category: evidential, may_reference: [definitional, operational, participatory, evidential], grants_authority: no_authority, runs: produced_by_execution}

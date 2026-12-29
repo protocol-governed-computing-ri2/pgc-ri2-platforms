@@ -57,7 +57,8 @@ the step's name resolves to exactly one operation:
 | Form | The step names | It resolves to |
 |---|---|---|
 | `state_operation` | One of the eight state operations | That operation, which the platform's genesis holds |
-| `component_contract` | A component contract of its own domain | The one transform or side effect that realizes it, or the condition evaluator for a check |
+| `rule_check` | The platform's condition evaluator | That door, which runs the request rules the domain's constitution states for the operation |
+| `component_contract` | A component contract of its own domain | The one transform or side effect that realizes it |
 | `service_request` | Another member's service contract | The one workflow of that member that answers it, through the federation's manifest |
 
 Construction refuses a workflow with a step whose form the profile leaves out. The definition of the
@@ -161,7 +162,7 @@ declaration:
       holds: list
       min_items: 1
       of: one_of
-      values: [state_operation, component_contract, service_request]
+      values: [state_operation, rule_check, component_contract, service_request]
     result_classes:
       position: 6
       required: true

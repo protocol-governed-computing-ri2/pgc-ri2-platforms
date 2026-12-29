@@ -13,7 +13,8 @@ its part of the standard.
 
 ## What it holds
 
-**A name mirrors its reference.** A workflow's ingress, egress and check carry the workflow's name.
+**A name mirrors its reference.** A transform and a side effect carry the name of the contract they realize,
+and a binding the name of what it binds.
 
 **Every premise of a proof holds in the release that relies on it.** Construction refuses a release that
 breaks a premise about its declarations, and a test establishes each other premise.
@@ -38,7 +39,10 @@ the behavior arrives. A change that only drops a workflow, or adds a second real
 | `identification_within_boundary` | G4: an actor or a reader is identified by a method the platform's boundary does not support, or by one that does not prove a fact it claims |
 | `roles_kept_apart` | G9: a separation names a role the domain does not declare, or the same role twice |
 | `one_effective_realization` | A component contract has no realization, has several, or has one of another form |
-| `one_effective_realization` | A door serves a host function and also realizes a form of component contract, or it does neither |
+| `one_effective_realization` | A door serves a host function and also realizes a form of step, or it does neither |
+| `known_well_enough` | G5: a constitution sets facts for a capability it does not list |
+| `known_well_enough` | G5: a command needs other facts about its caller than the constitution sets |
+| `known_well_enough` | G5: a command admits an actor, and no identification of the domain's binding proves each fact the command needs about them |
 
 ## Machine block
 
@@ -57,7 +61,7 @@ declaration:
   standard_revision: "v2"
   enforcement:
     - {requirement: proof_premises_hold, title: "every premise of a proof the release relies on holds in that release", checked: construction.composition, evidence: structural, gap: by_construction, proof: "regression: each premise of the uniqueness proof stands on a law or a test, and Lean checked the proof as it is", reason: "Construction refuses a release that breaks a premise about its declarations (S11 and K2). Tests of the state operations establish the others. One list names each premise with its law or test"}
-    - {requirement: name_mirrors_its_reference, title: "a name mirrors the reference it rests on", checked: construction.declaration, refuses_when: name_mirrors_its_reference, evidence: observational, reason: "RI-2's own convention (N1): a workflow's ingress, egress and check carry its name. Another implementation may choose otherwise"}
+    - {requirement: name_mirrors_its_reference, title: "a name mirrors the reference it rests on", checked: construction.declaration, refuses_when: name_mirrors_its_reference, evidence: observational, reason: "RI-2's own convention (N1): a component carries its contract's name, and a binding its component's. Another implementation may choose otherwise"}
   conditions:
     - condition: platform_left_unchanged
       over: candidates
@@ -83,7 +87,7 @@ declaration:
       says: '"P2: " + it.name + " of " + x.envelope.identity + " names a person or can be erased, and the record type marks no class that protects it"'
     - condition: disclosed_by_rule
       over: candidates
-      kind: grant_set
+      kind: atomic_workflow
       let:
         - name: all
           value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
@@ -92,18 +96,18 @@ declaration:
         - name: said
           value: 'flatten(all.filter(c, get(c, "envelope.kind") == "domain_constitution").map(c, as_list(get(c, "declaration.disclosures"))))'
         - name: parties
-          value: 'flatten(as_list(get(x, "declaration.grants")).map(g, (as_list(get(g, "command.actors")) + (get(g, "service") == null ? [] : [g.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(g, "command.account")})))'
+          value: 'flatten(as_list(get(x, "declaration.starts")).map(p, (as_list(get(p, "command.actors")) + (get(p, "service") == null ? [] : [p.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(p, "command.account")})))'
         - name: steps
-          value: 'flatten(all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, as_list(get(w, "declaration.steps")))).filter(s, get(s, "record_type") in admitted)'
+          value: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "record_type") in admitted)'
         - name: shown
           value: 'flatten(steps.map(s, admitted[s.record_type].declaration.fields.filter(f, f.name in as_list(get(s, "visible")) && get(f, "protected") != null).map(f, {"field": f.name, "marks": f.protected, "guard": as_list(get(s, "guard"))})))'
       each: 'flatten(flatten(parties.map(p, shown.map(w, w.marks.map(m, {"to": p.to, "field": w.field, "mark": m, "own": size(w.guard) > 0 && w.guard.all(g, get(g, "field") != null || roles.exists(r, r.declaration.declared_as == get(g, "caller_is") && r.envelope.identity != p.actor))})))))'
       check: 'said.exists(d, d.to == it.to && it.mark in as_list(get(d, "classes")) && (d.about == "anyone" || it.own))'
-      at: declaration.grants
-      says: '"P3: " + x.declaration.workflow + " shows " + it.field + " to " + it.to + ", and no disclosure lets " + it.to + " learn " + it.mark + " about " + (it.own ? "themselves" : "anyone")'
+      at: declaration.starts
+      says: '"P3: " + x.envelope.identity + " shows " + it.field + " to " + it.to + ", and no disclosure lets " + it.to + " learn " + it.mark + " about " + (it.own ? "themselves" : "anyone")'
     - condition: disclosed_by_rule
       over: candidates
-      kind: grant_set
+      kind: atomic_workflow
       let:
         - name: all
           value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
@@ -112,30 +116,26 @@ declaration:
         - name: said
           value: 'flatten(all.filter(c, get(c, "envelope.kind") == "domain_constitution").map(c, as_list(get(c, "declaration.disclosures"))))'
         - name: parties
-          value: 'flatten(as_list(get(x, "declaration.grants")).map(g, (as_list(get(g, "command.actors")) + (get(g, "service") == null ? [] : [g.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(g, "command.account")})))'
+          value: 'flatten(as_list(get(x, "declaration.starts")).map(p, (as_list(get(p, "command.actors")) + (get(p, "service") == null ? [] : [p.service.from])).map(a, {"actor": a, "to": a in admitted ? admitted[a].declaration.actor : a, "account": get(p, "command.account")})))'
         - name: steps
-          value: 'flatten(all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, as_list(get(w, "declaration.steps")))).filter(s, get(s, "record_type") in admitted)'
-        - name: operation
-          value: 'all.filter(w, get(w, "envelope.identity") == get(x, "declaration.workflow")).map(w, get(w, "declaration.intent.operation"))'
+          value: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "record_type") in admitted)'
         - name: told
-          value: 'flatten(flatten(steps.map(s, as_list(get(s, "on")).filter(o, o.outcome == "duplicate").map(o, admitted[s.record_type].declaration.fields.filter(f, get(f, "protected") != null && get(f, "unique_within") != null).map(f, {"type": s.record_type, "field": f.name, "outcome": string(get(o, "next.end")), "guard": as_list(get(s, "guard")), "inputs": as_list(get(s, "inputs")), "creates": admitted[s.state].declaration.verb == "create"})))))'
+          value: 'flatten(flatten(steps.map(s, as_list(get(s, "on")).filter(o, o.outcome == "duplicate" || "duplicate" in as_list(o.outcome)).map(o, admitted[s.record_type].declaration.fields.filter(f, get(f, "protected") != null && get(f, "unique_within") != null).map(f, {"type": s.record_type, "field": f.name, "outcome": string(get(o, "next.end")), "guard": as_list(get(s, "guard")), "inputs": as_list(get(s, "inputs")), "creates": admitted[s.state].declaration.verb == "create"})))))'
       each: 'flatten(parties.map(p, told.filter(w, w.inputs.exists(i, i.input == w.field) || (get(p, "account.record_type") == w.type && get(p, "account.field") == w.field)).map(w, {"to": p.to, "field": w.field, "outcome": w.outcome, "own": w.creates && ((get(p, "account.record_type") == w.type && get(p, "account.field") == w.field) || w.inputs.exists(i, i.input == w.field && size(w.guard) > 0 && w.guard.all(g, roles.exists(r, r.declaration.declared_as == get(g, "caller_is") && r.envelope.identity != p.actor) || w.inputs.exists(j, j.input == get(g, "field") && get(j, "from") == get(i, "from") && get(j, "field") == get(i, "field")))))})))'
-      check: 'said.exists(d, d.to == it.to && get(d, "operation") in operation && get(d, "outcome") == it.outcome && (d.about == "anyone" || it.own))'
-      at: declaration.grants
-      says: '"P4: " + x.declaration.workflow + " tells " + it.to + " by " + it.outcome + " that " + it.field + " is in use, and no disclosure lets " + it.to + " learn that about " + (it.own ? "themselves" : "anyone")'
+      check: 'said.exists(d, d.to == it.to && get(d, "operation") == get(x, "declaration.intent.operation") && get(d, "outcome") == it.outcome && (d.about == "anyone" || it.own))'
+      at: declaration.starts
+      says: '"P4: " + x.envelope.identity + " tells " + it.to + " by " + it.outcome + " that " + it.field + " is in use, and no disclosure lets " + it.to + " learn that about " + (it.own ? "themselves" : "anyone")'
     - condition: disclosed_by_rule
       over: candidates
       kind: domain_constitution
-      when: 'judged >= 2'
+      when: 'judged >= 1'
       let:
         - name: all
           value: 'values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))'
         - name: flows
           value: 'all.filter(w, get(w, "envelope.kind") == "atomic_workflow")'
-        - name: sets
-          value: 'all.filter(g, get(g, "envelope.kind") == "grant_set")'
       each: 'flatten(as_list(get(x, "declaration.disclosures")).map(d, get(d, "classes") == null ? [{"row": d.requirement, "to": d.to, "mark": null, "operation": get(d, "operation"), "outcome": get(d, "outcome")}] : d.classes.map(m, {"row": d.requirement, "to": d.to, "mark": m})))'
-      check: 'sets.exists(g, as_list(get(g, "declaration.grants")).exists(h, (as_list(get(h, "command.actors")) + (get(h, "service") == null ? [] : [h.service.from])).exists(a, a in admitted && admitted[a].declaration.actor == it.to)) && flows.exists(w, w.envelope.identity == g.declaration.workflow && (it.mark != null || w.declaration.intent.operation == it.operation) && as_list(w.declaration.steps).exists(s, it.mark != null ? get(s, "record_type") in admitted && admitted[s.record_type].declaration.fields.exists(f, f.name in as_list(get(s, "visible")) && it.mark in as_list(get(f, "protected"))) : as_list(get(s, "on")).exists(o, o.outcome == "duplicate" && get(o, "next.end") == it.outcome))))'
+      check: 'flows.exists(w, as_list(get(w, "declaration.starts")).exists(p, (as_list(get(p, "command.actors")) + (get(p, "service") == null ? [] : [p.service.from])).exists(a, a in admitted && admitted[a].declaration.actor == it.to)) && (it.mark != null || w.declaration.intent.operation == it.operation) && as_list(w.declaration.steps).exists(s, it.mark != null ? get(s, "record_type") in admitted && admitted[s.record_type].declaration.fields.exists(f, f.name in as_list(get(s, "visible")) && it.mark in as_list(get(f, "protected"))) : as_list(get(s, "on")).exists(o, (o.outcome == "duplicate" || "duplicate" in as_list(o.outcome)) && get(o, "next.end") == it.outcome)))'
       at: declaration.disclosures
       says: '"P5: the disclosure " + it.row + " of " + x.envelope.identity + " lets " + it.to + " learn " + (it.mark == null ? string(it.outcome) + " of " + string(it.operation) : it.mark) + ", and no workflow shows " + it.to + " any such thing"'
     - condition: disclosed_by_rule
@@ -147,25 +147,25 @@ declaration:
       says: '"P5: the disclosure " + it.requirement + " of " + x.envelope.identity + " names neither protected classes nor one outcome of one operation, or it names no row of its constitution"'
     - condition: no_lost_arrival
       over: candidates
-      kind: ingress
+      kind: atomic_workflow
       let:
         - name: flows
           value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "atomic_workflow")'
-        - name: ways
-          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "ingress")'
+        - name: events
+          value: 'flows.map(w, {"address": w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")), "carries": get(w, "declaration.announces.carries")})'
         - name: waits
-          value: 'x.declaration.paths.filter(p, get(p, "event.when") != null || get(p, "reply.when") != null).map(p, {"path": p.path, "when": get(p, "event.when") != null ? p.event.when : p.reply.when, "event": get(p, "event.event"), "contract": get(p, "reply.contract"), "outcome": get(p, "reply.outcome")})'
+          value: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "event.when") != null || get(p, "reply.when") != null).map(p, {"path": p.path, "when": get(p, "event.when") != null ? p.event.when : p.reply.when, "event": get(p, "event.event"), "contract": get(p, "reply.contract"), "outcome": get(p, "reply.outcome")})'
         - name: records
-          value: 'waits.map(v, {"path": v.path, "types": v.event != null ? [get(admitted, v.event) == null ? "" : get(admitted[v.event], "declaration.carries." + v.when.carried + ".of")] : artifacts("record_type").filter(r, flows.exists(w, as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract && q.about == get(r, "declaration.object")))).map(r, r.envelope.identity)})'
+          value: 'waits.map(v, {"path": v.path, "types": v.event != null ? [events.exists(e, e.address == v.event) ? get(lookup(events, "address", v.event, "carries"), v.when.carried + ".of") : ""] : artifacts("record_type").filter(r, flows.exists(w, as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract && q.about == get(r, "declaration.object")))).map(r, r.envelope.identity)})'
         - name: found
-          value: 'waits.map(v, {"path": v.path, "states": reachable(flatten(flatten(flows.filter(w, v.event != null || !(as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract) || ways.exists(i, i.envelope.identity == w.declaration.ingress && i.declaration.paths.all(q, get(q, "reply.contract") == v.contract)))).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "from") != null && get(a, "to") != null).map(a, (size(as_list(a.from)) > 0 ? a.from : [a.from]).map(f, [f, a.to]))))), distinct(flatten(flows.filter(w, v.event != null ? v.event in as_list(get(w, "declaration.announces")) : as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract)).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "to") != null).map(a, a.to)))))})'
+          value: 'waits.map(v, {"path": v.path, "states": reachable(flatten(flatten(flows.filter(w, v.event != null || !(as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract) || as_list(get(w, "declaration.starts")).all(q, get(q, "reply.contract") == v.contract))).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "from") != null && get(a, "to") != null).map(a, (size(as_list(a.from)) > 0 ? a.from : [a.from]).map(f, [f, a.to]))))), distinct(flatten(flows.filter(w, v.event != null ? v.event == w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")) : as_list(get(w, "declaration.requests")).exists(q, q.contract == v.contract)).map(w, as_list(get(w, "declaration.intent.affects")).filter(a, a.target in lookup(records, "path", v.path, "types") && get(a, "to") != null).map(a, a.to)))))})'
         - name: taken
-          value: 'waits.map(v, {"path": v.path, "all": ways.exists(i, i.declaration.paths.exists(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && get(q, "event.when") == null && get(q, "reply.when") == null)), "states": flatten(flatten(ways.map(i, i.declaration.paths.filter(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && (get(q, "event.when") != null || get(q, "reply.when") != null)).map(q, get(q, "event.when") != null ? q.event.when.in : q.reply.when.in))))})'
+          value: 'waits.map(v, {"path": v.path, "all": flows.exists(i, as_list(get(i, "declaration.starts")).exists(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && get(q, "event.when") == null && get(q, "reply.when") == null)), "states": flatten(flatten(flows.map(i, as_list(get(i, "declaration.starts")).filter(q, (v.event != null ? get(q, "event.event") == v.event : get(q, "reply.contract") == v.contract && get(q, "reply.outcome") == v.outcome) && (get(q, "event.when") != null || get(q, "reply.when") != null)).map(q, get(q, "event.when") != null ? q.event.when.in : q.reply.when.in))))})'
         - name: answers
           value: 'waits.map(v, {"path": v.path, "left": lookup(taken, "path", v.path, "all") ? [] : sorted(lookup(found, "path", v.path, "states").filter(z, !(z in lookup(taken, "path", v.path, "states")))), "said": sorted(flatten(as_list(get(v.when, "otherwise")).map(o, o.in))), "later": as_list(get(v.when, "otherwise")).exists(o, o.answer == "later_path")})'
       each: 'answers'
-      check: 'it.left == it.said && (!it.later || x.declaration.paths.exists(p, p.path != it.path && get(p, "command") == null))'
-      at: declaration.paths
+      check: 'it.left == it.said && (!it.later || x.declaration.starts.exists(p, p.path != it.path && get(p, "command") == null))'
+      at: declaration.starts
       says: '"W2: " + it.path + " of " + x.envelope.identity + " can find its record in " + (size(it.left) == 0 ? "no state it leaves out" : join(it.left, ", ")) + ", and answers for " + (size(it.said) == 0 ? "none" : join(it.said, ", ")) + (it.later && it.left == it.said ? ", and no other path starts the workflow later" : "")'
     - condition: circles_pause
       over: candidates
@@ -174,10 +174,8 @@ declaration:
       let:
         - name: flows
           value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "atomic_workflow")'
-        - name: ways
-          value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(w, get(w, "envelope.kind") == "ingress")'
         - name: edges
-          value: 'flatten(flows.map(w, flows.filter(g, ways.exists(i, i.envelope.identity == g.declaration.ingress && i.declaration.paths.exists(p, get(p, "event.event") in as_list(get(w, "declaration.announces")) || (get(p, "reply.contract") != null && as_list(get(w, "declaration.requests")).exists(q, q.contract == p.reply.contract))))).map(g, [w.envelope.identity, g.envelope.identity])))'
+          value: 'flatten(flows.map(w, flows.filter(g, as_list(get(g, "declaration.starts")).exists(p, get(p, "event.event") == w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")) || (get(p, "reply.contract") != null && as_list(get(w, "declaration.requests")).exists(q, q.contract == p.reply.contract)))).map(g, [w.envelope.identity, g.envelope.identity])))'
       each: 'distinct(edges.map(e, e[0]))'
       check: '!(it in reachable(edges, edges.filter(e, e[0] == it).map(e, e[1])))'
       at: declaration.capabilities
@@ -219,16 +217,43 @@ declaration:
       kind: door
       check: '(get(x, "declaration.serves") != null) != (get(x, "declaration.realizes") != null)'
       at: declaration.serves
-      says: '"serves_or_realizes: " + x.envelope.identity + " serves a host function or realizes a form of component contract, and exactly one of the two"'
+      says: '"serves_or_realizes: " + x.envelope.identity + " serves a host function or realizes a form of step, and exactly one of the two"'
     - condition: one_effective_realization
       over: candidates
       kind: component_contract
       let:
         - name: realized
           value: '(values(admitted) + proposed.filter(p, !(get(p, "envelope.identity") in admitted))).filter(r, get(r, "envelope.kind") in ["transform", "side_effect"] && get(r, "declaration.realizes") == x.envelope.identity)'
-      check: 'get(x, "declaration.form") == "check" ? size(realized) == 0 && artifacts("door").exists(d, get(d, "declaration.realizes.form") == "check") : size(realized) == 1 && get(realized[0], "envelope.kind") == get(x, "declaration.form")'
+      check: 'size(realized) == 1 && get(realized[0], "envelope.kind") == get(x, "declaration.form")'
       at: declaration.form
       says: '"one_realization: " + x.envelope.identity + " has the form " + string(get(x, "declaration.form")) + ", and " + (size(realized) == 0 ? "nothing realizes it" : join(realized.map(r, string(get(r, "envelope.identity"))), " and ") + " realizes it")'
+    - condition: known_well_enough
+      over: block
+      kind: domain_constitution
+      each: 'as_list(get(x, "declaration.facts_needed"))'
+      check: 'it.operation in x.declaration.capabilities.required + x.declaration.capabilities.permitted'
+      at: declaration.facts_needed
+      says: '"G5: " + x.envelope.identity + " sets facts for " + it.operation + ", which is no capability it lists"'
+    - condition: known_well_enough
+      over: candidates
+      kind: atomic_workflow
+      let:
+        - name: operation
+          value: 'get(x, "declaration.intent.operation")'
+        - name: sets
+          value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.facts_needed")))).filter(f, f.operation == operation)'
+      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "command") != null).map(p, {"path": get(p, "path"), "needs": as_list(get(p, "command.needs"))})'
+      check: 'size(sets) == 1 && sets[0].facts.all(f, f in it.needs) && it.needs.all(f, f in sets[0].facts)'
+      at: declaration.starts
+      says: '"G5: " + x.envelope.identity + "#grant/" + string(it.path) + " needs " + (size(it.needs) == 0 ? "no fact" : join(it.needs, " and ")) + " about its caller, and the constitution sets " + (size(sets) == 0 ? "nothing for " + string(operation) : size(sets[0].facts) == 0 ? "no fact" : join(sets[0].facts, " and "))'
+    - condition: known_well_enough
+      over: candidates
+      kind: atomic_workflow
+      when: 'judged >= 2'
+      each: 'flatten(as_list(get(x, "declaration.starts")).filter(p, get(p, "command") != null).map(p, as_list(p.command.actors).map(a, {"path": p.path, "actor": a, "needs": as_list(get(p, "command.needs"))})))'
+      check: 'artifacts("domain_identification").exists(i, get(i, "declaration.identifies") == it.actor && it.needs.all(f, f in as_list(get(i, "declaration.proves"))))'
+      at: declaration.starts
+      says: '"G5: " + x.envelope.identity + "#grant/" + it.path + " admits " + it.actor + ", and no identification of it proves " + (size(it.needs) == 0 ? "who it is" : join(it.needs, " and "))'
     - condition: identification_within_boundary
       over: candidates
       kind: domain_identification

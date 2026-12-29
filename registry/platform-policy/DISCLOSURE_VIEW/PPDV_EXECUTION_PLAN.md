@@ -11,21 +11,21 @@ addresses of the addresses projection. Execution plans, generates and extends no
 | | |
 |---|---|
 | **Use** | Running a request: which workflow serves an operation, and each step's inputs, handler and routing |
-| **Source** | The admitted ingresses, egresses, workflows, contracts, components, runtime and grant sets, domain constitutions and platform side effects |
+| **Source** | The admitted workflows, contracts, components, realization bindings and identifications, domain constitutions and platform doors |
 
 ## How it is derived
 
-1. For each ingress, an operation: its public name, its ingress, its egress, the workflow that
-   names the ingress, the workflow's grant set (`0` before its binding), and the actors its
-   namespace declares. Execution starts a run only through a grant of that binding.
-2. For each workflow, the inputs its intent declares, its first step, each egress result class,
-   and each step:
+1. For each workflow, an operation: its public name, the workflow, the actors its namespace
+   declares, and `security`: the workflow whose start paths admit a run, or `0` until the domain's
+   binding identifies every one of those actors. Execution starts no run while it is `0`.
+2. For each workflow, the inputs its intent declares, its first step, the result class of each
+   outcome, and each step:
    - the step's identity, a word, which is its address;
-   - the contract or state operation, and each input with the step it comes from (`0` for the
-     request);
-   - each outcome with its next step, by its identity, or its end;
-   - its handler. A contract that blocks a check runs the domain constitution's rules for the
-     operation. Any other contract runs the component that realizes it, with the component its
+   - the contract, evaluator or state operation, and each input with the step it comes from (`0` for
+     the request). A check step takes every input of the intent;
+   - each outcome, one by one, with its next step, by its identity, or its end;
+   - its handler. A check runs the domain constitution's rules for the
+     operation. A contract runs the component that realizes it, with the component its
      realization binding names, and the credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A
      side effect also names the one platform side effect that `serves`
      the host function it imports, that capability's component, and the bound place.
@@ -36,7 +36,7 @@ The derivation reads only its source. It reads no clock, no environment and no e
 
 ## When the derivation refuses
 
-Two components that realize one contract, two workflows that name one ingress, a side effect
+Two components that realize one contract, a side effect
 import that no platform side effect serves or that several serve, or two debug logs in force. The
 plan would have to choose, or would have nothing to name. A component with no realization binding gets no component, and execution refuses to dispatch
 it (`3d` §6).
@@ -55,17 +55,17 @@ envelope:
 declaration:
   projection: execution_plan
   use: dispatch_by_integer_address
-  source: admitted_ingress_egress_workflow_contract_component_runtime_and_security_binding_and_constitution
+  source: admitted_workflow_contract_component_realization_binding_identification_and_constitution
   carries: [debug_log, operations, workflows]
   omits: [prose, provenance]
   derivation:
-    - one_operation_per_ingress_with_the_actors_its_namespace_declares
-    - name_each_operation_security_binding
+    - one_operation_per_workflow_with_the_actors_its_namespace_declares
+    - name_the_workflow_that_admits_a_run_once_every_actor_is_identified
     - one_entry_per_workflow_with_its_steps_inputs_routing_and_handlers
     - link_each_side_effect_import_to_the_platform_capability_that_serves_it
     - name_the_debug_log_and_the_lines_it_keeps
     - write_each_name_as_its_address
-  refuses_when: [two_components_realize_one_contract, two_workflows_name_one_ingress, an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
+  refuses_when: [two_components_realize_one_contract, an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED
     items: [A-5]

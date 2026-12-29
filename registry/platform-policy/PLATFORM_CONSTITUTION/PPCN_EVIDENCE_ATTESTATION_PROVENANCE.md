@@ -47,7 +47,7 @@ may never do the reverse.
 | `missing` | Determinative | For a closure failure alone: `prerequisite`, what the closure lacked, and `basis`, why the activity found it missing (EN-8) |
 | `captured_inputs` | Determinative | Each captured input record the decision read, named by its digest (EV-18). An execution record names each request entry, and the caller, by the digest of its name and value, and never holds the value (C-5) |
 | `path` | Determinative | Execution only: each step by its identity, the contract or state operation it called, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the component of the door a side effect used, the fuel it used and the fuel it earned. A step the run stopped at says why (EV-1, EV-19) |
-| `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
+| `announced` | Determinative | Execution only: each event the run announced, by its address, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
 | `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The grant that let the run start is among `rules_supplied`, with its result |
 | `principal` | Determinative | For a read: the reader the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
@@ -104,7 +104,7 @@ declaration:
             principal: {required: false, holds: word}
             standing_ref: {required: false, holds: word}
             path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: word}, contract: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, credit: {required: false, holds: number}, stopped: {required: false, holds: text}}}
-            announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: identity}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
+            announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: word}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
             trigger: {required: false, holds: one_of, values: [command, event, deadline]}
             cause: {required: false, holds: digest}
             role: {required: false, holds: text}

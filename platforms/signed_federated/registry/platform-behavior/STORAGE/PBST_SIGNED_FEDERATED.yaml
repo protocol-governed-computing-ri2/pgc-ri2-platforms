@@ -16,6 +16,7 @@ declaration:
   writers: one_writer
   write_order_unit: whole_store
   commit: one_transaction_per_execution
+  format: json
   provenance:
     seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED
-    items: [C2-2, C3-1, C3-2, C3-3, C13-1, C13-2]
+    items: [C2-2, C3-1, C3-2, C3-3, C3-4, C13-1, C13-2]

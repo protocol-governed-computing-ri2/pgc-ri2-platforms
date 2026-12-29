@@ -95,6 +95,8 @@ disclosure with what the workflows show (laws P3, P4 and P5). It also holds each
 constitution lists.
 
 **G5: the facts are set once for each capability,** and only for one the constitution lists.
+`platform::PPCN_MODEL_RULES` holds the rule beside the two that join the facts to the commands and to the
+identifications.
 
 ## Rules that span artifacts
 
@@ -297,12 +299,6 @@ declaration:
       check: '(get(it, "roles") != null) != (get(it, "operations") != null) && (get(it, "operations") != null) == (get(it, "own_record") != null) && (get(it, "own_record") == "refused") == (get(it, "says") != null) && x.declaration.enforcement.exists(r, r.requirement == it.requirement) && as_list(get(it, "operations")).all(o, o in x.declaration.capabilities.required + x.declaration.capabilities.permitted)'
       at: declaration.separations
       says: '"G7: the separation " + it.requirement + " of " + x.envelope.identity + " gives neither two roles to keep apart nor one answer for the workflows it names, or it names no row or no capability of its constitution"'
-    - condition: known_well_enough
-      over: block
-      each: 'as_list(get(x, "declaration.facts_needed"))'
-      check: 'it.operation in x.declaration.capabilities.required + x.declaration.capabilities.permitted'
-      at: declaration.facts_needed
-      says: '"G5: " + x.envelope.identity + " sets facts for " + it.operation + ", which is no capability it lists"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BEHAVIOR_LOCAL_UNSIGNED"
   "lane": "platform_behavior"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "3ad4dd60a62e059baa260f0bd38d7be403c6b8d22dfc58d4dc590ee5cb40d1b7"
+  "ledger_sha256": "9392e9927fb863a1a6eb8563a687be7096205eb2afce29b1eb5d0835f1589aa7"
   "items":
     "A-24":
       "question": "How does the platform identify a reader?"
@@ -152,6 +152,18 @@ seed:
       "answers":
         "step by step": false
         "one transaction per execution": true
+    "C3-4":
+      "question": "In which format does the platform keep each domain's store?"
+      "type": "one"
+      "class": "semantic"
+      "seeds":
+        - "PBST"
+      "decided": true
+      "requires":
+        - "C3-1"
+      "answers":
+        "JSON files": true
+        "SQLite databases": false
     "C4-1":
       "question": "Does the platform record each execution as a durable attempt?"
       "type": "one"

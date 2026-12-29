@@ -27,7 +27,7 @@ question that answers each field is in brackets.
 | `duties[].covers` | Yes | What that class covers, in one sentence |
 | `duties[].action` | Yes | One of `erase`, `keep`, `disclose`, `notify`, `withhold`, `perform` or `refrain` |
 | `duties[].recipient` | No | Who learns something, for a duty to disclose, notify or withhold |
-| `duties[].starts` | Yes | The `member` where the duty starts, and the `event` of that member that starts it, by identity |
+| `duties[].starts` | Yes | The `member` where the duty starts, and the `event` of that member that starts it, by address |
 | `duties[].binds` | Yes | Each member the duty binds: the `member`, the service `contract` through which it hears of the duty, and the reply outcome it `owes` |
 | `duties[].within` | Yes | How many seconds the bound members have, from the event that starts the duty |
 | `duties[].exceptions` | Yes | Each other duty of this constitution that comes before this one |
@@ -98,7 +98,7 @@ declaration:
           holds: mapping
           fields:
             member: {position: 1, required: true, holds: word}
-            event: {position: 2, required: true, holds: reference, to_kind: event, reached_by: any, crosses: true}
+            event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: event, crosses: true}
         binds:
           position: 8
           required: true

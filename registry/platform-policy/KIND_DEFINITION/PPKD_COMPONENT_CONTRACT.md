@@ -18,7 +18,7 @@ question that answers each field is in brackets.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `form` | Yes | `check`, `transform` or `side_effect`. The form says what kind of thing realizes the contract |
+| `form` | Yes | `transform` or `side_effect`. The form says what kind of thing realizes the contract |
 | `inputs` | Yes | Each input, in the field language (O-1) |
 | `blocks` | Yes | The blocks it runs, in order (O-1) |
 | `outcomes` | Yes | Its closed set of outcomes, each with its outputs (O-1, C-2) |
@@ -30,13 +30,14 @@ question that answers each field is in brackets.
 
 | Form | What realizes it |
 |---|---|
-| `check` | The platform's condition evaluator, which runs the request rules of the domain's constitution |
 | `transform` | One transform of the same domain |
 | `side_effect` | One side effect of the same domain |
 
-Construction refuses a contract that nothing realizes, one that several things realize, and a check
-that a transform or a side effect claims to realize. `platform::PPCN_COMPONENT#CP-14` states the rule, under
-`one_effective_realization`.
+Construction refuses a contract that nothing realizes, and one that several things realize.
+`platform::PPCN_COMPONENT#CP-14` states the rule, under `one_effective_realization`.
+
+**A rule check has no contract.** A workflow's check step names the platform's condition evaluator, which
+runs the request rules of the domain's constitution.
 
 ## Machine block
 
@@ -53,9 +54,9 @@ declaration:
   defines:
     - {kind: component_contract, namespace: domain, pattern: DBCC_<NAME>, governance_assertion: required, after_genesis_governed_by: domain_profile}
   fields:
-    form: {position: 1, required: true, holds: one_of, values: [check, transform, side_effect]}
+    form: {position: 1, required: true, holds: one_of, values: [transform, side_effect]}
     inputs: {position: 2, required: true, holds: field_definitions}
-    blocks: {position: 3, required: true, holds: list, min_items: 1, of: one_of, values: [check, form, look_up, resolve, read, query, claim, release, write, change, remove, record]}
+    blocks: {position: 3, required: true, holds: list, min_items: 1, of: one_of, values: [form, look_up, resolve, read, query, claim, release, write, change, remove, record]}
     outcomes:
       position: 4
       required: true
@@ -84,12 +85,6 @@ declaration:
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
-  conditions:
-    - condition: closed_contract
-      over: block
-      check: '(get(x, "declaration.form") == "check") == ("check" in as_list(get(x, "declaration.blocks")))'
-      at: declaration.blocks
-      says: '"form_fits_blocks: " + x.envelope.identity + " has the form check and runs a check block, or it has another form and runs none"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]
