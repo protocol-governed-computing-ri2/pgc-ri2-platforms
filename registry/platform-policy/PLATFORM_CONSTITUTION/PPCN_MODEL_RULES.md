@@ -42,6 +42,7 @@ the behavior arrives. A change that only drops a workflow, or adds a second real
 | `one_effective_realization` | A door serves a host function and also realizes a form of step, or it does neither |
 | `known_well_enough` | G5: a constitution sets facts for a capability it does not list |
 | `known_well_enough` | G5: a command needs other facts about its caller than the constitution sets |
+| `known_well_enough` | G10: a workflow checks a caller's entries, or calls anything else, before it asks whether the record they name is theirs |
 | `known_well_enough` | G5: a command admits an actor, and no identification of the domain's binding proves each fact the command needs about them |
 
 ## Machine block
@@ -244,6 +245,20 @@ declaration:
       check: 'it.operation in x.declaration.capabilities.required + x.declaration.capabilities.permitted'
       at: declaration.facts_needed
       says: '"G5: " + x.envelope.identity + " sets facts for " + it.operation + ", which is no capability it lists"'
+    - condition: known_well_enough
+      over: block
+      kind: atomic_workflow
+      let:
+        - name: steps
+          value: 'as_list(get(x, "declaration.steps"))'
+        - name: edges
+          value: 'flatten(steps.map(s, as_list(get(s, "on")).map(o, [get(s, "step"), get(o, "next")])))'
+        - name: asks
+          value: 'steps.filter(s, get(s, "state") in admitted && admitted[s.state].declaration.verb != "create" && as_list(get(s, "guard")).exists(g, get(g, "field") != null))'
+      each: 'flatten(asks.map(a, steps.filter(s, get(s, "state") == null && a.step in reachable(edges, [get(s, "step")])).map(s, {"ahead": s.step, "step": a.step, "record_type": a.record_type, "guard": a.guard})))'
+      check: 'asks.exists(a, a.record_type == it.record_type && a.guard == it.guard && a.step != it.step && it.ahead in reachable(edges, [a.step]))'
+      at: declaration.steps
+      says: '"G10: " + x.envelope.identity + " runs " + it.ahead + " before it asks whose record it is, so a stranger hears about the entries they sent"'
     - condition: known_well_enough
       over: candidates
       kind: atomic_workflow

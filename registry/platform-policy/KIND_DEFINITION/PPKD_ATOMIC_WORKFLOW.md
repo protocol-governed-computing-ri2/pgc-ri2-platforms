@@ -103,7 +103,8 @@ state operations and no component contract at all.
   type's lifecycle lists. A link says whether the operation adds or ends it.
 - **P1: an erased field is an attribute no record requires.** Each field an `affects` entry `erases`
   belongs to that entry's record type.
-- **K4: an optional input states its value when empty.** The runtime fills an empty entry with it.
+- **K4: an optional input states its value when empty.** The runtime fills an empty entry with it. An
+  entry of only white space counts as empty, for every input.
 - **I1: an input that names a record says which record type.** Each input that holds a
   `reference` names in `of` a record type construction has admitted.
 - **I2: an input found by a field names a field unique within the service.** An input that names
@@ -220,6 +221,10 @@ at all: a check step and its state steps are enough.
   one holds. An alternative tests the caller's name (`caller_is`), a field of the record against the
   caller (`field` and `equals`), or the record's lifecycle state (`in_state`). Each field it names is
   a field of the step's record type. The definition admits no other test.
+- **G10: whose record it is comes before everything else about it.** A workflow whose guard compares the
+  caller with a field of an existing record asks that first. Its first step reads the record under that guard,
+  shows nothing it does not need, and only then a check, a request or a component runs. So a stranger hears
+  nothing about the entries they sent (`3g` §5). The step that changes the record tests the guard again.
 - **S13: a guard compares the caller only with a field that names a person, or with a name that awaits
   its proof.** The record type marks the first with `names_principal` and the second with `awaits_proof`.
   An account needs the first.

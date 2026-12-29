@@ -94,6 +94,11 @@ disclosure with what the workflows show (laws P3, P4 and P5). It also holds each
 **G7: a separation has one shape,** and names a row of its own constitution. It names only capabilities the
 constitution lists.
 
+**K14: the engine can evaluate each condition of a domain.** A condition reads as an expression, calls only
+functions the language has, and matches only patterns of its subset. One over a request names only the
+operation's entries, and one over an event names only `event`. So no sealed rule stops a run.
+`platform::PPCN_ENFORCEMENT_AND_REFUSAL` holds the rule.
+
 **G5: the facts are set once for each capability,** and only for one the constitution lists.
 `platform::PPCN_MODEL_RULES` holds the rule beside the two that join the facts to the commands and to the
 identifications.
