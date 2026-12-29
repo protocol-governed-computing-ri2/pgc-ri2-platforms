@@ -108,8 +108,8 @@ state operations and no component contract at all.
   `reference` names in `of` a record type construction has admitted.
 - **I2: an input found by a field names a field unique within the service.** An input that names
   `by` names in `of` a record type, and `by` is a field of that type unique within the service.
-  The runtime finds the one record whose field holds the input's value before the run, and a value
-  no record holds stays as given, so the run finds nothing (D141).
+  Before the run, the runtime finds the one record whose field holds the input's value, in the form the
+  record type keeps that field in. A value no record holds stays as given, so the run finds nothing (D141).
 - **K10: a workflow that changes an existing record names it in `key`.** Each record type the
   intent moves `from` a state is the `of` of the input that `key` names. That input holds a
   `reference`. The runtime and its readers find the record by that one input. A change that says
@@ -220,12 +220,13 @@ at all: a check step and its state steps are enough.
   one holds. An alternative tests the caller's name (`caller_is`), a field of the record against the
   caller (`field` and `equals`), or the record's lifecycle state (`in_state`). Each field it names is
   a field of the step's record type. The definition admits no other test.
-- **S13: a guard compares the caller only with a field that names a person.** The record type marks that
-  field with `names_principal`.
+- **S13: a guard compares the caller only with a field that names a person, or with a name that awaits
+  its proof.** The record type marks the first with `names_principal` and the second with `awaits_proof`.
+  An account needs the first.
 - **S7: a state step's inputs are fields of its record type.** Each input names a field of the
   step's record type, and takes its value from `request` and a field of `intent.inputs`, or from an
-  earlier step, by its identity. The platform supplies the record type, the record's identity from
-  `intent.key`, and the caller.
+  earlier step, by its identity. A read gives only the fields it shows. The platform supplies the
+  record type, the record's identity from `intent.key`, and the caller.
 - **S10: a guard with no record tests only the caller, or a value the step stores.** A guard on a
   create may compare the caller with a field that the step fills. The check comes before the search for a
   value in use, so a stranger learns nothing about a value that is not theirs. A guard on a read that
@@ -667,9 +668,9 @@ declaration:
     - condition: owner_checked
       over: block
       each: 'flatten(as_list(get(x, "declaration.steps")).filter(s, get(s, "guard") != null && get(s, "record_type") in admitted).map(s, s.guard.filter(g, get(g, "field") != null).map(g, {"type": s.record_type, "field": g.field})))'
-      check: 'as_list(get(admitted[it.type], "declaration.fields")).exists(f, f.name == it.field && get(f, "names_principal") == true)'
+      check: 'as_list(get(admitted[it.type], "declaration.fields")).exists(f, f.name == it.field && (get(f, "names_principal") == true || get(f, "awaits_proof") == true))'
       at: declaration.steps
-      says: '"S13: a guard of " + x.envelope.identity + " compares the caller with " + it.field + ", which " + it.type + " does not say names a person"'
+      says: '"S13: a guard of " + x.envelope.identity + " compares the caller with " + it.field + ", and " + it.type + " says neither that it names a person nor that it awaits their proof"'
     - condition: resolved_step
       over: block
       check: 'size(distinct(as_list(get(x, "declaration.steps")).map(s, get(s, "step")))) == size(as_list(get(x, "declaration.steps"))) && !as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == "request")'
@@ -702,7 +703,7 @@ declaration:
     - condition: closed_contract
       over: block
       each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && get(s, "record_type") in admitted)'
-      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == i.from)))'
+      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == i.from && (get(s, "visible") == null || i.field in s.visible))))'
       at: declaration.steps
       says: '"S7: " + x.envelope.identity + " gives " + string(get(it, "state")) + " an input that is no field of " + it.record_type + ", or that resolves to nothing"'
     - condition: closed_contract

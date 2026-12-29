@@ -34,6 +34,7 @@ question that answers each field is in brackets.
 | `fields[].normalize` | No | How the platform writes a value before it compares or stores it |
 | `fields[].names_principal` | No | `true` when the field holds the name or the reference the domain knows a person by (C-1) |
 | `fields[].protected` | No | The classes that protect the field, in the domain's own words, such as `contact_details` (C-1) |
+| `fields[].awaits_proof` | No | `true` when the field holds a name that a person asked for and has not proved yet (C-1) |
 | `object_owner` | No | The field that holds the record's owner (C-1) |
 | `lifecycle` | Yes | The states a record passes through: all of them, those it may start in, those it ends in, and each move between them (C-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
@@ -57,8 +58,14 @@ wallet names its user, and the user's record holds the reference to the person. 
 that person too. Construction finds each workflow that lets a role change such a record, and asks what the
 constitution says about a holder's own record (law G7).
 
-**A guard and an account compare a caller only with a field that names a person** (law S13). So a type
-that people reach by name always says which field that is.
+**An account finds a caller only by a field that names a person. A guard compares them with such a
+field, or with a name that awaits its proof** (law S13). So a type that people reach by name always says
+which field that is.
+
+**A name that awaits its proof decides nothing else.** A person who asks for a new address has not
+proved it yet, and a field with `awaits_proof` keeps it until they do. Whoever signs in with that
+address passes a guard on the field, and learns nothing but the address itself. The name makes no
+record their own, finds no account, and keeps nobody else from it.
 
 ## Protected fields
 
@@ -75,7 +82,8 @@ whom, and why. `platform::PPCN_EVIDENCE_ATTESTATION_PROVENANCE#EV-22` holds ever
 - **S8: a reference names its record type,** and only a reference names one.
 - **S9: a key is unique within the service in every state.**
 - **S10: fields share a reservation only when each is unique within the service in every state.**
-- **S13: a field that names a person holds text.**
+- **S13: a field that names a person, or that awaits a person's proof, holds text.** It carries one of
+  the two marks, never both. A name that awaits its proof is unique within nothing.
 - **S11: a live record holds its unique value.** The value is held from the first state on, in each
   state that is not final. No move leads from a state that freed the value to one that holds it.
 - **G1: the owner field is one of the type's own fields.**
@@ -128,6 +136,7 @@ declaration:
         held_in: {position: 10, required: false, holds: list, of: word, min_items: 1}
         names_principal: {position: 11, required: false, holds: yes_no}
         protected: {position: 12, required: false, holds: list, of: word, min_items: 1}
+        awaits_proof: {position: 13, required: false, holds: yes_no}
     object_owner: {position: 8, required: false, holds: word}
     lifecycle:
       position: 9
@@ -186,6 +195,12 @@ declaration:
       check: 'it.type == "text"'
       at: declaration.fields
       says: '"S13: field " + it.name + " names a person, so it holds text, and it holds " + it.type'
+    - condition: owner_checked
+      over: block
+      each: 'x.declaration.fields.filter(f, get(f, "awaits_proof") == true)'
+      check: 'it.type == "text" && get(it, "names_principal") != true && get(it, "unique_within") == null'
+      at: declaration.fields
+      says: '"S13: field " + it.name + " awaits its proof, so it holds text, names nobody yet and is unique within nothing"'
     - condition: stable_identity
       over: block
       when: 'x.declaration.identified_by != "assigned" && x.declaration.identified_by != "keyed_address"'
