@@ -11,7 +11,7 @@ addresses of the addresses projection. Execution plans, generates and extends no
 | | |
 |---|---|
 | **Use** | Running a request: which workflow serves an operation, and each step's inputs, handler and routing |
-| **Source** | The admitted workflows, contracts, components, realization bindings and identifications, domain constitutions and platform doors |
+| **Source** | The admitted workflows, transforms, side effects, realization bindings and identifications, domain constitutions and platform doors |
 
 ## How it is derived
 
@@ -21,12 +21,12 @@ addresses of the addresses projection. Execution plans, generates and extends no
 2. For each workflow, the inputs its intent declares, its first step, the result class of each
    outcome, and each step:
    - the step's identity, a word, which is its address;
-   - the contract, evaluator or state operation, and each input with the step it comes from (`0` for
+   - the transform, side effect, evaluator or state operation it calls, and each input with the step it comes from (`0` for
      the request). A check step takes every input of the intent;
    - each outcome, one by one, with its next step, by its identity, or its end;
    - its handler. A check runs the domain constitution's rules for the
-     operation. A contract runs the component that realizes it, with the component its
-     realization binding names, and the credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A
+     operation. A transform or a side effect runs the component its realization binding names, with the
+     credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A
      side effect also names the one platform side effect that `serves`
      the host function it imports, that capability's component, and the bound place.
 3. The debug log in force, and the number of lines it keeps, or `0` when none is in force.
@@ -36,8 +36,7 @@ The derivation reads only its source. It reads no clock, no environment and no e
 
 ## When the derivation refuses
 
-Two components that realize one contract, a side effect
-import that no platform side effect serves or that several serve, or two debug logs in force. The
+A side effect import that no platform side effect serves or that several serve, or two debug logs in force. The
 plan would have to choose, or would have nothing to name. A component with no realization binding gets no component, and execution refuses to dispatch
 it (`3d` §6).
 
@@ -55,7 +54,7 @@ envelope:
 declaration:
   projection: execution_plan
   use: dispatch_by_integer_address
-  source: admitted_workflow_contract_component_realization_binding_identification_and_constitution
+  source: admitted_workflow_component_realization_binding_identification_and_constitution
   carries: [debug_log, operations, workflows]
   omits: [prose, provenance]
   derivation:
@@ -65,7 +64,7 @@ declaration:
     - link_each_side_effect_import_to_the_platform_capability_that_serves_it
     - name_the_debug_log_and_the_lines_it_keeps
     - write_each_name_as_its_address
-  refuses_when: [two_components_realize_one_contract, an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
+  refuses_when: [an_import_served_by_no_platform_capability_or_by_several, two_debug_logs_in_force]
   provenance:
     seed: platform::SEED_POLICY_LOCAL_UNSIGNED
     items: [A-5]

@@ -1177,4 +1177,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: 4351c540f36179a7961e66059890673bfa3a1ae6264e3d86860a70161033928c
+  designer_said: >-
+    Approved with "Can you implement in one sweep", in answer to the design for dev/13 that names the fragments and folds the component contract into its transform or side effect. The kind it had leaves the vocabulary.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

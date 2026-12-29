@@ -26,7 +26,7 @@ declaration:
         per_byte: {holds: number, required: true}
         per_record: {holds: number, required: true}
         runs: {holds: number, required: true}
-        step: {holds: identity, required: true}
+        step: {holds: word, required: true}
         workflow: {holds: identity, required: true}
       holds: list
       of: mapping

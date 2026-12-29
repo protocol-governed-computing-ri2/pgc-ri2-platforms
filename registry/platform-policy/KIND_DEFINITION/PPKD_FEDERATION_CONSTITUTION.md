@@ -98,7 +98,7 @@ declaration:
           holds: mapping
           fields:
             member: {position: 1, required: true, holds: word}
-            event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: event, crosses: true}
+            event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: EV, crosses: true}
         binds:
           position: 8
           required: true

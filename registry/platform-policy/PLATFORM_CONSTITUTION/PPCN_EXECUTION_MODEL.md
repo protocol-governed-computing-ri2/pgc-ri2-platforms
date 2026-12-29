@@ -86,15 +86,15 @@ declaration:
       kind: atomic_workflow
       let:
         - name: steps
-          value: 'as_list(get(x, "declaration.steps"))'
+          value: 'as_list(get(x, "declaration.ST"))'
         - name: asked
           value: 'get(x, "declaration.intent.inputs")'
         - name: gives
-          value: 'flatten(steps.map(s, get(s, "ask") != null ? keys(get(s, "gives")).map(k, {"step": s.step, "outcome": null, "field": k, "holds": get(s.gives[k], "holds"), "of": get(s.gives[k], "of")}) : flatten(as_list(get(admitted, string(get(s, "contract") != null ? s.contract : get(s, "state")) + ".declaration.outcomes")).map(o, keys(get(o, "outputs")).map(k, {"step": s.step, "outcome": o.outcome, "field": k, "holds": get(o.outputs[k], "holds"), "of": get(o.outputs[k], "of")})))))'
+          value: 'flatten(steps.map(s, get(s, "ask") != null ? keys(get(s, "gives")).map(k, {"step": s.step, "outcome": null, "field": k, "holds": get(s.gives[k], "holds"), "of": get(s.gives[k], "of")}) : flatten(as_list(get(admitted, get(s, "contract") != null ? s.contract + ".declaration.CC.outcomes" : string(get(s, "state")) + ".declaration.outcomes")).map(o, keys(get(o, "outputs")).map(k, {"step": s.step, "outcome": o.outcome, "field": k, "holds": get(o.outputs[k], "holds"), "of": get(o.outputs[k], "of")})))))'
         - name: routes
           value: 'flatten(steps.map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
-      each: 'steps.filter(s, get(s, "contract") in admitted && get(admitted[s.contract], "declaration.inputs") != null)'
-      check: 'keys(admitted[it.contract].declaration.inputs).filter(k, admitted[it.contract].declaration.inputs[k].required == true).all(k, k in as_list(get(it, "inputs")).map(i, i.input)) && as_list(get(it, "inputs")).all(i, i.input in keys(admitted[it.contract].declaration.inputs) && (i.from == "request" ? asked != null && i.field in keys(asked) && get(asked[i.field], "holds") == get(admitted[it.contract].declaration.inputs[i.input], "holds") && get(asked[i.field], "of") == get(admitted[it.contract].declaration.inputs[i.input], "of") : routes.exists(r, r.step == i.from && r.next == it.step) && routes.filter(r, r.step == i.from && r.next == it.step).all(r, gives.exists(g, g.step == i.from && (g.outcome == null || g.outcome == r.outcome) && g.field == i.field && g.holds == get(admitted[it.contract].declaration.inputs[i.input], "holds") && g.of == get(admitted[it.contract].declaration.inputs[i.input], "of")))))'
-      at: declaration.steps
-      says: 'it.step + " takes inputs that resolve to nothing, hold something else, or leave a required input out: " + join(as_list(get(it, "inputs")).map(i, i.input + " from " + string(i.from) + "." + i.field), ", ")'
+      each: 'steps.filter(s, get(s, "contract") in admitted && get(admitted[s.contract], "declaration.CC.inputs") != null).map(s, {"step": s.step, "inputs": as_list(get(s, "inputs")), "takes": admitted[s.contract].declaration.CC.inputs})'
+      check: 'keys(it.takes).filter(k, it.takes[k].required == true).all(k, k in it.inputs.map(i, i.input)) && it.inputs.all(i, i.input in keys(it.takes) && (i.from == "request" ? asked != null && i.field in keys(asked) && get(asked[i.field], "holds") == get(it.takes[i.input], "holds") && get(asked[i.field], "of") == get(it.takes[i.input], "of") : routes.exists(r, r.step == i.from && r.next == it.step) && routes.filter(r, r.step == i.from && r.next == it.step).all(r, gives.exists(g, g.step == i.from && (g.outcome == null || g.outcome == r.outcome) && g.field == i.field && g.holds == get(it.takes[i.input], "holds") && g.of == get(it.takes[i.input], "of")))))'
+      at: declaration.ST
+      says: 'it.step + " takes inputs that resolve to nothing, hold something else, or leave a required input out: " + join(it.inputs.map(i, i.input + " from " + string(i.from) + "." + i.field), ", ")'
 ```

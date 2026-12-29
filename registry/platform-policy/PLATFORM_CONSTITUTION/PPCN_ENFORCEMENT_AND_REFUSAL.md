@@ -116,7 +116,7 @@ declaration:
         - name: rules
           value: 'flatten(artifacts("domain_constitution").filter(c, identity_namespace(c.envelope.identity) == identity_namespace(x.envelope.identity)).map(c, as_list(get(c, "declaration.conditions")).filter(r, r.over == "request" && r.operation == get(x, "declaration.intent.operation")).map(r, {"named": r.condition, "text": r.check})))'
         - name: added
-          value: 'as_list(get(x, "declaration.outcomes")).filter(o, get(o, "adds.when") != null).map(o, {"named": "the words added to " + o.outcome, "text": o.adds.when})'
+          value: 'as_list(get(x, "declaration.TE")).filter(o, get(o, "adds.when") != null).map(o, {"named": "the words added to " + o.outcome, "text": o.adds.when})'
       each: 'rules + added'
       check: 'readable(it.text) && names_in(it.text).all(n, n in takes)'
       at: declaration.intent

@@ -47,7 +47,6 @@ declaration:
       - domain_authority
       - actor
       - atomic_workflow
-      - component_contract
       - transform
       - side_effect
       - service_contract

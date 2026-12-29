@@ -14,8 +14,8 @@ mechanics only, and decides nothing about what a request means.
 
 ## What it holds
 
-**The boundary is contracts at the edge.** A workflow declares its own ingress, in `starts`, and its own
-egress, in `outcomes` and `returns`. Neither is an execution stage, and neither depends on a protocol.
+**The boundary is contracts at the edge.** A workflow declares its own ingress, in `TI`, and its own
+egress, in `TE` and `returns`. Neither is an execution stage, and neither depends on a protocol.
 
 **Construction settles the boundary before any request arrives.** Each operation identity resolves
 to exactly one governed invocation contract, and execution enforces what construction built.
@@ -50,7 +50,7 @@ declaration:
     - {requirement: IB-1, title: "no boundary contract depends on a protocol", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "The definition of the workflow holds no field for a protocol. The boundary artifact alone names one"}
     - {requirement: IB-2, title: "an operation identity resolves, and names no executable target", checked: construction.composition, refuses_when: one_operation_name, evidence: observational, reason: "Each workflow names its operation by a word of its own, and never by an artifact's identity"}
     - {requirement: IB-3, title: "the boundary binds a target whatever its kind", checked: construction.resolution, evidence: structural, gap: by_construction, proof: "none needed", reason: "A start path names no target. It belongs to the workflow it starts, so the boundary asks nothing of the target's kind"}
-    - {requirement: IB-4, title: "ingress and egress are edge contracts, never stages", checked: construction.composition, evidence: structural, gap: by_construction, proof: "regression: S1: a step names both a component contract and a state operation; parity: undeclared declaration field", reason: "A step takes one of four forms, and none of them names a start path or an output"}
+    - {requirement: IB-4, title: "ingress and egress are edge contracts, never stages", checked: construction.composition, evidence: structural, gap: by_construction, proof: "regression: S1: a step calls both a side effect and a state operation; parity: undeclared declaration field", reason: "A step takes one of four forms, and none of them names a start path or an output"}
     - {requirement: IB-5, title: "construction settles the boundary before any request", checked: construction.resolution, evidence: structural, gap: by_construction, proof: "runtime: a whole plan holds", reason: "Construction joins each operation to its workflow in the sealed plan. The runtime only looks it up"}
     - {requirement: IB-6, title: "ingress and egress declare their normalization", checked: construction.structure, refuses_when: path_fills_inputs, evidence: observational, reason: "The definition of the workflow says how each start path fills its inputs, and what each outcome carries. Construction holds each path to the workflow's intent"}
     - {requirement: IB-7, title: "an adapter decides no meaning", checked: execution, evidence: structural, gap: by_construction, proof: "regression: the page decides nothing the runtime does not", reason: "The web interface draws each page from the declarations, and sends each request to the runtime. A request leaves the same decision through a page as it leaves without one, even a request the page hides"}

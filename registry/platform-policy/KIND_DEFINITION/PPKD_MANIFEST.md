@@ -111,7 +111,7 @@ declaration:
       of: mapping
       fields:
         publisher: {position: 1, required: true, holds: word}
-        event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: event, crosses: true}
+        event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: EV, crosses: true}
         subscriber: {position: 3, required: true, holds: word}
     requests:
       position: 4

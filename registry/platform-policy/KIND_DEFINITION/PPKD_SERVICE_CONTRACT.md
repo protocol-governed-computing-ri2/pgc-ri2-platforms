@@ -4,7 +4,7 @@ identity: `platform::PPKD_SERVICE_CONTRACT`
 
 This definition sets the full rules for every service contract: one request a domain serves
 for other members of a federation, and the replies it gives. The provider declares it. A caller's
-workflow names it in `requests`, and the manifest names it in `requests`. The machine
+workflow names it in `RQ`, and the manifest names it in `requests`. The machine
 generates each one from a domain's ledger, and nobody edits it. Construction checks every such
 artifact against this definition, and refuses anything it does not allow.
 

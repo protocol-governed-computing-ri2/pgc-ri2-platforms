@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "9392e9927fb863a1a6eb8563a687be7096205eb2afce29b1eb5d0835f1589aa7"
+  "ledger_sha256": "0e7608f29f6e128eef1f827ab3e137a5aa4523a07c22d00740ea6e6960678d3c"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -57,7 +57,6 @@ seed:
         "PEEO platform evidence obligation": true
         "DBAC actor": true
         "DBWF atomic workflow": true
-        "DBCC component contract": true
         "DBCT transform": true
         "DBCS side effect": true
         "DBSC service contract": true

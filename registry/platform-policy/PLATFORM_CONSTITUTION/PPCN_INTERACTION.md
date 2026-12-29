@@ -41,7 +41,7 @@ declaration:
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, domain_binding]
   standard_revision: "v2"
   enforcement:
-    - {requirement: IA-1, title: "each start path pairs with one grant of the same name and source", checked: construction.declaration, refuses_when: path_has_grant, evidence: observational, reason: "One entry of a workflow's starts holds the path and its grant, so neither exists alone. Construction refuses an entry that holds no trigger or two, and two entries of one name (T1)"}
+    - {requirement: IA-1, title: "each start path pairs with one grant of the same name and source", checked: construction.declaration, refuses_when: path_has_grant, evidence: observational, reason: "A workflow holds one grant for each start path, under the same name, and construction refuses either one alone (O2). It refuses a grant that does not fit its start path (T3), and a path that holds no trigger or two (T1)"}
     - {requirement: IA-2, title: "a grant stays within policy, on proved facts", checked: construction.declaration, refuses_when: grant_within_policy, evidence: observational, reason: "Construction refuses a grant whose condition the domain's constitution does not state (U3). IA-5 proves the facts"}
     - {requirement: IA-3, title: "each path fills every input its workflow requires", checked: construction.structure, refuses_when: path_fills_inputs, evidence: observational, reason: "Same as IB-6"}
     - {requirement: IA-4, title: "a trigger, a path, a grant or a guard only tests", checked: construction.declaration, evidence: structural, gap: by_construction, proof: "parity: undeclared declaration field", reason: "A start path holds no field that could change a record"}

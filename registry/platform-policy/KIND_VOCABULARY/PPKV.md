@@ -82,9 +82,8 @@ operations may too. Every other kind names the artifacts that govern it.
 | `platform_evidence_obligation` | `PEEO` | Platform binding | Binding | A claim about the platform, and the observations that settle it |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may call: a person, a role or a member |
 | `atomic_workflow` | `DBWF` | Domain behavior | Operational | One business decision: its intent, who and what may start it, its steps, its outcomes and the event it announces |
-| `component_contract` | `DBCC` | Domain behavior | Contractual | One step's inputs, blocks and outcomes, and its form: a transform or a side effect |
-| `transform` | `DBCT` | Domain behavior | Operational | A pure computation that realizes a component contract |
-| `side_effect` | `DBCS` | Domain behavior | Operational | An action outside the run that realizes a component contract |
+| `transform` | `DBCT` | Domain behavior | Operational | A pure computation: the interface a step calls, and the behavior behind it |
+| `side_effect` | `DBCS` | Domain behavior | Operational | An action outside the run: the interface a step calls, and the behavior behind it |
 | `service_contract` | `DBSC` | Domain behavior | Contractual | One request a domain serves for other members, and its replies |
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and which federations it accepts |
 | `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule of its ledger |
@@ -127,8 +126,8 @@ other members belong to the same governed unit.
 
 | Aggregate | What it is | Members |
 |---|---|---|
-| Atomic workflow | One business decision with its components. Its start paths, its outcomes and its event are its own fragments | Service contract: any number. Component contract: any number. Transform: any number. Side effect: any number |
-| Interaction atom | One way a trigger reaches a workflow: one entry of its `starts`. The receiver owns it | Atomic workflow: one. Manifest: at most one |
+| Atomic workflow | One business decision with its components. Its start paths, grants, steps, guards, outcomes, event and requests are its own fragments | Service contract: any number. Transform: any number. Side effect: any number |
+| Interaction atom | One way a trigger reaches a workflow: one start path and its grant. The receiver owns it | Atomic workflow: one. Manifest: at most one |
 | Subdomain | The boundary of a local transaction | Record type: any number. Relation type: any number. Atomic workflow: one or more |
 | Domain release | One approved state of a domain | Domain constitution: one. Domain authority: at most one. Subdomain: one or more. Actor: one or more. Atomic workflow: one or more. Domain realization binding: any number. Domain identification: any number. Domain evidence obligation: any number |
 | Platform release | One approved state of a platform | Environment profile: one. Kind vocabulary: one. Evidence content rule: one. Admissibility table: one. Platform authority: one or more. Platform constitution: one or more. State operation: one or more. Door: one or more. Boundary: at most one. Platform realization binding: one or more |
@@ -196,7 +195,6 @@ declaration:
     - {kind: platform_evidence_obligation, code: PEEO, concept: evidence_obligation, level: 1, road: platform, track: binding, facet: evidence, category: binding, governance_assertion: required, provenance_values: [authored]}
     - {kind: actor, code: DBAC, concept: actor, level: 1, road: domain, track: behavior, category: participatory, governance_assertion: required, provenance_values: [derived]}
     - {kind: atomic_workflow, code: DBWF, concept: atomic_workflow, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
-    - {kind: component_contract, code: DBCC, concept: component_contract, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
     - {kind: transform, code: DBCT, concept: transform, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
     - {kind: side_effect, code: DBCS, concept: side_effect, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
     - {kind: service_contract, code: DBSC, concept: service_contract, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
@@ -250,7 +248,6 @@ declaration:
     - {kind: platform_evidence_obligation, definition: platform::PPKD_EVIDENCE_OBLIGATION}
     - {kind: actor, definition: platform::PPKD_ACTOR}
     - {kind: atomic_workflow, definition: platform::PPKD_ATOMIC_WORKFLOW}
-    - {kind: component_contract, definition: platform::PPKD_COMPONENT_CONTRACT}
     - {kind: transform, definition: platform::PPKD_TRANSFORM}
     - {kind: side_effect, definition: platform::PPKD_SIDE_EFFECT}
     - {kind: service_contract, definition: platform::PPKD_SERVICE_CONTRACT}
@@ -277,14 +274,13 @@ declaration:
     - aggregate: atomic_workflow
       root: atomic_workflow
       members:
-        - {kind: service_contract, count: any, through: atomic_workflow.starts.service.contract}
-        - {kind: component_contract, count: any, through: atomic_workflow.steps.contract}
-        - {kind: transform, count: any, through: transform.realizes}
-        - {kind: side_effect, count: any, through: side_effect.realizes}
+        - {kind: service_contract, count: any, through: atomic_workflow.TI.service.contract}
+        - {kind: transform, count: any, through: atomic_workflow.ST.contract}
+        - {kind: side_effect, count: any, through: atomic_workflow.ST.contract}
     - aggregate: interaction_atom
       root: atomic_workflow
       members:
-        - {kind: atomic_workflow, count: one, through: atomic_workflow.starts}
+        - {kind: atomic_workflow, count: one, through: atomic_workflow.TI}
         - {kind: manifest, count: at_most_one, through: manifest.subscriptions}
     - aggregate: subdomain
       root: subdomain

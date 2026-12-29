@@ -4,14 +4,49 @@ identity: `platform::PPKD_ATOMIC_WORKFLOW`
 
 This definition sets the full rules for every atomic workflow: one business decision of a domain. One
 artifact holds the whole operation. Its intent says what a caller may ask for, and what the workflow takes,
-reads and changes. Its starts say who and what may start it. Its steps say how it works. Its outcomes say
-what a caller hears, and its event says what everybody else may hear. The machine generates each one from a
-domain's ledger, and nobody edits it. Construction checks every such artifact against this definition, and
-refuses anything it does not allow.
+reads and changes. Its fragments hold the rest: who and what may start it, how it works, what a caller
+hears, and what everybody else may hear. The machine generates each workflow from a domain's ledger,
+and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it
+does not allow.
 
 | | |
 |---|---|
 | **Restates** | Execution Model (`3a`), Interaction (`3g`), Governed Interaction Boundary (`5a`) §6 to §9 |
+
+## The fragments of a workflow
+
+**Reserved codes lay out every workflow.** Each code heads one fragment, and the same code stands in the address of
+everything inside it. So a reader who knows the codes sees the structure of any workflow at once.
+
+**A workflow holds five fragments, and may hold two more.** It holds each of them once. The addresses below are
+those of `web_contacts::DBWF_REGISTER_CONTACT`:
+
+| Code | In a workflow | What it holds | An address in it, after the identity |
+|---|---|---|---|
+| `TI` | Exactly one | Its start paths, one or more. Each has one trigger, and says how it fills the inputs | `#TI/command` |
+| `GS` | Exactly one | Its grants, one for each start path, under the same name. Each says who or what may take that path, and why the owner lets them | `#GS/command` |
+| `ST` | Exactly one | Its steps, one or more. Each says what it calls, its inputs and its routes | `#ST/create_contact` |
+| `GD` | Optional | Its guards, at most one for each step, under the same name. Each says what its step tests before it acts | `#GD/create_contact` |
+| `TE` | Exactly one | Its outcomes, one or more. Each has a result class and its words | `#TE/contact_registered` |
+| `EV` | Exactly one | The one event it announces, and what that event carries | `#EV/contact_registered` |
+| `RQ` | Optional | Its service requests, each to another member | `#RQ/notice` |
+
+**Construction counts the fragments, and what stands in them.** The machine block lists each code with its count, and
+construction refuses a workflow that breaks one. It refuses a start path without its grant, and a guard of no
+step (O2).
+
+**What serves one workflow alone is a part of it, not an artifact of its own.** Such a part changes only with its
+workflow. Its address is the workflow's identity, `#`, the code of its fragment, `/` and its name.
+
+**An address states its code.** So an outcome and an event may share a name, as those two do, and each address
+still leads to one thing. A path that hears an event, the federation's manifest, its duties and the trail name
+the event by its address.
+
+**Evidence names, by its address, what decided.** The runtime judges a command by six checks of its path: `needs`,
+`role`, `account` and `on_record` of its grant, as in `#GS/command/needs`, and `normalization` and
+`request_identity` of its start path, as in `#TI/command/normalization`. A run that an event, a deadline, a
+request or a reply starts has one, the grant of its path, such as `#GS/event_user_enrolled`. A guard that
+refuses is named by its step.
 
 ## The declaration
 
@@ -29,48 +64,30 @@ question that answers each field is in brackets.
 | `intent.reads` | No | Each record type or relation type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
 | `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
 | `operation_identity` | Yes | The operation's public name, which the boundary resolves (B-6). Every workflow has one, whatever starts it |
-| `starts` | Yes | Each way a run starts, at least one. A start path holds its name, one trigger, and the reason the owner grants it (B-5, O-6, O-7) |
-| `starts[].path` | Yes | The path's name, which no other path of the workflow takes. The path a command starts is named `command` |
-| `starts[].command` | No | A caller's command. `actors` names each person and role it admits, and `needs` the facts about the caller the platform must have proved. `normalization` says how each entry the caller sent becomes an input of the intent. Its `account` names the record type and field that find the caller's account by the caller's name, and `if_none` says whether a caller with no account is refused or admitted. When it names `on_record`, it also names the `account`, and each record the request names must belong to that account (B-5, P-3) |
-| `starts[].event` | No | An event, by its address: one the domain announces, or one another member publishes. `inputs` fills each input from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity. `when` is a join: the path takes the event only while the record it names in `carried` stands in one of the states `in` lists (O-6) |
-| `starts[].deadline` | No | A deadline: the `record` type and the `state` a record waits in, `after` how many seconds the platform raises a time event, and the input the record that waited fills (O-7) |
-| `starts[].service` | No | A request under the domain's own service contract. `from` names the member that may ask, an actor of the domain. Each input takes a `field` of the request or a fixed `value` (O-6) |
-| `starts[].reply` | No | A reply under another member's contract, with its `outcome`. Each input takes a `field` of the reply, or the record the request was `about`. `when` holds the path to the states that record may stand in (O-6) |
-| `starts[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path starts the workflow later, or `no_longer_matters`; and the reason (O-6) |
-| `starts[].refuses_when` | No | A condition over the event, in the domain's constitution, that each delivery must meet (O-6) |
-| `starts[].reason` | Yes | Why the owner grants the path (B-5, O-6, O-7) |
-| `refuses_with` | Yes | What a caller reads when no path lets them start the workflow (B-5) |
-| `outcomes` | Yes | Each outcome of the workflow, with its result class. `says` is the sentence a person sees, and `adds` the words that sentence gains `when` a condition over the request holds (O-1, B-6) |
+| `refuses_with` | Yes | What a caller reads when no grant lets them start the workflow (B-5) |
 | `returns` | No | Each output the caller receives, and how the output becomes what they receive (P-3) |
-| `steps` | Yes | The steps, in the order the workflow runs them (O-1). Each step takes one of four forms, as below. It names its own identity in `step`, a word unique within the workflow. It says for each of its outcomes which later step follows, or which workflow outcome ends the run. A route may list several outcomes that lead to one place. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
-| `announces` | Yes | The one event the workflow announces: its name, and each record it carries. A run announces it when the run changed every record it carries. `subject` names the carried record the fact is about, and its identity is the event's partition key. `meaning` is one sentence for the fact. `published: true` lets other members of a federation subscribe (O-4) |
-| `requests` | No | Each service request the workflow makes: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. An input that names a record also crosses as the provider's own reference for it. The request commits with the run (`2g` §7.3) |
+| `TI` | Yes | Each way a run starts, at least one. A start path holds its name and one trigger (B-5, O-6, O-7) |
+| `TI[].path` | Yes | The path's name, which no other path of the workflow takes. The path a command starts is named `command` |
+| `TI[].command` | No | A caller's command. `normalization` says how each entry the caller sent becomes an input of the intent (P-3) |
+| `TI[].event` | No | An event, by its address: one the domain announces, or one another member publishes. `inputs` fills each input from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity. `when` is a join: the path takes the event only while the record it names in `carried` stands in one of the states `in` lists (O-6) |
+| `TI[].deadline` | No | A deadline: the `record` type and the `state` a record waits in, `after` how many seconds the platform raises a time event, and the input the record that waited fills (O-7) |
+| `TI[].service` | No | A request under the domain's own service contract. Each input takes a `field` of the request or a fixed `value` (O-6) |
+| `TI[].reply` | No | A reply under another member's contract, with its `outcome`. Each input takes a `field` of the reply, or the record the request was `about`. `when` holds the path to the states that record may stand in (O-6) |
+| `TI[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path starts the workflow later, or `no_longer_matters`; and the reason (O-6) |
+| `GS` | Yes | The grant of each start path, under the path's name |
+| `GS[].actors` | For a command | Each person and role the command admits (B-5) |
+| `GS[].needs` | For a command | The facts about the caller the platform must have proved (B-5) |
+| `GS[].account` | No | The record type and field that find the caller's account by the caller's name. `if_none` says whether a caller with no account is refused or admitted (B-5) |
+| `GS[].on_record` | No | Each record the request names that must belong to the caller's account. A grant that names it also names the `account` (B-5) |
+| `GS[].from` | For a service request | The member that may ask, an actor of the domain (O-6) |
+| `GS[].refuses_when` | No | A condition over the event, in the domain's constitution, that each delivery must meet (O-6) |
+| `GS[].reason` | Yes | Why the owner grants the path (B-5, O-6, O-7) |
+| `ST` | Yes | The steps, in the order the workflow runs them (O-1). Each step takes one of four forms, as below. It names its own identity in `step`, a word unique within the workflow. It says for each of its outcomes which later step follows, or which workflow outcome ends the run. A route may list several outcomes that lead to one place. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
+| `GD` | No | The guard of a state operation, under the name of the step that calls it. `any_of` lists what the guard tests, and the step acts when one of them holds (B-5) |
+| `TE` | Yes | Each outcome of the workflow, with its result class. `says` is the sentence a person sees, and `adds` the words that sentence gains `when` a condition over the request holds (O-1, B-6) |
+| `EV` | Yes | The one event the workflow announces: its name, and each record it carries. A run announces it when the run changed every record it carries. `subject` names the carried record the fact is about, and its identity is the event's partition key. `meaning` is one sentence for the fact. `published: true` lets other members of a federation subscribe (O-4) |
+| `RQ` | No | Each service request the workflow makes, under a name of its own in `request`: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. An input that names a record also crosses as the provider's own reference for it. The request commits with the run (`2g` §7.3) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
-
-## The fragments of a workflow
-
-**What serves one workflow alone is a fragment of it, not an artifact of its own.** A fragment changes only with
-its workflow. Its address is the workflow's identity, `#`, the fragment's type, `/` and its name. For
-`web_contacts::DBWF_FORGET_CONTACT`:
-
-| Fragment | Address after the identity | What it holds |
-|---|---|---|
-| Start path | `#start/command` | One trigger, and how it fills the inputs |
-| Grant | `#grant/command` | Who or what may take the path of that name, and why the owner lets them |
-| Step | `#step/update_contact` | What one step calls, its inputs and its routes |
-| Guard | `#guard/update_contact` | What the step of that name tests before it acts |
-| Outcome | `#outcome/contact_forgotten` | An outcome's result class and its words |
-| Event | `#event/contact_forgotten` | The fact the workflow announces, and what it carries |
-
-**An address states its type.** So an outcome and an event may share a name, as those two do, and each address
-still leads to one fragment. A path that hears an event, the federation's manifest, its duties and the trail name
-the event by its address.
-
-**Evidence names the fragment that decided.** The runtime judges a command by six checks of its path: `needs`,
-`role`, `account` and `on_record` of its grant, as in `#grant/command/needs`, and `normalization` and
-`request_identity` of its start path, as in `#start/command/normalization`. A run that an event, a deadline, a
-request or a reply starts has one, the grant of its path, such as `#grant/event_user_enrolled`. A guard that
-refuses is named by its step.
 
 ## The four forms of a step
 
@@ -78,19 +95,19 @@ refuses is named by its step.
 
 | Form | The step names | What runs |
 |---|---|---|
-| State operation | `state`, one of the eight, and the `record_type` it acts on. It may name a `guard` and the fields it `erases` | The platform's own operation on the domain's records (D104) |
+| State operation | `state`, one of the eight, and the `record_type` it acts on. It may name the fields it `erases`, and a guard may stand before it | The platform's own operation on the domain's records (D104) |
 | Rule check | `check`, the platform's condition evaluator | The request rules the domain's constitution states for the operation. The check reads the whole request, so the step names no inputs |
-| Component contract | `contract`, a component contract of the domain | The one transform or side effect that realizes it |
+| Component contract | `contract`, a transform or a side effect of the domain, whose interface the step calls (`CC`) | The component that its realization binding names |
 | Service request | `ask`, another member's interactive service contract, with the reply fields it uses in `gives` | The one workflow of that member that answers it |
 
 **A workflow may use any mix of the forms.** Most workflows only read and change records, so they hold
-state operations and no component contract at all.
+state operations and call no component at all.
 
 ## Rules within the declaration
 
 **A workflow never loops.** Each step's `next` names a later step or ends the workflow, so a checker finds every reachable outcome.
 
-**Each step's inputs come from declared references (EX-7).** A step declares every required input of its component contract. An input from `request` names a field of the workflow's `intent.inputs`. An input from a step names that step's identity. The step routes an outcome to this one, and each such outcome gives the output. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
+**Each step's inputs come from declared references (EX-7).** A step declares every required input of the transform or side effect it calls. An input from `request` names a field of the workflow's `intent.inputs`. An input from a step names that step's identity. The step routes an outcome to this one, and each such outcome gives the output. The value holds what the input holds. Construction refuses any other input under `step_input_unresolved` (`platform::PPCN_EXECUTION_MODEL#EX-7`).
 
 **The intent declares what the workflow may take and change.**
 
@@ -122,13 +139,16 @@ state operations and no component contract at all.
   rule for the workflow's operation. Construction refuses a check step with no such rule, because that
   step would pass every request.
 
-**Each start path is one trigger and its grant.**
+**Each start path holds one trigger, and a grant of its name.**
 
 - **T1: a path has a name and a trigger of its own.** Construction refuses two paths of one name, a path that
-  holds no trigger or more than one, and a second command path. A command's path is named `command`. It also refuses two paths that take the same event, request, reply or
-  deadline. The listener gives each arrival to one path of a workflow, so the second path would never hear
+  holds no trigger or more than one, and a second command path. A command's path is named `command`.
+  Construction also refuses two paths that take the same event, request, reply or deadline. The listener gives each arrival to one path of a workflow, so the second path would never hear
   it (IA-8). Two replies of one contract with different outcomes are different triggers. Each path fills
   every required input of the intent, and names no input the intent lacks.
+- **T3: a grant fits its start path.** A command's grant names the people and roles it admits, and the facts it
+  needs about them. A service request's grant names the member that may ask. An event, a reply and a deadline
+  bring no caller, so their grants name nobody.
 - **T2: a path fills each input from one place.** An event path takes an input from a record the event
   carries, from a field the event carries with that record, or from a fixed value. A service path takes an
   input from a field of the request, or from a fixed value the serving domain chooses (D142).
@@ -154,14 +174,14 @@ artifact, so construction leaves the address to the federation. The manifest lis
 and construction checks it against the publisher's sealed binding (laws F3 and F4). Such a path waits
 on no state, because the record belongs to the other member.
 
-**A path grants the start it describes.** The owner approves each path with its `reason`. A trigger no path
-names starts nothing, and the execution record names the path that admitted or refused a run.
+**A grant permits the start path of its name.** The owner approves each grant with its `reason`. A trigger no
+path names starts nothing, and the execution record names the grant that admitted or refused a run.
 
 - **U2: a command admits people and roles, and a service request a member.** Another member never calls by
   command. It starts a workflow by a service request, a reply or a published event, so the federation's
   manifest judges every start that crosses members. Each actor belongs to the domain, because a domain's
   snapshot holds only its own.
-- **U3: a path's condition is its own domain's.** The constitution `refuses_when` names belongs to the
+- **U3: a grant's condition is its own domain's.** The constitution that `refuses_when` names belongs to the
   domain, and states the condition over an event for the workflow's operation.
 - **G5: a command needs the facts the constitution sets.** The constitution sets the facts, because they
   depend on the harm a wrong caller could do. When the domain's binding seals, the identification of each
@@ -207,7 +227,7 @@ actors, and the sealed plan names no workflow that may start.
 **A workflow reaches records only through state operation steps (D104).** It may hold no component
 at all: a check step and its state steps are enough.
 
-- **S1: a step takes one form.** Each step names exactly one of a component contract in `contract`, the
+- **S1: a step takes one form.** Each step names exactly one of a transform or side effect in `contract`, the
   condition evaluator in `check`, a state operation in `state`, or an interactive service contract in `ask`.
   The platform profile lists the forms it admits, and construction refuses any other.
 - **S2: each platform operation a step calls is one a run may call.** A `state` names a state operation that
@@ -217,10 +237,11 @@ at all: a check step and its state steps are enough.
   (K2). A read names one in `intent.affects` or `intent.reads`.
 - **S4: an erasure names only fields the intent erases.** A state step's `erases` lists only fields
   that the intent's `affects` entry for its record type lists in `erases`.
-- **S5: a guard tests only what it may.** A guard is a list of alternatives, and a step passes when
-  one holds. An alternative tests the caller's name (`caller_is`), a field of the record against the
-  caller (`field` and `equals`), or the record's lifecycle state (`in_state`). Each field it names is
-  a field of the step's record type. The definition admits no other test.
+- **S5: a guard tests only what it may.** A guard stands before a state operation. It lists its
+  alternatives in `any_of`, and the step acts when one holds. An alternative tests the caller's name
+  (`caller_is`), a field of the record against the caller (`field` and `equals`), or the record's
+  lifecycle state (`in_state`). Each field it names is a field of the step's record type. The
+  definition admits no other test.
 - **G10: whose record it is comes before everything else about it.** A workflow whose guard compares the
   caller with a field of an existing record asks that first. Its first step reads the record under that guard,
   shows nothing it does not need, and only then a check, a request or a component runs. So a stranger hears
@@ -249,11 +270,11 @@ at all: a check step and its state steps are enough.
   fields reach the steps after it in the same run, and no trail, event, log or evidence record
   keeps them.
 - **S6: each step has its own identity.** Each step names in `step` a word that no other step of
-  the workflow uses, and never `request`, the word an input uses for the request. Each route's `next`
+  the workflow uses, and never `request`, the word an input uses for the request itself. Each route's `next`
   names one of the workflow's steps by that identity. A workflow may therefore call one state
   operation several times, as a registration creates several records in one transaction.
-- **S12: a step routes every outcome its operation gives.** Each outcome the component contract, the
-  evaluator or the state operation declares has exactly one route, and `on` names no other. So a run always
+- **S12: a step routes every outcome its operation gives.** Each outcome that the transform, the side effect,
+  the evaluator or the state operation declares has exactly one route, and `on` names no other. So a run always
   knows where an outcome leads, a failure included.
 
 **Q1: a request rests on what the workflow does.** Each request names one of the workflow's own
@@ -261,8 +282,8 @@ outcomes in `on`, names in `about` the object word of a record type its intent a
 each field from an input of its intent or from `reference`. An input that names a record crosses
 as the provider's own reference for it, so no record's identity leaves its domain.
 
-**A1: a workflow owns its members.** Each component contract it steps through and each service contract it
-serves belong to no other workflow. The field that names each one counts it: `reached_by: exactly_one`.
+**A1: a workflow owns its members.** Each transform and side effect it steps through, and each service contract
+it serves, belong to no other workflow. The field that names each one counts it: `reached_by: exactly_one`.
 The eight state operations and the condition evaluator serve every workflow.
 
 ## Machine block
@@ -318,8 +339,18 @@ declaration:
             from: {position: 1, required: true, holds: list, min_items: 1, of: word}
             gives: {position: 2, required: true, holds: list, min_items: 1, of: word}
     operation_identity: {position: 3, required: true, holds: word}
-    starts:
-      position: 4
+    refuses_with: {position: 4, required: true, holds: text}
+    returns:
+      position: 5
+      required: false
+      holds: list
+      min_items: 1
+      of: mapping
+      fields:
+        output: {position: 1, required: true, holds: word}
+        to: {position: 2, required: true, holds: text}
+    TI:
+      position: 6
       required: true
       holds: list
       min_items: 1
@@ -332,39 +363,20 @@ declaration:
           required: false
           holds: mapping
           fields:
-            actors: {position: 1, required: true, holds: list, min_items: 1, of: reference, to_kind: actor, reached_by: any}
-            needs: {position: 2, required: true, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
             normalization:
-              position: 3
+              position: 1
               required: true
               holds: list
               of: mapping
               fields:
                 input: {position: 1, required: true, holds: word}
                 from: {position: 2, required: true, holds: text}
-            account:
-              position: 4
-              required: false
-              holds: mapping
-              fields:
-                record_type: {position: 1, required: true, holds: reference, to_kind: record_type, reached_by: any}
-                field: {position: 2, required: true, holds: word}
-                if_none: {position: 3, required: true, holds: one_of, values: [refuse, admit]}
-            on_record:
-              position: 5
-              required: false
-              holds: list
-              min_items: 1
-              of: mapping
-              fields:
-                input: {position: 1, required: true, holds: word}
-                record_type: {position: 2, required: true, holds: reference, to_kind: record_type, reached_by: any}
         event:
           position: 3
           required: false
           holds: mapping
           fields:
-            event: {position: 1, required: true, holds: fragment, to_kind: atomic_workflow, fragment: event, crosses: true}
+            event: {position: 1, required: true, holds: fragment, to_kind: atomic_workflow, fragment: EV, crosses: true}
             inputs:
               position: 2
               required: true
@@ -416,9 +428,8 @@ declaration:
           holds: mapping
           fields:
             contract: {position: 1, required: true, holds: reference, to_kind: service_contract, reached_by: exactly_one}
-            from: {position: 2, required: true, holds: reference, to_kind: actor, reached_by: any}
             inputs:
-              position: 3
+              position: 2
               required: true
               holds: list
               of: mapping
@@ -459,6 +470,35 @@ declaration:
                     in: {position: 1, required: true, holds: list, min_items: 1, of: word}
                     answer: {position: 2, required: true, holds: one_of, values: [later_path, no_longer_matters]}
                     reason: {position: 3, required: true, holds: text}
+    GS:
+      position: 7
+      required: true
+      holds: list
+      min_items: 1
+      unique: path
+      of: mapping
+      fields:
+        path: {position: 1, required: true, holds: word}
+        actors: {position: 2, required: false, holds: list, min_items: 1, of: reference, to_kind: actor, reached_by: any}
+        needs: {position: 3, required: false, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
+        account:
+          position: 4
+          required: false
+          holds: mapping
+          fields:
+            record_type: {position: 1, required: true, holds: reference, to_kind: record_type, reached_by: any}
+            field: {position: 2, required: true, holds: word}
+            if_none: {position: 3, required: true, holds: one_of, values: [refuse, admit]}
+        on_record:
+          position: 5
+          required: false
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            input: {position: 1, required: true, holds: word}
+            record_type: {position: 2, required: true, holds: reference, to_kind: record_type, reached_by: any}
+        from: {position: 6, required: false, holds: reference, to_kind: actor, reached_by: any}
         refuses_when:
           position: 7
           required: false
@@ -467,43 +507,16 @@ declaration:
             constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution, reached_by: any}
             condition: {position: 2, required: true, holds: word}
         reason: {position: 8, required: true, holds: text}
-    refuses_with: {position: 5, required: true, holds: text}
-    outcomes:
-      position: 6
-      required: true
-      holds: list
-      min_items: 1
-      unique: outcome
-      of: mapping
-      fields:
-        outcome: {position: 1, required: true, holds: word}
-        result_class: {position: 2, required: true, holds: one_of, values: [accepted, refused, invalid, unavailable]}
-        says: {position: 3, required: false, holds: text}
-        adds:
-          position: 4
-          required: false
-          holds: mapping
-          fields:
-            when: {position: 1, required: true, holds: text}
-            words: {position: 2, required: true, holds: text}
-    returns:
-      position: 7
-      required: false
-      holds: list
-      min_items: 1
-      of: mapping
-      fields:
-        output: {position: 1, required: true, holds: word}
-        to: {position: 2, required: true, holds: text}
-    steps:
+    ST:
       position: 8
       required: true
       holds: list
       min_items: 1
+      unique: step
       of: mapping
       fields:
         step: {position: 1, required: true, holds: word}
-        contract: {position: 2, required: false, holds: reference, to_kind: component_contract, reached_by: exactly_one}
+        contract: {position: 2, required: false, holds: reference, to_kind: [transform, side_effect], reached_by: exactly_one}
         check: {position: 3, required: false, holds: reference, to_kind: door, reached_by: any}
         state: {position: 4, required: false, holds: reference, to_kind: state_operation, reached_by: any}
         record_type: {position: 5, required: false, holds: reference, to_kind: record_type, reached_by: any}
@@ -518,26 +531,15 @@ declaration:
             input: {position: 1, required: true, holds: word}
             from: {position: 2, required: true, holds: word}
             field: {position: 3, required: true, holds: word}
-        guard:
-          position: 8
-          required: false
-          holds: list
-          min_items: 1
-          of: mapping
-          fields:
-            caller_is: {position: 1, required: false, holds: text}
-            field: {position: 2, required: false, holds: word}
-            equals: {position: 3, required: false, holds: one_of, values: [caller]}
-            in_state: {position: 4, required: false, holds: list, min_items: 1, of: word}
-        erases: {position: 9, required: false, holds: list, min_items: 1, of: word}
-        visible: {position: 10, required: false, holds: list, of: word}
-        at_most: {position: 11, required: false, holds: number}
-        answers: {position: 12, required: false, holds: word}
-        states: {position: 13, required: false, holds: list, min_items: 1, of: word}
-        when_none: {position: 14, required: false, holds: one_of, values: [lists_nothing, lists_every_record]}
-        gives: {position: 15, required: false, holds: field_definitions}
+        erases: {position: 8, required: false, holds: list, min_items: 1, of: word}
+        visible: {position: 9, required: false, holds: list, of: word}
+        at_most: {position: 10, required: false, holds: number}
+        answers: {position: 11, required: false, holds: word}
+        states: {position: 12, required: false, holds: list, min_items: 1, of: word}
+        when_none: {position: 13, required: false, holds: one_of, values: [lists_nothing, lists_every_record]}
+        gives: {position: 14, required: false, holds: field_definitions}
         on:
-          position: 16
+          position: 15
           required: true
           holds: list
           min_items: 1
@@ -559,28 +561,68 @@ declaration:
                 - holds: mapping
                   fields:
                     end: {position: 1, required: true, holds: word}
-    announces:
+    GD:
       position: 9
+      required: false
+      holds: list
+      min_items: 1
+      unique: step
+      of: mapping
+      fields:
+        step: {position: 1, required: true, holds: word}
+        any_of:
+          position: 2
+          required: true
+          holds: list
+          min_items: 1
+          of: mapping
+          fields:
+            caller_is: {position: 1, required: false, holds: text}
+            field: {position: 2, required: false, holds: word}
+            equals: {position: 3, required: false, holds: one_of, values: [caller]}
+            in_state: {position: 4, required: false, holds: list, min_items: 1, of: word}
+    TE:
+      position: 10
+      required: true
+      holds: list
+      min_items: 1
+      unique: outcome
+      of: mapping
+      fields:
+        outcome: {position: 1, required: true, holds: word}
+        result_class: {position: 2, required: true, holds: one_of, values: [accepted, refused, invalid, unavailable]}
+        says: {position: 3, required: false, holds: text}
+        adds:
+          position: 4
+          required: false
+          holds: mapping
+          fields:
+            when: {position: 1, required: true, holds: text}
+            words: {position: 2, required: true, holds: text}
+    EV:
+      position: 11
       required: true
       holds: mapping
       fields:
         event: {position: 1, required: true, holds: word}
         meaning: {position: 2, required: false, holds: text}
-        subject: {position: 3, required: false, holds: word, listed_in: announces.carries}
+        subject: {position: 3, required: false, holds: word, listed_in: EV.carries}
         carries: {position: 4, required: true, holds: field_definitions}
         published: {position: 5, required: false, holds: yes_no}
-    requests:
-      position: 10
+    RQ:
+      position: 12
       required: false
       holds: list
       min_items: 1
+      unique: request
       of: mapping
       fields:
-        contract: {position: 1, required: true, holds: reference, to_kind: service_contract, reached_by: any, crosses: true}
-        on: {position: 2, required: true, holds: word}
-        about: {position: 3, required: true, holds: word}
+        request: {position: 1, required: true, holds: word}
+        contract: {position: 2, required: true, holds: reference, to_kind: service_contract, reached_by: any, crosses: true}
+        on: {position: 3, required: true, holds: word}
+        about: {position: 4, required: true, holds: word}
         takes:
-          position: 4
+          position: 5
           required: true
           holds: list
           min_items: 1
@@ -589,7 +631,7 @@ declaration:
             field: {position: 1, required: true, holds: word}
             from: {position: 2, required: true, holds: word}
     provenance:
-      position: 11
+      position: 13
       required: true
       holds: mapping
       fields:
@@ -606,128 +648,135 @@ declaration:
   closed: true
   trace_fields: [provenance]
   fragments:
-    - {fragment: start, named_by: starts.path, fields: [starts]}
-    - {fragment: grant, named_by: starts.path, fields: [starts.command.actors, starts.command.needs, starts.command.account, starts.command.on_record, starts.service.from, starts.refuses_when, starts.reason]}
-    - {fragment: step, named_by: steps.step, fields: [steps]}
-    - {fragment: guard, named_by: steps.step, fields: [steps.guard]}
-    - {fragment: outcome, named_by: outcomes.outcome, fields: [outcomes]}
-    - {fragment: event, named_by: announces.event, fields: [announces]}
+    - {fragment: TI, named_by: path, count: exactly_one}
+    - {fragment: GS, named_by: path, count: exactly_one, for_each: TI}
+    - {fragment: ST, named_by: step, count: exactly_one}
+    - {fragment: GD, named_by: step, count: at_most_one, for_each: ST}
+    - {fragment: TE, named_by: outcome, count: exactly_one}
+    - {fragment: EV, named_by: event, count: exactly_one}
+    - {fragment: RQ, named_by: request, count: at_most_one}
   conditions:
     - condition: resolved_step
       over: block
-      each: 'as_list(get(x, "declaration.steps"))'
+      each: 'as_list(get(x, "declaration.ST"))'
       check: 'size(["contract", "check", "state", "ask"].filter(k, get(it, k) != null)) == 1'
-      at: declaration.steps
-      says: '"S1: a step of " + x.envelope.identity + " names a component contract, a rule check, a state operation or a service it asks, and exactly one"'
+      at: declaration.ST
+      says: '"S1: a step of " + x.envelope.identity + " names a transform or side effect, a rule check, a state operation or a service it asks, and exactly one"'
     - condition: resolved_step
       over: block
-      each: 'distinct(as_list(get(x, "declaration.steps")).map(s, get(s, "contract") != null ? "component_contract" : (get(s, "check") != null ? "rule_check" : (get(s, "state") != null ? "state_operation" : "service_request"))))'
+      each: 'distinct(as_list(get(x, "declaration.ST")).map(s, get(s, "contract") != null ? "component_contract" : (get(s, "check") != null ? "rule_check" : (get(s, "state") != null ? "state_operation" : "service_request"))))'
       check: 'profile_id in admitted && it in as_list(get(admitted[profile_id], "declaration.call_forms"))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S1: a step of " + x.envelope.identity + " takes the form " + it + ", which the platform profile does not admit"'
     - condition: resolved_step
       over: block
       let:
         - name: routes
-          value: 'flatten(as_list(get(x, "declaration.steps")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
-      each: 'as_list(get(x, "declaration.steps"))'
+          value: 'flatten(as_list(get(x, "declaration.ST")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
+      each: 'as_list(get(x, "declaration.ST"))'
       check: '(get(it, "ask") != null) == (get(it, "gives") != null) && (get(it, "ask") == null || routes.exists(r, r.step == get(it, "step") && r.outcome == "no_reply"))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S11: a step of " + x.envelope.identity + " asks a service without naming the fields it uses or routing no_reply, or names gives without asking"'
     - condition: resolved_step
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null)'
       check: 'get(it, "record_type") != null && it.state in admitted && admitted[it.state].declaration.called_by == "run"'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S2: " + x.envelope.identity + " calls " + it.state + ", and a state step calls a state operation a run calls, on a record type it names"'
     - condition: resolved_step
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "check") != null)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "check") != null)'
       check: 'it.check in admitted && get(admitted[it.check], "declaration.realizes.form") == "check" && get(it, "inputs") == null'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S2: " + x.envelope.identity + " checks its request with " + it.check + ", and a check step names the door that realizes a check, and no inputs, since a check reads the whole request"'
     - condition: declared_transition
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
       check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type"))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S3: " + x.envelope.identity + " calls " + it.state + " on " + string(get(it, "record_type")) + ", which its intent does not affect"'
     - condition: declared_reads
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb == "read")'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb == "read")'
       check: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type")) || get(it, "record_type") in as_list(get(x, "declaration.intent.reads"))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S3: " + x.envelope.identity + " reads " + string(get(it, "record_type")) + ", which its intent neither affects nor reads"'
     - condition: erasable_fields
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "erases") != null)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "erases") != null)'
       check: 'it.erases.all(f, as_list(get(x, "declaration.intent.affects")).exists(a, a.target == get(it, "record_type") && f in as_list(get(a, "erases"))))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S4: " + x.envelope.identity + " erases a field of " + string(get(it, "record_type")) + " that its intent does not erase"'
     - condition: closed_contract
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "guard") != null && get(s, "record_type") in admitted)'
-      check: 'it.guard.all(g, (get(g, "field") == null) == (get(g, "equals") == null) && (get(g, "field") == null || admitted[it.record_type].declaration.fields.exists(f, f.name == g.field)) && (get(g, "caller_is") != null || get(g, "field") != null || get(g, "in_state") != null))'
-      at: declaration.steps
-      says: '"S5: a guard of " + x.envelope.identity + " tests something other than the caller, a field of " + string(get(it, "record_type")) + " against the caller, or its state"'
+      let:
+        - name: steps
+          value: 'as_list(get(x, "declaration.ST"))'
+      each: 'as_list(get(x, "declaration.GD")).filter(g, steps.exists(s, get(s, "step") == get(g, "step"))).map(g, {"step": string(get(g, "step")), "any_of": as_list(get(g, "any_of")), "record_type": lookup(steps, "step", get(g, "step"), "record_type")})'
+      check: 'it.record_type != null && (!(it.record_type in admitted) || it.any_of.all(g, (get(g, "field") == null) == (get(g, "equals") == null) && (get(g, "field") == null || admitted[it.record_type].declaration.fields.exists(f, f.name == g.field)) && (get(g, "caller_is") != null || get(g, "field") != null || get(g, "in_state") != null)))'
+      at: declaration.GD
+      says: '"S5: " + x.envelope.identity + "#GD/" + it.step + (it.record_type == null ? " guards a step that acts on no record" : " tests something other than the caller, a field of " + it.record_type + " against the caller, or its state")'
     - condition: owner_checked
       over: block
-      each: 'flatten(as_list(get(x, "declaration.steps")).filter(s, get(s, "guard") != null && get(s, "record_type") in admitted).map(s, s.guard.filter(g, get(g, "field") != null).map(g, {"type": s.record_type, "field": g.field})))'
+      let:
+        - name: steps
+          value: 'as_list(get(x, "declaration.ST"))'
+      each: 'flatten(as_list(get(x, "declaration.GD")).map(g, {"step": string(get(g, "step")), "any_of": as_list(get(g, "any_of")), "record_type": lookup(steps, "step", get(g, "step"), "record_type")}).filter(g, g.record_type in admitted).map(g, g.any_of.filter(a, get(a, "field") != null).map(a, {"step": g.step, "type": g.record_type, "field": a.field})))'
       check: 'as_list(get(admitted[it.type], "declaration.fields")).exists(f, f.name == it.field && (get(f, "names_principal") == true || get(f, "awaits_proof") == true))'
-      at: declaration.steps
-      says: '"S13: a guard of " + x.envelope.identity + " compares the caller with " + it.field + ", and " + it.type + " says neither that it names a person nor that it awaits their proof"'
+      at: declaration.GD
+      says: '"S13: " + x.envelope.identity + "#GD/" + it.step + " compares the caller with " + it.field + ", and " + it.type + " says neither that it names a person nor that it awaits their proof"'
     - condition: resolved_step
       over: block
-      check: 'size(distinct(as_list(get(x, "declaration.steps")).map(s, get(s, "step")))) == size(as_list(get(x, "declaration.steps"))) && !as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == "request")'
-      at: declaration.steps
-      says: '"S6: " + x.envelope.identity + " gives two steps one identity, or names a step request"'
+      check: '!as_list(get(x, "declaration.ST")).exists(s, get(s, "step") == "request")'
+      at: declaration.ST
+      says: '"S6: " + x.envelope.identity + " names a step request, the word an input uses for the request itself"'
     - condition: routed_outcome
       over: block
       let:
         - name: routes
-          value: 'flatten(as_list(get(x, "declaration.steps")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
+          value: 'flatten(as_list(get(x, "declaration.ST")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
       each: 'routes.filter(r, get(r, "next.end") == null)'
-      check: 'as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == get(it, "next"))'
-      at: declaration.steps
+      check: 'as_list(get(x, "declaration.ST")).exists(s, get(s, "step") == get(it, "next"))'
+      at: declaration.ST
       says: '"S6: " + x.envelope.identity + " routes " + string(it.outcome) + " to " + string(get(it, "next")) + ", which is none of its steps"'
     - condition: routed_outcome
       over: block
       let:
         - name: routes
-          value: 'flatten(as_list(get(x, "declaration.steps")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
-      each: 'as_list(get(x, "declaration.steps")).map(s, {"step": get(s, "step"), "runs": string(get(s, "contract") != null ? s.contract : (get(s, "check") != null ? s.check : get(s, "state")))}).filter(s, s.runs in admitted).map(s, {"step": s.step, "gives": as_list(get(admitted[s.runs], "declaration.outcomes")).map(o, o.outcome), "routes": routes.filter(r, r.step == s.step).map(r, r.outcome)})'
+          value: 'flatten(as_list(get(x, "declaration.ST")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
+      each: 'as_list(get(x, "declaration.ST")).map(s, {"step": get(s, "step"), "at": get(s, "contract") != null ? "declaration.CC.outcomes" : "declaration.outcomes", "runs": string(get(s, "contract") != null ? s.contract : (get(s, "check") != null ? s.check : get(s, "state")))}).filter(s, s.runs in admitted).map(s, {"step": s.step, "gives": as_list(get(admitted[s.runs], s.at)).map(o, o.outcome), "routes": routes.filter(r, r.step == s.step).map(r, r.outcome)})'
       check: 'size(duplicates(it.routes)) == 0 && sorted(it.routes) == sorted(it.gives)'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S12: the step " + string(it.step) + " of " + x.envelope.identity + " routes " + join(it.routes, ", ") + ", and its operation gives " + join(it.gives, ", ")'
     - condition: declared_transition
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && s.state in admitted && admitted[s.state].declaration.verb != "read")'
       check: 'as_list(get(x, "declaration.intent.affects")).filter(a, a.target == get(it, "record_type")).all(a, (admitted[it.state].declaration.verb == "create") == (get(a, "from") == null))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S8: " + x.envelope.identity + " calls " + it.state + ", whose verb does not take the transition its intent declares on " + string(get(it, "record_type"))'
     - condition: closed_contract
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && get(s, "record_type") in admitted)'
-      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.steps")).exists(s, get(s, "step") == i.from && (get(s, "visible") == null || i.field in s.visible))))'
-      at: declaration.steps
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && get(s, "record_type") in admitted)'
+      check: 'as_list(get(it, "inputs")).all(i, admitted[it.record_type].declaration.fields.exists(f, f.name == i.input) && (i.from == "request" ? i.field in keys(get(x, "declaration.intent.inputs")) : as_list(get(x, "declaration.ST")).exists(s, get(s, "step") == i.from && (get(s, "visible") == null || i.field in s.visible))))'
+      at: declaration.ST
       says: '"S7: " + x.envelope.identity + " gives " + string(get(it, "state")) + " an input that is no field of " + it.record_type + ", or that resolves to nothing"'
     - condition: closed_contract
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && s.state in admitted)'
       check: '(get(it, "visible") != null) == (admitted[it.state].declaration.verb == "read") && (get(it, "at_most") == null || get(it, "visible") != null) && (admitted[it.state].declaration.verb == "read" || (get(it, "answers") == null && get(it, "states") == null && get(it, "when_none") == null))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S9: " + x.envelope.identity + " calls " + it.state + ", and only a read names the fields it shows and how many"'
     - condition: closed_contract
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "visible") != null && get(s, "record_type") in admitted)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "visible") != null && get(s, "record_type") in admitted)'
       check: 'as_list(it.visible).all(v, admitted[it.record_type].declaration.fields.exists(f, f.name == v))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"S9: " + x.envelope.identity + " shows a field that is no field of " + it.record_type'
     - condition: closed_contract
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "state") != null && s.state in admitted && get(s, "guard") != null && (admitted[s.state].declaration.verb == "create" || get(s, "at_most") != null))'
-      check: 'as_list(it.guard).all(g, get(g, "in_state") == null && (get(g, "field") == null || (admitted[it.state].declaration.verb == "create" && as_list(get(it, "inputs")).exists(i, i.input == g.field))))'
-      at: declaration.steps
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "state") != null && s.state in admitted && (admitted[s.state].declaration.verb == "create" || get(s, "at_most") != null))'
+      check: 'as_list(lookup(as_list(get(x, "declaration.GD")), "step", get(it, "step"), "any_of")).all(g, get(g, "in_state") == null && (get(g, "field") == null || (admitted[it.state].declaration.verb == "create" && as_list(get(it, "inputs")).exists(i, i.input == g.field))))'
+      at: declaration.GD
       says: '"S10: " + x.envelope.identity + " guards " + it.state + " with a test on a record or a value it does not have, and with no record it may test only the caller, or a value the step stores"'
     - condition: one_subdomain
       over: block
@@ -749,38 +798,38 @@ declaration:
       says: '"M5: " + x.envelope.identity + " reads " + it + ", which is not of its own domain; across domains a subdomain reads only its own projections"'
     - condition: lasting_event_fields
       over: block
-      when: 'get(x, "declaration.announces.event") != null && size(keys(get(x, "declaration.announces.carries"))) == 0'
-      check: 'as_list(get(x, "declaration.outcomes")).exists(o, get(o, "outcome") == x.declaration.announces.event)'
-      at: declaration.announces
-      says: '"E1: " + x.envelope.identity + " announces " + string(x.declaration.announces.event) + ", which carries nothing and takes the name of none of its outcomes, so it never announces"'
+      when: 'get(x, "declaration.EV.event") != null && size(keys(get(x, "declaration.EV.carries"))) == 0'
+      check: 'as_list(get(x, "declaration.TE")).exists(o, get(o, "outcome") == x.declaration.EV.event)'
+      at: declaration.EV
+      says: '"E1: " + x.envelope.identity + " announces " + string(x.declaration.EV.event) + ", which carries nothing and takes the name of none of its outcomes, so it never announces"'
     - condition: lasting_event_fields
       over: block
-      check: 'size(keys(get(x, "declaration.announces.carries"))) == 0 || get(x, "declaration.announces.subject") != null'
-      at: declaration.announces
-      says: '"V1: the event of " + x.envelope.identity + " carries " + join(sorted(keys(get(x, "declaration.announces.carries"))), ", ") + ", and names no subject"'
+      check: 'size(keys(get(x, "declaration.EV.carries"))) == 0 || get(x, "declaration.EV.subject") != null'
+      at: declaration.EV
+      says: '"V1: the event of " + x.envelope.identity + " carries " + join(sorted(keys(get(x, "declaration.EV.carries"))), ", ") + ", and names no subject"'
     - condition: lasting_event_fields
       over: block
-      each: 'keys(get(x, "declaration.announces.carries")).map(c, {"record": c, "holds": get(x.declaration.announces.carries[c], "holds"), "of": get(x.declaration.announces.carries[c], "of")})'
+      each: 'keys(get(x, "declaration.EV.carries")).map(c, {"record": c, "holds": get(x.declaration.EV.carries[c], "holds"), "of": get(x.declaration.EV.carries[c], "of")})'
       check: 'it.holds == "reference" && it.of in admitted && admitted[it.of].envelope.kind == "record_type" && as_list(get(x, "declaration.intent.affects")).exists(a, a.target == it.of)'
-      at: declaration.announces
+      at: declaration.EV
       says: '"V2: the event of " + x.envelope.identity + " carries " + it.record + ", which references no record type the workflow changes"'
     - condition: lasting_event_fields
       over: block
-      each: 'keys(get(x, "declaration.announces.carries")).filter(c, get(x.declaration.announces.carries[c], "of") in admitted)'
-      check: 'as_list(get(x.declaration.announces.carries[it], "with")).all(f, as_list(get(admitted[x.declaration.announces.carries[it].of], "declaration.fields")).exists(g, g.name == f))'
-      at: declaration.announces
+      each: 'keys(get(x, "declaration.EV.carries")).filter(c, get(x.declaration.EV.carries[c], "of") in admitted)'
+      check: 'as_list(get(x.declaration.EV.carries[it], "with")).all(f, as_list(get(admitted[x.declaration.EV.carries[it].of], "declaration.fields")).exists(g, g.name == f))'
+      at: declaration.EV
       says: '"V3: the event of " + x.envelope.identity + " carries fields of " + it + " that its record type does not declare"'
     - condition: lasting_event_fields
       over: block
-      each: 'keys(get(x, "declaration.announces.carries")).filter(c, get(x.declaration.announces.carries[c], "of") in admitted)'
-      check: 'as_list(get(x.declaration.announces.carries[it], "with")).all(f, !artifacts("atomic_workflow").exists(w, as_list(get(w, "declaration.intent.affects")).exists(a, a.target == x.declaration.announces.carries[it].of && f in as_list(get(a, "erases")))))'
-      at: declaration.announces
+      each: 'keys(get(x, "declaration.EV.carries")).filter(c, get(x.declaration.EV.carries[c], "of") in admitted)'
+      check: 'as_list(get(x.declaration.EV.carries[it], "with")).all(f, !artifacts("atomic_workflow").exists(w, as_list(get(w, "declaration.intent.affects")).exists(a, a.target == x.declaration.EV.carries[it].of && f in as_list(get(a, "erases")))))'
+      at: declaration.EV
       says: '"V4: the event of " + x.envelope.identity + " carries a field of " + it + " that a workflow erases, and no event may carry one"'
     - condition: check_has_rules
       over: block
-      each: 'as_list(get(x, "declaration.steps")).filter(s, get(s, "check") != null)'
+      each: 'as_list(get(x, "declaration.ST")).filter(s, get(s, "check") != null)'
       check: 'artifacts("domain_constitution").exists(c, c.envelope.governance.governed_by.exists(g, g in x.envelope.governance.governed_by) && as_list(get(c, "declaration.conditions")).exists(r, get(r, "over") == "request" && get(r, "operation") == get(x, "declaration.intent.operation")))'
-      at: declaration.steps
+      at: declaration.ST
       says: '"K9: " + x.envelope.identity + " checks its request in " + string(get(it, "step")) + ", and its domain constitution states no request rule for " + string(get(x, "declaration.intent.operation"))'
     - condition: declared_transition
       over: block
@@ -859,51 +908,60 @@ declaration:
     - condition: named_key
       over: block
       each: 'as_list(get(x, "declaration.intent.affects")).filter(a, get(a, "every") != null && a.target in admitted)'
-      check: '!values(get(x, "declaration.announces.carries")).exists(c, get(c, "of") == it.target) && !as_list(get(x, "declaration.requests")).exists(r, r.about == get(admitted[it.target], "declaration.object"))'
+      check: '!values(get(x, "declaration.EV.carries")).exists(c, get(c, "of") == it.target) && !as_list(get(x, "declaration.RQ")).exists(r, r.about == get(admitted[it.target], "declaration.object"))'
       at: declaration.intent.affects
       says: '"K10: " + x.envelope.identity + " changes every " + it.target + " of one owner, so no event carries one of them and no request is about one"'
     - condition: path_has_grant
       over: block
-      check: 'as_list(get(x, "declaration.starts")).all(p, size(["command", "event", "deadline", "service", "reply"].filter(k, get(p, k) != null)) == 1 && (get(p, "command") != null) == (get(p, "path") == "command"))'
-      at: declaration.starts
+      check: 'as_list(get(x, "declaration.TI")).all(p, size(["command", "event", "deadline", "service", "reply"].filter(k, get(p, k) != null)) == 1 && (get(p, "command") != null) == (get(p, "path") == "command"))'
+      at: declaration.TI
       says: '"T1: " + x.envelope.identity + " holds a start path that is not exactly one command, event, deadline, service or reply, or a command path of another name than command"'
+    - condition: path_has_grant
+      over: block
+      let:
+        - name: starts
+          value: 'as_list(get(x, "declaration.TI"))'
+      each: 'as_list(get(x, "declaration.GS")).filter(g, starts.exists(p, get(p, "path") == get(g, "path"))).map(g, {"path": string(get(g, "path")), "grant": g, "command": lookup(starts, "path", get(g, "path"), "command") != null, "service": lookup(starts, "path", get(g, "path"), "service") != null})'
+      check: '["actors", "needs"].all(k, (get(it.grant, k) != null) == it.command) && ["account", "on_record"].all(k, get(it.grant, k) == null || it.command) && (get(it.grant, "from") != null) == it.service'
+      at: declaration.GS
+      says: '"T3: " + x.envelope.identity + "#GS/" + it.path + (it.command ? " grants a command, so it names people or roles and the facts it needs about them, and no member" : (it.service ? " grants a service request, so it names the one member that may ask, and nobody else" : " grants a start that brings no caller, so it names nobody"))'
     - condition: path_fills_inputs
       over: block
       let:
         - name: takes
-          value: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "command") == null).map(p, join(["event.event", "service.contract", "reply.contract", "reply.outcome", "deadline.record", "deadline.state", "deadline.after"].map(k, string(get(p, k))), " "))'
+          value: 'as_list(get(x, "declaration.TI")).filter(p, get(p, "command") == null).map(p, join(["event.event", "service.contract", "reply.contract", "reply.outcome", "deadline.record", "deadline.state", "deadline.after"].map(k, string(get(p, k))), " "))'
       check: 'size(duplicates(takes)) == 0'
-      at: declaration.starts
+      at: declaration.TI
       says: '"T1: " + x.envelope.identity + " holds two start paths that take the same event, request, reply or deadline, and only one of them would hear it"'
     - condition: path_fills_inputs
       over: block
-      each: 'as_list(get(x, "declaration.starts")).map(p, {"path": get(p, "path"), "inputs": flatten(["command.normalization", "event.inputs", "deadline.inputs", "service.inputs", "reply.inputs"].map(k, as_list(get(p, k)))).map(i, get(i, "input"))})'
+      each: 'as_list(get(x, "declaration.TI")).map(p, {"path": get(p, "path"), "inputs": flatten(["command.normalization", "event.inputs", "deadline.inputs", "service.inputs", "reply.inputs"].map(k, as_list(get(p, k)))).map(i, get(i, "input"))})'
       check: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == true).all(k, k in it.inputs) && it.inputs.all(k, k in keys(x.declaration.intent.inputs))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"T1: the start path " + string(it.path) + " of " + x.envelope.identity + " leaves a required input of its intent unfilled, or fills an input its intent lacks"'
     - condition: path_fills_inputs
       over: block
       let:
         - name: events
-          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")), "carries": get(w, "declaration.announces.carries")})'
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "event") != null)'
+          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#EV/" + string(get(w, "declaration.EV.event")), "carries": get(w, "declaration.EV.carries")})'
+      each: 'as_list(get(x, "declaration.TI")).filter(p, get(p, "event") != null)'
       check: 'as_list(get(it, "event.inputs")).all(i, (get(i, "carried") != null) != (get(i, "value") != null) && (get(i, "field") == null || get(i, "carried") != null)) && (get(it, "event.when") == null || events.exists(e, e.address == get(it, "event.event")))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"T2: " + x.envelope.identity + " fills an input of " + string(get(it, "path")) + " from neither or both a carried record and a fixed value, or waits on the state of another member record"'
     - condition: path_fills_inputs
       over: block
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "service") != null)'
+      each: 'as_list(get(x, "declaration.TI")).filter(p, get(p, "service") != null)'
       check: 'as_list(get(it, "service.inputs")).all(i, (get(i, "field") != null) != (get(i, "value") != null))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"T2: " + x.envelope.identity + " takes an input from " + string(get(it, "service.contract")) + " that names neither or both a field and a fixed value"'
     - condition: path_fills_inputs
       over: block
       let:
         - name: events
-          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")), "carries": get(w, "declaration.announces.carries")})'
-      each: 'flatten(as_list(get(x, "declaration.starts")).filter(p, events.exists(e, e.address == get(p, "event.event"))).map(p, as_list(get(p, "event.inputs")).filter(i, get(i, "carried") != null).map(i, {"event": p.event.event, "carries": lookup(events, "address", p.event.event, "carries"), "carried": i.carried, "field": get(i, "field")})))'
+          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#EV/" + string(get(w, "declaration.EV.event")), "carries": get(w, "declaration.EV.carries")})'
+      each: 'flatten(as_list(get(x, "declaration.TI")).filter(p, events.exists(e, e.address == get(p, "event.event"))).map(p, as_list(get(p, "event.inputs")).filter(i, get(i, "carried") != null).map(i, {"event": p.event.event, "carries": lookup(events, "address", p.event.event, "carries"), "carried": i.carried, "field": get(i, "field")})))'
       check: 'it.carried in keys(it.carries) && (it.field == null || it.field in as_list(get(it.carries, it.carried + ".with")))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"T2: " + x.envelope.identity + " takes an input from " + it.event + " that the event does not carry"'
     - condition: one_operation_name
       over: block
@@ -915,38 +973,38 @@ declaration:
       over: block
       let:
         - name: events
-          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")), "carries": get(w, "declaration.announces.carries")})'
-      each: 'get(x, "declaration.intent.key") != null ? as_list(get(x, "declaration.starts")).filter(p, events.exists(e, e.address == get(p, "event.event"))) : []'
+          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#EV/" + string(get(w, "declaration.EV.event")), "carries": get(w, "declaration.EV.carries")})'
+      each: 'get(x, "declaration.intent.key") != null ? as_list(get(x, "declaration.TI")).filter(p, events.exists(e, e.address == get(p, "event.event"))) : []'
       check: 'as_list(get(it, "event.inputs")).exists(i, i.input == x.declaration.intent.key && get(i, "field") == null && get(lookup(events, "address", it.event.event, "carries"), string(get(i, "carried")) + ".of") == get(x.declaration.intent.inputs[x.declaration.intent.key], "of"))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"C1: " + x.envelope.identity + " starts on " + it.event.event + " and fills its key from no record the event carries of the type the key takes"'
     - condition: coherent_wait
       over: block
       let:
         - name: events
-          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#event/" + string(get(w, "declaration.announces.event")), "carries": get(w, "declaration.announces.carries")})'
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "event.when") != null && events.exists(e, e.address == get(p, "event.event"))).map(p, {"in": as_list(get(p, "event.when.in")), "of": get(lookup(events, "address", p.event.event, "carries"), string(get(p, "event.when.carried")) + ".of")})'
+          value: 'artifacts("atomic_workflow").map(w, {"address": w.envelope.identity + "#EV/" + string(get(w, "declaration.EV.event")), "carries": get(w, "declaration.EV.carries")})'
+      each: 'as_list(get(x, "declaration.TI")).filter(p, get(p, "event.when") != null && events.exists(e, e.address == get(p, "event.event"))).map(p, {"in": as_list(get(p, "event.when.in")), "of": get(lookup(events, "address", p.event.event, "carries"), string(get(p, "event.when.carried")) + ".of")})'
       check: 'it.of != null && it.of in admitted && it.in.all(st, st in as_list(get(admitted[it.of], "declaration.lifecycle.states"))) && (it.of in as_list(get(x, "declaration.intent.reads")) || as_list(get(x, "declaration.intent.affects")).exists(a, a.target == it.of))'
-      at: declaration.starts
+      at: declaration.TI
       says: '"W1: " + x.envelope.identity + " joins on a record its event does not carry, a state its lifecycle lacks, or a record type it neither reads nor changes"'
     - condition: coherent_wait
       over: block
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "deadline") != null)'
+      each: 'as_list(get(x, "declaration.TI")).filter(p, get(p, "deadline") != null)'
       check: 'get(it, "deadline.record") in admitted && get(it, "deadline.state") in as_list(get(admitted[it.deadline.record], "declaration.lifecycle.states")) && !(get(it, "deadline.state") in as_list(get(admitted[it.deadline.record], "declaration.lifecycle.final"))) && get(it, "deadline.after") > 0 && get(x, "declaration.intent.key") != null && get(x.declaration.intent.inputs[x.declaration.intent.key], "of") == it.deadline.record && as_list(get(it, "deadline.inputs")).exists(i, i.input == x.declaration.intent.key)'
-      at: declaration.starts
+      at: declaration.TI
       says: '"D1: " + x.envelope.identity + " waits in a state its record type lacks or cannot leave, for no time, or without its key taking the record"'
     - condition: grant_within_policy
       over: block
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "refuses_when") != null)'
+      each: 'as_list(get(x, "declaration.GS")).filter(g, get(g, "refuses_when") != null)'
       check: 'identity_namespace(it.refuses_when.constitution) == identity_namespace(x.envelope.identity) && it.refuses_when.constitution in admitted && as_list(get(admitted[it.refuses_when.constitution], "declaration.conditions")).exists(c, c.condition == it.refuses_when.condition && c.over == "event" && c.operation == get(x, "declaration.intent.operation"))'
-      at: declaration.starts
-      says: '"U3: " + x.envelope.identity + "#grant/" + string(get(it, "path")) + " names a condition its own constitution does not state over the event for its operation"'
+      at: declaration.GS
+      says: '"U3: " + x.envelope.identity + "#GS/" + string(get(it, "path")) + " names a condition its own constitution does not state over the event for its operation"'
     - condition: declared_interaction
       over: block
-      each: 'flatten(as_list(get(x, "declaration.starts")).map(p, as_list(get(p, "command.actors")).map(a, {"path": get(p, "path"), "actor": a, "by": "command"}) + (get(p, "service.from") == null ? [] : [{"path": get(p, "path"), "actor": p.service.from, "by": "service"}])))'
+      each: 'flatten(as_list(get(x, "declaration.GS")).map(g, as_list(get(g, "actors")).map(a, {"path": get(g, "path"), "actor": a, "by": "command"}) + (get(g, "from") == null ? [] : [{"path": get(g, "path"), "actor": g.from, "by": "service"}])))'
       check: '!(it.actor in admitted) || (get(admitted[it.actor], "declaration.kind") == "member") == (it.by == "service")'
-      at: declaration.starts
-      says: '"U2: " + x.envelope.identity + "#grant/" + string(it.path) + (it.by == "command" ? " lets the member " + it.actor + " start the workflow by command, and a member starts one by a request, a reply or an event" : " takes a service request from " + it.actor + ", which is no member")'
+      at: declaration.GS
+      says: '"U2: " + x.envelope.identity + "#GS/" + string(it.path) + (it.by == "command" ? " lets the member " + it.actor + " start the workflow by command, and a member starts one by a request, a reply or an event" : " takes a service request from " + it.actor + ", which is no member")'
     - condition: acts_kept_apart
       over: block
       let:
@@ -958,16 +1016,16 @@ declaration:
           value: 'naming + artifacts("record_type").filter(r, get(r, "declaration.object_owner") != null && as_list(get(r, "declaration.fields")).exists(f, f.name == r.declaration.object_owner && get(f, "of") in naming)).map(r, r.envelope.identity)'
         - name: answers
           value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.separations")))).filter(s, operation in as_list(get(s, "operations")))'
-      when: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target in about_people) && as_list(get(x, "declaration.starts")).exists(p, as_list(get(p, "command.actors")).exists(a, a in admitted && get(admitted[a], "declaration.kind") == "role"))'
+      when: 'as_list(get(x, "declaration.intent.affects")).exists(a, a.target in about_people) && as_list(get(x, "declaration.GS")).exists(g, as_list(get(g, "actors")).exists(a, a in admitted && get(admitted[a], "declaration.kind") == "role"))'
       check: 'size(answers) == 1'
-      at: declaration.starts
+      at: declaration.GS
       says: '"G7: a role may start " + x.envelope.identity + ", which changes a record about a person, and " + (size(answers) == 0 ? "no separation" : "more than one separation") + " of the constitution says whether its holder may act on their own"'
     - condition: owner_checked
       over: block
-      each: 'as_list(get(x, "declaration.starts")).filter(p, get(p, "command.account.record_type") in admitted)'
-      check: 'as_list(get(admitted[it.command.account.record_type], "declaration.fields")).exists(f, f.name == it.command.account.field && get(f, "names_principal") == true)'
-      at: declaration.starts
-      says: '"S13: " + x.envelope.identity + "#grant/" + string(get(it, "path")) + " finds the caller account by " + it.command.account.field + ", which its record type does not say names a person"'
+      each: 'as_list(get(x, "declaration.GS")).filter(g, get(g, "account.record_type") in admitted)'
+      check: 'as_list(get(admitted[it.account.record_type], "declaration.fields")).exists(f, f.name == it.account.field && get(f, "names_principal") == true)'
+      at: declaration.GS
+      says: '"S13: " + x.envelope.identity + "#GS/" + string(get(it, "path")) + " finds the caller account by " + it.account.field + ", which its record type does not say names a person"'
     - condition: inputs_serve_decision
       over: block
       each: 'keys(x.declaration.intent.inputs).filter(k, get(x.declaration.intent.inputs[k], "required") == false)'
@@ -976,9 +1034,9 @@ declaration:
       says: '"K4: optional input " + it + " states no when_empty value"'
     - condition: path_fills_inputs
       over: block
-      each: 'as_list(get(x, "declaration.requests"))'
-      check: 'as_list(get(x, "declaration.outcomes")).exists(o, get(o, "outcome") == it.on) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && it.takes.all(t, t.from == "reference" || t.from in keys(get(x, "declaration.intent.inputs")))'
-      at: declaration.requests
+      each: 'as_list(get(x, "declaration.RQ"))'
+      check: 'as_list(get(x, "declaration.TE")).exists(o, get(o, "outcome") == it.on) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && it.takes.all(t, t.from == "reference" || t.from in keys(get(x, "declaration.intent.inputs")))'
+      at: declaration.RQ
       says: '"Q1: " + x.envelope.identity + " requests " + it.contract + " on " + it.on + " about " + it.about + ", and rests on an outcome, a record type or an input it does not have"'
   changes:
     meaning_changes_when: [any_declaration_field]
