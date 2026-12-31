@@ -12,7 +12,7 @@ the change it announces.
 
 ## What one holds
 
-An event occurrence takes its fields from its event and from the event envelope.
+An event occurrence takes its fields from the event its workflow announces, and from the event envelope.
 
 **Construction refuses an authored `event_occurrence`.** Only a run produces one.
 
@@ -35,7 +35,7 @@ declaration:
   trace_fields: []
   produced:
     by: [run]
-    fields_from: event
+    fields_from: atomic_workflow
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

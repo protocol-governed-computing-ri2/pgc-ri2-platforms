@@ -21,7 +21,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `federation` | Yes | The federation's profile. A reference to a `federation_profile` (F-1) |
 | `members` | Yes | Each member: its `domain`, its `release` name, and `seal`, the identity of the release's executable seal: its binding, or its behavior when the release binds no component (F-2) |
-| `subscriptions` | No | Each event one member publishes and another takes: its `publisher`, the `event` by identity, and its `subscriber` (F-3) |
+| `subscriptions` | No | Each event one member publishes and another takes: its `publisher`, the `event` by address, and its `subscriber` (F-3) |
 | `requests` | No | Each service request one member may make of another: its `caller`, and the provider's service `contract`, by identity (F-4). The relay carries only these requests and their replies, and a caller asks only these interactive services |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -57,7 +57,7 @@ has not accepted it.
 request's `caller` and the namespace of its `contract` must be two members. The caller's seal must
 hold a workflow that requests the contract or asks it, or an actor the platform signs in through it
 (D138). The provider's seal must hold the contract,
-as a `service_contract`, and an ingress `service` path that takes it.
+as a `service_contract`, and a workflow with a `service` start path that takes it.
 
 **F8: each request a member makes is listed.** Construction refuses a manifest whose member holds a
 workflow that requests or asks a contract the manifest does not permit that member. So the manifest
@@ -111,7 +111,7 @@ declaration:
       of: mapping
       fields:
         publisher: {position: 1, required: true, holds: word}
-        event: {position: 2, required: true, holds: reference, to_kind: event, reached_by: any, crosses: true}
+        event: {position: 2, required: true, holds: fragment, to_kind: atomic_workflow, fragment: EV, crosses: true}
         subscriber: {position: 3, required: true, holds: word}
     requests:
       position: 4

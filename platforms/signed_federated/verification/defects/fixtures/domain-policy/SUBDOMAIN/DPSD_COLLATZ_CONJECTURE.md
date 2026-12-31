@@ -14,7 +14,7 @@ declaration:
   subdomain: collatz_conjecture
   purpose: "Work out the sequence of a positive whole number within a step budget."
   provenance:
-    ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
-    answers:
-      - {question: P-2, digest: ada0b43e8d9793c44e4e859df47d2a09c851bc4b46133623e9a3594f8a98ab63}
+    rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
+    from:
+      - {rule: P-2, digest: ada0b43e8d9793c44e4e859df47d2a09c851bc4b46133623e9a3594f8a98ab63}
 ```

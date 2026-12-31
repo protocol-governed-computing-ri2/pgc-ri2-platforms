@@ -70,7 +70,7 @@ declaration:
     - {requirement: IN-14, title: "inspection reads the sealed system, never its machinery", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: a folder nobody sealed is refused", reason: "The inspector opens a snapshot only after acceptance checks 1 to 5 pass"}
     - {requirement: IN-15, title: "inspection is its own boundary", checked: construction.declaration, refuses_when: read_surface_reach_unstated, evidence: observational}
     - {requirement: IN-16, title: "every read proceeds by a determination", checked: inspection, evidence: structural, gap: by_construction, proof: "inspector: every read and every refusal writes a record", reason: "The inspector determines each read against the profile's readers, under every openness, and writes a record of the read or the refusal"}
-    - {requirement: IN-17, title: "standing to read declarations opens no business record", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a person registers through the pages, only the administrator reads the contacts database", reason: "The inspector reads snapshots and evidence. Reading a business record is a workflow, with a grant of its own"}
+    - {requirement: IN-17, title: "standing to read declarations opens no business record", checked: execution, evidence: structural, gap: by_construction, proof: "regression: a person registers through the pages, only the administrator reads the contacts view", reason: "The inspector reads snapshots and evidence. Reading a business record is a workflow, with a grant of its own"}
   conditions:
     - condition: read_surface_reach_unstated
       over: closure

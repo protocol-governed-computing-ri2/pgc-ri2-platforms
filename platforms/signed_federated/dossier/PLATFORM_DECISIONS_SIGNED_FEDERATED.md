@@ -1150,4 +1150,40 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: 90a9ddc586f0f10cd08cbc702409755792c04fbf6c62d5aaed8f76b265ed0c7b
+  designer_said: >-
+    Approved with "accept your plan and recomemndation" and "Procced with first subtask and complete in one sweep", in answer to the design for dev/13, whose first decision folds the start paths, the outcomes, the grants and the event into the workflow. The four kinds they had leave the vocabulary.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-27
+  cr: 0
+  answer_digest: b4f95fc19f4587d9ac2d125e380bd37e506b9e0917a5606b06e3e1282a81ca7b
+  designer_said: >-
+    Approved with "accept your plan and recomemndation", in answer to the design for dev/13, which folds the check contracts into the workflow. A check step then names the condition evaluator itself, so it takes a form of its own. The worker worked out this answer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C3-4
+  cr: 0
+  answer_digest: 40d7b015e923eb49ae72639b2abebb2e6e2c460cef1338a298716276c4f14cf6
+  designer_said: >-
+    Asked in session: "can we switch Sqlite storagwe to json storage to simply my inspection with ability to pick either one defaulting to json in a visible way to maintain a declaritive paradigm". The worker worked out the question, its two options and its default, JSON files.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: 4351c540f36179a7961e66059890673bfa3a1ae6264e3d86860a70161033928c
+  designer_said: >-
+    Approved with "Can you implement in one sweep", in answer to the design for dev/13 that names the fragments and folds the component contract into its transform or side effect. The kind it had leaves the vocabulary.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

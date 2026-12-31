@@ -15,12 +15,12 @@ platform profile judges it.
 
 ## What it does
 
-**The evaluator realizes every component contract of the form `check`.** A workflow's check step runs the
+**The evaluator realizes every check step.** A workflow's check step names it, and runs the
 request rules that the domain's constitution states for the workflow's operation. Each rule is a
 condition in the condition language (`pgc-ri2-snapshot/SPECIFICATION.md` §6). The evaluator reads the request's inputs, and nothing
 else.
 
-**It gives one of two outcomes.** `passed` hands the inputs on to the next step. `refused` ends the check,
+**It gives one of two outcomes.** `passed` lets the run go on, and the next steps read the request themselves. `refused` ends the check,
 and the run names the constitution's row behind the refusal. A condition the evaluator cannot work out
 stops the run, because an error never passes a rule.
 
@@ -42,7 +42,7 @@ envelope:
 declaration:
   form: pure
   realizes:
-    definition: platform::PPKD_COMPONENT_CONTRACT
+    definition: platform::PPKD_ATOMIC_WORKFLOW
     form: check
   inputs:
     request: {required: true, holds: mapping}

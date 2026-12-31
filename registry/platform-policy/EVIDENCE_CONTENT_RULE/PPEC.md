@@ -76,7 +76,7 @@ authors one.
 | Kind | Written by |
 |---|---|
 | `execution_record` | A run, a refused start included |
-| `determination_record` | The proposal's drafting, construction, acceptance, the derivation check, the component check and the run cases |
+| `determination_record` | The proposal's drafting, construction, acceptance, the component check and the run cases |
 | `read_record` | The inspector, for each governed read |
 | `role_change_record` | The platform, for each role it assigns or revokes |
 
@@ -93,10 +93,10 @@ envelope:
     accepted_by: [platform_architect]
 declaration:
   requirement: [EV-5, EV-6, EV-7, EV-18]
-  record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]
+  record_types: [transformation, construction, acceptance, execution, component_check, run_cases, read, role_change]
   classifies:
     - {kind: execution_record, written_by: [execution]}
-    - {kind: determination_record, written_by: [transformation, construction, acceptance, derivation, component_check, run_cases]}
+    - {kind: determination_record, written_by: [transformation, construction, acceptance, component_check, run_cases]}
     - {kind: read_record, written_by: [read]}
     - {kind: role_change_record, written_by: [role_change]}
   fields:

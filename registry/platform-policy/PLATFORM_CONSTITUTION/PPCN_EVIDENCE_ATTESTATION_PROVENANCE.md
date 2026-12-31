@@ -47,7 +47,7 @@ may never do the reverse.
 | `missing` | Determinative | For a closure failure alone: `prerequisite`, what the closure lacked, and `basis`, why the activity found it missing (EN-8) |
 | `captured_inputs` | Determinative | Each captured input record the decision read, named by its digest (EV-18). An execution record names each request entry, and the caller, by the digest of its name and value, and never holds the value (C-5) |
 | `path` | Determinative | Execution only: each step by its identity, the contract or state operation it called, its outcome, and the continuation it chose: the next step, `end:<outcome>`, or `stopped` for a closure failure. A component step also names its component, the component it ran, the component of the door a side effect used, the fuel it used and the fuel it earned. A step the run stopped at says why (EV-1, EV-19) |
-| `announced` | Determinative | Execution only: each event the run announced, and the identifier of each record it carries. A run that announces nothing leaves it out |
+| `announced` | Determinative | Execution only: each event the run announced, by its address, and the identifier of each record it carries. A run that announces nothing leaves it out |
 | `trigger` | Determinative | Execution only: the path that started the run: `command`, `event` or `deadline` |
 | `cause` | Determinative | Execution only, for a run an event started: the `event_id` of that event. The grant that let the run start is among `rules_supplied`, with its result |
 | `principal` | Determinative | For a read: the reader the inspector identified the reader as. For a run a command started: who acted, as the domain's own reference for them, a keyed hash of their name under the domain's secret, so the record holds no name or address |
@@ -90,7 +90,7 @@ declaration:
           required: true
           holds: mapping
           fields:
-            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]}
+            record_type: {required: true, holds: one_of, values: [transformation, construction, acceptance, execution, component_check, run_cases, read, role_change]}
             consequence: {required: true, holds: one_of, values: [admitted, refused_by_rule, refused_closure_failure]}
             governing_ref: {required: true, holds: identity}
             subject_ref: {required: true, holds: word}
@@ -104,7 +104,7 @@ declaration:
             principal: {required: false, holds: word}
             standing_ref: {required: false, holds: word}
             path: {required: false, holds: list, of: mapping, fields: {step: {required: true, holds: word}, contract: {required: true, holds: identity}, outcome: {required: true, holds: word}, continuation: {required: true, holds: word}, component: {required: false, holds: identity}, module: {required: false, holds: text}, effect_module: {required: false, holds: digest}, fuel: {required: false, holds: number}, credit: {required: false, holds: number}, stopped: {required: false, holds: text}}}
-            announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: identity}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
+            announced: {required: false, holds: list, of: mapping, fields: {event: {required: true, holds: word}, carries: {required: true, holds: list, of: mapping, fields: {state: {required: true, holds: word}, record: {required: true, holds: word}}}}}
             trigger: {required: false, holds: one_of, values: [command, event, deadline]}
             cause: {required: false, holds: digest}
             role: {required: false, holds: text}
@@ -134,7 +134,7 @@ declaration:
     - {requirement: EV-9, title: "an attestation is a claim, never a proof", checked: acceptance, evidence: structural, gap: by_construction, proof: "construction: no input but a proposal and its declared flags", reason: "Construction reads no signature, so a signature never settles whether an artifact holds"}
     - {requirement: EV-10, title: "an attestation names who, what and which property", checked: acceptance, evidence: structural, gap: by_construction, proof: "format: signs and verifies and refuses another key", reason: "The chain ends at the operator's key, which each node is given. The profile names it as the trust root"}
     - {requirement: EV-11, title: "construction adds no meaning and no authority", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "construction: no input but a proposal and its declared flags", reason: "The operator signs a snapshot after construction admitted it. A signature adds no artifact and no authority"}
-    - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "parity: a required field left out; release: every artifact of the domain traces to its ledger", reason: "The definition of each derived kind requires provenance, which names the ledger and each answer the artifact came from. A run's record names its run"}
+    - {requirement: EV-12, title: "every produced element names its source", checked: construction.throughout, evidence: derivational, gap: by_construction, proof: "parity: a required field left out; release: artifacts of the domain trace to rules that their owner approved", reason: "The definition of each derived kind requires provenance, which names each rule or each answer of a ledger that the artifact came from. A run's record names its run"}
     - {requirement: EV-13, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: authority comes only from the authority field", reason: "Provenance is a trace field. Construction records it and never resolves it"}
     - {requirement: EV-14, title: "evidence, attestation and provenance grant nothing", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a full evidence folder", reason: "Construction reads authority from normative artifacts alone. It reads neither evidence, nor a signature, nor provenance"}
     - {requirement: EV-15, title: "four identities stay apart", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: snapshot, record, artifact and actor identities take different forms", reason: "Snapshot, record and principal identities take different forms"}

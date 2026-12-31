@@ -28,17 +28,17 @@ belongs to that road alone.
 
 | Field | Required | Road | What it holds |
 |---|---|---|---|
-| `restates` | Yes | Both | Where the rules come from. On the platform road: the part of the standard, such as `3b`, or `model`. On the domain road: the ledger, with its digest |
+| `restates` | Yes | Both | Where the rules come from. On the platform road: the part of the standard, such as `3b`, or `model`. On the domain road: the domain's rules, with their digest |
 | `applies_to` | Yes | Both | The roads and tracks its rules govern |
 | `defines` | No | Platform | Shapes the platform's machines read, such as the machine block |
 | `standard_revision` | Yes | Platform | The revision of the standard it restates |
 | `enforcement` | Yes | Both | One row per rule, as below |
 | `conditions` | No | Both | The rules that span artifacts, in the condition language. A platform condition judges a block, the closure or the candidates. A domain condition judges a request or an event of one operation |
 | `capabilities` | Yes | Domain | The business capabilities the domain's workflows serve, each by name: those it requires, and those it permits without requiring |
-| `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (B-5) |
-| `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (B-9) |
-| `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (B-10) |
-| `provenance` | Yes | Domain | The ledger and the confirmed answers it came from. A trace field |
+| `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (Grant, Trust) |
+| `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (Ban) |
+| `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (Grant) |
+| `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
 
 ## A row
 
@@ -94,7 +94,14 @@ disclosure with what the workflows show (laws P3, P4 and P5). It also holds each
 **G7: a separation has one shape,** and names a row of its own constitution. It names only capabilities the
 constitution lists.
 
+**K14: the engine can evaluate each condition of a domain.** A condition reads as an expression, calls only
+functions the language has, and matches only patterns of its subset. One over a request names only the
+operation's entries, and one over an event names only `event`. So no sealed rule stops a run.
+`platform::PPCN_ENFORCEMENT_AND_REFUSAL` holds the rule.
+
 **G5: the facts are set once for each capability,** and only for one the constitution lists.
+`platform::PPCN_MODEL_RULES` holds the rule beside the two that join the facts to the commands and to the
+identifications.
 
 ## Rules that span artifacts
 
@@ -134,7 +141,7 @@ declaration:
         - roads: [domain]
           holds: mapping
           fields:
-            ledger: {position: 1, required: true, holds: identity}
+            rules: {position: 1, required: true, holds: identity}
             digest: {position: 2, required: true, holds: digest}
     applies_to:
       position: 2
@@ -278,15 +285,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
@@ -297,12 +304,6 @@ declaration:
       check: '(get(it, "roles") != null) != (get(it, "operations") != null) && (get(it, "operations") != null) == (get(it, "own_record") != null) && (get(it, "own_record") == "refused") == (get(it, "says") != null) && x.declaration.enforcement.exists(r, r.requirement == it.requirement) && as_list(get(it, "operations")).all(o, o in x.declaration.capabilities.required + x.declaration.capabilities.permitted)'
       at: declaration.separations
       says: '"G7: the separation " + it.requirement + " of " + x.envelope.identity + " gives neither two roles to keep apart nor one answer for the workflows it names, or it names no row or no capability of its constitution"'
-    - condition: known_well_enough
-      over: block
-      each: 'as_list(get(x, "declaration.facts_needed"))'
-      check: 'it.operation in x.declaration.capabilities.required + x.declaration.capabilities.permitted'
-      at: declaration.facts_needed
-      says: '"G5: " + x.envelope.identity + " sets facts for " + it.operation + ", which is no capability it lists"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

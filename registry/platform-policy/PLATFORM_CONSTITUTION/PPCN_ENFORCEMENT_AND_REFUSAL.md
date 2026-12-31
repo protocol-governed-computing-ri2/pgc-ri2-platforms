@@ -49,6 +49,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | `obligation_without_assertion` | A row names neither a condition nor a gap |
 | `condition_has_no_home` | A row names a condition that construction does not report itself, and that no constitution and no kind definition states |
 | `condition_has_no_home` | A constitution defines a condition that construction reports itself, or that another constitution or a kind definition also states |
+| `condition_has_no_home` | K14: a domain states a condition that the engine cannot evaluate: it does not read, or it names something else than the entries of its operation, or the event |
 | `condition_no_row_names` | No row names a condition that a constitution or a kind definition states, or that construction reports itself |
 
 ## Machine block
@@ -99,6 +100,27 @@ declaration:
       check: '!(it in built_in) && size(artifacts("platform_constitution").filter(c, it in as_list(get(c, "declaration.conditions")).map(e, e.condition))) == 1 && !artifacts("kind_definition").exists(d, it in as_list(get(d, "declaration.conditions")).map(e, e.condition))'
       at: declaration.conditions
       says: 'it in built_in ? it + " is reported by construction itself, and defined again here" : it + " is defined by more than one constitution, or by a kind definition as well"'
+    - condition: condition_has_no_home
+      over: block
+      kind: domain_constitution
+      each: 'as_list(get(x, "declaration.conditions"))'
+      check: 'readable(it.check) && readable(it.says) && size(names_in(it.says)) == 0 && (it.over != "event" || names_in(it.check).all(n, n == "event"))'
+      at: declaration.conditions
+      says: '"K14: the engine cannot evaluate " + it.condition + " of " + x.envelope.identity + ", which says " + (readable(it.says) && size(names_in(it.says)) == 0 ? it.check : it.says)'
+    - condition: condition_has_no_home
+      over: candidates
+      kind: atomic_workflow
+      let:
+        - name: takes
+          value: 'keys(get(x, "declaration.intent.inputs"))'
+        - name: rules
+          value: 'flatten(artifacts("domain_constitution").filter(c, identity_namespace(c.envelope.identity) == identity_namespace(x.envelope.identity)).map(c, as_list(get(c, "declaration.conditions")).filter(r, r.over == "request" && r.operation == get(x, "declaration.intent.operation")).map(r, {"named": r.condition, "text": r.check})))'
+        - name: added
+          value: 'as_list(get(x, "declaration.TE")).filter(o, get(o, "adds.when") != null).map(o, {"named": "the words added to " + o.outcome, "text": o.adds.when})'
+      each: 'rules + added'
+      check: 'readable(it.text) && names_in(it.text).all(n, n in takes)'
+      at: declaration.intent
+      says: '"K14: the engine cannot evaluate " + it.named + " over the entries of " + x.envelope.identity + ", which says " + it.text'
     - condition: row_form_and_evidence_disagree
       over: closure
       kind: platform_constitution

@@ -30,7 +30,7 @@ that answers each field is in brackets.
 | `derives_from` | Yes | `none`, or the profile this one derives from (A-17) |
 | `facilities` | Yes | The facilities the platform uses (A-1) |
 | `domains` | Yes | The domains it requires and the domains it rules out (A-18) |
-| `outcomes` | Yes | The outcomes a component contract may declare (A-3) |
+| `outcomes` | Yes | The outcomes a component may declare (A-3) |
 | `call_forms` | Yes | The forms a workflow's step may take (A-27). See below |
 | `result_classes` | Yes | The result classes the interaction boundary returns. May be empty (A-4) |
 | `interaction_forms_governed` | Yes | `yes`, `no` or `not_applicable` (A-13) |
@@ -57,7 +57,8 @@ the step's name resolves to exactly one operation:
 | Form | The step names | It resolves to |
 |---|---|---|
 | `state_operation` | One of the eight state operations | That operation, which the platform's genesis holds |
-| `component_contract` | A component contract of its own domain | The one transform or side effect that realizes it, or the condition evaluator for a check |
+| `rule_check` | The platform's condition evaluator | That door, which runs the request rules the domain's constitution states for the operation |
+| `component_contract` | A transform or a side effect of its own domain | That one, through the interface its `CC` fragment holds |
 | `service_request` | Another member's service contract | The one workflow of that member that answers it, through the federation's manifest |
 
 Construction refuses a workflow with a step whose form the profile leaves out. The definition of the
@@ -161,7 +162,7 @@ declaration:
       holds: list
       min_items: 1
       of: one_of
-      values: [state_operation, component_contract, service_request]
+      values: [state_operation, rule_check, component_contract, service_request]
     result_classes:
       position: 6
       required: true

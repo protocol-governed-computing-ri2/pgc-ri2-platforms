@@ -15,7 +15,7 @@ declaration:
     required: [platform, inspection]
     excluded: []
   outcomes: [succeeded, refused, not_applicable, failed]
-  call_forms: [state_operation, component_contract, service_request]
+  call_forms: [state_operation, rule_check, component_contract, service_request]
   result_classes: [accepted, refused, invalid, unavailable]
   interaction_forms_governed: yes_governed
   protocol_bindings_governed: yes_governed

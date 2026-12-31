@@ -55,7 +55,7 @@
    {
     "do": "replace",
     "file": "platform-policy/PPEC.md",
-    "old": "record_types: [transformation, construction, acceptance, execution, derivation, component_check, run_cases, read, role_change]",
+    "old": "record_types: [transformation, construction, acceptance, execution, component_check, run_cases, read, role_change]",
     "new": "record_types: [construction]"
    }
   ],
@@ -1317,6 +1317,66 @@
   "expect": {
    "file": "PPKD_DOOR.md",
    "requirement": "EN-2"
+  }
+ },
+ {
+  "name": "a kind definition names what stands in a fragment by a field it does not declare",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ATOMIC_WORKFLOW.md",
+    "old": "{fragment: GS, named_by: path,",
+    "new": "{fragment: GS, named_by: name,"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ATOMIC_WORKFLOW.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a kind definition counts one of a fragment that its fields leave optional",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ATOMIC_WORKFLOW.md",
+    "old": "{fragment: RQ, named_by: request, count: at_most_one}",
+    "new": "{fragment: RQ, named_by: request, count: exactly_one}"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ATOMIC_WORKFLOW.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a kind definition puts a fragment beside one it does not hold",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_ATOMIC_WORKFLOW.md",
+    "old": "{fragment: GD, named_by: step, count: at_most_one, for_each: ST}",
+    "new": "{fragment: GD, named_by: step, count: at_most_one, for_each: CC}"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_ATOMIC_WORKFLOW.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a kind definition gives a fragment a word for its code",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPKD_TRANSFORM.md",
+    "old": "    - {fragment: BH, count: exactly_one}\n",
+    "new": "    - {fragment: BH, count: exactly_one}\n    - {fragment: provenance, count: exactly_one}\n"
+   }
+  ],
+  "expect": {
+   "file": "PPKD_TRANSFORM.md",
+   "requirement": "MB-16"
   }
  },
  {

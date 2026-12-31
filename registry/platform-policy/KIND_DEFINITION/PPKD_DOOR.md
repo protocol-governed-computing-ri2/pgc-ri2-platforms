@@ -25,7 +25,7 @@ that answers a field, where one does, is in brackets.
 |---|---|---|
 | `form` | Yes | `pure`, `observes` or `changes`. A pure door works out a value from its inputs. The other two reach an outside system, or a store of the platform's own |
 | `serves` | No | The host function a component calls to reach it, such as `mutate_external` |
-| `realizes` | No | For the condition evaluator: the form of component contract it realizes, `check`, with the definition that states the form |
+| `realizes` | No | For the condition evaluator: the form of step it realizes, `check`, with the definition that states the form |
 | `inputs` | Yes | Each input it takes, defined in the field language. May be empty |
 | `outcomes` | Yes | Its closed set of outcomes, at least one. Each names whether it is a failure and the outputs it carries |
 | `determinism` | Yes | `deterministic`, or the list of what it captures: `clock`, `random`, `region`, `tier` (B-10), or `outside` for what an outside system answers |
@@ -48,8 +48,8 @@ door that observes or changes names at least one outside system it reaches, or o
 `platform::PPCN_COMPONENT#CP-7` refuses any other call.
 
 **A component reaches a door through its host function, and the evaluator has none.** Each door serves a
-host function or realizes a form of component contract, and never both. `platform::PPCN_COMPONENT#CP-14`
-states the rule, under `one_effective_realization`. The evaluator realizes every check contract of every
+host function or realizes a form of step, and never both. `platform::PPCN_COMPONENT#CP-14`
+states the rule, under `one_effective_realization`. The evaluator realizes every check step of every
 domain. It names the form, because the platform seals before any domain exists.
 
 **Each outcome appears once**, because `outcomes` is `unique` by outcome.

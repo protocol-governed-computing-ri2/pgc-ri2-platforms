@@ -24,7 +24,7 @@ options: interaction boundary · inspection read surface · transformation · fe
 
 ### A-2 · Which artifact kinds does the platform admit?
 `many` · seeds `PPKV` · traces `6a` §7, KV-9
-options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKD kind definition · PPEC evidence content rule · PPAD admissibility table · PPDV disclosure view · PPAU platform authority · PPCN platform constitution · PPOS outside system · PBPL placement · PBSH scheduling · PBST storage · PBRC recovery · PBCS door · PBSW state operation · PBEF external effects · PBDL debug log · PBRO read operation · PBAC reader · PBED evidence store · PBBG budget · PBDY delivery · PBCV change and versioning · PEIB boundary · PERB platform realization binding · PEID platform identification · PEEO platform evidence obligation · DBAC actor · DBWF atomic workflow · DBCC component contract · DBCT transform · DBCS side effect · DBEV event · DBSC service contract · DBTI ingress · DBTE egress · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPRT record type · DPRL relation type · DERB domain realization binding · DEGS grant set · DEID domain identification · DEEO domain evidence obligation · FPNP federation profile · FPMF manifest · FPCN federation constitution
+options: PPNP platform profile · PPEP environment profile · PPKV kind vocabulary · PPKD kind definition · PPEC evidence content rule · PPAD admissibility table · PPDV disclosure view · PPAU platform authority · PPCN platform constitution · PPOS outside system · PBPL placement · PBSH scheduling · PBST storage · PBRC recovery · PBCS door · PBSW state operation · PBEF external effects · PBDL debug log · PBRO read operation · PBAC reader · PBED evidence store · PBBG budget · PBDY delivery · PBCV change and versioning · PEIB boundary · PERB platform realization binding · PEID platform identification · PEEO platform evidence obligation · DBAC actor · DBWF atomic workflow · DBCT transform · DBCS side effect · DBSC service contract · DPNP domain profile · DPCN domain constitution · DPAU domain authority · DPSD subdomain · DPRT record type · DPRL relation type · DERB domain realization binding · DEID domain identification · DEEO domain evidence obligation · FPNP federation profile · FPMF manifest · FPCN federation constitution
 ```yaml
 - PPNP platform profile
 - PPEP environment profile
@@ -56,13 +56,9 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - PEEO platform evidence obligation
 - DBAC actor
 - DBWF atomic workflow
-- DBCC component contract
 - DBCT transform
 - DBCS side effect
-- DBEV event
 - DBSC service contract
-- DBTI ingress
-- DBTE egress
 - DPNP domain profile
 - DPCN domain constitution
 - DPAU domain authority
@@ -70,7 +66,6 @@ options: PPNP platform profile · PPEP environment profile · PPKV kind vocabula
 - DPRT record type
 - DPRL relation type
 - DERB domain realization binding
-- DEGS grant set
 - DEID domain identification
 - DEEO domain evidence obligation
 - FPNP federation profile
@@ -261,9 +256,10 @@ options: operator · client · checker · every caller
 
 ### A-27 · Which forms may a workflow's step take?
 `many` · seeds `PPNP` · traces `3a` §3, CP-1
-options: state operation · component contract · service request
+options: state operation · rule check · component contract · service request
 ```yaml
 - state operation
+- rule check
 - component contract
 - service request
 ```
@@ -466,6 +462,13 @@ one writer
 options: step by step · one transaction per execution
 ```yaml
 one transaction per execution
+```
+
+#### C3-4 · In which format does the platform keep each domain's store?
+`one` · seeds `PBST` · requires C3-1 · traces industry
+options: JSON files · SQLite databases
+```yaml
+JSON files
 ```
 
 ### C4. Recovery and durability

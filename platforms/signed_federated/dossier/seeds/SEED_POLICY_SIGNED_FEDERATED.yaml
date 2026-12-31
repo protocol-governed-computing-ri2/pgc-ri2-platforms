@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "3b66432179037ca3f4f3db26107aa3e2913c4a193dbcc8193a92d7bf7ba92f8a"
+  "ledger_sha256": "2e37b1a35d520a9b6d560e8b646290580adce0d2e49e05126b99b32e8f2e50f8"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -57,13 +57,9 @@ seed:
         "PEEO platform evidence obligation": true
         "DBAC actor": true
         "DBWF atomic workflow": true
-        "DBCC component contract": true
         "DBCT transform": true
         "DBCS side effect": true
-        "DBEV event": true
         "DBSC service contract": true
-        "DBTI ingress": true
-        "DBTE egress": true
         "DPNP domain profile": true
         "DPCN domain constitution": true
         "DPAU domain authority": true
@@ -71,7 +67,6 @@ seed:
         "DPRT record type": true
         "DPRL relation type": true
         "DERB domain realization binding": true
-        "DEGS grant set": true
         "DEID domain identification": true
         "DEEO domain evidence obligation": true
         "FPNP federation profile": true
@@ -364,6 +359,7 @@ seed:
       "requires": []
       "answers":
         "state operation": true
+        "rule check": true
         "component contract": true
         "service request": true
     "B-1":

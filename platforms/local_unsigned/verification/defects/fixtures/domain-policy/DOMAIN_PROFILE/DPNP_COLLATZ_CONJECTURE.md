@@ -2,7 +2,7 @@
 
 identity: `collatz_conjecture::DPNP_COLLATZ_CONJECTURE`
 
-This profile says what the domain `collatz_conjecture` is, what it owns, and whose concern it is. `tools/lanes/ledger_to_policy.py` wrote it from the domain's ledger. Nobody edits this file.
+This profile says what the domain `collatz_conjecture` is, what it owns, and whose concern it is. It stands here for the platform's planted cases.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ This profile says what the domain `collatz_conjecture` is, what it owns, and who
 | **Lane** | Domain policy |
 | **Authority** | `platform::PPAU_DOMAINS` |
 | **Governed by** | `platform::PPNP_LOCAL_UNSIGNED` |
-| **From** | `collatz_conjecture::LEDGER_COLLATZ_CONJECTURE`, questions P-1, P-2, B-2 and B-3 |
+| **From** | `collatz_conjecture::RULES_COLLATZ_CONJECTURE`, questions P-1, P-2, B-2 and B-3 |
 
 ## The domain
 
@@ -39,10 +39,10 @@ declaration:
   federations: []
   kinds_proposed: []
   provenance:
-    ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
-    answers:
-      - {question: P-1, digest: 81ed20c3895c5c6993480245073464c0a1576002da4ef4301d6b59194aa16482}
-      - {question: P-2, digest: ada0b43e8d9793c44e4e859df47d2a09c851bc4b46133623e9a3594f8a98ab63}
-      - {question: B-2, digest: 7db64420957589144b5eeb5d4a8c5c3b93e626244a17fe2447db3f5e1bb2ba79}
-      - {question: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
+    rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
+    from:
+      - {rule: P-1, digest: 81ed20c3895c5c6993480245073464c0a1576002da4ef4301d6b59194aa16482}
+      - {rule: P-2, digest: ada0b43e8d9793c44e4e859df47d2a09c851bc4b46133623e9a3594f8a98ab63}
+      - {rule: B-2, digest: 7db64420957589144b5eeb5d4a8c5c3b93e626244a17fe2447db3f5e1bb2ba79}
+      - {rule: B-3, digest: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945}
 ```

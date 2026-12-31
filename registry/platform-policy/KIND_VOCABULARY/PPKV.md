@@ -81,22 +81,17 @@ operations may too. Every other kind names the artifacts that govern it.
 | `platform_realization_binding` | `PERB` | Platform binding | Binding | Which component realizes a door, and why it is believed fit |
 | `platform_evidence_obligation` | `PEEO` | Platform binding | Binding | A claim about the platform, and the observations that settle it |
 | `actor` | `DBAC` | Domain behavior | Participatory | Who may call: a person, a role or a member |
-| `atomic_workflow` | `DBWF` | Domain behavior | Operational | One business decision: its intent, its steps and its outcomes |
-| `component_contract` | `DBCC` | Domain behavior | Contractual | One step's inputs, blocks and outcomes, and its form: a check, a transform or a side effect |
-| `transform` | `DBCT` | Domain behavior | Operational | A pure computation that realizes a component contract |
-| `side_effect` | `DBCS` | Domain behavior | Operational | An action outside the run that realizes a component contract |
-| `event` | `DBEV` | Domain behavior | Contractual | The fact a committed run announces, and what it carries |
+| `atomic_workflow` | `DBWF` | Domain behavior | Operational | One business decision: its intent, who and what may start it, its steps, its outcomes and the event it announces |
+| `transform` | `DBCT` | Domain behavior | Operational | A pure computation: the interface a step calls, and the behavior behind it |
+| `side_effect` | `DBCS` | Domain behavior | Operational | An action outside the run: the interface a step calls, and the behavior behind it |
 | `service_contract` | `DBSC` | Domain behavior | Contractual | One request a domain serves for other members, and its replies |
-| `ingress` | `DBTI` | Domain behavior | Contractual | Each start path of a workflow: its trigger, how its inputs are filled, and its guard |
-| `egress` | `DBTE` | Domain behavior | Contractual | What each outcome returns to the caller |
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and which federations it accepts |
-| `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule of its ledger |
+| `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule that a run must meet |
 | `domain_authority` | `DPAU` | Domain policy | Normative | A domain's own authority, when it claims one |
 | `subdomain` | `DPSD` | Domain policy | Definitional | A bounded part of a domain that owns record types, and bounds a transaction |
 | `record_type` | `DPRT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle |
 | `relation_type` | `DPRL` | Domain policy | Definitional | How records of two record types connect, and what happens when one goes |
 | `domain_realization_binding` | `DERB` | Domain binding | Binding | Which component realizes a transform or a side effect, its cost, and why it is believed fit |
-| `grant_set` | `DEGS` | Domain binding | Binding | The grants that let one workflow start, one per start path |
 | `domain_identification` | `DEID` | Domain binding | Binding | How the platform establishes who an actor is, and which facts that proves |
 | `domain_evidence_obligation` | `DEEO` | Domain binding | Binding | A claim about a domain, and the observations that settle it |
 | `federation_profile` | `FPNP` | Federation policy | Normative | What a federation is, who stewards it, and which platform's policy judges it |
@@ -104,7 +99,7 @@ operations may too. Every other kind names the artifacts that govern it.
 | `federation_constitution` | `FPCN` | Federation policy | Normative | The duties a federation's members owe together |
 
 **Most kinds are authored: people write and accept each artifact.** Every domain kind and every
-federation kind is derived. A tool generates each one from a ledger, and nobody edits it. A rule is no
+federation kind is derived. A tool generates each one from a domain's rules or a federation's ledger, and nobody edits it. A rule is no
 kind of its own: it is a row of its constitution.
 
 ### What runs produce
@@ -131,14 +126,14 @@ other members belong to the same governed unit.
 
 | Aggregate | What it is | Members |
 |---|---|---|
-| Atomic workflow | One business decision with its ports and components | Ingress: one. Egress: one. Event: one. Service contract: any number. Component contract: any number. Transform: any number. Side effect: any number |
-| Interaction atom | One way a trigger reaches a workflow. The receiver owns it | Ingress: one. Grant set: one. Manifest: at most one |
+| Atomic workflow | One business decision with its components. Its start paths, grants, steps, guards, outcomes, event and requests are its own fragments | Service contract: any number. Transform: any number. Side effect: any number |
+| Interaction atom | One way a trigger reaches a workflow: one start path and its grant. The receiver owns it | Atomic workflow: one. Manifest: at most one |
 | Subdomain | The boundary of a local transaction | Record type: any number. Relation type: any number. Atomic workflow: one or more |
-| Domain release | One approved state of a domain | Domain constitution: one. Domain authority: at most one. Subdomain: one or more. Actor: one or more. Atomic workflow: one or more. Grant set: one or more. Domain realization binding: any number. Domain identification: any number. Domain evidence obligation: any number |
+| Domain release | One approved state of a domain | Domain constitution: one. Domain authority: at most one. Subdomain: one or more. Actor: one or more. Atomic workflow: one or more. Domain realization binding: any number. Domain identification: any number. Domain evidence obligation: any number |
 | Platform release | One approved state of a platform | Environment profile: one. Kind vocabulary: one. Evidence content rule: one. Admissibility table: one. Platform authority: one or more. Platform constitution: one or more. State operation: one or more. Door: one or more. Boundary: at most one. Platform realization binding: one or more |
 | Federation composition | Domains that act together, each under its own authority | Manifest: one. Federation constitution: at most one |
 
-**A workflow's grant set, its realization bindings and the actors that call it stay outside its
+**A workflow's realization bindings, the actors that call it and their identifications stay outside its
 membership.** Each one can change while the workflow stays as it was.
 
 **A federation also takes two or more members.** Its manifest lists them, and the manifest's definition
@@ -200,13 +195,9 @@ declaration:
     - {kind: platform_evidence_obligation, code: PEEO, concept: evidence_obligation, level: 1, road: platform, track: binding, facet: evidence, category: binding, governance_assertion: required, provenance_values: [authored]}
     - {kind: actor, code: DBAC, concept: actor, level: 1, road: domain, track: behavior, category: participatory, governance_assertion: required, provenance_values: [derived]}
     - {kind: atomic_workflow, code: DBWF, concept: atomic_workflow, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
-    - {kind: component_contract, code: DBCC, concept: component_contract, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
     - {kind: transform, code: DBCT, concept: transform, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
     - {kind: side_effect, code: DBCS, concept: side_effect, level: 1, road: domain, track: behavior, category: operational, governance_assertion: required, provenance_values: [derived]}
-    - {kind: event, code: DBEV, concept: event, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
     - {kind: service_contract, code: DBSC, concept: service_contract, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
-    - {kind: ingress, code: DBTI, concept: ingress, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
-    - {kind: egress, code: DBTE, concept: egress, level: 1, road: domain, track: behavior, category: contractual, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_profile, code: DPNP, concept: profile, level: 1, road: domain, track: policy, category: normative, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_constitution, code: DPCN, concept: constitution, level: 1, road: domain, track: policy, category: normative, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_authority, code: DPAU, concept: authority, level: 1, road: domain, track: policy, category: normative, governance_assertion: required, provenance_values: [derived]}
@@ -214,7 +205,6 @@ declaration:
     - {kind: record_type, code: DPRT, concept: record_type, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
     - {kind: relation_type, code: DPRL, concept: relation_type, level: 1, road: domain, track: policy, category: definitional, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_realization_binding, code: DERB, concept: realization_binding, level: 1, road: domain, track: binding, facet: runtime, category: binding, governance_assertion: required, provenance_values: [derived]}
-    - {kind: grant_set, code: DEGS, concept: grant_set, level: 1, road: domain, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_identification, code: DEID, concept: identification, level: 1, road: domain, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [derived]}
     - {kind: domain_evidence_obligation, code: DEEO, concept: evidence_obligation, level: 1, road: domain, track: binding, facet: evidence, category: binding, governance_assertion: required, provenance_values: [derived]}
     - {kind: federation_profile, code: FPNP, concept: profile, level: 1, road: federation, track: policy, category: normative, governance_assertion: required, provenance_values: [derived]}
@@ -258,13 +248,9 @@ declaration:
     - {kind: platform_evidence_obligation, definition: platform::PPKD_EVIDENCE_OBLIGATION}
     - {kind: actor, definition: platform::PPKD_ACTOR}
     - {kind: atomic_workflow, definition: platform::PPKD_ATOMIC_WORKFLOW}
-    - {kind: component_contract, definition: platform::PPKD_COMPONENT_CONTRACT}
     - {kind: transform, definition: platform::PPKD_TRANSFORM}
     - {kind: side_effect, definition: platform::PPKD_SIDE_EFFECT}
-    - {kind: event, definition: platform::PPKD_EVENT}
     - {kind: service_contract, definition: platform::PPKD_SERVICE_CONTRACT}
-    - {kind: ingress, definition: platform::PPKD_INGRESS}
-    - {kind: egress, definition: platform::PPKD_EGRESS}
     - {kind: domain_profile, definition: platform::PPKD_DOMAIN_PROFILE}
     - {kind: domain_constitution, definition: platform::PPKD_CONSTITUTION}
     - {kind: domain_authority, definition: platform::PPKD_AUTHORITY}
@@ -272,7 +258,6 @@ declaration:
     - {kind: record_type, definition: platform::PPKD_RECORD_TYPE}
     - {kind: relation_type, definition: platform::PPKD_RELATION_TYPE}
     - {kind: domain_realization_binding, definition: platform::PPKD_REALIZATION_BINDING}
-    - {kind: grant_set, definition: platform::PPKD_GRANT_SET}
     - {kind: domain_identification, definition: platform::PPKD_IDENTIFICATION}
     - {kind: domain_evidence_obligation, definition: platform::PPKD_EVIDENCE_OBLIGATION}
     - {kind: federation_profile, definition: platform::PPKD_FEDERATION_PROFILE}
@@ -289,18 +274,13 @@ declaration:
     - aggregate: atomic_workflow
       root: atomic_workflow
       members:
-        - {kind: ingress, count: one, through: atomic_workflow.ingress}
-        - {kind: egress, count: one, through: atomic_workflow.egress}
-        - {kind: event, count: one, through: atomic_workflow.announces}
-        - {kind: service_contract, count: any, through: ingress.paths.service.contract}
-        - {kind: component_contract, count: any, through: atomic_workflow.steps.contract}
-        - {kind: transform, count: any, through: transform.realizes}
-        - {kind: side_effect, count: any, through: side_effect.realizes}
+        - {kind: service_contract, count: any, through: atomic_workflow.TI.service.contract}
+        - {kind: transform, count: any, through: atomic_workflow.ST.contract}
+        - {kind: side_effect, count: any, through: atomic_workflow.ST.contract}
     - aggregate: interaction_atom
-      root: ingress
+      root: atomic_workflow
       members:
-        - {kind: ingress, count: one, through: ingress.paths}
-        - {kind: grant_set, count: one, through: grant_set.grants}
+        - {kind: atomic_workflow, count: one, through: atomic_workflow.TI}
         - {kind: manifest, count: at_most_one, through: manifest.subscriptions}
     - aggregate: subdomain
       root: subdomain
@@ -316,7 +296,6 @@ declaration:
         - {kind: subdomain, count: one_or_more}
         - {kind: actor, count: one_or_more}
         - {kind: atomic_workflow, count: one_or_more}
-        - {kind: grant_set, count: one_or_more}
         - {kind: domain_realization_binding, count: any}
         - {kind: domain_identification, count: any}
         - {kind: domain_evidence_obligation, count: any}

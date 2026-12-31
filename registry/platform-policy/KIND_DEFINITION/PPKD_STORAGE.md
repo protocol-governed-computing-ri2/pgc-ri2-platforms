@@ -2,10 +2,10 @@
 
 identity: `platform::PPKD_STORAGE`
 
-This definition sets the full rules for every storage: which store classes the
-platform offers, the platform's own stores, how many writers a store may have, the unit in
-which it orders writes, and how one execution commits its writes. Construction checks every such artifact against this definition, and refuses
-anything it does not allow.
+This definition sets the full rules for every storage: which store classes the platform offers,
+the platform's own stores, how many writers a store may have, the unit in which it orders writes,
+how one execution commits its writes, and the format of each domain's store. Construction checks
+every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
 |---|---|
@@ -28,6 +28,7 @@ that answers a field, where one does, is in brackets.
 | `writers` | Yes | How many writers a store may have (C3-2) |
 | `write_order_unit` | Yes | The unit in which the platform orders writes to governed state (C2-2) |
 | `commit` | Yes | How one execution commits its writes (C3-3) |
+| `format` | Yes | The format the platform keeps each domain's store in: `json`, one indented JSON file for each subdomain, or `sqlite`, one SQLite database for each (C3-4). A person reads the first in any editor. Both keep the same records, digests and promises |
 | `provenance` | Yes | The seed and checklist items it came from. A trace field |
 
 ## Rules within the declaration
@@ -82,8 +83,13 @@ declaration:
       required: true
       holds: one_of
       values: [step_by_step, one_transaction_per_execution]
-    provenance:
+    format:
       position: 6
+      required: true
+      holds: one_of
+      values: [json, sqlite]
+    provenance:
+      position: 7
       required: true
       holds: mapping
       fields:

@@ -30,7 +30,7 @@ belongs to that road alone.
 | `relations` | Yes | Platform | The authorities above it and beside it |
 | `delegates` | No | Both | Each decision it hands to another authority, and that authority. The delegating authority stays answerable, and a later change takes the decision back |
 | `owner` | No | Domain | The office of the domain's owner. Which person holds the office is state |
-| `provenance` | Yes | Domain | The ledger and the confirmed answers it came from. A trace field |
+| `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules that span artifacts
 
@@ -99,15 +99,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

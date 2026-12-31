@@ -39,7 +39,7 @@ The declaration holds exactly these fields. Construction refuses any other field
 | `record` | The kind of record that holds it, one of the seven kinds that runs produce |
 | `fields` | The fields of that record the verifier reads |
 | `joined_by` | The identity that joins these fields with the other observations, such as `run` |
-| `seen_through` | What shows it: a disclosure view, an egress or a service contract |
+| `seen_through` | What shows it: a disclosure view, a workflow or a service contract |
 | `support` | How strong it is: `worked_out_again`, `observed` or `vouched_for` |
 
 **A claim is as strong as its weakest necessary observation.** A party's word about its own work counts as
@@ -104,7 +104,7 @@ declaration:
         record: {position: 2, required: true, holds: one_of, values: [record, event_occurrence, execution_record, determination_record, read_record, role_change_record, operator_record]}
         fields: {position: 3, required: true, holds: list, min_items: 1, of: word}
         joined_by: {position: 4, required: false, holds: word}
-        seen_through: {position: 5, required: true, holds: reference, to_kind: [disclosure_view, egress, service_contract], reached_by: any}
+        seen_through: {position: 5, required: true, holds: reference, to_kind: [disclosure_view, atomic_workflow, service_contract], reached_by: any}
         support: {position: 6, required: true, holds: one_of, values: [worked_out_again, observed, vouched_for]}
     availability:
       position: 5
@@ -148,15 +148,15 @@ declaration:
         - roads: [domain]
           holds: mapping
           fields:
-            ledger: {position: 1, required: true, holds: identity}
-            answers:
+            rules: {position: 1, required: true, holds: identity}
+            from:
               position: 2
               required: true
               holds: list
               min_items: 1
               of: mapping
               fields:
-                question: {position: 1, required: true, holds: word}
+                rule: {position: 1, required: true, holds: word}
                 digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

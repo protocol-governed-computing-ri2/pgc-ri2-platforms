@@ -2,7 +2,7 @@
 
 identity: `collatz_conjecture::DPCN_COLLATZ_CONJECTURE`
 
-This constitution holds the rules of the domain `collatz_conjecture`. `tools/lanes/ledger_to_policy.py` wrote it from the domain's ledger. Nobody edits this file.
+This constitution holds the rules of the domain `collatz_conjecture`. It stands here for the platform's planted cases.
 
 | | |
 |---|---|
@@ -10,11 +10,11 @@ This constitution holds the rules of the domain `collatz_conjecture`. `tools/lan
 | **Lane** | Domain policy |
 | **Authority** | `platform::PPAU_DOMAINS` |
 | **Governed by** | `collatz_conjecture::DPNP_COLLATZ_CONJECTURE` |
-| **Restates** | `collatz_conjecture::LEDGER_COLLATZ_CONJECTURE`, question O-2 |
+| **Restates** | `collatz_conjecture::RULES_COLLATZ_CONJECTURE`, question O-2 |
 
 ## Its rules
 
-**Each rule of the ledger's O-2 is one row, and one condition in the condition language.** The
+**Each rule is one row, and one condition in the condition language.** The
 condition runs against each request, and refuses it when the check fails.
 
 | Rule | Operation | Holds when | Otherwise |
@@ -36,7 +36,7 @@ envelope:
     accepted_by: [collatz_conjecture_domain_owner]
 declaration:
   restates:
-    ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
+    rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
     digest: 4676ef1b8c2f146e0d5fd7b59e4dcc13ade5873e2ee64bec72788a097b025a04
   applies_to: [domain_behavior]
   enforcement:
@@ -57,8 +57,8 @@ declaration:
     required: [compute_sequence]
     permitted: []
   provenance:
-    ledger: collatz_conjecture::DOMAIN_LEDGER_COLLATZ_CONJECTURE
-    answers:
-      - {question: O-2, digest: a22f85b462c5fa57a806aef51e600457bcc9d02d3f7c94ca0fdc5878edf23b4d}
-      - {question: O-2, digest: ce363a278e30c51b96cb282db90a37cbcde25207e4b52211683e86866d2bbedf}
+    rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
+    from:
+      - {rule: O-2, digest: a22f85b462c5fa57a806aef51e600457bcc9d02d3f7c94ca0fdc5878edf23b4d}
+      - {rule: O-2, digest: ce363a278e30c51b96cb282db90a37cbcde25207e4b52211683e86866d2bbedf}
 ```

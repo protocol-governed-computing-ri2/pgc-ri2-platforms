@@ -103,15 +103,15 @@ declaration:
         - roads: [domain]
           holds: mapping
           fields:
-            ledger: {position: 1, required: true, holds: identity}
-            answers:
+            rules: {position: 1, required: true, holds: identity}
+            from:
               position: 2
               required: true
               holds: list
               min_items: 1
               of: mapping
               fields:
-                question: {position: 1, required: true, holds: word}
+                rule: {position: 1, required: true, holds: word}
                 digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]
