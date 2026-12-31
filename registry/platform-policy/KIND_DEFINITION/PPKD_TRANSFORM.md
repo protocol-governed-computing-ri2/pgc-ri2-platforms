@@ -4,7 +4,7 @@ identity: `platform::PPKD_TRANSFORM`
 
 This definition sets the full rules for every transform: a value the domain works out. It reads only its
 inputs and changes nothing. One artifact holds the interface a workflow calls and the behavior behind it. The
-machine generates each one from a domain's ledger, and nobody edits it. Construction checks every such artifact
+generator writes each one from a domain's rules, and nobody edits it. Construction checks every such artifact
 against this definition, and refuses anything it does not allow.
 
 | | |
@@ -26,18 +26,18 @@ outcomes `CC` lists. So a new budget in `BH` leaves the workflow as it was.
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `CC.inputs` | Yes | Each input, in the field language (C-2) |
-| `CC.outcomes` | Yes | Its closed set of outcomes, each with its outputs (C-2) |
+| `CC.inputs` | Yes | Each input, in the field language (Definition) |
+| `CC.outcomes` | Yes | Its closed set of outcomes, each with its outputs (Definition) |
 | `BH.determinism` | Yes | Always `deterministic` |
-| `BH.budget` | Yes | The default steps, whether a request may set them, and the maximum (C-2) |
+| `BH.budget` | Yes | The default steps, whether a request may set them, and the maximum (Definition) |
 | `BH.uses` | Yes | Always `none`: a transform calls no door |
-| `BH.blocks` | Yes | The building blocks it runs, in order (C-2) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `BH.blocks` | Yes | The building blocks it runs, in order (Definition) |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -105,15 +105,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

@@ -5,7 +5,7 @@ identity: `platform::PPKD_ATOMIC_WORKFLOW`
 This definition sets the full rules for every atomic workflow: one business decision of a domain. One
 artifact holds the whole operation. Its intent says what a caller may ask for, and what the workflow takes,
 reads and changes. Its fragments hold the rest: who and what may start it, how it works, what a caller
-hears, and what everybody else may hear. The machine generates each workflow from a domain's ledger,
+hears, and what everybody else may hear. The generator writes each workflow from a domain's rules,
 and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it
 does not allow.
 
@@ -50,44 +50,44 @@ refuses is named by its step.
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `subdomain` | Yes | The subdomain the workflow belongs to (O-1) |
-| `intent` | Yes | What the operation is and what it takes and changes, in the fields below (O-1) |
-| `intent.operation` | Yes | The operation's name, as a word (O-1) |
-| `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (O-1, C-1) |
-| `intent.key` | No | The input that names the existing record the operation changes (O-1) |
-| `intent.affects` | No | Each record type or relation type the operation changes. A record type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A change that says `every` moves each record that belongs to the one `key` names: `every` is the field that holds that owner (D158). A relation type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (O-1) |
-| `intent.reads` | No | Each record type or relation type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (O-1, B-5) |
-| `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (O-1, C-2) |
-| `operation_identity` | Yes | The operation's public name, which the boundary resolves (B-6). Every workflow has one, whatever starts it |
-| `refuses_with` | Yes | What a caller reads when no grant lets them start the workflow (B-5) |
-| `returns` | No | Each output the caller receives, and how the output becomes what they receive (P-3) |
-| `TI` | Yes | Each way a run starts, at least one. A start path holds its name and one trigger (B-5, O-6, O-7) |
+| `subdomain` | Yes | The subdomain the workflow belongs to (bindings) |
+| `intent` | Yes | What the operation is and what it takes and changes, in the fields below (Action) |
+| `intent.operation` | Yes | The operation's name, as a word (first lines) |
+| `intent.inputs` | Yes | Each input, defined in the field language. An optional input states `when_empty`, the value a run takes when the entry is empty. An input that names a record holds a `reference`, and `of` names its record type (They give) |
+| `intent.key` | No | The input that names the existing record the operation changes (They give) |
+| `intent.affects` | No | Each record type or relation type the operation changes. A record type names its state change by `from` and `to`. A change that leaves several states lists them all in `from`, and the lifecycle declares a transition from each (D132). A change that says `every` moves each record that belongs to the one `key` names: `every` is the field that holds that owner (D158). A relation type says in `link` whether the operation `adds` or `ends` it. The runtime grants a run exactly these changes. The whole set commits as one atomic change (Action) |
+| `intent.reads` | No | Each record type or relation type a run reads without changing it. The runtime grants a run reads of these and of what it affects, and refuses any other read (Guard, Grant, Response) |
+| `intent.works_out` | No | The computation the operation runs before it changes anything: `from`, the inputs it reads, and `gives`, the fields it works out (Action) |
+| `operation_identity` | Yes | The operation's public name, which the boundary resolves (bindings). Every workflow has one, whatever starts it |
+| `refuses_with` | Yes | What a caller reads when no grant lets them start the workflow (bindings) |
+| `returns` | No | Each output the caller receives, and how the output becomes what they receive (Response) |
+| `TI` | Yes | Each way a run starts, at least one. A start path holds its name and one trigger (Grant, Trigger) |
 | `TI[].path` | Yes | The path's name, which no other path of the workflow takes. The path a command starts is named `command` |
-| `TI[].command` | No | A caller's command. `normalization` says how each entry the caller sent becomes an input of the intent (P-3) |
-| `TI[].event` | No | An event, by its address: one the domain announces, or one another member publishes. `inputs` fills each input from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity. `when` is a join: the path takes the event only while the record it names in `carried` stands in one of the states `in` lists (O-6) |
-| `TI[].deadline` | No | A deadline: the `record` type and the `state` a record waits in, `after` how many seconds the platform raises a time event, and the input the record that waited fills (O-7) |
-| `TI[].service` | No | A request under the domain's own service contract. Each input takes a `field` of the request or a fixed `value` (O-6) |
-| `TI[].reply` | No | A reply under another member's contract, with its `outcome`. Each input takes a `field` of the reply, or the record the request was `about`. `when` holds the path to the states that record may stand in (O-6) |
-| `TI[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path starts the workflow later, or `no_longer_matters`; and the reason (O-6) |
+| `TI[].command` | No | A caller's command. `normalization` says how each entry the caller sent becomes an input of the intent (They give) |
+| `TI[].event` | No | An event, by its address: one the domain announces, or one another member publishes. `inputs` fills each input from `carried`, a record the event carries, from `field`, one of the fields it carries with that record, or from a fixed `value`. With `carried` alone, the input takes the record's identity. `when` is a join: the path takes the event only while the record it names in `carried` stands in one of the states `in` lists (Trigger) |
+| `TI[].deadline` | No | A deadline: the `record` type and the `state` a record waits in, `after` how many seconds the platform raises a time event, and the input the record that waited fills (Trigger) |
+| `TI[].service` | No | A request under the domain's own service contract. Each input takes a `field` of the request or a fixed `value` (Trigger) |
+| `TI[].reply` | No | A reply under another member's contract, with its `outcome`. Each input takes a `field` of the reply, or the record the request was `about`. `when` holds the path to the states that record may stand in (Trigger) |
+| `TI[].*.when.otherwise` | When the arrival can find the record in another state | The answer for each such state: `later_path`, when another path starts the workflow later, or `no_longer_matters`; and the reason (Guard, Trigger) |
 | `GS` | Yes | The grant of each start path, under the path's name |
-| `GS[].actors` | For a command | Each person and role the command admits (B-5) |
-| `GS[].needs` | For a command | The facts about the caller the platform must have proved (B-5) |
-| `GS[].account` | No | The record type and field that find the caller's account by the caller's name. `if_none` says whether a caller with no account is refused or admitted (B-5) |
-| `GS[].on_record` | No | Each record the request names that must belong to the caller's account. A grant that names it also names the `account` (B-5) |
-| `GS[].from` | For a service request | The member that may ask, an actor of the domain (O-6) |
-| `GS[].refuses_when` | No | A condition over the event, in the domain's constitution, that each delivery must meet (O-6) |
-| `GS[].reason` | Yes | Why the owner grants the path (B-5, O-6, O-7) |
-| `ST` | Yes | The steps, in the order the workflow runs them (O-1). Each step takes one of four forms, as below. It names its own identity in `step`, a word unique within the workflow. It says for each of its outcomes which later step follows, or which workflow outcome ends the run. A route may list several outcomes that lead to one place. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
-| `GD` | No | The guard of a state operation, under the name of the step that calls it. `any_of` lists what the guard tests, and the step acts when one of them holds (B-5) |
-| `TE` | Yes | Each outcome of the workflow, with its result class. `says` is the sentence a person sees, and `adds` the words that sentence gains `when` a condition over the request holds (O-1, B-6) |
-| `EV` | Yes | The one event the workflow announces: its name, and each record it carries. A run announces it when the run changed every record it carries. `subject` names the carried record the fact is about, and its identity is the event's partition key. `meaning` is one sentence for the fact. `published: true` lets other members of a federation subscribe (O-4) |
+| `GS[].actors` | For a command | Each person and role the command admits (Grant) |
+| `GS[].needs` | For a command | The facts about the caller the platform must have proved (Grant, Trust) |
+| `GS[].account` | No | The record type and field that find the caller's account by the caller's name. `if_none` says whether a caller with no account is refused or admitted (Grant) |
+| `GS[].on_record` | No | Each record the request names that must belong to the caller's account. A grant that names it also names the `account` (Grant) |
+| `GS[].from` | For a service request | The member that may ask, an actor of the domain (Trigger) |
+| `GS[].refuses_when` | No | A condition over the event, in the domain's constitution, that each delivery must meet (Trigger) |
+| `GS[].reason` | Yes | Why the owner grants the path (Grant, Trigger) |
+| `ST` | Yes | The steps, in the order the workflow runs them (Guard, Action). Each step takes one of four forms, as below. It names its own identity in `step`, a word unique within the workflow. It says for each of its outcomes which later step follows, or which workflow outcome ends the run. A route may list several outcomes that lead to one place. Each input names where its value comes from: `request` and a field of `intent.inputs`, or an earlier step, by its identity, and one of its outputs (EX-7, D24) |
+| `GD` | No | The guard of a state operation, under the name of the step that calls it. `any_of` lists what the guard tests, and the step acts when one of them holds (Guard, Grant) |
+| `TE` | Yes | Each outcome of the workflow, with its result class. `says` is the sentence a person sees, and `adds` the words that sentence gains `when` a condition over the request holds (Response) |
+| `EV` | Yes | The one event the workflow announces: its name, and each record it carries. A run announces it when the run changed every record it carries. `subject` names the carried record the fact is about, and its identity is the event's partition key. `meaning` is one sentence for the fact. `published: true` lets other members of a federation subscribe (Action) |
 | `RQ` | No | Each service request the workflow makes, under a name of its own in `request`: the provider's `contract`, by identity; the outcome it makes the request `on`; the record type it is `about`, by its object word; and each field the request `takes`, with the place it comes `from`: an input of the intent, or `reference`, the provider's own reference for the record. An input that names a record also crosses as the provider's own reference for it. The request commits with the run (`2g` §7.3) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## The four forms of a step
 
@@ -635,15 +635,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

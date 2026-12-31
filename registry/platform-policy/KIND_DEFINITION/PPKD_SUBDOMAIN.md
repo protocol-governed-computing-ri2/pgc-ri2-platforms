@@ -4,7 +4,7 @@ identity: `platform::PPKD_SUBDOMAIN`
 
 This definition sets the full rules for every subdomain. A subdomain is a bounded part of a
 domain, and it owns record types. Each record type, relation type and workflow names its one subdomain,
-so the subdomain lists no members. The machine generates each subdomain from a domain's ledger, and
+so the subdomain lists no members. The generator writes each subdomain from a domain's rules, and
 nobody edits it. Construction checks every such artifact against this definition, and refuses anything
 it does not allow.
 
@@ -14,15 +14,15 @@ it does not allow.
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `subdomain` | Yes | The subdomain's name, as a word (P-1) |
-| `purpose` | Yes | One sentence: the business the subdomain covers (P-2) |
-| `terms` | No | The subdomain's vocabulary: each term and what it means (T-1) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `subdomain` | Yes | The subdomain's name, as a word (bindings) |
+| `purpose` | Yes | One sentence: the business the subdomain covers (bindings) |
+| `terms` | No | The subdomain's vocabulary: each term and what it means (Definition) |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -64,15 +64,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

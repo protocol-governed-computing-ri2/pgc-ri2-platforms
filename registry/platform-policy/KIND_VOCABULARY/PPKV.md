@@ -86,7 +86,7 @@ operations may too. Every other kind names the artifacts that govern it.
 | `side_effect` | `DBCS` | Domain behavior | Operational | An action outside the run: the interface a step calls, and the behavior behind it |
 | `service_contract` | `DBSC` | Domain behavior | Contractual | One request a domain serves for other members, and its replies |
 | `domain_profile` | `DPNP` | Domain policy | Normative | What a domain is, what it owns, and which federations it accepts |
-| `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule of its ledger |
+| `domain_constitution` | `DPCN` | Domain policy | Normative | A domain's rules, one row per rule that a run must meet |
 | `domain_authority` | `DPAU` | Domain policy | Normative | A domain's own authority, when it claims one |
 | `subdomain` | `DPSD` | Domain policy | Definitional | A bounded part of a domain that owns record types, and bounds a transaction |
 | `record_type` | `DPRT` | Domain policy | Definitional | A kind of record a domain keeps: its fields, identity, owner and lifecycle |
@@ -99,7 +99,7 @@ operations may too. Every other kind names the artifacts that govern it.
 | `federation_constitution` | `FPCN` | Federation policy | Normative | The duties a federation's members owe together |
 
 **Most kinds are authored: people write and accept each artifact.** Every domain kind and every
-federation kind is derived. A tool generates each one from a ledger, and nobody edits it. A rule is no
+federation kind is derived. A tool generates each one from a domain's rules or a federation's ledger, and nobody edits it. A rule is no
 kind of its own: it is a row of its constitution.
 
 ### What runs produce

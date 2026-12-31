@@ -3,8 +3,8 @@
 identity: `platform::PPKD_DOMAIN_PROFILE`
 
 This definition sets the full rules for every domain profile: what the domain is, what it owns, whether
-it claims authority, and which federations it accepts. The machine generates each one from a domain's
-ledger, and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it does not allow.
+it claims authority, and which federations it accepts. The generator writes each one from a domain's
+rules, and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
 |---|---|
@@ -12,19 +12,19 @@ ledger, and nobody edits it. Construction checks every such artifact against thi
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `domain` | Yes | The domain's name (P-1) |
-| `change` | Yes | `new`, or `existing` (P-1) |
-| `subjects` | Yes | The functional problem it owns (P-2) |
-| `authority_claim` | Yes | An authority with its basis, or a concern of a named authority (B-2) |
-| `federations` | Yes | The federations that may compose the domain, each by its profile's identity. May be empty (B-8) |
+| `domain` | Yes | The domain's name (first lines) |
+| `change` | Yes | `new`, or `existing` (the number of the change request) |
+| `subjects` | Yes | The functional problem it owns (first lines) |
+| `authority_claim` | Yes | An authority with its basis, or a concern of a named authority (bindings) |
+| `federations` | Yes | The federations that may compose the domain, each by its profile's identity. May be empty (first lines) |
 | `kinds_proposed` | Yes | Domain kinds it proposes for the vocabulary. May be empty |
-| `request_log` | No | The request log the domain asks the platform to keep: who reviews it, and who removes it (C-5, platform C13) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `request_log` | No | The request log the domain asks the platform to keep: who reviews it, and who removes it (first lines, platform C13) |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -85,15 +85,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

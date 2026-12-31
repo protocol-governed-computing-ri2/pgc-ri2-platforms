@@ -3,8 +3,8 @@
 identity: `platform::PPKD_SIDE_EFFECT`
 
 This definition sets the full rules for every side effect: an action of the domain outside the run. One
-artifact holds the interface a workflow calls and the behavior behind it. The machine generates each one from a
-domain's ledger, and nobody edits it. Construction checks every such artifact against this definition, and refuses
+artifact holds the interface a workflow calls and the behavior behind it. The generator writes each one from a
+domain's rules, and nobody edits it. Construction checks every such artifact against this definition, and refuses
 anything it does not allow.
 
 | | |
@@ -22,19 +22,19 @@ anything it does not allow.
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `CC.inputs` | Yes | Each input, in the field language (C-1, C-3) |
-| `CC.outcomes` | Yes | Its closed set of outcomes, each with its outputs (C-3) |
-| `BH.effect` | Yes | The store it reads or writes (C-1); or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it uses declares (C-3, C-6), and `unknown`, the outcome it gives when nobody can say whether the change happened; or `reads: domain_secret`, for a computation that hashes values with the domain's secret through the platform's keyed-hash door (C-2) |
+| `CC.inputs` | Yes | Each input, in the field language (Definition, Action) |
+| `CC.outcomes` | Yes | Its closed set of outcomes, each with its outputs (Action) |
+| `BH.effect` | Yes | The store it reads or writes (Definition); or the external effect: whether it observes or mutates, the outside system it `reaches`, and its `mode` or what it `asks`, a request that a door it uses declares (Action), and `unknown`, the outcome it gives when nobody can say whether the change happened; or `reads: domain_secret`, for a computation that hashes values with the domain's secret through the platform's keyed-hash door (Definition) |
 | `BH.determinism` | Yes | `deterministic`, or what it captures: `clock`, `random`, or `outside` for what an outside system answers |
-| `BH.idempotent` | Yes | Whether a repeated call changes nothing more (C-3) |
+| `BH.idempotent` | Yes | Whether a repeated call changes nothing more (bindings) |
 | `BH.uses` | Yes | The doors its component calls. May be empty |
-| `BH.blocks` | Yes | The building blocks it runs, in order (O-1, C-6) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `BH.blocks` | Yes | The building blocks it runs, in order (Action) |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -129,15 +129,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

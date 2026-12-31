@@ -4,7 +4,7 @@ identity: `platform::PPKD_RELATION_TYPE`
 
 This definition sets the full rules for every relation type: a connection between two record types that has
 a life of its own, such as a patient's enrollment in a network. A connection with no life of its own
-stays a reference field of its record type. The machine generates each one from a domain's ledger, and
+stays a reference field of its record type. The generator writes each one from a domain's rules, and
 nobody edits it. Construction checks every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
@@ -23,7 +23,7 @@ The declaration holds exactly these fields. Construction refuses any other field
 | `from`, `to` | Yes | The record type at each end |
 | `cardinality` | Yes | How many records each end may join: one to one, one to many, or many to many |
 | `when_from_goes`, `when_to_goes` | Yes | What happens when the record at that end goes: the link ends, the other record goes too, or the platform refuses |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -59,15 +59,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

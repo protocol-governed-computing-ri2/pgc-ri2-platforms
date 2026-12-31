@@ -4,8 +4,8 @@ identity: `platform::PPKD_RECORD_TYPE`
 
 This definition sets the full rules for every record type: one thing the domain remembers, such as an
 order. A record type says which fields a record holds, what makes it the same record, which values it
-shares with no other, and which states it passes through. The machine generates each one from a
-domain's ledger, and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it does not allow.
+shares with no other, and which states it passes through. The generator writes each one from a
+domain's rules, and nobody edits it. Construction checks every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
 |---|---|
@@ -14,30 +14,30 @@ domain's ledger, and nobody edits it. Construction checks every such artifact ag
 
 ## The declaration
 
-The declaration holds exactly these fields. Construction refuses any other field. The ledger
-question that answers each field is in brackets.
+The declaration holds exactly these fields. Construction refuses any other field. The
+brackets say where each value comes from: a category of rule, the first lines of a change request, or its bindings.
 
 | Field | Required | What it holds |
 |---|---|---|
-| `object` | Yes | The word people use for one record, such as `order` (C-1) |
-| `subdomain` | Yes | The subdomain that owns the type (P-1) |
-| `identified_by` | Yes | What makes a record the same record: `assigned`, an identity the platform gives; `keyed_address`, one it works out from a name; or the fields that hold it (C-1) |
-| `same_when` | No | How two values of an identity field count as equal (C-1) |
-| `key` | No | The field by which people find a record. It is unique in every state (C-1) |
-| `reserves` | No | Fields that share their unique values: a value one record holds in any of them is taken in all of them (C-1) |
-| `fields` | Yes | Each field: its name, its type, its role, and whether a record needs it (C-1) |
+| `object` | Yes | The word people use for one record, such as `order` (Definition) |
+| `subdomain` | Yes | The subdomain that owns the type (bindings) |
+| `identified_by` | Yes | What makes a record the same record: `assigned`, an identity the platform gives; `keyed_address`, one it works out from a name; or the fields that hold it (bindings) |
+| `same_when` | No | How two values of an identity field count as equal (Constraint) |
+| `key` | No | The field by which people find a record. It is unique in every state (Definition) |
+| `reserves` | No | Fields that share their unique values: a value one record holds in any of them is taken in all of them (Constraint) |
+| `fields` | Yes | Each field: its name, its type, its role, and whether a record needs it (Definition) |
 | `fields[].of` | No | For a reference, the record type it points at |
 | `fields[].unique_within` | No | Where no two records hold the same value: the whole service, or the records of one owner |
 | `fields[].held_in` | No | The states in which a record holds its unique value. Without it, a record holds the value in every state |
 | `fields[].refuses_with` | No | What a caller reads when the value is taken |
 | `fields[].numbered_within` | No | The fields within which the platform numbers this one |
 | `fields[].normalize` | No | How the platform writes a value before it compares or stores it |
-| `fields[].names_principal` | No | `true` when the field holds the name or the reference the domain knows a person by (C-1) |
-| `fields[].protected` | No | The classes that protect the field, in the domain's own words, such as `contact_details` (C-1) |
-| `fields[].awaits_proof` | No | `true` when the field holds a name that a person asked for and has not proved yet (C-1) |
-| `object_owner` | No | The field that holds the record's owner (C-1) |
-| `lifecycle` | Yes | The states a record passes through: all of them, those it may start in, those it ends in, and each move between them (C-1) |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `fields[].names_principal` | No | `true` when the field holds the name or the reference the domain knows a person by (Definition) |
+| `fields[].protected` | No | The classes that protect the field, in the domain's own words, such as `contact_details` (Definition) |
+| `fields[].awaits_proof` | No | `true` when the field holds a name that a person asked for and has not proved yet (Constraint) |
+| `object_owner` | No | The field that holds the record's owner (Definition) |
+| `lifecycle` | Yes | The states a record passes through: all of them, those it may start in, those it ends in, and each move between them (Definition) |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Moves and transitions
 
@@ -160,15 +160,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

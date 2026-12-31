@@ -15,7 +15,7 @@ declaration:
   declared_as: "collatz user"
   kind: role
   provenance:
-    ledger: collatz_conjecture::LEDGER_COLLATZ_CONJECTURE
-    answers:
-      - {question: B-4, digest: 5bdabe0cad0a88c1f1e487f42e86884266eb388900eede46e252be022450b270}
+    rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
+    from:
+      - {rule: B-4, digest: 5bdabe0cad0a88c1f1e487f42e86884266eb388900eede46e252be022450b270}
 ```

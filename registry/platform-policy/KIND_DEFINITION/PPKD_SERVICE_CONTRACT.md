@@ -4,8 +4,8 @@ identity: `platform::PPKD_SERVICE_CONTRACT`
 
 This definition sets the full rules for every service contract: one request a domain serves
 for other members of a federation, and the replies it gives. The provider declares it. A caller's
-workflow names it in `RQ`, and the manifest names it in `requests`. The machine
-generates each one from a domain's ledger, and nobody edits it. Construction checks every such
+workflow names it in `RQ`, and the manifest names it in `requests`. The generator
+writes each one from a domain's rules, and nobody edits it. Construction checks every such
 artifact against this definition, and refuses anything it does not allow.
 
 | | |
@@ -22,7 +22,7 @@ artifact against this definition, and refuses anything it does not allow.
 | `rule` | Yes | The row of the provider's constitution that states the delivery class's rule |
 | `takes` | Yes | Each field the request takes, in the field language. A field named `reference` holds the caller's own reference for the record the request is about |
 | `replies` | Yes | Each reply: its `outcome`, and the fields it `gives`, in the field language. A reply gives no other field |
-| `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
+| `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules within the declaration
 
@@ -83,15 +83,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

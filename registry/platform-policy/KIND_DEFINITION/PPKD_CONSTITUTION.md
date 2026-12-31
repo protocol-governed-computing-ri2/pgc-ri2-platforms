@@ -28,17 +28,17 @@ belongs to that road alone.
 
 | Field | Required | Road | What it holds |
 |---|---|---|---|
-| `restates` | Yes | Both | Where the rules come from. On the platform road: the part of the standard, such as `3b`, or `model`. On the domain road: the ledger, with its digest |
+| `restates` | Yes | Both | Where the rules come from. On the platform road: the part of the standard, such as `3b`, or `model`. On the domain road: the domain's rules, with their digest |
 | `applies_to` | Yes | Both | The roads and tracks its rules govern |
 | `defines` | No | Platform | Shapes the platform's machines read, such as the machine block |
 | `standard_revision` | Yes | Platform | The revision of the standard it restates |
 | `enforcement` | Yes | Both | One row per rule, as below |
 | `conditions` | No | Both | The rules that span artifacts, in the condition language. A platform condition judges a block, the closure or the candidates. A domain condition judges a request or an event of one operation |
 | `capabilities` | Yes | Domain | The business capabilities the domain's workflows serve, each by name: those it requires, and those it permits without requiring |
-| `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (B-5) |
-| `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (B-9) |
-| `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (B-10) |
-| `provenance` | Yes | Domain | The ledger and the confirmed answers it came from. A trace field |
+| `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (Grant, Trust) |
+| `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (Ban) |
+| `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (Grant) |
+| `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
 
 ## A row
 
@@ -141,7 +141,7 @@ declaration:
         - roads: [domain]
           holds: mapping
           fields:
-            ledger: {position: 1, required: true, holds: identity}
+            rules: {position: 1, required: true, holds: identity}
             digest: {position: 2, required: true, holds: digest}
     applies_to:
       position: 2
@@ -285,15 +285,15 @@ declaration:
       required: true
       holds: mapping
       fields:
-        ledger: {position: 1, required: true, holds: identity}
-        answers:
+        rules: {position: 1, required: true, holds: identity}
+        from:
           position: 2
           required: true
           holds: list
           min_items: 1
           of: mapping
           fields:
-            question: {position: 1, required: true, holds: word}
+            rule: {position: 1, required: true, holds: word}
             digest: {position: 2, required: true, holds: digest}
   closed: true
   trace_fields: [provenance]

@@ -3,7 +3,7 @@
 identity: `platform::PPAU_DOMAINS`
 
 The domains authority decides each domain's policy and behavior: its profile and constitution, and
-every artifact its ledger generates. The owner constitutes it at genesis. It stands
+every artifact its rules give. The owner constitutes it at genesis. It stands
 beside the platform authority and governs nothing on the platform side, so platform rules and
 domain rules each have one authority.
 
