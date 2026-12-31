@@ -19,6 +19,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 |---|---|
 | `platforms/signed_federated/` | The platform every RI-2 domain runs on. The operator signs every snapshot, and each node verifies the signature. Each domain runs in one worker. Its promises name roles, such as the worker and the signer, so one machine or many can keep them |
 | `platforms/local_unsigned/` | An example of a smaller platform: one machine, no signing key. No regression, release or test drive uses it |
+| `CONDITIONS.md` | Each condition of the shared registry in one plain sentence, with one example that it refuses. It explains, and the sealed conditions decide |
 | `registry/` | What every platform shares: kind definitions, constitutions, disclosure views, authorities and the eight state operations |
 
 ## Each platform's folder
