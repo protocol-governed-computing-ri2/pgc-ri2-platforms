@@ -24,8 +24,8 @@ addresses of the addresses projection. Execution plans, generates and extends no
    - the transform, side effect, evaluator or state operation it calls, and each input with the step it comes from (`0` for
      the request). A check step takes every input of the intent;
    - each outcome, one by one, with its next step, by its identity, or its end;
-   - its handler. A check runs the domain constitution's rules for the
-     operation. A transform or a side effect runs the component its realization binding names, with the
+   - its handler. A check runs the tests that its guard lists, in their order: each by its name, with the
+     constitution that states it and the entries it tests, or `0` and none for one of the workflow's own. A transform or a side effect runs the component its realization binding names, with the
      credit that binding gives each run: `base`, `per_record` and `per_byte` (`0` before its binding). A
      side effect also names the one platform side effect that `serves`
      the host function it imports, that capability's component, and the bound place.

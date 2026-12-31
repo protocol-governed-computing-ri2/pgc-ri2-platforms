@@ -57,7 +57,7 @@ the step's name resolves to exactly one operation:
 | Form | The step names | It resolves to |
 |---|---|---|
 | `state_operation` | One of the eight state operations | That operation, which the platform's genesis holds |
-| `rule_check` | The platform's condition evaluator | That door, which runs the request rules the domain's constitution states for the operation |
+| `rule_check` | The platform's condition evaluator | That door, which runs the tests that the step's guard lists |
 | `component_contract` | A transform or a side effect of its own domain | That one, through the interface its `CC` fragment holds |
 | `service_request` | Another member's service contract | The one workflow of that member that answers it, through the federation's manifest |
 
