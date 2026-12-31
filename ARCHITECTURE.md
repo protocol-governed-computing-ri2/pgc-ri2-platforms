@@ -167,6 +167,7 @@ platforms/
         implementation/             the source behind the doors, in Rust, built to WebAssembly
         construction_proposals/     GENESIS_SIGNED_FEDERATED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
+        verification/stand_ins/     what stands in for an outside system in a case
     local_unsigned/                 an example: one machine, no signing key. Nothing runs on it
 ```
 

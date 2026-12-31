@@ -29,7 +29,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | `registry/` | The platform's own lane artifacts, one folder per kind. `seeds_to_platform_lanes.py` generates all but the doors and their bindings from the seeds, as `.yaml` that nobody edits |
 | `implementation/` | One folder per door that a component realizes, holding its Rust source |
 | `construction_proposals/` | The genesis and each change proposal construction seals |
-| `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses |
+| `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses. `stand_ins/`: what stands in for each outside system when a domain's case runs, for the generator to read |
 
 ## Use
 

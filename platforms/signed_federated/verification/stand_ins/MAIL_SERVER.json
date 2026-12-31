@@ -1,0 +1,16 @@
+{
+ "stands_in_for": "platform::PPOS_MAIL_SERVER",
+ "says": "What the stand-in mail server holds in a case, in the platform's names. `run-cases` and `check-component` read it, and no seal holds this file.",
+ "called": "mailbox",
+ "holds": "inbox",
+ "named_by": "message",
+ "marks": [
+  "seen",
+  "flagged"
+ ],
+ "counts": "sent",
+ "behaves_by": "server",
+ "worked_out": {
+  "has_text": "text"
+ }
+}
