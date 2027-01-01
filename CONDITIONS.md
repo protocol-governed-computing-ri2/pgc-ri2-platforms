@@ -355,6 +355,12 @@ A request to another member rests on an outcome, a record type and entries that 
 
 Refuses: A workflow that asks the post office on "parcel ready", an outcome it never gives.
 
+### PPKD_ATOMIC_WORKFLOW · 58 · routed_outcome · `497a3197ce65`
+
+No step of a workflow leads back to a step that ran, so every run reaches an end.
+
+Refuses: A workflow that looks for the book, and on "not found" goes back to look again.
+
 ## PPKD_CONSTITUTION
 
 ### PPKD_CONSTITUTION · 1 · acts_kept_apart · `392791f4839a`
@@ -1072,6 +1078,38 @@ Refuses: A separation between "librarian" and "auditor", and the domain has no a
 Each capability belongs to one workflow.
 
 Refuses: Two workflows that both serve "return a book".
+
+## PPCN_NORMATIVE_PLATFORM_PROFILE
+
+### PPCN_NORMATIVE_PLATFORM_PROFILE · 1 · profile_answers_disagree · `4a8b644f7440`
+
+The platform trusts one operator key exactly where every node verifies a signed manifest.
+
+Refuses: A profile that trusts nobody's key and asks every node to verify a signature.
+
+### PPCN_NORMATIVE_PLATFORM_PROFILE · 2 · profile_answers_disagree · `1d73dc142362`
+
+The profile's openness matches the readers it lists.
+
+Refuses: A profile open to the operator only that also lets clients read.
+
+### PPCN_NORMATIVE_PLATFORM_PROFILE · 3 · profile_answers_disagree · `657c6261d74f`
+
+A platform with an interaction boundary returns accepted, refused and unavailable.
+
+Refuses: A profile with a boundary that leaves out unavailable, the answer to a run that stops.
+
+### PPCN_NORMATIVE_PLATFORM_PROFILE · 4 · profile_answers_disagree · `9f2ab6c9dacd`
+
+A platform governs its interaction forms and protocol bindings exactly where it has an interaction boundary.
+
+Refuses: A profile with a boundary that calls its interaction forms "not applicable".
+
+### PPCN_NORMATIVE_PLATFORM_PROFILE · 5 · profile_answers_disagree · `2b93ad788867`
+
+A profile names all five conditions that construction requires before it builds.
+
+Refuses: A profile that leaves out "every reference closed".
 
 ## PPCN_PGC_MODEL
 

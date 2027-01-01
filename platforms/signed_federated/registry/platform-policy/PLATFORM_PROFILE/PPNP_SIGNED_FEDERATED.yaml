@@ -16,7 +16,7 @@ declaration:
     excluded: []
   outcomes: [succeeded, refused, not_applicable, failed]
   call_forms: [state_operation, rule_check, component_contract, service_request]
-  result_classes: [accepted, refused, invalid, unavailable]
+  result_classes: [accepted, refused, unavailable]
   interaction_forms_governed: yes_governed
   protocol_bindings_governed: yes_governed
   projections: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan]

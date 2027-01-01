@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "0071761e5bf85ea2fdf3b5506b91edbfab8ad18a684ee404eba435a47f454ea4"
+  "ledger_sha256": "12d2e2b05e328ad15d63d4d3c4d48d822e37c320c424582d27e0a666e3df846d"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -84,11 +84,11 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "accepted": true
         "refused": true
-        "invalid": false
         "unavailable": true
     "A-5":
       "question": "Which projections does a snapshot carry?"
@@ -109,7 +109,7 @@ seed:
         "read surface": false
         "closure table": false
     "A-6":
-      "question": "What form do names take, and does the profile list every namespace?"
+      "question": "What form do names take, and which namespaces exist?"
       "type": "one"
       "class": "semantic"
       "seeds":
@@ -118,7 +118,6 @@ seed:
       "requires": []
       "answers":
         "<namespace>::<IDENTITY>, closed set": true
-        "<namespace>::<IDENTITY>, open set": false
     "A-7":
       "question": "What does a checker trust when it verifies the platform's evidence?"
       "type": "one"
@@ -130,19 +129,16 @@ seed:
       "answers":
         "none: the platform vouches for its own evidence": true
         "one operator key": false
-        "separate builder and operator keys": false
-        "quorum of keys": false
-        "hardware-backed key": false
     "A-8":
       "question": "How long does the platform keep evidence?"
-      "type": "value"
+      "type": "one"
       "class": "semantic"
       "seeds":
         - "PPNP"
       "decided": true
       "requires": []
       "answers":
-        "days": "indefinite"
+        "indefinitely": true
     "A-9":
       "question": "Who may read the platform?"
       "type": "one"
@@ -164,8 +160,7 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "yes": false
-        "no": true
+        "yes": true
     "A-11":
       "question": "Without an interaction boundary, how does a reader reach the platform?"
       "type": "one"
@@ -201,10 +196,10 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "yes": true
-        "no": false
         "not applicable": false
     "A-14":
       "question": "Does the platform govern each protocol binding as an artifact?"
@@ -213,10 +208,10 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "yes": true
-        "no": false
         "not applicable": false
     "A-15":
       "question": "What proves the genesis claim?"
@@ -225,7 +220,8 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-7"
       "answers":
         "every node verifies a signed manifest": false
         "independent rebuild reproduces the identity": false
@@ -305,7 +301,6 @@ seed:
       "requires": []
       "answers":
         "refuse the run, never resume": true
-        "resume from a declared state": false
     "A-23":
       "question": "Does the platform need a rule beyond the standard?"
       "type": "open"

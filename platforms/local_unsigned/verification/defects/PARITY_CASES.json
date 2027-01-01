@@ -1213,6 +1213,12 @@
     "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
     "old": "    readers: [operator]",
     "new": "    readers: [operator, auditor]"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "openness: operator_only",
+    "new": "openness: named_caller_classes"
    }
   ],
   "expect": {
@@ -1578,6 +1584,12 @@
     "do": "write",
     "file": "platform-behavior/PBAC_AUDITOR.yaml",
     "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_LOCAL_UNSIGNED\n    items: [A-24, A-26]\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "openness: operator_only",
+    "new": "openness: named_caller_classes"
    }
   ],
   "expect": null
@@ -1632,6 +1644,184 @@
     "do": "write",
     "file": "platform-binding/PEEO_ROLE_CHANGE.yaml",
     "text": "# platform::PEEO_ROLE_CHANGE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_ROLE_CHANGE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_LOCAL_UNSIGNED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: operator_act\n    applies: each start of the platform\n  claim: the operator started the platform\n  alternatives:\n    - verifier: operator_or_auditor\n      needs: [start]\n  observations:\n    - observation: start\n      record: operator_record\n      fields: [at]\n      seen_through: platform::PPDV_IDENTITY_INDEX\n      support: vouched_for\n  availability:\n    where: the delivery log\n    by_when: when the platform starts\n    how_long: as long as the log\n  missing_proof:\n    answers: operator\n    follows: the operator starts the platform again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BINDING_LOCAL_UNSIGNED\n    items: [C5-3]\n"
+   }
+  ],
+  "expect": null
+ },
+ {
+  "name": "a trust root that the genesis discharge contradicts",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "trust_root: none",
+    "new": "trust_root: one_operator_key"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "an openness that the readers contradict",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "openness: operator_only",
+    "new": "openness: all_callers"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a boundary that leaves out a result class",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "result_classes: [accepted, refused, unavailable]",
+    "new": "result_classes: [accepted, refused]"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a boundary that governs no interaction form",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "interaction_forms_governed: yes_governed",
+    "new": "interaction_forms_governed: not_applicable"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a sufficiency that leaves out a condition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "sufficiency: [every_outcome_routed, every_workflow_reaches_a_terminal_state, ",
+    "new": "sufficiency: [every_outcome_routed, "
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a result class that nothing returns",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "result_classes: [accepted, refused, unavailable]",
+    "new": "result_classes: [accepted, refused, invalid, unavailable]"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an open set of namespaces",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "    closed: true",
+    "new": "    closed: false"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "evidence kept for thirty days",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "evidence_retention: indefinite",
+    "new": "evidence_retention: 30"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a run that resumes partway",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "partial_application: never_resumed",
+    "new": "partial_application: resumed_from_declared_state"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "reads that name no reader",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "reads_attributed: true",
+    "new": "reads_attributed: false"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a trust root that no code verifies",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "trust_root: none",
+    "new": "trust_root: quorum_of_keys"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "lookalike: a profile names its five conditions in another order",
+  "near": "profile_answers_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_LOCAL_UNSIGNED.yaml",
+    "old": "sufficiency: [every_outcome_routed, every_workflow_reaches_a_terminal_state, ",
+    "new": "sufficiency: [every_workflow_reaches_a_terminal_state, every_outcome_routed, "
    }
   ],
   "expect": null

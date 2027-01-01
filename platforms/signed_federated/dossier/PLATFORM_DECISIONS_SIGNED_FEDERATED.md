@@ -1204,4 +1204,22 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-4
+  cr: 0
+  answer_digest: 2160952aaeff3f9fca653b901b3d353b20b8fdfb6b576f7929f424c683be18e8
+  designer_said: >-
+    "pushed, plan approved, build the profile checks". The plan named the result class invalid, which nothing returns. It leaves this answer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-8
+  cr: 0
+  answer_digest: c48ac286948f80e0b33d314e2aa9e8c2221dad84cf348ae1875b40418890af7c
+  designer_said: >-
+    "pushed, plan approved, build the profile checks". The owner approved a plan that allows only what the code does. Nothing deletes evidence, so the question takes one option, and the answer keeps its meaning: indefinitely.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

@@ -1689,5 +1689,183 @@
    }
   ],
   "expect": null
+ },
+ {
+  "name": "a trust root that the genesis discharge contradicts",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "trust_root: one_operator_key",
+    "new": "trust_root: none"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "an openness that the readers contradict",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "openness: named_caller_classes",
+    "new": "openness: operator_only"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a boundary that leaves out a result class",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "result_classes: [accepted, refused, unavailable]",
+    "new": "result_classes: [accepted, refused]"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a boundary that governs no interaction form",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "interaction_forms_governed: yes_governed",
+    "new": "interaction_forms_governed: not_applicable"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a sufficiency that leaves out a condition",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "sufficiency: [every_outcome_routed, every_workflow_reaches_a_terminal_state, ",
+    "new": "sufficiency: [every_outcome_routed, "
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "NP-8"
+  }
+ },
+ {
+  "name": "a result class that nothing returns",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "result_classes: [accepted, refused, unavailable]",
+    "new": "result_classes: [accepted, refused, invalid, unavailable]"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an open set of namespaces",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "    closed: true",
+    "new": "    closed: false"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "evidence kept for thirty days",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "evidence_retention: indefinite",
+    "new": "evidence_retention: 30"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a run that resumes partway",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "partial_application: never_resumed",
+    "new": "partial_application: resumed_from_declared_state"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "reads that name no reader",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "reads_attributed: true",
+    "new": "reads_attributed: false"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a trust root that no code verifies",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "trust_root: one_operator_key",
+    "new": "trust_root: quorum_of_keys"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "lookalike: a profile names its five conditions in another order",
+  "near": "profile_answers_disagree",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "sufficiency: [every_outcome_routed, every_workflow_reaches_a_terminal_state, ",
+    "new": "sufficiency: [every_workflow_reaches_a_terminal_state, every_outcome_routed, "
+   }
+  ],
+  "expect": null
  }
 ]

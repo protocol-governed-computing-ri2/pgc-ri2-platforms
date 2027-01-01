@@ -277,7 +277,8 @@ at all: a check step and its state steps are enough.
   keeps them.
 - **S6: each step has its own identity.** Each step names in `step` a word that no other step of
   the workflow uses, and never `request`, the word an input uses for the request itself. Each route's `next`
-  names one of the workflow's steps by that identity. A workflow may therefore call one state
+  names one of the workflow's steps by that identity, and no route leads back to a step that ran. So every run
+  reaches an end. A workflow may therefore call one state
   operation several times, as a registration creates several records in one transaction.
 - **S12: a step routes every outcome its operation gives.** Each outcome that the transform, the side effect,
   the evaluator or the state operation declares has exactly one route, and `on` names no other. So a run always
@@ -609,7 +610,7 @@ declaration:
       of: mapping
       fields:
         outcome: {position: 1, required: true, holds: word}
-        result_class: {position: 2, required: true, holds: one_of, values: [accepted, refused, invalid, unavailable]}
+        result_class: {position: 2, required: true, holds: one_of, values: [accepted, refused, unavailable]}
         says: {position: 3, required: false, holds: text}
         adds:
           position: 4
@@ -1082,6 +1083,17 @@ declaration:
       check: 'as_list(get(x, "declaration.TE")).exists(o, get(o, "outcome") == it.on) && as_list(get(x, "declaration.intent.affects")).exists(a, a.target in admitted && get(admitted[a.target], "declaration.object") == it.about) && it.takes.all(t, t.from == "reference" || t.from in keys(get(x, "declaration.intent.inputs")))'
       at: declaration.RQ
       says: '"Q1: " + x.envelope.identity + " requests " + it.contract + " on " + it.on + " about " + it.about + ", and rests on an outcome, a record type or an input it does not have"'
+    - condition: routed_outcome
+      over: block
+      let:
+        - name: routes
+          value: 'flatten(as_list(get(x, "declaration.ST")).map(s, flatten(as_list(get(s, "on")).map(o, (size(as_list(get(o, "outcome"))) > 0 ? o.outcome : [get(o, "outcome")]).map(w, {"step": get(s, "step"), "outcome": w, "next": get(o, "next")})))))'
+        - name: edges
+          value: 'routes.filter(r, get(r, "next.end") == null).map(r, [r.step, r.next])'
+      each: 'distinct(edges.map(e, e[0]))'
+      check: '!(it in reachable(edges, edges.filter(e, e[0] == it).map(e, e[1])))'
+      at: declaration.ST
+      says: '"S6: the step " + string(it) + " of " + x.envelope.identity + " leads back to itself, and every run reaches an end"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

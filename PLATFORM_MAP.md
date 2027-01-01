@@ -118,6 +118,7 @@ Its rules: `PPCN_EVIDENCE_ATTESTATION_PROVENANCE`.
 
 - **Missing:** Measures of a running platform, beyond the debug log. No use needs them yet.
 - **Missing:** Signed checkpoints on the chain of evidence, and a debug log that the platform's readers may see. No code does either. Each becomes an option with its code and its test.
+- **Missing:** Evidence that expires, a quorum of keys, and a key held in hardware. No code does any of them. Each becomes an option with its code and its test.
 
 ## Audience
 
@@ -208,8 +209,6 @@ The capability map names these, and this platform chose otherwise. No platform h
 
 | Artifact | The answer that brings it |
 |---|---|
-| `PBCS_EVIDENCE_EXPIRY_DUE` | A-8: days: a number |
-| `PBCS_EXPIRE_EVIDENCE` | A-8: days: a number |
 | `PBCS_RECORD_ATTEMPT` | C4-1: yes |
 
 ## The two libraries
