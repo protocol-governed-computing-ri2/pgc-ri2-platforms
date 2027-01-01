@@ -4,12 +4,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -22,7 +22,7 @@
   "candidates": [
    {
     "do": "listed",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml"
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml"
    }
   ],
   "spoil": null,
@@ -33,9 +33,9 @@
   "candidates": [
    {
     "do": "edit",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "old": "  protection: hash_chain",
-    "new": "  protection: none"
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "    attempts: 1",
+    "new": "    attempts: 3"
    }
   ],
   "spoil": null,
@@ -72,27 +72,27 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    },
    {
     "do": "successor",
-    "file": "platform-behavior/BUDGET/PBBG_LOCAL_UNSIGNED.yaml",
-    "name": "PBBG_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/READ_OPERATION/PBRO_SNAPSHOT_SELF.yaml",
+    "name": "PBRO_SNAPSHOT_SELF_SUCCESSOR",
     "edits": [
      {
       "old": "Nobody edits this file.",
-      "new": "Nobody edits this file. It names platform::PBED_LOCAL_UNSIGNED."
+      "new": "Nobody edits this file. It names platform::PBOM_LOCAL_UNSIGNED."
      },
      {
-      "old": "  budgets: deterministic_with_routable_exhaustion",
-      "new": "  budgets: none"
+      "old": "  evidence: false",
+      "new": "  evidence: true"
      }
     ]
    }
@@ -105,16 +105,16 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      },
      {
-      "old": "supersedes: platform::PBED_LOCAL_UNSIGNED",
-      "new": "supersedes: platform::PBED_NOPE"
+      "old": "supersedes: platform::PBOM_LOCAL_UNSIGNED",
+      "new": "supersedes: platform::PBOM_NOPE"
      }
     ]
    }
@@ -172,12 +172,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -190,12 +190,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -208,12 +208,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -226,12 +226,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -244,12 +244,12 @@
   "candidates": [
    {
     "do": "successor",
-    "file": "platform-behavior/EVIDENCE_STORE/PBED_LOCAL_UNSIGNED.yaml",
-    "name": "PBED_LOCAL_UNSIGNED_SUCCESSOR",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "name": "PBOM_LOCAL_UNSIGNED_SUCCESSOR",
     "edits": [
      {
-      "old": "  protection: hash_chain",
-      "new": "  protection: none"
+      "old": "    attempts: 1",
+      "new": "    attempts: 3"
      }
     ]
    }
@@ -266,7 +266,7 @@
    },
    {
     "do": "edit",
-    "file": "platform-behavior/DELIVERY/PBDY_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "identity_lasts: 2592000",
     "new": "identity_lasts: 60"
    }

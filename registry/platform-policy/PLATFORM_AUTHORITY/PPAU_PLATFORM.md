@@ -46,24 +46,16 @@ declaration:
       - disclosure_view
       - platform_constitution
       - outside_system
-      - placement
-      - scheduling
+      - operating_model
       - storage
-      - recovery
       - door
       - state_operation
       - platform_realization_binding
       - platform_identification
       - platform_evidence_obligation
-      - external_effects
-      - debug_log
       - boundary
       - read_operation
       - reader
-      - evidence_store
-      - budget
-      - delivery
-      - change_and_versioning
     decisions: [accept_platform_policy_change, accept_platform_behavior_change]
   relations:
     above: [platform::PPAU_OWNER]

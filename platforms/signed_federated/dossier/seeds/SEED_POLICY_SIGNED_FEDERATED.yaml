@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "2e37b1a35d520a9b6d560e8b646290580adce0d2e49e05126b99b32e8f2e50f8"
+  "ledger_sha256": "0f2c5ea1986df9779503a4aada144ee7e40ba20462ee9d663731a2920f28055a"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -37,20 +37,12 @@ seed:
         "PPAU platform authority": true
         "PPCN platform constitution": true
         "PPOS outside system": true
-        "PBPL placement": true
-        "PBSH scheduling": true
+        "PBOM operating model": true
         "PBST storage": true
-        "PBRC recovery": true
         "PBCS door": true
         "PBSW state operation": true
-        "PBEF external effects": true
-        "PBDL debug log": true
         "PBRO read operation": true
         "PBAC reader": true
-        "PBED evidence store": true
-        "PBBG budget": true
-        "PBDY delivery": true
-        "PBCV change and versioning": true
         "PEIB boundary": true
         "PERB platform realization binding": true
         "PEID platform identification": true

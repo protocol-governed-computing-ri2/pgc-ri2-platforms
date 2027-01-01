@@ -60,9 +60,9 @@ declaration:
   conditions:
     - condition: placement_role_outside_environment
       over: candidates
-      kind: placement
+      kind: operating_model
       each: 'as_list(x.envelope.governance.governed_by).filter(g, g in admitted && admitted[g].envelope.kind == "environment_profile")'
-      check: 'x.declaration.roles.all(r, r in admitted[it].declaration.allows_roles)'
-      at: declaration.roles
-      says: 'it + " does not allow " + join(x.declaration.roles.filter(r, !(r in admitted[it].declaration.allows_roles)), ", ")'
+      check: 'x.declaration.placement.roles.all(r, r in admitted[it].declaration.allows_roles)'
+      at: declaration.placement.roles
+      says: 'it + " does not allow " + join(x.declaration.placement.roles.filter(r, !(r in admitted[it].declaration.allows_roles)), ", ")'
 ```

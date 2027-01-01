@@ -84,13 +84,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-policy/PPKD_PLACEMENT.md",
+    "file": "platform-policy/PPKD_OPERATING_MODEL.md",
     "old": "  trace_fields: [provenance]",
     "new": "  trace_fields: [provenance, origin]"
    }
   ],
   "expect": {
-   "file": "PPKD_PLACEMENT.md",
+   "file": "PPKD_OPERATING_MODEL.md",
    "requirement": "MB-16"
   }
  },
@@ -196,8 +196,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPKV.md",
-    "old": "{kind: placement, definition: platform::PPKD_PLACEMENT}",
-    "new": "{kind: placement, definition: platform::PPKD_NOPE}"
+    "old": "{kind: operating_model, definition: platform::PPKD_OPERATING_MODEL}",
+    "new": "{kind: operating_model, definition: platform::PPKD_NOPE}"
    }
   ],
   "expect": {
@@ -240,13 +240,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "  roles: [worker, evidence_store]",
     "new": "  roles: [coordinator, worker, evidence_store]"
    }
   ],
   "expect": {
-   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "NP-6"
   }
  },
@@ -291,47 +291,92 @@
   }
  },
  {
-  "name": "restart rule without attempts",
+  "name": "an isolation the runtime does not keep",
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBRC_LOCAL_UNSIGNED.yaml",
-    "old": "  attempts: not_recorded",
-    "new": "  attempts: resume"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "isolation: wasm_instance_per_execution",
+    "new": "isolation: process"
    }
   ],
   "expect": {
-   "file": "PBRC_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-16"
   }
  },
  {
-  "name": "an effect that does nothing",
+  "name": "a schedule the runtime does not keep",
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
-    "old": "    mutating: intent_receipt_and_reconcile\n    observing: true\n",
-    "new": "    observing: false\n"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "schedule: serial_one_worker",
+    "new": "schedule: parallel_several_workers"
    }
   ],
   "expect": {
-   "file": "PBEF_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-16"
   }
  },
  {
-  "name": "an ungoverned outside change",
+  "name": "a platform without budgets",
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBEF_LOCAL_UNSIGNED.yaml",
-    "old": "    mutating: intent_receipt_and_reconcile",
-    "new": "    mutating: allowed"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "budgets: deterministic_with_routable_exhaustion",
+    "new": "budgets: none"
    }
   ],
   "expect": {
-   "file": "PBEF_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "evidence that keeps a whole outside answer",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "answers_in_evidence: identifiers_and_outcomes",
+    "new": "answers_in_evidence: whole_answer"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "evidence that nothing protects",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "protection: hash_chain",
+    "new": "protection: none"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "a store of a class the platform does not offer",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
+    "old": "{store: intents_and_receipts, class: append_only_log}",
+    "new": "{store: intents_and_receipts, class: registry}"
+   }
+  ],
+  "expect": {
+   "file": "PBST_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-16"
   }
  },
@@ -400,13 +445,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBBG_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "  budgets: deterministic_with_routable_exhaustion\n",
     "new": "  budgets: deterministic_with_routable_exhaustion\n  limit: 5\n"
    }
   ],
   "expect": {
-   "file": "PBBG_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-11"
   }
  },
@@ -415,13 +460,13 @@
   "steps": [
    {
     "do": "after_draft",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "old": "  switch: stop_and_switch",
-    "new": "  switch: each_node_accepts_and_switches"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "    attempts: 1",
+    "new": "    attempts: 3"
    }
   ],
   "expect": {
-   "file": "PBCV_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "GC-4"
   }
  },
@@ -430,14 +475,14 @@
   "steps": [
    {
     "do": "copy",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "to": "platform-behavior/PBCV_COPY.yaml",
-    "old": "# platform::PBCV",
-    "new": "# a copy of platform::PBCV"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBOM_COPY.yaml",
+    "old": "# platform::PBOM",
+    "new": "# a copy of platform::PBOM"
    }
   ],
   "expect": {
-   "file": "PBCV_COPY.yaml",
+   "file": "PBOM_COPY.yaml",
    "requirement": "ID-4"
   }
  },
@@ -463,12 +508,12 @@
    {
     "do": "replace",
     "file": "platform-policy/PPAU_PLATFORM.md",
-    "old": "      - placement\n",
+    "old": "      - operating_model\n",
     "new": ""
    }
   ],
   "expect": {
-   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "CA-11"
   }
  },
@@ -477,13 +522,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]",
     "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PBST_LOCAL_UNSIGNED]"
    }
   ],
   "expect": {
-   "file": "PBPL_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "GO-6"
   }
  },
@@ -520,7 +565,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    authority: platform::PPAU_PLATFORM",
     "new": "    authority: platform::PPAU_OWNER"
    }
@@ -536,8 +581,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPKV.md",
-    "old": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
-    "new": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}\n    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}"
+    "old": "    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
+    "new": "    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}\n    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}"
    }
   ],
   "expect": {
@@ -580,13 +625,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    evidence: never",
     "new": "    evidence: sometimes"
    }
   ],
   "expect": {
-   "file": "PBDL_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-16"
   }
  },
@@ -595,28 +640,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBDL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    line_holds: [time, public_operation, outcome, result_class, error]",
     "new": "    line_holds: [time, public_operation, outcome, result_class, error, caller_name]"
    }
   ],
   "expect": {
-   "file": "PBDL_LOCAL_UNSIGNED.yaml",
-   "requirement": "MB-16"
-  }
- },
- {
-  "name": "an intent store of a class the platform does not offer",
-  "steps": [
-   {
-    "do": "replace",
-    "file": "platform-behavior/PBST_LOCAL_UNSIGNED.yaml",
-    "old": "  store_classes: [mutable_record, append_only_log, registry]",
-    "new": "  store_classes: [mutable_record, registry]"
-   }
-  ],
-  "expect": {
-   "file": "PBST_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-16"
   }
  },
@@ -625,13 +655,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "old": "  identity: platform::PBCV_LOCAL_UNSIGNED\n",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "  identity: platform::PBOM_LOCAL_UNSIGNED\n",
     "new": ""
    }
   ],
   "expect": {
-   "file": "PBCV_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "ID-1"
   }
  },
@@ -656,13 +686,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
-    "old": "  kind: scheduling\n",
-    "new": "  kind: scheduling\n  colour: blue\n"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "  kind: operating_model\n",
+    "new": "  kind: operating_model\n  colour: blue\n"
    }
   ],
   "expect": {
-   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-5"
   }
  },
@@ -721,13 +751,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    authority: platform::PPAU_PLATFORM\n",
     "new": "    authority: platform::PPNP_LOCAL_UNSIGNED\n"
    }
   ],
   "expect": {
-   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-7"
   }
  },
@@ -736,13 +766,13 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "\ndeclaration:\n",
     "new": "\ncolour: blue\ndeclaration:\n"
    }
   ],
   "expect": {
-   "file": "PBSH_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "MB-4"
   }
  },
@@ -791,7 +821,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBPL_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "  roles: [worker, evidence_store]",
     "new": "  roles: [worker]"
    }
@@ -817,10 +847,10 @@
   "steps": [
    {
     "do": "copy",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "to": "platform-behavior/PBCV_SECOND.yaml",
-    "old": "identity: platform::PBCV_LOCAL_UNSIGNED",
-    "new": "identity: platform::PBCV_SECOND"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBOM_SECOND.yaml",
+    "old": "identity: platform::PBOM_LOCAL_UNSIGNED",
+    "new": "identity: platform::PBOM_SECOND"
    }
   ],
   "expect": null
@@ -831,9 +861,9 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "old": "  switch: stop_and_switch",
-    "new": "  switch: each_node_accepts_and_switches"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "    attempts: 1",
+    "new": "    attempts: 3"
    }
   ],
   "expect": null
@@ -870,7 +900,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "\ndeclaration:\n",
     "new": "\n# the declaration follows\ndeclaration:\n"
    }
@@ -883,9 +913,9 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "old": "# platform::PBCV_LOCAL_UNSIGNED: generated",
-    "new": "# platform::PBCV_LOCAL_UNSIGNED, the update policy: generated"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "# platform::PBOM_LOCAL_UNSIGNED: generated",
+    "new": "# platform::PBOM_LOCAL_UNSIGNED, the update policy: generated"
    }
   ],
   "expect": null
@@ -909,7 +939,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    proposed_by: platform_architect\n    accepted_by: [platform_architect]\n",
     "new": "    accepted_by: [platform_architect]\n    proposed_by: platform_architect\n"
    }
@@ -992,7 +1022,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
     "new": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED]\n"
    }
@@ -1006,8 +1036,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPAU_PLATFORM.md",
-    "old": "      - placement\n      - scheduling\n",
-    "new": "      - scheduling\n      - placement\n"
+    "old": "      - operating_model\n      - storage\n",
+    "new": "      - storage\n      - operating_model\n"
    }
   ],
   "expect": null
@@ -1031,7 +1061,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    governed_by: [platform::PPNP_LOCAL_UNSIGNED, platform::PPEP_LOCAL_UNSIGNED]\n",
     "new": "    governed_by: [platform::PPEP_LOCAL_UNSIGNED, platform::PPNP_LOCAL_UNSIGNED]\n"
    }
@@ -1045,12 +1075,12 @@
    {
     "do": "replace",
     "file": "platform-policy/PPKV.md",
-    "old": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
-    "new": "    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: genesis_may_omit, provenance_values: [authored]}"
+    "old": "    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}",
+    "new": "    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: genesis_may_omit, provenance_values: [authored]}"
    },
    {
     "do": "replace",
-    "file": "platform-policy/PPKD_BUDGET.md",
+    "file": "platform-policy/PPKD_OPERATING_MODEL.md",
     "old": "governance_assertion: required",
     "new": "governance_assertion: genesis_may_omit"
    }
@@ -1090,16 +1120,16 @@
   "steps": [
    {
     "do": "copy",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
-    "to": "platform-behavior/PBCV_EARLIER.yaml",
-    "old": "PBCV_LOCAL_UNSIGNED",
-    "new": "PBCV_EARLIER"
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
+    "to": "platform-behavior/PBOM_EARLIER.yaml",
+    "old": "PBOM_LOCAL_UNSIGNED",
+    "new": "PBOM_EARLIER"
    },
    {
     "do": "replace",
-    "file": "platform-behavior/PBCV_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    accepted_by: [platform_architect]\ndeclaration:",
-    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PBCV_EARLIER\ndeclaration:"
+    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PBOM_EARLIER\ndeclaration:"
    }
   ],
   "expect": null
@@ -1123,7 +1153,7 @@
   "steps": [
    {
     "do": "replace",
-    "file": "platform-behavior/PBSH_LOCAL_UNSIGNED.yaml",
+    "file": "platform-behavior/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "    accepted_by: [platform_architect]\n",
     "new": "    accepted_by: [platform_architect, domain_side_party]\n"
    }
@@ -1158,7 +1188,7 @@
    }
   ],
   "expect": {
-   "file": "PBDL_LOCAL_UNSIGNED.yaml",
+   "file": "PBOM_LOCAL_UNSIGNED.yaml",
    "requirement": "SM-13"
   }
  },
@@ -1241,8 +1271,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPKV.md",
-    "old": "{kind: placement, code: PBPL, concept: placement, level: 1, road: platform, track: behavior, category: operational,",
-    "new": "{kind: placement, code: PBPL, concept: placement, level: 1, road: platform, track: behavior, category: definitional,"
+    "old": "{kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational,",
+    "new": "{kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: definitional,"
    }
   ],
   "expect": {

@@ -62,20 +62,12 @@ operations may too. Every other kind names the artifacts that govern it.
 | `platform_authority` | `PPAU` | Platform policy | Normative | One authority: who it is, what created it, and what it alone may decide |
 | `platform_constitution` | `PPCN` | Platform policy | Normative | A group of platform rules, one row per rule |
 | `outside_system` | `PPOS` | Platform policy | Definitional | A system outside the platform that holds state, and what its answers are trusted for |
-| `placement` | `PBPL` | Platform behavior | Operational | Where work runs and where evidence lives |
-| `scheduling` | `PBSH` | Platform behavior | Operational | When and in what order work runs |
-| `storage` | `PBST` | Platform behavior | Operational | How the platform holds and stores state, and how it orders writes |
-| `recovery` | `PBRC` | Platform behavior | Operational | What the platform does after a failure |
+| `operating_model` | `PBOM` | Platform behavior | Operational | How one platform runs: delivery, placement, scheduling, budgets, outside effects, evidence and the debug log |
+| `storage` | `PBST` | Platform behavior | Operational | Which stores the platform keeps, and their format |
 | `door` | `PBCS` | Platform behavior | Operational | An operation the platform offers to components. It is pure, or it observes or changes an outside system |
 | `state_operation` | `PBSW` | Platform behavior | Operational | One of the eight operations that alone read and change records and record types |
-| `external_effects` | `PBEF` | Platform behavior | Operational | How the platform makes a change to an outside system safe |
-| `debug_log` | `PBDL` | Platform behavior | Operational | The log support staff read to troubleshoot a run. Never evidence |
 | `read_operation` | `PBRO` | Platform behavior | Contractual | One declared question about the governance, and the shape of its answer |
 | `reader` | `PBAC` | Platform behavior | Participatory | Who may read the governance |
-| `evidence_store` | `PBED` | Platform behavior | Operational | Where evidence lives, what protects it, and the envelope of every event |
-| `budget` | `PBBG` | Platform behavior | Operational | How the platform enforces the fuel, memory and output limits of each execution |
-| `delivery` | `PBDY` | Platform behavior | Operational | How the platform delivers events and queued requests to the workflows they start |
-| `change_and_versioning` | `PBCV` | Platform behavior | Operational | How the platform moves to a new snapshot |
 | `boundary` | `PEIB` | Platform binding | Binding | The protocols that reach the platform, the methods by which it knows a caller, and who can reach it |
 | `platform_identification` | `PEID` | Platform binding | Binding | How the platform establishes who a reader is, and which facts that proves |
 | `platform_realization_binding` | `PERB` | Platform binding | Binding | Which component realizes a door, and why it is believed fit |
@@ -175,20 +167,12 @@ declaration:
     - {kind: platform_authority, code: PPAU, concept: authority, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}
     - {kind: platform_constitution, code: PPCN, concept: constitution, level: 1, road: platform, track: policy, category: normative, governance_assertion: genesis_may_omit, provenance_values: [authored]}
     - {kind: outside_system, code: PPOS, concept: outside_system, level: 1, road: platform, track: policy, category: definitional, governance_assertion: genesis_may_omit, provenance_values: [authored]}
-    - {kind: placement, code: PBPL, concept: placement, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: scheduling, code: PBSH, concept: scheduling, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
+    - {kind: operating_model, code: PBOM, concept: operating_model, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
     - {kind: storage, code: PBST, concept: storage, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: recovery, code: PBRC, concept: recovery, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
     - {kind: door, code: PBCS, concept: door, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
     - {kind: state_operation, code: PBSW, concept: state_operation, level: 1, road: platform, track: behavior, category: operational, governance_assertion: genesis_may_omit, provenance_values: [authored]}
-    - {kind: external_effects, code: PBEF, concept: external_effects, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: debug_log, code: PBDL, concept: debug_log, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
     - {kind: read_operation, code: PBRO, concept: read_operation, level: 1, road: platform, track: behavior, category: contractual, governance_assertion: required, provenance_values: [authored]}
     - {kind: reader, code: PBAC, concept: reader, level: 1, road: platform, track: behavior, category: participatory, governance_assertion: required, provenance_values: [authored]}
-    - {kind: evidence_store, code: PBED, concept: evidence_store, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: budget, code: PBBG, concept: budget, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: delivery, code: PBDY, concept: delivery, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
-    - {kind: change_and_versioning, code: PBCV, concept: change_and_versioning, level: 1, road: platform, track: behavior, category: operational, governance_assertion: required, provenance_values: [authored]}
     - {kind: boundary, code: PEIB, concept: boundary, level: 1, road: platform, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [authored]}
     - {kind: platform_identification, code: PEID, concept: identification, level: 1, road: platform, track: binding, facet: security, category: binding, governance_assertion: required, provenance_values: [authored]}
     - {kind: platform_realization_binding, code: PERB, concept: realization_binding, level: 1, road: platform, track: binding, facet: runtime, category: binding, governance_assertion: required, provenance_values: [authored]}
@@ -228,20 +212,12 @@ declaration:
     - {kind: platform_authority, definition: platform::PPKD_AUTHORITY}
     - {kind: platform_constitution, definition: platform::PPKD_CONSTITUTION}
     - {kind: outside_system, definition: platform::PPKD_OUTSIDE_SYSTEM}
-    - {kind: placement, definition: platform::PPKD_PLACEMENT}
-    - {kind: scheduling, definition: platform::PPKD_SCHEDULING}
+    - {kind: operating_model, definition: platform::PPKD_OPERATING_MODEL}
     - {kind: storage, definition: platform::PPKD_STORAGE}
-    - {kind: recovery, definition: platform::PPKD_RECOVERY}
     - {kind: door, definition: platform::PPKD_DOOR}
     - {kind: state_operation, definition: platform::PPKD_STATE_OPERATION}
-    - {kind: external_effects, definition: platform::PPKD_EXTERNAL_EFFECTS}
-    - {kind: debug_log, definition: platform::PPKD_DEBUG_LOG}
     - {kind: read_operation, definition: platform::PPKD_READ_OPERATION}
     - {kind: reader, definition: platform::PPKD_READER}
-    - {kind: evidence_store, definition: platform::PPKD_EVIDENCE_STORE}
-    - {kind: budget, definition: platform::PPKD_BUDGET}
-    - {kind: delivery, definition: platform::PPKD_DELIVERY}
-    - {kind: change_and_versioning, definition: platform::PPKD_CHANGE_AND_VERSIONING}
     - {kind: boundary, definition: platform::PPKD_BOUNDARY}
     - {kind: platform_identification, definition: platform::PPKD_IDENTIFICATION}
     - {kind: platform_realization_binding, definition: platform::PPKD_REALIZATION_BINDING}

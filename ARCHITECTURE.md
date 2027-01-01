@@ -48,7 +48,7 @@ A platform has three lanes, and they are not peers.
 | Lane | States | Example kinds |
 |---|---|---|
 | **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind definitions, the outside systems it trusts | `PPNP` profile · `PPCN` constitution · `PPKD` kind definition · `PPOS` outside system |
-| **Platform behavior** (`PB`) | How this platform runs: placement, storage, delivery, evidence, read operations, the state operations and the doors | `PBSW` state operation · `PBCS` door · `PBDY` delivery · `PBED` evidence store |
+| **Platform behavior** (`PB`) | How this platform runs: placement, storage, delivery, evidence, read operations, the state operations and the doors | `PBSW` state operation · `PBCS` door · `PBST` storage · `PBOM` operating model |
 | **Platform binding** (`PE`) | What ties the platform to the outside: the protocols that reach it, how it knows a reader, and the components that realize its doors | `PEIB` boundary · `PEID` identification · `PERB` realization binding |
 
 **Behavior claims policy, and policy judges behavior.** The platform's behavior claims exactly one
@@ -161,9 +161,8 @@ platforms/
         dossier/                    CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
             platform-policy/<KIND>/     profiles and outside systems: generated .yaml
-            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, delivery, evidence store,
-                                        budget, external effects, change, debug log, reader,
-                                        read operations: generated .yaml; the doors: authored .md
+            platform-behavior/<KIND>/   the operating model, storage, readers and read operations:
+                                        generated .yaml; the doors: authored .md
             platform-binding/<KIND>/    boundary and identification: generated .yaml;
                                         the doors' realization bindings: authored .md
         implementation/             the source behind the doors, in Rust, built to WebAssembly

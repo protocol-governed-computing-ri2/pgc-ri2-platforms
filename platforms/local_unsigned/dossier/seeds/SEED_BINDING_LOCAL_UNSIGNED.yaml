@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_BINDING_LOCAL_UNSIGNED"
   "lane": "platform_binding"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "0e7608f29f6e128eef1f827ab3e137a5aa4523a07c22d00740ea6e6960678d3c"
+  "ledger_sha256": "0071761e5bf85ea2fdf3b5506b91edbfab8ad18a684ee404eba435a47f454ea4"
   "items":
     "C7-1":
       "question": "Which protocols connect to the boundary?"

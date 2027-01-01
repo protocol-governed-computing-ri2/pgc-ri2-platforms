@@ -24,8 +24,8 @@
    {
     "do": "replace",
     "file": "ledger",
-    "old": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBPL` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- worker",
-    "new": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBPL` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- coordinator\n- worker"
+    "old": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBOM` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- worker",
+    "new": "#### C1-1 · Which node roles exist?\n`many` · seeds `PBOM` · requires B-13 · when `answer[\"C1-1\"].all(r, r in as_list(answer[\"B-13\"]))` · traces `6b` §3 placement\noptions: boundary · coordinator · worker · evidence store · signer\n```yaml\n- coordinator\n- worker"
    }
   ],
   "finding": "requires",
@@ -63,8 +63,8 @@
    {
     "do": "replace",
     "file": "ledger",
-    "old": "- mutable record\n- append only log\n- registry",
-    "new": "- mutable record\n- registry"
+    "old": "- mutable record\n- append only log",
+    "new": "- mutable record"
    }
   ],
   "finding": "requires",
