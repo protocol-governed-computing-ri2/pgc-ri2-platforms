@@ -151,6 +151,7 @@ prints, which carries the token once.
 ## 7. Layout
 
 ```
+PLATFORM_MAP.md                 every artifact under one of seven concerns, drawn by a tool. No seal holds it
 CONDITIONS.md                   each shared condition in one plain sentence, with an example it refuses. No seal holds it
 registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and definitions, evidence content rule, admissibility, disclosure views, authorities
