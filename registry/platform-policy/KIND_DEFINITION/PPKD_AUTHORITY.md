@@ -30,7 +30,6 @@ belongs to that road alone.
 | `jurisdiction` | Yes | Both | The kinds it governs, in `subjects`, and what it alone may decide, in `decisions` |
 | `relations` | Yes | Platform | The authorities above it and beside it |
 | `delegates` | No | Both | Each decision it hands to another authority, and that authority. The delegating authority stays answerable, and a later change takes the decision back |
-| `owner` | No | Domain | The office of the domain's owner. Which person holds the office is state |
 | `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules that span artifacts
@@ -46,6 +45,9 @@ refuses a delegation that goes further than its source.
 
 **An authority's role accepts, and another role proposes.** `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-14`
 refuses an artifact with any other acceptor.
+
+**Whoever accepts for the authority above appoints.** `constituted_by` names that authority, so an appointment needs
+no declaration of its own. The platform keeps who holds each role as state, outside every seal.
 
 ## Machine block
 
@@ -97,9 +99,8 @@ declaration:
       fields:
         decision: {position: 1, required: true, holds: word}
         to: {position: 2, required: true, holds: reference, to_kind: [platform_authority, domain_authority], reached_by: any}
-    owner: {position: 7, roads: [domain], required: false, holds: text}
     provenance:
-      position: 8
+      position: 7
       roads: [domain]
       required: true
       holds: mapping

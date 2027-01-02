@@ -78,7 +78,7 @@ authors one.
 | `execution_record` | A run, a refused start included |
 | `determination_record` | The proposal's drafting, construction, acceptance, the component check and the run cases |
 | `read_record` | The inspector, for each governed read |
-| `role_change_record` | The platform, for each role it assigns or revokes |
+| `role_change_record` | The platform, for each role it assigns or revokes, and each appointment to accept for an authority |
 
 ## Machine block
 

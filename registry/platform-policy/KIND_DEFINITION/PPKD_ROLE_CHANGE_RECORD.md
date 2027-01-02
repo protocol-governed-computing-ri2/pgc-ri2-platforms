@@ -2,7 +2,8 @@
 
 identity: `platform::PPKD_ROLE_CHANGE_RECORD`
 
-A role change record says that the platform assigned a role to a principal, or revoked one.
+A role change record says that the platform assigned a role to a principal, or revoked one. It also records each
+appointment of the role that accepts for an authority, and its end.
 
 | | |
 |---|---|
