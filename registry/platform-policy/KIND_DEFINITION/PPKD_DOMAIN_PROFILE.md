@@ -30,7 +30,7 @@ brackets say where each value comes from: a category of rule, the first lines of
 
 **Every domain profile states whether the domain is an authority or a concern** (DP-4).
 
-**G2: the domain owner holds a domain role, never a platform role.** No role that accepts the
+**G2: the role that accepts for a domain never proposes for the platform.** No role that accepts the
 profile proposes a platform artifact.
 
 **The domain's authority accepts each federation that composes it.** A federation's manifest may
@@ -51,7 +51,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: domain_profile, namespace: domain, pattern: DPNP_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}
@@ -110,5 +110,5 @@ declaration:
       each: x.envelope.governance.accepted_by
       check: '!(it in platform_roles)'
       at: envelope.governance.accepted_by
-      says: '"G2: the domain owner " + it + " holds a platform role"'
+      says: '"G2: " + it + " accepts for the domain, and it also proposes for the platform"'
 ```

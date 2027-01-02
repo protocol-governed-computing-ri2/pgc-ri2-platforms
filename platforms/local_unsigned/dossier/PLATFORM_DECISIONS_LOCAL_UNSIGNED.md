@@ -997,4 +997,13 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-25
+  cr: 0
+  answer_digest: 7b12cbf20faac7f2a51b2ffb0e7044625774cafcfd947645967f4a8062929a1a
+  designer_said: >-
+    "all recommendations accepted". One recommendation named the role that proposes for a federation the system architect, in place of the federation steward. The same roles propose as before.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

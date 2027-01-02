@@ -20,7 +20,7 @@ question that answers each field is in brackets.
 |---|---|---|
 | `federation` | Yes | The federation's name, as a word (F-1) |
 | `purpose` | Yes | One sentence: what the federation composes, and why (F-1) |
-| `steward` | Yes | The role that proposes each manifest version (F-1) |
+| `steward` | Yes | The role that proposes each manifest version, such as `system_architect` (F-1) |
 | `platform` | Yes | The platform profile whose policy judges the manifest. A reference to a `platform_profile` (F-1) |
 | `provenance` | Yes | The ledger and the confirmed answers it came from, each by question and digest. A trace field |
 
@@ -39,7 +39,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: federation_profile, namespace: federation, pattern: FPNP_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}

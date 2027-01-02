@@ -29,7 +29,7 @@ envelope:
     governed_by:
       - platform::PPNP_LOCAL_UNSIGNED
     proposed_by: forward_deployed_business_architect
-    accepted_by: [collatz_conjecture_domain_owner]
+    accepted_by: [owner]
 declaration:
   domain: collatz_conjecture
   change: new

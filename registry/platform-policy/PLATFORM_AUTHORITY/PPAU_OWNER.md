@@ -12,14 +12,15 @@ claims it (`6a` §6).
 |---|---|
 | **Authority** | Itself. The root authority governs its own constituting act |
 | **Proposed by** | The platform architect |
-| **Accepted by** | The domain-side party: the owner, until a domain exists |
+| **Accepted by** | The owner |
 
-## The five answers
+## The answers
 
 | Question (`2e` §3.2) | Answer |
 |---|---|
 | **Who** | The owner |
 | **Constituted by** | The genesis act. It is the one root authority |
+| **Accepts by** | The owner |
 | **Subjects** | Platform profiles, environment profiles and authorities |
 | **Decisions only it may make** | Accepting a profile change, and constituting an authority |
 | **Relations** | Nothing above it. Nothing beside it at genesis |
@@ -34,10 +35,11 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [domain_side_party]
+    accepted_by: [owner]
 declaration:
   who: owner
   constituted_by: genesis
+  accepts_by: owner
   jurisdiction:
     subjects: [platform_profile, environment_profile, platform_authority]
     decisions: [accept_profile_change, constitute_authority]

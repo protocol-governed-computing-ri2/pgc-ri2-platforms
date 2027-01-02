@@ -33,7 +33,7 @@ envelope:
     governed_by:
       - platform::PPNP_SIGNED_FEDERATED
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   capability: platform::PBCS_CONDITION_EVALUATOR
   component:

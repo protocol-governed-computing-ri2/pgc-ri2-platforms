@@ -371,11 +371,11 @@ Refuses: A separation that names the roles "librarian" and "auditor" and a workf
 
 ## PPKD_DOMAIN_PROFILE
 
-### PPKD_DOMAIN_PROFILE · 1 · authority_on_its_road · `fdc821c2baad`
+### PPKD_DOMAIN_PROFILE · 1 · authority_on_its_road · `75e4bf425c44`
 
-A domain's owner holds no role of the platform.
+The role that accepts for a domain never proposes a change to the platform.
 
-Refuses: A domain profile that the platform architect accepts as the domain's owner.
+Refuses: A domain profile that the platform architect accepts.
 
 ## PPKD_DOOR
 
@@ -797,37 +797,49 @@ An authority governs only the kinds that its jurisdiction lists.
 
 Refuses: A record type under an authority that decides only about placements.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 3 · authority_not_constituted · `609a459fcfc4`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 3 · authority_lacks_jurisdiction_over_subject · `38f17b2cbccd`
+
+A domain's artifacts answer to that domain's own authority.
+
+Refuses: A library workflow that names the shop's authority.
+
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 4 · authority_not_constituted · `609a459fcfc4`
 
 No authority creates itself.
 
 Refuses: An authority that names itself as the one that constitutes it.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 4 · authority_not_constituted · `271d4036be96`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 5 · authority_not_constituted · `271d4036be96`
 
 Genesis constitutes exactly one authority.
 
 Refuses: Two authorities that both say they come from genesis.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 5 · two_authorities_claim_one_decision · `af954c3af93b`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 6 · two_authorities_claim_one_decision · `af954c3af93b`
 
 Each decision belongs to one authority.
 
 Refuses: Two authorities that both decide who may accept a profile.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 6 · principal_without_standing · `11f646a9fbcd`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 7 · principal_without_standing · `11f646a9fbcd`
 
 The profile lets only declared readers read.
 
 Refuses: A profile that gives the "night watch" standing to read, and nobody declares that reader.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 7 · principal_without_standing · `5e16840ad93d`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 8 · acceptor_without_standing · `0c76dbaded86`
 
-Only a domain's owner accepts that domain's artifacts.
+The role that an authority names accepts each artifact under that authority, and nobody else does. A profile that judges the platform also needs its proposer's acceptance.
 
-Refuses: A library workflow that only the shop's owner accepted.
+Refuses: A library workflow that the library's business architect accepted, in place of its stakeholder.
 
-### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 8 · profile_authority_governs_its_own_subjects · `f79ba96108b5`
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 9 · acceptor_without_standing · `b3bdb1f23e15`
+
+One role proposes and another role accepts.
+
+Refuses: A library whose authority names the business architect, who also proposes its changes, as the role that accepts.
+
+### PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY · 10 · profile_authority_governs_its_own_subjects · `f79ba96108b5`
 
 The authority over the platform's profile governs nothing else in the same proposal.
 
@@ -1113,7 +1125,13 @@ Refuses: A profile that leaves out "every reference closed".
 
 ## PPCN_PGC_MODEL
 
-### PPCN_PGC_MODEL · 1 · proposer_without_standing · `56af39d6c5f1`
+### PPCN_PGC_MODEL · 1 · proposer_without_standing · `a3334def70b7`
+
+Each artifact in a proposal names the same proposer as the proposal.
+
+Refuses: A library workflow that names the shop's architect, in a proposal from the library's architect.
+
+### PPCN_PGC_MODEL · 2 · proposer_without_standing · `56af39d6c5f1`
 
 Only somebody whom the profile lists as a proposer for that side may propose a change.
 

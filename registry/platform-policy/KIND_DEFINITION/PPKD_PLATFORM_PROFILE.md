@@ -133,8 +133,8 @@ records it without resolving it.
 
 ## Changes
 
-**A change to any declaration field changes the profile's meaning**, and it needs the joint
-acceptance of rule 6 of the spine. The profile keeps its identity, and the change arrives in a new
+**A change to any declaration field changes the profile's meaning**, and it needs two
+acceptances: the owner's, and the proposer's (`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-14`). The profile keeps its identity, and the change arrives in a new
 snapshot. Rewording the prose changes no meaning.
 
 ## Machine block
@@ -147,7 +147,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: platform_profile, namespace: platform, pattern: PPNP_<NAME>, governance_assertion: genesis_may_omit, after_genesis_governed_by: derives_from}

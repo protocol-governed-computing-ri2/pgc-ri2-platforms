@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_SIGNED_FEDERATED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_SIGNED_FEDERATED"
-  "ledger_sha256": "12fde0a1eca3462e78db39f3826d48a7a6672c1dd62a1379f1cabced255c74d2"
+  "ledger_sha256": "faedbf203ff8161f4c34d4c2eb63bc52a789ee3420d474b75d2150bd500b4323"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -319,8 +319,8 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations": true
-        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a federation steward for federations": false
+        "the platform architect for the platform, a forward-deployed business architect for domains, a system architect for federations": true
+        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a system architect for federations": false
     "A-26":
       "question": "Which caller classes may read the platform?"
       "type": "many"

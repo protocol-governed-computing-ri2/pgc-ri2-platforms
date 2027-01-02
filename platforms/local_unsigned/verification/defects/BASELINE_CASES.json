@@ -269,9 +269,96 @@
     "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
     "old": "identity_lasts: 2592000",
     "new": "identity_lasts: 60"
+   },
+   {
+    "do": "edit",
+    "file": "platform-behavior/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED.yaml",
+    "old": "proposed_by: platform_architect",
+    "new": "proposed_by: forward_deployed_business_architect"
    }
   ],
   "spoil": null,
   "expect": "platform::PPCN_PGC_MODEL#SM-15"
+ },
+ {
+  "name": "the owner accepts a domain's new authority, which names the stakeholder for what follows",
+  "near": "authority_lacks_jurisdiction_over_subject",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-authority/domain-policy"
+   }
+  ],
+  "spoil": null,
+  "expect": "admitted"
+ },
+ {
+  "name": "a domain's stakeholder accepts the domain's own authority",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-authority/domain-policy"
+   },
+   {
+    "do": "edit",
+    "file": "domain-policy/DOMAIN_AUTHORITY/DPAU_NIGHT_LIBRARY.md",
+    "old": "accepted_by: [owner]",
+    "new": "accepted_by: [stakeholder]"
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-14"
+ },
+ {
+  "name": "a domain's artifact names the authority of another domain",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-authority/domain-policy"
+   },
+   {
+    "do": "edit",
+    "file": "domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.md",
+    "old": "authority: platform::PPAU_DOMAINS\n    governed_by:",
+    "new": "authority: night_library::DPAU_NIGHT_LIBRARY\n    governed_by:"
+   },
+   {
+    "do": "edit",
+    "file": "domain-policy/SUBDOMAIN/DPSD_COLLATZ_CONJECTURE.md",
+    "old": "accepted_by: [owner]",
+    "new": "accepted_by: [stakeholder]"
+   }
+  ],
+  "spoil": null,
+  "expect": "its own domain answers to the platform"
+ },
+ {
+  "name": "a domain's policy that also changes who accepts a domain's authority",
+  "candidates": [
+   {
+    "do": "fixture",
+    "folder": "fixtures/domain-policy"
+   },
+   {
+    "do": "edit",
+    "file": "platform-policy/PLATFORM_AUTHORITY/PPAU_DOMAINS.md",
+    "old": "accepts_by: owner",
+    "new": "accepts_by: stakeholder"
+   }
+  ],
+  "spoil": null,
+  "expect": "platform::PPCN_SNAPSHOT#SN-7"
  }
 ]

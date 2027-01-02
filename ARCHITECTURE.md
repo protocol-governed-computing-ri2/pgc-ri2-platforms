@@ -55,8 +55,7 @@ A platform has three lanes, and they are not peers.
 profile, and the profile's constitutions judge every artifact construction admits.
 
 **The profile stays external to the platform that claims it.** The platform architect proposes every
-profile change, and a second party, a domain architect or the owner, also accepts it. The architect
-never accepts a profile change alone, and a profile change never travels with the content it
+profile change, and the owner also accepts it. The architect never accepts a profile change alone, and a profile change never travels with the content it
 judges.
 
 ## 4. Each requirement is decided once

@@ -93,7 +93,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: operating_model, namespace: platform, pattern: PBOM_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile_and_environment_profile}

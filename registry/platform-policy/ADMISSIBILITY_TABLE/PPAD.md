@@ -47,7 +47,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   requirement: [AI-2, SM-3, EV-4, EV-7]
   roles:

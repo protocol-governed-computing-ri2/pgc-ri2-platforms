@@ -11,19 +11,21 @@ releases compose, and it decides nothing inside a domain.
 |---|---|
 | **Authority** | The owner, `platform::PPAU_OWNER`, which constitutes it |
 | **Proposed by** | The platform architect |
-| **Accepted by** | The domain-side party: the owner, until a federation exists |
+| **Accepted by** | The owner |
 
-## The five answers
+## The answers
 
 | Question (`2e` §3.2) | Answer |
 |---|---|
 | **Who** | The federations authority |
 | **Constituted by** | The owner, `platform::PPAU_OWNER` |
+| **Accepts by** | The federation's stakeholder |
 | **Subjects** | Every federation policy kind |
 | **Decisions only it may make** | Accepting a change to a federation's profile, manifest or constitution |
 | **Relations** | The owner above it |
 
-A federation's steward proposes each manifest version under this authority. Each member domain
+A federation's system architect proposes each manifest version under this authority, and its stakeholder
+accepts it. Each member domain
 keeps its own authority, so the manifest grants nothing inside a member, and a duty binds only a
 member that serves it.
 
@@ -37,10 +39,11 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [domain_side_party]
+    accepted_by: [owner]
 declaration:
   who: federations
   constituted_by: platform::PPAU_OWNER
+  accepts_by: stakeholder
   jurisdiction:
     subjects:
       - federation_profile

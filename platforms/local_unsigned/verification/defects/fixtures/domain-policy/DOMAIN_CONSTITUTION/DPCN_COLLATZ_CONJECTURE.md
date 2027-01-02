@@ -33,7 +33,7 @@ envelope:
     governed_by:
       - collatz_conjecture::DPNP_COLLATZ_CONJECTURE
     proposed_by: forward_deployed_business_architect
-    accepted_by: [collatz_conjecture_domain_owner]
+    accepted_by: [owner]
 declaration:
   restates:
     rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE

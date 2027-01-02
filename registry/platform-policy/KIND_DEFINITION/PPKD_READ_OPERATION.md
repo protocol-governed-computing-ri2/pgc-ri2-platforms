@@ -45,7 +45,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: read_operation, namespace: platform, pattern: PBRO_<NAME>, governance_assertion: required, after_genesis_governed_by: platform_profile}

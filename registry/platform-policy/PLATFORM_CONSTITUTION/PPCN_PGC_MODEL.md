@@ -54,7 +54,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: 1b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
@@ -85,6 +85,17 @@ declaration:
     - {requirement: SM-20, title: "a domain specifies every capability its constitution requires, and no other", checked: construction.composition, refuses_when: behavior_within_policy, evidence: observational, reason: "The constitution lists the business capabilities by name, and construction compares the list with the workflows (K12)"}
     - {requirement: SM-21, title: "each workflow and each record type belongs to one subdomain", checked: construction.declaration, refuses_when: one_subdomain, evidence: observational, reason: "Construction refuses a subdomain of another domain (M1)"}
   conditions:
+    - condition: proposer_without_standing
+      over: block
+      let:
+        - name: id
+          value: 'get(x, "envelope.identity")'
+        - name: by
+          value: 'string(get(x, "envelope.governance.proposed_by"))'
+      when: 'proposer != null && proposed.exists(p, get(p, "envelope.identity") == id)'
+      check: 'by == proposer'
+      at: envelope.governance.proposed_by
+      says: 'string(id) + " names " + by + " as its proposer, and the proposal names " + proposer'
     - condition: proposer_without_standing
       over: candidates
       let:

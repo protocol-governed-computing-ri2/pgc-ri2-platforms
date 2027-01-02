@@ -47,7 +47,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: 2b
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]

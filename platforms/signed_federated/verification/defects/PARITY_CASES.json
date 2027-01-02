@@ -220,8 +220,8 @@
    {
     "do": "replace",
     "file": "platform-policy/PPCN_EXECUTION_MODEL.md",
-    "old": "    accepted_by: [platform_architect]",
-    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY"
+    "old": "    accepted_by: [stakeholder]",
+    "new": "    accepted_by: [stakeholder]\n    supersedes: platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY"
    }
   ],
   "expect": {
@@ -711,12 +711,12 @@
    {
     "do": "write",
     "file": "platform-behavior/PBCS_REACHES_AN_EFFECT.yaml",
-    "text": "# platform::PBCS_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_REACHES_AN_EFFECT\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: [platform::PBCS_MUTATE_EXTERNAL]\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PBCS_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_REACHES_AN_EFFECT\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: [platform::PBCS_MUTATE_EXTERNAL]\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    },
    {
     "do": "write",
     "file": "platform-binding/PERB_REACHES_AN_EFFECT.yaml",
-    "text": "# platform::PERB_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PERB_REACHES_AN_EFFECT\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  capability: platform::PBCS_REACHES_AN_EFFECT\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PERB_REACHES_AN_EFFECT: planted by a parity case.\nenvelope:\n  identity: platform::PERB_REACHES_AN_EFFECT\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  capability: platform::PBCS_REACHES_AN_EFFECT\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": {
@@ -934,8 +934,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
-    "old": "    proposed_by: platform_architect\n    accepted_by: [platform_architect]\n",
-    "new": "    accepted_by: [platform_architect]\n    proposed_by: platform_architect\n"
+    "old": "    proposed_by: platform_architect\n    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [stakeholder]\n    proposed_by: platform_architect\n"
    }
   ],
   "expect": null
@@ -947,12 +947,12 @@
    {
     "do": "write",
     "file": "platform-behavior/PBCS_CALLS_NOTHING.yaml",
-    "text": "# platform::PBCS_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_CALLS_NOTHING\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: []\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PBCS_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PBCS_CALLS_NOTHING\n  kind: door\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  form: pure\n  serves: planted\n  inputs: {}\n  outcomes:\n    - outcome: done\n      failure: false\n      outputs: {}\n  determinism: deterministic\n  reaches: []\n  touches: []\n  calls: []\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    },
    {
     "do": "write",
     "file": "platform-binding/PERB_CALLS_NOTHING.yaml",
-    "text": "# platform::PERB_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PERB_CALLS_NOTHING\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  capability: platform::PBCS_CALLS_NOTHING\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PERB_CALLS_NOTHING: planted by a parity case.\nenvelope:\n  identity: platform::PERB_CALLS_NOTHING\n  kind: platform_realization_binding\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  capability: platform::PBCS_CALLS_NOTHING\n  component:\n    machine: runtime\n  basis:\n    trust:\n      covers: a planted door does what it says\n      looked_at: nothing, because a parity case planted it\n      look_again: never\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": null
@@ -1122,8 +1122,8 @@
    {
     "do": "replace",
     "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
-    "old": "    accepted_by: [platform_architect]\ndeclaration:",
-    "new": "    accepted_by: [platform_architect]\n    supersedes: platform::PBOM_EARLIER\ndeclaration:"
+    "old": "    accepted_by: [stakeholder]\ndeclaration:",
+    "new": "    accepted_by: [stakeholder]\n    supersedes: platform::PBOM_EARLIER\ndeclaration:"
    }
   ],
   "expect": null
@@ -1142,14 +1142,167 @@
   "expect": null
  },
  {
-  "name": "lookalike: two actors accept an artifact",
-  "near": "envelope_value_misfits_definition",
+  "name": "the platform architect accepts a platform artifact",
   "steps": [
    {
     "do": "replace",
     "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
-    "old": "    accepted_by: [platform_architect]\n",
-    "new": "    accepted_by: [platform_architect, domain_side_party]\n"
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [platform_architect]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_SIGNED_FEDERATED.yaml",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "the platform architect accepts the policy that judges the platform",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_RUNTIME.md",
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [platform_architect]\n"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_RUNTIME.md",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "the owner accepts beside the role that the authority names",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [stakeholder, owner]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_SIGNED_FEDERATED.yaml",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "a role that no authority names accepts an artifact",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [night_watch]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_SIGNED_FEDERATED.yaml",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "an artifact names its acceptor twice",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [stakeholder, stakeholder]\n"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_SIGNED_FEDERATED.yaml",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "the owner accepts the platform profile alone",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "    accepted_by: [platform_architect, owner]\n",
+    "new": "    accepted_by: [owner]\n"
+   }
+  ],
+  "expect": {
+   "file": "PPNP_SIGNED_FEDERATED.yaml",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "one role proposes and accepts for an authority",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_FEDERATIONS.md",
+    "old": "  accepts_by: stakeholder\n",
+    "new": "  accepts_by: platform_architect\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_FEDERATIONS.md",
+    "old": "      - manifest\n",
+    "new": "      - manifest\n      - platform_constitution\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_RUNTIME.md",
+    "old": "    authority: platform::PPAU_PLATFORM\n",
+    "new": "    authority: platform::PPAU_FEDERATIONS\n"
+   },
+   {
+    "do": "replace",
+    "file": "platform-policy/PPCN_RUNTIME.md",
+    "old": "    accepted_by: [stakeholder]\n",
+    "new": "    accepted_by: [platform_architect]\n"
+   }
+  ],
+  "expect": {
+   "file": "PPCN_RUNTIME.md",
+   "requirement": "CA-14"
+  }
+ },
+ {
+  "name": "an authority names no role that accepts for it",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPAU_FEDERATIONS.md",
+    "old": "  accepts_by: stakeholder\n",
+    "new": ""
+   }
+  ],
+  "expect": {
+   "file": "PPAU_FEDERATIONS.md",
+   "requirement": "MB-16"
+  }
+ },
+ {
+  "name": "an artifact names a proposer that its proposal does not",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-behavior/PBOM_SIGNED_FEDERATED.yaml",
+    "old": "    proposed_by: platform_architect\n",
+    "new": "    proposed_by: owner\n"
+   }
+  ],
+  "expect": {
+   "file": "PBOM_SIGNED_FEDERATED.yaml",
+   "requirement": "SM-13"
+  }
+ },
+ {
+  "name": "lookalike: a profile names its two acceptors in another order",
+  "near": "acceptor_without_standing",
+  "steps": [
+   {
+    "do": "replace",
+    "file": "platform-policy/PPNP_SIGNED_FEDERATED.yaml",
+    "old": "    accepted_by: [platform_architect, owner]\n",
+    "new": "    accepted_by: [owner, platform_architect]\n"
    }
   ],
   "expect": null
@@ -1161,12 +1314,12 @@
    {
     "do": "write",
     "file": "platform-behavior/PBAC_AUDITOR.yaml",
-    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
    },
    {
     "do": "write",
     "file": "platform-binding/PEID_AUDITOR.yaml",
-    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_AUDITOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  identifies: platform::PBAC_AUDITOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
    }
   ],
   "expect": null
@@ -1503,7 +1656,7 @@
    {
     "do": "write",
     "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
-    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force, the_clock]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force, the_clock]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": {
@@ -1517,7 +1670,7 @@
    {
     "do": "write",
     "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
-    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [private_notes]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [private_notes]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": {
@@ -1610,7 +1763,7 @@
    {
     "do": "write",
     "file": "platform-binding/PEID_AUDITOR.yaml",
-    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
+    "text": "# platform::PEID_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PEID_AUDITOR\n  kind: platform_identification\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  identifies: platform::PBAC_OPERATOR\n  method: verified_credential\n  credential: operator_token\n  proves: [holds_the_key]\n  lasts: one command\n  trusts:\n    covers: whoever reads the token file acts as the auditor\n    looked_at: the file's owner and its mode\n    look_again: when another account runs the inspector\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
    }
   ],
   "expect": {
@@ -1631,7 +1784,7 @@
    {
     "do": "write",
     "file": "platform-behavior/PBAC_AUDITOR.yaml",
-    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
+    "text": "# platform::PBAC_AUDITOR: planted by a parity case.\nenvelope:\n  identity: platform::PBAC_AUDITOR\n  kind: reader\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  actor: auditor\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [A-24, A-26]\n"
    }
   ],
   "expect": null
@@ -1673,7 +1826,7 @@
    {
     "do": "write",
     "file": "platform-binding/PEEO_RULES_IN_FORCE.yaml",
-    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PEEO_RULES_IN_FORCE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_RULES_IN_FORCE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  subject:\n    about: determination\n    applies: to every proposal construction judges\n  claim: a stranger can tell which rules judged the proposal\n  alternatives:\n    - {verifier: stranger, needs: [rules_in_force]}\n  observations:\n    - observation: rules_in_force\n      record: determination_record\n      fields: [rules_supplied]\n      seen_through: platform::PPDV_CANONICAL_FORM\n      support: worked_out_again\n  availability:\n    where: beside the sealed snapshot\n    by_when: when construction ends\n    how_long: as long as the snapshot\n  missing_proof:\n    answers: owner\n    follows: nobody relies on the snapshot until construction judges the proposal again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BEHAVIOR_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": null
@@ -1685,7 +1838,7 @@
    {
     "do": "write",
     "file": "platform-binding/PEEO_ROLE_CHANGE.yaml",
-    "text": "# platform::PEEO_ROLE_CHANGE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_ROLE_CHANGE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [platform_architect]\ndeclaration:\n  subject:\n    about: operator_act\n    applies: each start of the platform\n  claim: the operator started the platform\n  alternatives:\n    - verifier: operator_or_auditor\n      needs: [start]\n  observations:\n    - observation: start\n      record: operator_record\n      fields: [at]\n      seen_through: platform::PPDV_IDENTITY_INDEX\n      support: vouched_for\n  availability:\n    where: the delivery log\n    by_when: when the platform starts\n    how_long: as long as the log\n  missing_proof:\n    answers: operator\n    follows: the operator starts the platform again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BINDING_SIGNED_FEDERATED\n    items: [C5-3]\n"
+    "text": "# platform::PEEO_ROLE_CHANGE: planted by a parity case.\nenvelope:\n  identity: platform::PEEO_ROLE_CHANGE\n  kind: platform_evidence_obligation\n  governance:\n    authority: platform::PPAU_PLATFORM\n    governed_by:\n      - platform::PPNP_SIGNED_FEDERATED\n    proposed_by: platform_architect\n    accepted_by: [stakeholder]\ndeclaration:\n  subject:\n    about: operator_act\n    applies: each start of the platform\n  claim: the operator started the platform\n  alternatives:\n    - verifier: operator_or_auditor\n      needs: [start]\n  observations:\n    - observation: start\n      record: operator_record\n      fields: [at]\n      seen_through: platform::PPDV_IDENTITY_INDEX\n      support: vouched_for\n  availability:\n    where: the delivery log\n    by_when: when the platform starts\n    how_long: as long as the log\n  missing_proof:\n    answers: operator\n    follows: the operator starts the platform again\n  basis:\n    paths: every_path_listed\n  provenance:\n    seed: platform::SEED_BINDING_SIGNED_FEDERATED\n    items: [C5-3]\n"
    }
   ],
   "expect": null

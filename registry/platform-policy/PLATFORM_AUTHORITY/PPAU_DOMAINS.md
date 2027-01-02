@@ -11,20 +11,22 @@ domain rules each have one authority.
 |---|---|
 | **Authority** | The owner, `platform::PPAU_OWNER`, which constitutes it |
 | **Proposed by** | The platform architect |
-| **Accepted by** | The domain-side party: the owner, until a domain exists |
+| **Accepted by** | The owner |
 
-## The five answers
+## The answers
 
 | Question (`2e` §3.2) | Answer |
 |---|---|
 | **Who** | The domains authority |
 | **Constituted by** | The owner, `platform::PPAU_OWNER` |
+| **Accepts by** | The owner, who accepts each domain's own authority |
 | **Subjects** | Every domain policy kind, and every domain behavior kind |
 | **Decisions only it may make** | Accepting a change to a domain's policy, and accepting a change to a domain's behavior |
 | **Relations** | The owner above it |
 
 A domain that is a concern names this authority in its profile. A domain that claims authority of
-its own constitutes a domain authority (`DPAU`) under it.
+its own constitutes a domain authority (`DPAU`) under it. The owner accepts that authority, and the
+authority then names the role that accepts the domain's other artifacts.
 
 ## Machine block
 
@@ -36,10 +38,11 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [domain_side_party]
+    accepted_by: [owner]
 declaration:
   who: domains
   constituted_by: platform::PPAU_OWNER
+  accepts_by: owner
   jurisdiction:
     subjects:
       - domain_profile
