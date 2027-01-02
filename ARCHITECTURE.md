@@ -126,12 +126,12 @@ sealed genesis, and ask it one declared question:
 W=~/protocol-governed-computing-ri2
 S=$W/snapshots/signed_federated.0/genesis/releases/0/binding
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=platform_authority
 ```
 
 ```
-accepted snapshot c9e17114…: 144 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
-{"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
+accepted snapshot f36b64ae…: 123 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
+{"identities":["platform::PPAU_DOMAINS","platform::PPAU_FEDERATIONS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 
 ### What just happened
@@ -152,6 +152,7 @@ prints, which carries the token once.
 ```
 PLATFORM_MAP.md                 every artifact under one of seven concerns, drawn by a tool. No seal holds it
 CONDITIONS.md                   each shared condition in one plain sentence, with an example it refuses. No seal holds it
+OWNER.pub                       the owner's public key, which checks who approves each domain's rules. No seal holds it
 registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and definitions, evidence content rule, admissibility, disclosure views, authorities
     platform-behavior/<KIND>/   the eight state operations
