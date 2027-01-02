@@ -53,7 +53,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: model
   applies_to: [platform_policy, platform_behavior, platform_binding, domain_policy, domain_behavior, domain_binding, federation_policy]
@@ -235,9 +235,9 @@ declaration:
       over: block
       kind: domain_constitution
       each: 'as_list(get(x, "declaration.facts_needed"))'
-      check: 'it.operation in x.declaration.capabilities.required + x.declaration.capabilities.permitted'
+      check: 'it.operations.all(o, o in x.declaration.capabilities.required + x.declaration.capabilities.permitted)'
       at: declaration.facts_needed
-      says: '"G5: " + x.envelope.identity + " sets facts for " + it.operation + ", which is no capability it lists"'
+      says: '"G5: " + x.envelope.identity + " sets facts for " + join(it.operations, ", ") + ", and lists not each of them as a capability"'
     - condition: known_well_enough
       over: block
       kind: atomic_workflow
@@ -259,11 +259,11 @@ declaration:
         - name: operation
           value: 'get(x, "declaration.intent.operation")'
         - name: sets
-          value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.facts_needed")))).filter(f, f.operation == operation)'
+          value: 'flatten(artifacts("domain_constitution").map(c, as_list(get(c, "declaration.facts_needed")))).filter(f, operation in f.operations)'
       each: 'as_list(get(x, "declaration.GS")).filter(g, get(g, "actors") != null).map(g, {"path": get(g, "path"), "needs": as_list(get(g, "needs"))})'
       check: 'size(sets) == 1 && sets[0].facts.all(f, f in it.needs) && it.needs.all(f, f in sets[0].facts)'
       at: declaration.GS
-      says: '"G5: " + x.envelope.identity + "#GS/" + string(it.path) + " needs " + (size(it.needs) == 0 ? "no fact" : join(it.needs, " and ")) + " about its caller, and the constitution sets " + (size(sets) == 0 ? "nothing for " + string(operation) : size(sets[0].facts) == 0 ? "no fact" : join(sets[0].facts, " and "))'
+      says: '"G5: " + x.envelope.identity + "#GS/" + string(it.path) + " needs " + (size(it.needs) == 0 ? "no fact" : join(it.needs, " and ")) + " about its caller, and the constitution sets " + (size(sets) != 1 ? "no one answer for " + string(operation) : size(sets[0].facts) == 0 ? "no fact" : join(sets[0].facts, " and "))'
     - condition: known_well_enough
       over: candidates
       kind: atomic_workflow

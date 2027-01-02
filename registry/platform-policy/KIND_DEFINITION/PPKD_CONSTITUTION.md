@@ -32,10 +32,10 @@ belongs to that road alone.
 | `applies_to` | Yes | Both | The roads and tracks its rules govern |
 | `defines` | No | Platform | Shapes the platform's machines read, such as the machine block |
 | `standard_revision` | Yes | Platform | The revision of the standard it restates |
-| `enforcement` | Yes | Both | One row per rule, as below |
-| `conditions` | No | Both | The rules that span artifacts, in the condition language. A platform condition judges a block, the closure or the candidates. A domain condition judges a request or an event of one operation |
+| `enforcement` | Yes | Both | One row per rule, as below. A domain's holds the rules that its workflows share, each once. It is empty when they share none |
+| `conditions` | No | Both | The rules that span artifacts, in the condition language. A platform condition judges a block, the closure or the candidates. A domain condition judges a `value` that a caller gives, in every workflow that takes one, or an event of one operation |
 | `capabilities` | Yes | Domain | The business capabilities the domain's workflows serve, each by name: those it requires, and those it permits without requiring |
-| `facts_needed` | No | Domain | For each capability a caller may command: the facts about the caller that the platform must have proved (Grant, Trust) |
+| `facts_needed` | No | Domain | Each set of facts that the platform must have proved about a caller, with the capabilities that need it (Grant, Trust) |
 | `separations` | No | Domain | The acts the domain keeps apart, each under the row that states it (Ban) |
 | `disclosures` | No | Domain | Who may learn each protected class, or an outcome that reveals one, each under the row that states it (Grant) |
 | `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
@@ -68,7 +68,7 @@ Each separation names the row that states it in `requirement`, and the row gives
 refusal names that row.
 
 **Construction asks for an answer.** A workflow that a role may start, and that changes a record about a
-person, needs one separation that names it. `platform::PPKD_GRANT_SET` checks it (law G7).
+person, needs one separation that names it. `platform::PPKD_ATOMIC_WORKFLOW` checks it (law G7).
 
 **A separation holds between principals.** One person with two addresses is two principals, as each
 identification says.
@@ -95,8 +95,8 @@ disclosure with what the workflows show (laws P3, P4 and P5). It also holds each
 constitution lists.
 
 **K14: the engine can evaluate each condition of a domain.** A condition reads as an expression, calls only
-functions the language has, and matches only patterns of its subset. One over a request names only the
-operation's entries, and one over an event names only `event`. So no sealed rule stops a run.
+functions the language has, and matches only patterns of its subset. One over a value names only
+`value`, and one over an event names only `event`, and its operation. So no sealed rule stops a run.
 `platform::PPCN_ENFORCEMENT_AND_REFUSAL` holds the rule.
 
 **G5: the facts are set once for each capability,** and only for one the constitution lists.
@@ -126,7 +126,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: platform_constitution, namespace: platform, pattern: PPCN_<NAME>, governance_assertion: genesis_may_omit, after_genesis_governed_by: platform_profile}
@@ -156,7 +156,6 @@ declaration:
       position: 5
       required: true
       holds: list
-      min_items: 1
       of: mapping
       fields:
         requirement: {position: 1, required: true, holds: requirement_id}
@@ -212,9 +211,9 @@ declaration:
           holds: either
           options:
             - {roads: [platform], holds: one_of, values: [block, closure, candidates]}
-            - {roads: [domain], holds: one_of, values: [request, event]}
+            - {roads: [domain], holds: one_of, values: [value, event]}
         kind: {position: 3, roads: [platform], required: false, holds: kind}
-        operation: {position: 4, roads: [domain], required: true, holds: word}
+        operation: {position: 4, roads: [domain], required: false, holds: word}
         let:
           position: 5
           roads: [platform]
@@ -245,11 +244,10 @@ declaration:
       required: false
       holds: list
       min_items: 1
-      unique: operation
       of: mapping
       fields:
-        operation: {position: 1, required: true, holds: word}
-        facts: {position: 2, required: true, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
+        facts: {position: 1, required: true, holds: list, of: one_of, values: [controls_the_address, holds_the_key, one_principal_per_person]}
+        operations: {position: 2, required: true, holds: list, min_items: 1, of: word}
     separations:
       position: 9
       roads: [domain]

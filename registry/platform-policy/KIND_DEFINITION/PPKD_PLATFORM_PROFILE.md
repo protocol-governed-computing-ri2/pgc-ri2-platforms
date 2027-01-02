@@ -32,16 +32,16 @@ that answers each field is in brackets.
 | `domains` | Yes | The domains it requires and the domains it rules out (A-18) |
 | `outcomes` | Yes | The outcomes a component may declare (A-3) |
 | `call_forms` | Yes | The forms a workflow's step may take (A-27). See below |
-| `result_classes` | Yes | The result classes the interaction boundary returns. May be empty (A-4) |
-| `interaction_forms_governed` | Yes | `yes`, `no` or `not_applicable` (A-13) |
-| `protocol_bindings_governed` | Yes | `yes`, `no` or `not_applicable` (A-14) |
+| `result_classes` | Yes | The result classes the interaction boundary returns: `accepted`, `refused` and `unavailable`. Empty only without a boundary (A-4) |
+| `interaction_forms_governed` | Yes | `yes_governed`, or `not_applicable` without an interaction boundary (A-13) |
+| `protocol_bindings_governed` | Yes | `yes_governed`, or `not_applicable` without an interaction boundary (A-14) |
 | `projections` | Yes | The projections a snapshot carries (A-5) |
-| `namespaces` | Yes | The form of every name, and whether the profile lists every namespace (A-6) |
-| `evidence_retention` | Yes | `indefinite`, or a number of days (A-8) |
-| `sufficiency` | Yes | The conditions construction requires before it builds (A-12) |
-| `partial_application` | Yes | What the platform does when a change fails partway (A-21) |
-| `trust_root` | Yes | What a checker trusts when it verifies the evidence (A-7) |
-| `read_surface` | Yes | Who may read, whether reads are recorded, how a reader reaches the platform, and the readers that hold standing to read (A-9 to A-11, A-26) |
+| `namespaces` | Yes | The form of every name, and which namespaces exist. The set is closed: `platform`, and one for each domain and each federation (A-6) |
+| `evidence_retention` | Yes | `indefinite`: the platform deletes no evidence (A-8) |
+| `sufficiency` | Yes | The conditions construction requires before it builds, all five (A-12). See below |
+| `partial_application` | Yes | What the platform does when a change fails partway: it refuses the run, and never resumes it (A-21) |
+| `trust_root` | Yes | What a checker trusts when it verifies the evidence: `none`, or `one_operator_key` (A-7) |
+| `read_surface` | Yes | Who may read, that each read names its reader in a record, how a reader reaches the platform, and the readers that hold standing to read (A-9 to A-11, A-26) |
 | `proposers` | Yes | Who may propose a platform change, a domain change and a federation change (A-25) |
 | `claims` | Yes | The conformance claims the profile makes (A-16) |
 | `genesis_discharge` | Yes | What proves the genesis claim, and what is still pending (A-15) |
@@ -57,7 +57,7 @@ the step's name resolves to exactly one operation:
 | Form | The step names | It resolves to |
 |---|---|---|
 | `state_operation` | One of the eight state operations | That operation, which the platform's genesis holds |
-| `rule_check` | The platform's condition evaluator | That door, which runs the request rules the domain's constitution states for the operation |
+| `rule_check` | The platform's condition evaluator | That door, which runs the tests that the step's guard lists |
 | `component_contract` | A transform or a side effect of its own domain | That one, through the interface its `CC` fragment holds |
 | `service_request` | Another member's service contract | The one workflow of that member that answers it, through the federation's manifest |
 
@@ -81,7 +81,30 @@ reason:
 constitutions never share a document, and a document is never both restated and left out. So the
 set of constitutions follows from the standard and the profile, and nobody chooses its size.
 
+## Sufficiency
+
+**Construction applies all five conditions to every platform,** so a profile names all five:
+
+| Condition | What keeps it |
+|---|---|
+| `every_outcome_routed` | Each step routes every outcome its operation gives (S12) |
+| `every_workflow_reaches_a_terminal_state` | Each route leads to a step or to an end, and no step leads back to itself (S6) |
+| `every_reference_closed` | Each reference matches one admitted identity (`4c` ID-10) |
+| `every_side_effect_names_its_state` | Each side effect declares its effect, and each state step names its record type (S2) |
+| `every_effect_ordering_declared` | The routes of a workflow's steps give the order of their effects (S6) |
+
 ## Rules that span fields
+
+**The profile's answers agree with each other.** The row `platform::PPCN_NORMATIVE_PLATFORM_PROFILE#NP-8` refuses a
+profile with two answers that contradict each other:
+
+- **The trust root and the genesis discharge.** A profile trusts one operator key exactly where every node verifies a
+  signed manifest.
+- **The openness and the readers.** `operator_only` lists the reader `operator` alone. `all_callers` lists
+  `every_caller`, and no other openness does.
+- **The boundary and its answers.** A profile with an interaction boundary returns all three result classes, and
+  governs its interaction forms and its protocol bindings. A profile without one answers `not_applicable` to both.
+- **The sufficiency.** The profile names all five conditions.
 
 **A profile without an interaction boundary states how its read surface is reached.** The row
 `platform::PPCN_GOVERNED_INSPECTION#IN-15` refuses a profile whose `facilities` leave out
@@ -110,8 +133,8 @@ records it without resolving it.
 
 ## Changes
 
-**A change to any declaration field changes the profile's meaning**, and it needs the joint
-acceptance of rule 6 of the spine. The profile keeps its identity, and the change arrives in a new
+**A change to any declaration field changes the profile's meaning**, and it needs two
+acceptances: the owner's, and the proposer's (`platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-14`). The profile keeps its identity, and the change arrives in a new
 snapshot. Rewording the prose changes no meaning.
 
 ## Machine block
@@ -124,7 +147,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: platform_profile, namespace: platform, pattern: PPNP_<NAME>, governance_assertion: genesis_may_omit, after_genesis_governed_by: derives_from}
@@ -168,17 +191,17 @@ declaration:
       required: true
       holds: list
       of: one_of
-      values: [accepted, refused, invalid, unavailable]
+      values: [accepted, refused, unavailable]
     interaction_forms_governed:
       position: 7
       required: true
       holds: one_of
-      values: [yes_governed, not_governed, not_applicable]
+      values: [yes_governed, not_applicable]
     protocol_bindings_governed:
       position: 8
       required: true
       holds: one_of
-      values: [yes_governed, not_governed, not_applicable]
+      values: [yes_governed, not_applicable]
     projections:
       position: 9
       required: true
@@ -192,14 +215,12 @@ declaration:
       holds: mapping
       fields:
         form: {position: 1, required: true, holds: fixed, value: "<namespace>::<IDENTITY>"}
-        closed: {position: 2, required: true, holds: yes_no}
+        closed: {position: 2, required: true, holds: fixed, value: true}
     evidence_retention:
       position: 11
       required: true
-      holds: either
-      options:
-        - {holds: fixed, value: indefinite}
-        - {holds: number}
+      holds: fixed
+      value: indefinite
     sufficiency:
       position: 12
       required: true
@@ -210,19 +231,19 @@ declaration:
       position: 13
       required: true
       holds: one_of
-      values: [never_resumed, resumed_from_declared_state]
+      values: [never_resumed]
     trust_root:
       position: 14
       required: true
       holds: one_of
-      values: [none, one_operator_key, separate_builder_and_operator_keys, quorum_of_keys, hardware_backed_key]
+      values: [none, one_operator_key]
     read_surface:
       position: 15
       required: true
       holds: mapping
       fields:
         openness: {position: 1, required: true, holds: one_of, values: [operator_only, named_caller_classes, all_callers]}
-        reads_attributed: {position: 2, required: true, holds: yes_no}
+        reads_attributed: {position: 2, required: true, holds: fixed, value: true}
         reach: {position: 3, required: true, holds: one_of, values: [not_applicable, declared_local_port, declared_inspection_binding, local_read_tool_on_same_host]}
         readers: {position: 4, required: true, holds: list, min_items: 1, of: word}
     proposers:

@@ -15,12 +15,12 @@ This constitution holds the rules of the domain `collatz_conjecture`. It stands 
 ## Its rules
 
 **Each rule is one row, and one condition in the condition language.** The
-condition runs against each request, and refuses it when the check fails.
+condition runs against a value that a caller gives, and refuses the request when the check fails.
 
-| Rule | Operation | Holds when | Otherwise |
-|---|---|---|---|
-| CC-1 | `compute sequence` | `start.matches('^ *[1-9][0-9]* *$')` | Enter a positive integer. |
-| CC-2 | `compute sequence` | `step_budget.matches('^ *$') || step_budget.matches('^ *[1-9][0-9]* *$')` | Enter a positive integer. |
+| Rule | Holds when | Otherwise |
+|---|---|---|
+| CC-1 | `value.matches('^ *[1-9][0-9]* *$')` | Enter a positive integer. |
+| CC-2 | `value.matches('^ *$') || value.matches('^ *[1-9][0-9]* *$')` | Enter a positive integer. |
 
 ## Machine block
 
@@ -33,7 +33,7 @@ envelope:
     governed_by:
       - collatz_conjecture::DPNP_COLLATZ_CONJECTURE
     proposed_by: forward_deployed_business_architect
-    accepted_by: [collatz_conjecture_domain_owner]
+    accepted_by: [owner]
 declaration:
   restates:
     rules: collatz_conjecture::RULES_COLLATZ_CONJECTURE
@@ -44,14 +44,12 @@ declaration:
     - {requirement: CC-2, title: "compute sequence, rule 2", checked: execution, refuses_when: compute_sequence_rule_2, evidence: observational}
   conditions:
     - condition: compute_sequence_rule_1
-      over: request
-      operation: compute_sequence
-      check: "start.matches('^ *[1-9][0-9]* *$')"
+      over: value
+      check: "value.matches('^ *[1-9][0-9]* *$')"
       says: "'Enter a positive integer.'"
     - condition: compute_sequence_rule_2
-      over: request
-      operation: compute_sequence
-      check: "step_budget.matches('^ *$') || step_budget.matches('^ *[1-9][0-9]* *$')"
+      over: value
+      check: "value.matches('^ *$') || value.matches('^ *[1-9][0-9]* *$')"
       says: "'Enter a positive integer.'"
   capabilities:
     required: [compute_sequence]

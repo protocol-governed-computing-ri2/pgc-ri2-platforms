@@ -32,7 +32,7 @@ envelope:
     governed_by:
       - platform::PPNP_LOCAL_UNSIGNED
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   capability: platform::PBCS_OBSERVE_EXTERNAL
   component:

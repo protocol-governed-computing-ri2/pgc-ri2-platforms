@@ -3,7 +3,7 @@
 identity: `platform::PPKD_AUTHORITY`
 
 This definition sets the full rules for every authority, on the platform road and on the domain road.
-An authority says who holds it, which authority created it, and what it alone may decide. Construction
+An authority says who holds it, which authority created it, which role accepts for it, and what it alone may decide. Construction
 checks every such artifact against this definition, and refuses anything it does not allow.
 
 | | |
@@ -26,10 +26,10 @@ belongs to that road alone.
 |---|---|---|---|
 | `who` | Yes | Both | Who holds the authority |
 | `constituted_by` | Yes | Both | The authority that created it. The platform's root writes `genesis` |
+| `accepts_by` | Yes | Both | The role that accepts each artifact naming this authority, as a word. Which person holds the role is state |
 | `jurisdiction` | Yes | Both | The kinds it governs, in `subjects`, and what it alone may decide, in `decisions` |
 | `relations` | Yes | Platform | The authorities above it and beside it |
 | `delegates` | No | Both | Each decision it hands to another authority, and that authority. The delegating authority stays answerable, and a later change takes the decision back |
-| `owner` | No | Domain | The office of the domain's owner. Which person holds the office is state |
 | `provenance` | Yes | Domain | The rules it came from, each by its address and digest. A trace field |
 
 ## Rules that span artifacts
@@ -43,6 +43,12 @@ refuses any other set.
 **An authority delegates only a decision it holds.** `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-5`
 refuses a delegation that goes further than its source.
 
+**An authority's role accepts, and another role proposes.** `platform::PPCN_GOVERNANCE_CLOSURE_AND_AUTHORITY#CA-14`
+refuses an artifact with any other acceptor.
+
+**Whoever accepts for the authority above appoints.** `constituted_by` names that authority, so an appointment needs
+no declaration of its own. The platform keeps who holds each role as state, outside every seal.
+
 ## Machine block
 
 ```yaml
@@ -53,7 +59,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: platform_authority, namespace: platform, pattern: PPAU_<NAME>, governance_assertion: genesis_may_omit, after_genesis_governed_by: constituted_by}
@@ -67,15 +73,16 @@ declaration:
       options:
         - {roads: [platform], holds: fixed, value: genesis}
         - {holds: reference, to_kind: platform_authority, reached_by: any}
+    accepts_by: {position: 3, required: true, holds: word}
     jurisdiction:
-      position: 3
+      position: 4
       required: true
       holds: mapping
       fields:
         subjects: {position: 1, required: true, holds: list, min_items: 1, of: kind}
         decisions: {position: 2, required: true, holds: list, min_items: 1, of: word}
     relations:
-      position: 4
+      position: 5
       roads: [platform]
       required: true
       holds: mapping
@@ -83,7 +90,7 @@ declaration:
         above: {position: 1, required: true, holds: list, of: reference, to_kind: platform_authority, reached_by: any}
         beside: {position: 2, required: true, holds: list, of: reference, to_kind: platform_authority, reached_by: any}
     delegates:
-      position: 5
+      position: 6
       required: false
       holds: list
       min_items: 1
@@ -92,7 +99,6 @@ declaration:
       fields:
         decision: {position: 1, required: true, holds: word}
         to: {position: 2, required: true, holds: reference, to_kind: [platform_authority, domain_authority], reached_by: any}
-    owner: {position: 6, roads: [domain], required: false, holds: text}
     provenance:
       position: 7
       roads: [domain]

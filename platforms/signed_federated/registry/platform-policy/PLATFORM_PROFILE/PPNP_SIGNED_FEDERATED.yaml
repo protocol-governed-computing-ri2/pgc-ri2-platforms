@@ -6,7 +6,7 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect, domain_side_party]
+    accepted_by: [platform_architect, owner]
     externality: pending_second_acceptor
 declaration:
   derives_from: none
@@ -16,7 +16,7 @@ declaration:
     excluded: []
   outcomes: [succeeded, refused, not_applicable, failed]
   call_forms: [state_operation, rule_check, component_contract, service_request]
-  result_classes: [accepted, refused, invalid, unavailable]
+  result_classes: [accepted, refused, unavailable]
   interaction_forms_governed: yes_governed
   protocol_bindings_governed: yes_governed
   projections: [canonical_form, kind_index, identity_index, store_index, addresses, execution_plan]
@@ -35,7 +35,7 @@ declaration:
   proposers:
     platform: [platform_architect]
     domain: [forward_deployed_business_architect]
-    federation: [federation_steward]
+    federation: [system_architect]
   claims: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
   genesis_discharge:
     discharged_by: [signed_manifest_verified_by_every_node, integrity_recomputed_from_constituent_bytes, composition_conformance_rules_pass]

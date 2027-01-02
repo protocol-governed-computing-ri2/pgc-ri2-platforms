@@ -19,7 +19,6 @@ artifact against this definition, and refuses anything it does not allow.
 | `service` | Yes | The request's name, as a word |
 | `delivery` | Yes | The delivery class: `queued`, delivered at least once, retried and then parked, or `interactive`, which keeps its caller waiting until `reply_within` passes (decision 12) |
 | `reply_within` | Yes | How many seconds a caller waits for a reply. A caller's deadline path settles a request that waits longer |
-| `rule` | Yes | The row of the provider's constitution that states the delivery class's rule |
 | `takes` | Yes | Each field the request takes, in the field language. A field named `reference` holds the caller's own reference for the record the request is about |
 | `replies` | Yes | Each reply: its `outcome`, and the fields it `gives`, in the field language. A reply gives no other field |
 | `provenance` | Yes | The rules it came from, each by its address and digest. A trace field |
@@ -28,10 +27,10 @@ artifact against this definition, and refuses anything it does not allow.
 
 **R1: a caller waits a positive time.** `reply_within` is a whole number of seconds above none.
 
-**R2: the rule is a row of the provider's own constitution.** `rule` names a constitution of the
-contract's own domain, and a row it holds.
+**The workflow that serves the request says who may ask, and why.** Its start path names the contract, and the grant of that path
+names the member.
 
-**R3: each reply has its own outcome.** No two replies name one outcome.
+**R2: each reply has its own outcome.** No two replies name one outcome.
 
 ## How each delivery class reaches its caller
 
@@ -53,7 +52,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   defines:
     - {kind: service_contract, namespace: domain, pattern: DBSC_<NAME>, governance_assertion: required, after_genesis_governed_by: domain_profile}
@@ -61,16 +60,9 @@ declaration:
     service: {position: 1, required: true, holds: word}
     delivery: {position: 2, required: true, holds: one_of, values: [queued, interactive]}
     reply_within: {position: 3, required: true, holds: number}
-    rule:
-      position: 4
-      required: true
-      holds: mapping
-      fields:
-        constitution: {position: 1, required: true, holds: reference, to_kind: domain_constitution, reached_by: any}
-        requirement: {position: 2, required: true, holds: requirement_id}
-    takes: {position: 5, required: true, holds: field_definitions}
+    takes: {position: 4, required: true, holds: field_definitions}
     replies:
-      position: 6
+      position: 5
       required: true
       holds: list
       min_items: 1
@@ -79,7 +71,7 @@ declaration:
         outcome: {position: 1, required: true, holds: word}
         gives: {position: 2, required: true, holds: field_definitions}
     provenance:
-      position: 7
+      position: 6
       required: true
       holds: mapping
       fields:
@@ -101,17 +93,11 @@ declaration:
       check: 'get(x, "declaration.reply_within") > 0'
       at: declaration.reply_within
       says: '"R1: " + x.envelope.identity + " gives its caller no positive time to wait"'
-    - condition: grant_within_policy
-      over: block
-      when: 'get(x, "declaration.rule.constitution") in admitted'
-      check: 'admitted[x.declaration.rule.constitution].envelope.governance.governed_by == x.envelope.governance.governed_by && as_list(get(admitted[x.declaration.rule.constitution], "declaration.enforcement")).exists(r, r.requirement == x.declaration.rule.requirement)'
-      at: declaration.rule
-      says: '"R2: " + x.envelope.identity + " names a rule that is no row of its own domain constitution"'
     - condition: closed_contract
       over: block
       check: 'size(duplicates(as_list(get(x, "declaration.replies")).map(r, r.outcome))) == 0'
       at: declaration.replies
-      says: '"R3: " + x.envelope.identity + " gives two replies one outcome"'
+      says: '"R2: " + x.envelope.identity + " gives two replies one outcome"'
   changes:
     meaning_changes_when: [any_declaration_field]
     meaning_kept_when: [prose]

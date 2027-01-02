@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pgc-ri2-platforms"
-version = "13.0.0"
+version = "14.0.0"
 description = "RI-2 platform signed_federated: its dossier, registry, proposal and built components"
 readme = "README.md"
 requires-python = ">=3.10"

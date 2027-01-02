@@ -6,7 +6,7 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect, domain_side_party]
+    accepted_by: [platform_architect, owner]
     externality: pending_second_acceptor
 declaration:
   derives_from: none
@@ -29,13 +29,13 @@ declaration:
   trust_root: none
   read_surface:
     openness: operator_only
-    reads_attributed: false
+    reads_attributed: true
     reach: local_read_tool_on_same_host
     readers: [operator]
   proposers:
     platform: [platform_architect]
     domain: [forward_deployed_business_architect]
-    federation: [federation_steward]
+    federation: [system_architect]
   claims: [SNAPSHOT_IMMUTABILITY, DETERMINISTIC_EXECUTION, COMPILED_INVOCATION_RESOLUTION]
   genesis_discharge:
     discharged_by: [integrity_recomputed_from_constituent_bytes, composition_conformance_rules_pass]

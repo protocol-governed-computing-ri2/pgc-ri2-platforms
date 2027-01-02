@@ -19,6 +19,9 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 |---|---|
 | `platforms/signed_federated/` | The platform every RI-2 domain runs on. The operator signs every snapshot, and each node verifies the signature. Each domain runs in one worker. Its promises name roles, such as the worker and the signer, so one machine or many can keep them |
 | `platforms/local_unsigned/` | An example of a smaller platform: one machine, no signing key. No regression, release or test drive uses it |
+| `PLATFORM_MAP.md` | Every artifact of `signed_federated` under the question it answers, with the reason it is there and the gaps. Start here. A tool draws it |
+| `CONDITIONS.md` | Each condition of the shared registry in one plain sentence, with one example that it refuses. It explains, and the sealed conditions decide |
+| `OWNER.pub` | The owner's public key. It checks who the owner appointed to approve each domain's rules |
 | `registry/` | What every platform shares: kind definitions, constitutions, disclosure views, authorities and the eight state operations |
 
 ## Each platform's folder
@@ -29,7 +32,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | `registry/` | The platform's own lane artifacts, one folder per kind. `seeds_to_platform_lanes.py` generates all but the doors and their bindings from the seeds, as `.yaml` that nobody edits |
 | `implementation/` | One folder per door that a component realizes, holding its Rust source |
 | `construction_proposals/` | The genesis and each change proposal construction seals |
-| `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses |
+| `verification/` | `defects/`: the parity, baseline and acceptance cases that prove each rule refuses. `stand_ins/`: what stands in for each outside system when a domain's case runs, for the generator to read |
 
 ## Use
 

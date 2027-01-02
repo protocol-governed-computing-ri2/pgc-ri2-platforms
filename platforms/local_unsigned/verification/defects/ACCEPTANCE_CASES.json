@@ -16,9 +16,10 @@
   "name": "a placement leaf adds a coordinator",
   "forge": {
    "do": "insert",
-   "leaf": "artifacts/platform/PLACEMENT/PBPL_LOCAL_UNSIGNED/0.json",
+   "leaf": "artifacts/platform/OPERATING_MODEL/PBOM_LOCAL_UNSIGNED/0.json",
    "at": [
     "declaration",
+    "placement",
     "roles"
    ],
    "index": 0,
@@ -63,11 +64,11 @@
    "leaf": "projections/kind_index.json",
    "at": [
     {
-     "kind": "placement"
+     "kind": "operating_model"
     },
     "identities"
    ],
-   "value": "platform::PBPL_FORGED"
+   "value": "platform::PBOM_FORGED"
   },
   "expect": "projections: the kind_index leaf differs from the projection its artifact leaves give"
  }

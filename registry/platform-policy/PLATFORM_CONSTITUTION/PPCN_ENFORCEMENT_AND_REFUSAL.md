@@ -49,7 +49,7 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | `obligation_without_assertion` | A row names neither a condition nor a gap |
 | `condition_has_no_home` | A row names a condition that construction does not report itself, and that no constitution and no kind definition states |
 | `condition_has_no_home` | A constitution defines a condition that construction reports itself, or that another constitution or a kind definition also states |
-| `condition_has_no_home` | K14: a domain states a condition that the engine cannot evaluate: it does not read, or it names something else than the entries of its operation, or the event |
+| `condition_has_no_home` | K14: a domain states a condition that the engine cannot evaluate: it does not read, or it names something else than the entries of its workflow, the value, or the event |
 | `condition_no_row_names` | No row names a condition that a constitution or a kind definition states, or that construction reports itself |
 
 ## Machine block
@@ -62,7 +62,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: 2f
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
@@ -84,7 +84,7 @@ declaration:
     - {requirement: EN-14, title: "a refusal shows what refused what, and why", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: every refusal case", reason: "A refusal exits with failure and writes no snapshot"}
     - {requirement: EN-15, title: "every evaluation ends within a declared bound", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "regression: the checker evaluates the shared condition cases as construction does", reason: "Same as SM-16. An evaluation that reaches the bound refuses"}
     - {requirement: EN-16, title: "each obligation has one source and a record of every check", checked: construction.throughout, evidence: structural, gap: pending, reason: "Each row has one source, its stage and its gap. No field states what a check assumes yet"}
-    - {requirement: EN-17, title: "each check step has a rule behind it", checked: construction.declaration, refuses_when: check_has_rules, evidence: observational, reason: "Construction refuses a check with no request rule for its operation (K9)"}
+    - {requirement: EN-17, title: "each check step has a rule behind it", checked: construction.declaration, refuses_when: check_has_rules, evidence: observational, reason: "Construction refuses a check that lists no test (K9), and an entry whose word its workflow never tests (K15)"}
   conditions:
     - condition: condition_has_no_home
       over: closure
@@ -104,7 +104,7 @@ declaration:
       over: block
       kind: domain_constitution
       each: 'as_list(get(x, "declaration.conditions"))'
-      check: 'readable(it.check) && readable(it.says) && size(names_in(it.says)) == 0 && (it.over != "event" || names_in(it.check).all(n, n == "event"))'
+      check: 'readable(it.check) && readable(it.says) && size(names_in(it.says)) == 0 && names_in(it.check).all(n, n == it.over) && (get(it, "operation") != null) == (it.over == "event")'
       at: declaration.conditions
       says: '"K14: the engine cannot evaluate " + it.condition + " of " + x.envelope.identity + ", which says " + (readable(it.says) && size(names_in(it.says)) == 0 ? it.check : it.says)'
     - condition: condition_has_no_home
@@ -114,7 +114,7 @@ declaration:
         - name: takes
           value: 'keys(get(x, "declaration.intent.inputs"))'
         - name: rules
-          value: 'flatten(artifacts("domain_constitution").filter(c, identity_namespace(c.envelope.identity) == identity_namespace(x.envelope.identity)).map(c, as_list(get(c, "declaration.conditions")).filter(r, r.over == "request" && r.operation == get(x, "declaration.intent.operation")).map(r, {"named": r.condition, "text": r.check})))'
+          value: 'flatten(as_list(get(x, "declaration.GD")).map(g, as_list(get(g, "tests")).filter(t, get(t, "check") != null).map(t, {"named": t.guard, "text": t.check})))'
         - name: added
           value: 'as_list(get(x, "declaration.TE")).filter(o, get(o, "adds.when") != null).map(o, {"named": "the words added to " + o.outcome, "text": o.adds.when})'
       each: 'rules + added'

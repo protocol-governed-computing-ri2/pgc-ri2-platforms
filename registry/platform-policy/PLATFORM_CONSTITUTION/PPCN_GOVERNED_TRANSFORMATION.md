@@ -39,7 +39,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: 4d
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior, federation_policy]
@@ -58,7 +58,7 @@ declaration:
     - {requirement: TR-9, title: "an open question is asked, never guessed", checked: transformation, evidence: structural, gap: by_construction, proof: "ledger: an answer nobody has decided; regression: the build refuses rules with an open question", reason: "An open answer of a ledger stays ~, and an open question of a rule stands in its `question` line. The generators refuse both"}
     - {requirement: TR-10, title: "human content enters once and survives both ways", checked: transformation, evidence: comparative, gap: by_construction, proof: "regression: the build refuses a sentence that its rule no longer says", reason: "People write a requirement once, as a rule. A machine writes the rule's sentence above it, and the build refuses a sentence that the rule no longer says"}
     - {requirement: TR-11, title: "human content enters once and survives both ways", checked: transformation, evidence: comparative, gap: by_construction, proof: "release: the rules in the package give what the package holds; regression: every regenerated file equals its committed bytes", reason: "The generator refuses a word that no rule uses, and an artifact that the rules do not give fails the comparison"}
-    - {requirement: TR-12, title: "a person accepts at a declared gate", checked: transformation, evidence: structural, gap: by_construction, proof: "regression: the build refuses a change the owner has not approved", reason: "The owner approves a change by its digest. Passing the checks never counts as approval"}
+    - {requirement: TR-12, title: "a person accepts at a declared gate", checked: transformation, evidence: structural, gap: by_construction, proof: "regression: the build refuses a change the owner has not approved", reason: "The owner signs the digest of a change's rules, and the build refuses a change without that signature. Passing the checks never counts as approval"}
     - {requirement: TR-13, title: "any worker gives the same registers from the same answers", checked: transformation, evidence: comparative, gap: by_construction, proof: "regression: every regenerated file equals its committed bytes", reason: "The same answers give the same bytes, whoever runs the tools"}
     - {requirement: TR-14, title: "a projected phase is generated, never hand-written", checked: transformation, evidence: derivational, gap: by_construction, proof: "regression: each mistake planted in web_contacts' CR_0 stops the build", reason: "The generator refuses rules that do not hold together"}
     - {requirement: TR-15, title: "a transformation is judged against a frozen baseline", checked: transformation, evidence: structural, gap: by_construction, proof: "baseline: a baseline nobody sealed; baseline: a tampered baseline", reason: "A proposal names its baseline by identity, and construction accepts that snapshot first"}

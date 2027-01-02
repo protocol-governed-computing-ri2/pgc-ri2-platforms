@@ -6,7 +6,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   system: "a log on the local machine, outside the records the platform keeps for a domain"
   domains_may: change

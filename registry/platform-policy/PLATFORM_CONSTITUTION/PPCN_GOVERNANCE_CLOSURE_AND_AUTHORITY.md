@@ -21,6 +21,9 @@ answers the five questions of `2e` §3.2. At genesis, the owner is the one root 
 **The profile's authority is not the platform's.** The owner accepts the profiles. The platform
 authority builds the platform the profiles judge.
 
+**Each authority names the role that accepts for it**, and another role proposes. The owner accepts the
+profiles together with the role that proposes them. Everything else has one acceptor.
+
 **A scope is a stated set**, and governance moves only by declaration: never by folder, namespace
 or lane.
 
@@ -41,7 +44,9 @@ The checker evaluates the condition, and refuses where it finds a violation.
 | `two_authorities_claim_one_decision` | Two authorities claim one decision |
 | `profile_authority_governs_its_own_subjects` | The claimed profile's authority also governs a candidate |
 | `principal_without_standing` | The claimed profile gives standing to read to a word that no reader declares |
-| `principal_without_standing` | A domain artifact is accepted without its domain's owner |
+| `authority_lacks_jurisdiction_over_subject` | A domain's artifact names an authority of another domain, or passes over its own |
+| `acceptor_without_standing` | An artifact is accepted by anyone but the role that its authority names |
+| `acceptor_without_standing` | The role that accepts for an authority also proposes to it |
 
 ## Machine block
 
@@ -53,7 +58,7 @@ envelope:
     authority: platform::PPAU_PLATFORM
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect]
+    accepted_by: [stakeholder]
 declaration:
   restates: 2e
   applies_to: [platform_policy, platform_behavior, domain_policy, domain_behavior]
@@ -69,14 +74,14 @@ declaration:
     - {requirement: CA-8, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: moved files give the same snapshot", reason: "Construction ignores folders, and takes each artifact's governance from its own envelope"}
     - {requirement: CA-9, title: "governance moves only by declaration", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "regression: F4: a manifest over release 1, which takes web_wallet's event, and no subscription; regression: F8: a member asks a service the manifest does not permit", reason: "A domain takes from another only an event or a service, by identity. The federation's manifest lists each one, and grants the other side no more authority"}
     - {requirement: CA-10, title: "a closure is complete before anything is judged", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "parity: unresolved reference", reason: "Construction builds the whole closure before it applies any rule"}
-    - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational}
+    - {requirement: CA-11, title: "an artifact's authority governs its kind", checked: construction.classification, refuses_when: authority_lacks_jurisdiction_over_subject, evidence: observational, reason: "A domain's authority governs that domain alone. The platform's domains authority governs each domain's authority, and a domain that has none"}
     - {requirement: CA-12, title: "a rule refusal and a closure failure look different", checked: construction.throughout, evidence: structural, gap: by_construction, proof: "construction: a closure failure and a rule refusal leave different consequences", reason: "The record marks a closure failure apart from a rule violation"}
     - {requirement: CA-13, title: "standing comes only from jurisdiction, to a stated set", checked: construction.declaration, refuses_when: principal_without_standing, evidence: observational}
-    - {requirement: CA-14, title: "an authority names the role that accepts for it", checked: construction.admission, evidence: structural, gap: pending, reason: "Each artifact names who accepted it. No authority declares the role that must accept, and construction does not compare the two yet"}
-    - {requirement: CA-15, title: "a role begins and ends by a declared act, and policy keeps some roles apart", checked: execution, refuses_when: roles_kept_apart, evidence: observational, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper; runtime: a role kept apart from another starts nothing while its holder holds both", reason: "The platform refuses the second role when the owner assigns it, and again when a run starts. Construction refuses a separation of a role the domain does not declare (G9)"}
+    - {requirement: CA-14, title: "an authority names the role that accepts for it", checked: construction.admission, refuses_when: acceptor_without_standing, evidence: observational, reason: "Construction compares the declared roles: the one the authority names, and the one the artifact says accepted it. A signature over a domain's rules shows which key approved them, and nothing yet ties that key to the person who holds the role. The platform's and a federation's changes carry no such signature. The profiles that judge the platform need the proposer's acceptance too"}
+    - {requirement: CA-15, title: "a role begins and ends by a declared act, and policy keeps some roles apart", checked: execution, refuses_when: roles_kept_apart, evidence: observational, proof: "regression: the owner cannot give Isha the warehouse role, which web_shop keeps apart from the shopkeeper; regression: an ended appointment assigns nothing; runtime: a role kept apart from another starts nothing while its holder holds both", reason: "Whoever accepts for an authority appoints the role that accepts for each one it constituted, and the operator names the first owner. The platform refuses the second of two roles kept apart when the stakeholder assigns it, and again when a run starts. Construction refuses a separation of a role the domain does not declare (G9)"}
     - {requirement: CA-16, title: "policy says who may act on their own record, and which acts need two principals", checked: execution, refuses_when: acts_kept_apart, evidence: observational, proof: "runtime: a role never acts on its holder's own record where the constitution refuses it", reason: "Construction asks for an answer for each workflow that a role may start and that changes a record about a person (G7). The runtime refuses what the answer rules out (G8). No domain separates two steps on one record yet"}
     - {requirement: CA-17, title: "a use tied to consent goes ahead only while that consent holds", checked: execution, evidence: structural, gap: pending, reason: "No domain keeps a consent record. The consent domain comes later"}
-    - {requirement: CA-18, title: "a new owner of a domain takes over by a declared, signed act", checked: construction.admission, evidence: structural, gap: pending, reason: "No domain has changed its owner. RI-2 has no act that replaces one yet"}
+    - {requirement: CA-18, title: "a new owner of a domain takes over by a declared, signed act", checked: construction.admission, evidence: structural, gap: pending, reason: "The owner can end one appointment of a domain's stakeholder and make another, and evidence records both. No signature of either stakeholder, or of the system architect, stands with the act yet"}
   conditions:
     - condition: delegation_exceeds_its_source
       over: block
@@ -94,6 +99,21 @@ declaration:
       check: 'get(x, "envelope.kind") in admitted[a].declaration.jurisdiction.subjects'
       at: block.envelope.governance.authority
       says: 'a + " does not govern " + string(get(x, "envelope.kind"))'
+    - condition: authority_lacks_jurisdiction_over_subject
+      over: block
+      let:
+        - name: id
+          value: 'string(get(x, "envelope.identity"))'
+        - name: a
+          value: 'string(get(x, "envelope.governance.authority"))'
+        - name: kind
+          value: 'get(x, "envelope.kind")'
+        - name: own
+          value: 'artifacts("domain_authority").filter(d, d.envelope.identity.matches("^[a-z][a-z0-9_]*::") && starts_with(id, identity_namespace(d.envelope.identity) + "::")).map(d, d.envelope.identity)'
+      when: 'a in admitted && id.matches("^[a-z][a-z0-9_]*::") && !starts_with(id, "platform::") && !(kind in ["federation_profile", "manifest", "federation_constitution"])'
+      check: 'kind == "domain_authority" || size(own) == 0 ? starts_with(a, "platform::") : a in own'
+      at: block.envelope.governance.authority
+      says: 'id + " names " + a + ", and its own domain answers to " + (kind == "domain_authority" || size(own) == 0 ? "the platform" : join(own, ", "))'
     - condition: authority_not_constituted
       over: closure
       kind: platform_authority
@@ -132,19 +152,32 @@ declaration:
       blame: 'size(pa) > 0 ? pa : proposed.map(c, get(c, "envelope.identity"))'
       at: declaration.actor
       says: 'x.envelope.identity + " gives standing to read to " + join(missing, ", ") + ", and no reader declares it"'
-    - condition: principal_without_standing
-      over: candidates
+    - condition: acceptor_without_standing
+      over: block
       let:
-        - name: id
-          value: 'get(x, "envelope.identity")'
-        - name: owner
-          value: 'identity_namespace(id) + "_domain_owner"'
+        - name: a
+          value: 'string(get(x, "envelope.governance.authority"))'
+        - name: role
+          value: 'get(admitted, a + ".declaration.accepts_by")'
         - name: acceptors
           value: 'as_list(get(x, "envelope.governance.accepted_by"))'
-      when: '!starts_with(id, "platform::") && !(get(x, "envelope.kind") in ["federation_profile", "manifest", "federation_constitution"])'
-      check: 'owner in acceptors'
+        - name: needed
+          value: 'get(x, "envelope.kind") in ["platform_profile", "environment_profile"] ? [role, get(x, "envelope.governance.proposed_by")] : [role]'
+      when: 'role != null'
+      check: 'sorted(acceptors) == sorted(needed)'
       at: envelope.governance.accepted_by
-      says: 'id + " is accepted by " + join(acceptors, ", ") + ", and only " + owner + " may accept a domain artifact"'
+      says: 'string(get(x, "envelope.identity")) + " answers to " + a + ", which needs acceptance by " + join(needed, " and ") + ", and it names " + join(acceptors, ", ")'
+    - condition: acceptor_without_standing
+      over: block
+      let:
+        - name: a
+          value: 'string(get(x, "envelope.governance.authority"))'
+        - name: role
+          value: 'get(admitted, a + ".declaration.accepts_by")'
+      when: 'role != null'
+      check: 'get(x, "envelope.governance.proposed_by") != role'
+      at: envelope.governance.proposed_by
+      says: 'string(get(x, "envelope.identity")) + " is proposed by " + role + ", the role that accepts for " + a'
     - condition: profile_authority_governs_its_own_subjects
       over: closure
       kind: platform_profile

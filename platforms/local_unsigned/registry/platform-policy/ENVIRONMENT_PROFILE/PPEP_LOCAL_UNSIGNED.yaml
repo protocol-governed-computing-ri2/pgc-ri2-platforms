@@ -6,7 +6,7 @@ envelope:
     authority: platform::PPAU_OWNER
     governed_by: genesis
     proposed_by: platform_architect
-    accepted_by: [platform_architect, domain_side_party]
+    accepted_by: [platform_architect, owner]
     externality: pending_second_acceptor
 declaration:
   environment: single_node

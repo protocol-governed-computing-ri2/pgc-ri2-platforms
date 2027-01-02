@@ -1186,4 +1186,49 @@ The machine refuses a ledger answer whose digest has no entry here.
   confirmed_by: the platform designer
   confirmation: explicit
   worker: Claude, model claude-opus-5-6
+- question: A-2
+  cr: 0
+  answer_digest: f88981c43a00e941ccda91f420818db334fc61123ebf016d03a548dec6988251
+  designer_said: >-
+    "names approved, adopt the fold". The owner adopted the operating model, PBOM, in place of placement, scheduling, recovery, external effects, debug log, evidence store, budget, delivery, and change and versioning. Every other kind stays.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: C3-1
+  cr: 0
+  answer_digest: 91ab450746c3cc69501247219d744a2cea1cf8698d3047840c2e6bb14c307079
+  designer_said: >-
+    "field proposals accepted, add them in one reseal". The owner accepted the results for the 20 platform fields that nothing read. The class registry leaves this answer, because it serves no store. Eleven questions leave the template: C1-2, C1-3, C2-2, C2-3, C3-2, C3-3, C6-4, C6-6, C9-1, C11-1 and C11-2. Options without code leave C1-4, C2-1, C6-5, C9-2, C10-1 and C12-4. Every other answer stays.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-4
+  cr: 0
+  answer_digest: 2160952aaeff3f9fca653b901b3d353b20b8fdfb6b576f7929f424c683be18e8
+  designer_said: >-
+    "pushed, plan approved, build the profile checks". The plan named the result class invalid, which nothing returns. It leaves this answer.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-8
+  cr: 0
+  answer_digest: c48ac286948f80e0b33d314e2aa9e8c2221dad84cf348ae1875b40418890af7c
+  designer_said: >-
+    "pushed, plan approved, build the profile checks". The owner approved a plan that allows only what the code does. Nothing deletes evidence, so the question takes one option, and the answer keeps its meaning: indefinitely.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
+- question: A-25
+  cr: 0
+  answer_digest: 7b12cbf20faac7f2a51b2ffb0e7044625774cafcfd947645967f4a8062929a1a
+  designer_said: >-
+    "all recommendations accepted". One recommendation named the role that proposes for a federation the system architect, in place of the federation steward. The same roles propose as before.
+  origin: designer_confirmed_translation
+  confirmed_by: the platform designer
+  confirmation: explicit
+  worker: Claude, model claude-opus-5-6
 ```

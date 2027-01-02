@@ -48,15 +48,14 @@ A platform has three lanes, and they are not peers.
 | Lane | States | Example kinds |
 |---|---|---|
 | **Platform policy** (`PP`) | What must hold: the profile, the constitutions, the kind definitions, the outside systems it trusts | `PPNP` profile · `PPCN` constitution · `PPKD` kind definition · `PPOS` outside system |
-| **Platform behavior** (`PB`) | How this platform runs: placement, storage, delivery, evidence, read operations, the state operations and the doors | `PBSW` state operation · `PBCS` door · `PBDY` delivery · `PBED` evidence store |
+| **Platform behavior** (`PB`) | How this platform runs: placement, storage, delivery, evidence, read operations, the state operations and the doors | `PBSW` state operation · `PBCS` door · `PBST` storage · `PBOM` operating model |
 | **Platform binding** (`PE`) | What ties the platform to the outside: the protocols that reach it, how it knows a reader, and the components that realize its doors | `PEIB` boundary · `PEID` identification · `PERB` realization binding |
 
 **Behavior claims policy, and policy judges behavior.** The platform's behavior claims exactly one
 profile, and the profile's constitutions judge every artifact construction admits.
 
 **The profile stays external to the platform that claims it.** The platform architect proposes every
-profile change, and a second party, a domain architect or the owner, also accepts it. The architect
-never accepts a profile change alone, and a profile change never travels with the content it
+profile change, and the owner also accepts it. The architect never accepts a profile change alone, and a profile change never travels with the content it
 judges.
 
 ## 4. Each requirement is decided once
@@ -127,12 +126,12 @@ sealed genesis, and ask it one declared question:
 W=~/protocol-governed-computing-ri2
 S=$W/snapshots/signed_federated.0/genesis/releases/0/binding
 $W/pgc-ri2-construction/target/release/construct --accept $S
-$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=authority
+$W/pgc-ri2-snapshot/target/release/inspect $S --evidence $W/evidence --token $W/data/platform/operator.token platform::PBRO_ARTIFACTS_BY_KIND kind=platform_authority
 ```
 
 ```
-accepted snapshot c9e17114…: 144 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
-{"identities":["platform::PPAU_DOMAINS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
+accepted snapshot f36b64ae…: 123 leaves, claims platform::PPNP_SIGNED_FEDERATED; pending: externality
+{"identities":["platform::PPAU_DOMAINS","platform::PPAU_FEDERATIONS","platform::PPAU_OWNER","platform::PPAU_PLATFORM"]}
 ```
 
 ### What just happened
@@ -151,6 +150,9 @@ prints, which carries the token once.
 ## 7. Layout
 
 ```
+PLATFORM_MAP.md                 every artifact under one of seven concerns, drawn by a tool. No seal holds it
+CONDITIONS.md                   each shared condition in one plain sentence, with an example it refuses. No seal holds it
+OWNER.pub                       the owner's public key, which checks who approves each domain's rules. No seal holds it
 registry/                       shared by every platform
     platform-policy/<KIND>/     constitutions, kind vocabulary and definitions, evidence content rule, admissibility, disclosure views, authorities
     platform-behavior/<KIND>/   the eight state operations
@@ -159,14 +161,14 @@ platforms/
         dossier/                    CR_0_FULL_PLATFORM_LEDGER_SIGNED_FEDERATED.md · PLATFORM_DECISIONS_… · seeds/
         registry/
             platform-policy/<KIND>/     profiles and outside systems: generated .yaml
-            platform-behavior/<KIND>/   placement, scheduling, storage, recovery, delivery, evidence store,
-                                        budget, external effects, change, debug log, reader,
-                                        read operations: generated .yaml; the doors: authored .md
+            platform-behavior/<KIND>/   the operating model, storage, readers and read operations:
+                                        generated .yaml; the doors: authored .md
             platform-binding/<KIND>/    boundary and identification: generated .yaml;
                                         the doors' realization bindings: authored .md
         implementation/             the source behind the doors, in Rust, built to WebAssembly
         construction_proposals/     GENESIS_SIGNED_FEDERATED
         verification/defects/       parity, baseline and acceptance cases, with their fixtures
+        verification/stand_ins/     what stands in for an outside system in a case
     local_unsigned/                 an example: one machine, no signing key. Nothing runs on it
 ```
 

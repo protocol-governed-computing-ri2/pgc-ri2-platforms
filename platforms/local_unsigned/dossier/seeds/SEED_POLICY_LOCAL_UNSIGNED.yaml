@@ -3,7 +3,7 @@ seed:
   "identity": "platform::SEED_POLICY_LOCAL_UNSIGNED"
   "lane": "platform_policy"
   "generated_from": "platform::PLATFORM_LEDGER_LOCAL_UNSIGNED"
-  "ledger_sha256": "0e7608f29f6e128eef1f827ab3e137a5aa4523a07c22d00740ea6e6960678d3c"
+  "ledger_sha256": "67bf7fe7cd50696413ab523ee7bd27c18e709cca71a5685e8c4b64e6e1e06c3b"
   "items":
     "A-1":
       "question": "Which facilities does the platform use?"
@@ -37,20 +37,12 @@ seed:
         "PPAU platform authority": true
         "PPCN platform constitution": true
         "PPOS outside system": true
-        "PBPL placement": true
-        "PBSH scheduling": true
+        "PBOM operating model": true
         "PBST storage": true
-        "PBRC recovery": true
         "PBCS door": true
         "PBSW state operation": true
-        "PBEF external effects": true
-        "PBDL debug log": true
         "PBRO read operation": true
         "PBAC reader": true
-        "PBED evidence store": true
-        "PBBG budget": true
-        "PBDY delivery": true
-        "PBCV change and versioning": true
         "PEIB boundary": true
         "PERB platform realization binding": true
         "PEID platform identification": true
@@ -92,11 +84,11 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "accepted": true
         "refused": true
-        "invalid": false
         "unavailable": true
     "A-5":
       "question": "Which projections does a snapshot carry?"
@@ -117,7 +109,7 @@ seed:
         "read surface": false
         "closure table": false
     "A-6":
-      "question": "What form do names take, and does the profile list every namespace?"
+      "question": "What form do names take, and which namespaces exist?"
       "type": "one"
       "class": "semantic"
       "seeds":
@@ -126,7 +118,6 @@ seed:
       "requires": []
       "answers":
         "<namespace>::<IDENTITY>, closed set": true
-        "<namespace>::<IDENTITY>, open set": false
     "A-7":
       "question": "What does a checker trust when it verifies the platform's evidence?"
       "type": "one"
@@ -138,19 +129,16 @@ seed:
       "answers":
         "none: the platform vouches for its own evidence": true
         "one operator key": false
-        "separate builder and operator keys": false
-        "quorum of keys": false
-        "hardware-backed key": false
     "A-8":
       "question": "How long does the platform keep evidence?"
-      "type": "value"
+      "type": "one"
       "class": "semantic"
       "seeds":
         - "PPNP"
       "decided": true
       "requires": []
       "answers":
-        "days": "indefinite"
+        "indefinitely": true
     "A-9":
       "question": "Who may read the platform?"
       "type": "one"
@@ -172,8 +160,7 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "yes": false
-        "no": true
+        "yes": true
     "A-11":
       "question": "Without an interaction boundary, how does a reader reach the platform?"
       "type": "one"
@@ -209,10 +196,10 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "yes": true
-        "no": false
         "not applicable": false
     "A-14":
       "question": "Does the platform govern each protocol binding as an artifact?"
@@ -221,10 +208,10 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-1"
       "answers":
         "yes": true
-        "no": false
         "not applicable": false
     "A-15":
       "question": "What proves the genesis claim?"
@@ -233,7 +220,8 @@ seed:
       "seeds":
         - "PPNP"
       "decided": true
-      "requires": []
+      "requires":
+        - "A-7"
       "answers":
         "every node verifies a signed manifest": false
         "independent rebuild reproduces the identity": false
@@ -313,7 +301,6 @@ seed:
       "requires": []
       "answers":
         "refuse the run, never resume": true
-        "resume from a declared state": false
     "A-23":
       "question": "Does the platform need a rule beyond the standard?"
       "type": "open"
@@ -332,8 +319,8 @@ seed:
       "decided": true
       "requires": []
       "answers":
-        "the platform architect for the platform, a forward-deployed business architect for domains, a federation steward for federations": true
-        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a federation steward for federations": false
+        "the platform architect for the platform, a forward-deployed business architect for domains, a system architect for federations": true
+        "the platform architect or the owner for the platform, a forward-deployed business architect for domains, a system architect for federations": false
     "A-26":
       "question": "Which caller classes may read the platform?"
       "type": "many"
