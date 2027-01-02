@@ -21,6 +21,7 @@ platform ledger → seeds → registry (generated, with the shared registry) →
 | `platforms/local_unsigned/` | An example of a smaller platform: one machine, no signing key. No regression, release or test drive uses it |
 | `PLATFORM_MAP.md` | Every artifact of `signed_federated` under the question it answers, with the reason it is there and the gaps. Start here. A tool draws it |
 | `CONDITIONS.md` | Each condition of the shared registry in one plain sentence, with one example that it refuses. It explains, and the sealed conditions decide |
+| `OWNER.pub` | The owner's public key. It checks who the owner appointed to approve each domain's rules |
 | `registry/` | What every platform shares: kind definitions, constitutions, disclosure views, authorities and the eight state operations |
 
 ## Each platform's folder
